@@ -1,10 +1,10 @@
-import About_Features from "./Components/About_Features";
-import BusinessCard from "./Components/BusinessCard";
-import ContactInfo from "./Components/contact";
-import CustomerReview from "./Components/customerreview";
-import Rating from "./Components/ratings";
-import RestaurantHero from "./Components/RestaurantHero";
-import RestaurantNavbar from "./Components/RestaurantNavbar";
+import About_Features from "./Restaurant/Components/About_Features";
+import BusinessCard from "./Restaurant/Components/BusinessCard";
+import ContactInfo from "./Restaurant/Components/contact";
+import CustomerReview from "./Restaurant/Components/customerreview";
+import Rating from "./Restaurant/Components/ratings";
+import RestaurantHero from "./Restaurant/Components/RestaurantHero";
+import RestaurantNavbar from "./Restaurant/Components/RestaurantNavbar";
 
 const RestaurantDetailingPage = () => {
   return (

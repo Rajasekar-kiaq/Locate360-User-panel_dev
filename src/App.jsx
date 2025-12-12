@@ -6,10 +6,10 @@ function App() {
 
   return (
     <>
-      <BrowserRouter>
+       <BrowserRouter>
 					<AppRoutes />
 				
-			</BrowserRouter>
+		  	</BrowserRouter> 
       
     </>
   )

@@ -1,0 +1,34 @@
+function RestaurantNavbar() {
+  return (
+    <nav className="bg-white shadow-md py-3 w-full">
+      {/* Nave first part */}
+      <div className="max-w-7xl mx-auto flex items-center justify-between px-2">
+        <div className="flex gap-7 mx-5">
+          <div className="flex items-center">
+            <i class="ri-arrow-drop-left-line"></i>
+            <p className="text-md font-bold">Back to Results</p>
+          </div>
+          {/* Logo Section */}
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-xl ps-2.5 pt-1.5 text-xl bg-gray-200">
+              <i class="ri-building-line"></i>
+            </div>
+            <h1 className="font-bold text-xl text-black">LocalFind</h1>
+          </div>
+        </div>
+
+        {/* Nav Buttons */}
+        <div className="flex items-center gap-6 mx-5  text-sm ">
+          <button className="bg-orange-500 text-white px-6 py-2.5 rounded-xl">
+            <i class="ri-poker-hearts-fill"></i> Saved
+          </button>
+          <button className=" text-black px-3 py-1.5 rounded-full border border-gray-100 transition">
+            <i class="ri-share-fill"></i> Share
+          </button>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+export default RestaurantNavbar;

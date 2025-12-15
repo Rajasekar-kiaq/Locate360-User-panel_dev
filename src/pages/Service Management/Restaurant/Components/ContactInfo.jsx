@@ -1,9 +1,9 @@
 import React from "react";
 
-function ContactInfo() {
+export const ContactInfo = () => {
   return (
     <div className=" mx-auto p-6 bg-white rounded-xl shadow-xl">
-      <h2 className="text-xl font-semibold mb-4">
+      <h2 className="text-xl font-bold  mb-4">
         <i class="ri-phone-line"></i> Contact Information
       </h2>
       <div className="space-y-4 mb-6 p-4">
@@ -29,8 +29,8 @@ function ContactInfo() {
         </div>
         <hr className="text-gray-200" />
       </div>
-      
-      <h2 className="text-xl font-semibold mb-4">
+
+      <h2 className="text-xl font-bold mb-4">
         <i class="ri-time-line"></i> Business Hours
       </h2>
       <table className="w-full border-gray-200">
@@ -80,7 +80,7 @@ function ContactInfo() {
           <tr>
             <td className="py-2 text-gray-700">Sunday</td>
             <td className="py-2 text-right text-gray-700">
-              10:00 AM - 9:00 PM
+              10:00 AM - 09:00 PM
             </td>
           </tr>
         </tbody>
@@ -88,10 +88,9 @@ function ContactInfo() {
       <br />
       <hr className="text-gray-200" />
 
-      <h2 className="text-xl font-semibold mt-8 mb-2">Follow Us</h2>
+      <h2 className="text-xl font-bold mt-8 mb-2">Follow Us</h2>
 
       <div className="flex space-x-4 text-sm">
-
         <button className="p-2 border rounded-full">
           <i class="ri-facebook-circle-line"></i>
         </button>
@@ -103,10 +102,7 @@ function ContactInfo() {
         <button className="p-2 border rounded-full">
           <i class="ri-instagram-line"></i>
         </button>
-
       </div>
     </div>
   );
-}
-
-export default ContactInfo;
+};

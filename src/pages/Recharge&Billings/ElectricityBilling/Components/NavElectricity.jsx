@@ -1,7 +1,8 @@
-function NavElectricity() {
+import React from "react";
+export const NavElectricity = () => {
   return (
     <>
-    {/* simple navbar */}
+      {/* simple navbar */}
       <div className="flex shadow-md h-15 items-center">
         <div className="flex font-semibold ms-10">
           <i class="ri-arrow-left-s-line"></i>
@@ -16,5 +17,4 @@ function NavElectricity() {
       </div>
     </>
   );
-}
-export default NavElectricity;
+};

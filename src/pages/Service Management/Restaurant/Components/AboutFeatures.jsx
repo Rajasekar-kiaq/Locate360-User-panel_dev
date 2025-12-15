@@ -1,10 +1,11 @@
-function About_Features() {
+import React from "react";
+
+export const AboutFeatures = () => {
   return (
     <>
+      {/* Business about content */}
 
-    {/* Business about content */}
-
-      <div className="bg-white rounded-2xl shadow-md mx-12 my-5 p-7">
+      <div className="bg-white rounded-2xl shadow-md my-5 p-7">
         <div className="flex items-center gap-1.5">
           <span className="text-2xl">
             <i class="ri-information-line"></i>
@@ -25,11 +26,9 @@ function About_Features() {
         </span>
       </div>
 
+      {/* Feature $ Aminites */}
 
-    {/* Feature $ Aminites */}
-
-
-      <div className="bg-white rounded-2xl shadow-md mx-12 my-5 p-7">
+      <div className="bg-white rounded-2xl shadow-md my-5 p-7">
         <div className="flex items-center gap-1.5">
           <span className="text-2xl">
             <i class="ri-checkbox-circle-line"></i>
@@ -69,5 +68,4 @@ function About_Features() {
       </div>
     </>
   );
-}
-export default About_Features;
+};

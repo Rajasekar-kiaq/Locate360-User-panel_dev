@@ -1,9 +1,10 @@
-function RestaurantNavbar() {
+import React from "react";
+export const RestaurantNavbar = () => {
   return (
     <nav className="bg-white shadow-md py-3 w-full">
-      {/* Nave first part */}
+      {/* Nav first part */}
       <div className="max-w-7xl mx-auto flex items-center justify-between px-2">
-        <div className="flex gap-7 mx-5">
+        <div className="flex gap-7 mx-2">
           <div className="flex items-center">
             <i class="ri-arrow-drop-left-line"></i>
             <p className="text-md font-bold">Back to Results</p>
@@ -18,7 +19,7 @@ function RestaurantNavbar() {
         </div>
 
         {/* Nav Buttons */}
-        <div className="flex items-center gap-6 mx-5  text-sm ">
+        <div className="flex items-center gap-6 mx-2  text-sm ">
           <button className="bg-orange-500 text-white px-6 py-2.5 rounded-xl">
             <i class="ri-poker-hearts-fill"></i> Saved
           </button>
@@ -29,6 +30,4 @@ function RestaurantNavbar() {
       </div>
     </nav>
   );
-}
-
-export default RestaurantNavbar;
+};

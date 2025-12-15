@@ -1,5 +1,5 @@
-import { Route } from "react-router-dom";
-function ElectricityCard(router) {
+import React from "react";
+export const ElectricityCard=()=> {
   return (
     <>
       <div className="m-10">
@@ -33,12 +33,11 @@ function ElectricityCard(router) {
           </div>
           <div className="mx-5">
             <button className="bg-cyan-950 mb-5 rounded-md text-white w-full py-2">
-              Fetch Bill<i class="ri-arrow-right-line"></i>
+              Fetch Bill <i class="ri-arrow-right-line"></i>
             </button>
           </div>
         </div>
       </div>
     </>
-  );
+  )
 }
-export default ElectricityCard;

@@ -1,4 +1,5 @@
-function ElectricityBillDetails(params) {
+import React from "react";
+export const ElectricityBillDetails = () => {
   return (
     <>
       <div className="m-10 bg-white rounded-2xl shadow-2xl">
@@ -51,5 +52,4 @@ function ElectricityBillDetails(params) {
       </div>
     </>
   );
-}
-export default ElectricityBillDetails;
+};

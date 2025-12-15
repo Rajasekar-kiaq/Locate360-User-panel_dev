@@ -1,9 +1,8 @@
 import React from 'react'
 import { LuPhone } from 'react-icons/lu'
-import pizza from '../../../../../public/RestaurantsServiceCategory/pizza.jpeg'
+import pizza from '@/assets/RestaurantsServiceCategory/pizza.jpeg'
 import { TfiMedallAlt } from "react-icons/tfi";
 import { MdOutlineVerified } from "react-icons/md";
-import { CiLocationOn, CiStar } from "react-icons/ci";
 import { GrLocationPin } from "react-icons/gr";
 import { BsStars } from "react-icons/bs";
 import { GoClock } from "react-icons/go";
@@ -15,6 +14,7 @@ import { GrLocation } from "react-icons/gr";
 import { FaUserGroup } from "react-icons/fa6";
 
 function RestaurantBuisnessCard() {
+  
   return (
     <div className='flex gap-5 flex-wrap'>
        <div className='basis-[30%] max-w-[33%]  rounded-xl shadow-md bg-white overflow-hidden flex-1'>

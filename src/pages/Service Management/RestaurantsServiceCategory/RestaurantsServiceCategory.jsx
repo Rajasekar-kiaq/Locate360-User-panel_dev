@@ -1,5 +1,5 @@
 import SearchBar from './Components/SearchBar'
-import Pizza from '../../../../public/RestaurantsServiceCategory/pizza.jpeg'
+import Pizza from '@/assets/RestaurantsServiceCategory/pizza.jpeg'
 import HeroSection from './Components/HeroSection'
 import Filters from './Components/FilterPage'
 import { GrMenu } from "react-icons/gr";
@@ -9,6 +9,7 @@ import { TbArrowsUpDown } from "react-icons/tb";
 import RestaurantBuisnessCard from './Components/RestaurantBusinessCard'
 
 function RestaurantsServiceCategory() {
+  
   return (
     <div className='max-w-full'>
         <div className='w-[95%] mx-auto  flex items-center justify-center '>

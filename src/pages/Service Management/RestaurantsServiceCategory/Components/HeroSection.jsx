@@ -1,5 +1,4 @@
-
-import Restaurant from "../../../../../public/RestaurantsServiceCategory/RestaurantHero.jpg";
+import Restaurant from "@/assets/RestaurantsServiceCategory/RestaurantHero.jpg";
 import { PiBuildingOffice } from "react-icons/pi";
 import { FaGreaterThan } from "react-icons/fa6";
 

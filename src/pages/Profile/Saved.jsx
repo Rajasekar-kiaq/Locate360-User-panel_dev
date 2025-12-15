@@ -11,6 +11,7 @@ import { IoSettingsOutline } from "react-icons/io5";
 import { FaRegHeart } from "react-icons/fa";
 import { FiFilter } from "react-icons/fi";
 import { FaStar } from "react-icons/fa";
+import Imgh from '@assets/Images/hotel_interior.jpg'
 
 
 
@@ -20,7 +21,7 @@ function SavedProfile(){
         <>
          <div className="w-full bg-white p-3 rounded"> 
 
-      <div className='w-full bg-gradient-to-r from-black via-gray-800 to-gray-300
+      <div className='w-full bg-linear-to-r from-black via-gray-800 to-gray-300
       text-white rounded py-16 px-6  flex '>
 
         
@@ -62,8 +63,8 @@ function SavedProfile(){
         flex items-center justify-center bg-white text-black absolute right-40 '><FaRegEdit /></div>
 
           <div className='flex items-center absolute right-4 rounded-full border border-black
-     text-white bg-gradient-to-r from-black/75 via-gray-800 to-gray-300
-    text-white px-3 bg-black-500  gap-2 m-2' >
+     text-white bg-linear-to-r from-black/75 via-gray-800 to-gray-300
+     px-3 bg-black-500  gap-2 m-2' >
             <span><FaRegEdit  /></span>
             <span className='font-medium'> Edit Profile</span>
           </div>
@@ -119,7 +120,7 @@ function SavedProfile(){
             <div className=" flex  rounded-2xl mt-20  ml-4 bg-white shadow-sm gap-5">
                 <button className="rounded-2xl w-50 h-7 ml-6 flex gap-3 justify-center hover:bg-gray-100 cursor-pointer"><FaArrowTrendUp className="mt-1" /> Overview</button>
                 <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer"><MdOutlineCalendarToday className="mt-1" />Bookings</button>
-                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center cursor-pointer bg-gradient-to-r from-gray-900 to-white text-white"><FaRegHeart  className="mt-1" />Saved</button>
+                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center cursor-pointer bg-linear-to-r from-gray-900 to-white text-white"><FaRegHeart  className="mt-1" />Saved</button>
                 <button className="rounded-2xl w-50 h-7 bg-white flex gap-3  justify-center hover:bg-gray-100 cursor-pointer"><FaRegStar className="mt-1"/>Reviews</button>
                 <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer"><IoSettingsOutline className="mt-1"/>Settings</button>
 
@@ -134,8 +135,8 @@ function SavedProfile(){
 
 
             <div className="flex gap-7 ml-4 w-max-w">
-                <div className="rounded-2xl px-5 mt-6 shadow-md p-5 w-full relative max-w-sm overflow-hidden">
-                    <div className="bg-[url('../../src/assets/hotel_interior.jpg')] bg-no-repeat bg-cover bg-center h-50 w-max-w rounded-xl">
+                <div className="rounded-2xl px-5 mt-6 shadow-md p-5 w-full relative max-w-sm overflow-hidden hover:scale-95">
+                    <div className=" h-50 w-max-w rounded-xl bg-no-repeat bg-cover bg-center" style={{backgroundImage:`url(${Imgh})`}} >
                         <button className="absolute top-6 right-6 w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center cursor-pointer z-10">
                             <FaHeart className="text-red-500 w-5 h-5" />  
                         </button>
@@ -153,7 +154,7 @@ function SavedProfile(){
                 </div>
 
                 <div className="rounded-2xl shadow-md px-5 mt-6  p-5 w-full relative max-w-sm overflow-hidden">
-                    <div className="bg-[url('../../src/assets/hotel_interior.jpg')] bg-no-repeat bg-cover bg-center h-50 w-max-w rounded-xl">
+                    <div className=" h-50 w-max-w rounded-xl bg-no-repeat bg-cover bg-center" style={{backgroundImage:`url(${Imgh})`}} >
                         <button className="absolute top-6 right-6 w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center cursor-pointer z-10">
                             <FaHeart className="text-red-500 w-5 h-5" />  
                         </button>
@@ -172,7 +173,7 @@ function SavedProfile(){
                 </div>
 
               <div className="rounded-2xl shadow-md px-5 mt-6  p-5 w-full relative max-w-sm overflow-hidden">
-                    <div className="bg-[url('../../src/assets/hotel_interior.jpg')] bg-no-repeat bg-cover bg-center h-50 w-max-w rounded-xl">
+                    <div className=" h-50 w-max-w rounded-xl bg-no-repeat bg-cover bg-center" style={{backgroundImage:`url(${Imgh})`}} >
                         <button className="absolute top-6 right-6 w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center cursor-pointer z-10">
                             <FaHeart className="text-red-500 w-5 h-5" />  
                         </button>
@@ -194,7 +195,7 @@ function SavedProfile(){
 
              <div className="flex gap-6 ml-4 w-full">
                <div className="rounded-2xl shadow-md px-5 mt-6  p-5 w-full relative max-w-sm overflow-hidden">
-                    <div className="bg-[url('../../src/assets/hotel_interior.jpg')] bg-no-repeat bg-cover bg-center h-50 w-max-w rounded-xl">
+                    <div className=" h-50 w-max-w rounded-xl bg-no-repeat bg-cover bg-center" style={{backgroundImage:`url(${Imgh})`}} >
                         <button className="absolute top-6 right-6 w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center cursor-pointer z-10">
                             <FaHeart className="text-red-500 w-5 h-5" />  
                         </button>
@@ -213,7 +214,7 @@ function SavedProfile(){
                 </div>
 
                 <div className="rounded-2xl shadow-md px-5 mt-6  p-5 w-full relative max-w-sm overflow-hidden">
-                    <div className="bg-[url('../../src/assets/hotel_interior.jpg')] bg-no-repeat bg-cover bg-center h-50 w-max-w rounded-xl">
+                    <div className=" h-50 w-max-w rounded-xl bg-no-repeat bg-cover bg-center" style={{backgroundImage:`url(${Imgh})`}} >
                         <button className="absolute top-6 right-6 w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center cursor-pointer z-10">
                             <FaHeart className="text-red-500 w-5 h-5" />  
                         </button>
@@ -232,7 +233,7 @@ function SavedProfile(){
                 </div>
 
                 <div className="rounded-2xl shadow-md px-5 mt-6  p-5 w-full relative max-w-sm overflow-hidden">
-                    <div className="bg-[url('../../src/assets/hotel_interior.jpg')] bg-no-repeat bg-cover bg-center h-50 w-max-w rounded-xl">
+                    <div className=" h-50 w-max-w rounded-xl bg-no-repeat bg-cover bg-center" style={{backgroundImage:`url(${Imgh})`}} >
                         <button className="absolute top-6 right-6 w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center cursor-pointer z-10">
                             <FaHeart className="text-red-500 w-5 h-5" />  
                         </button>

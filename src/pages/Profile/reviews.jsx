@@ -14,11 +14,11 @@ function ReviewsProfile(){
     return(
         <>
         <div className="p-2 mt-5 shadow-md flex gap-3 px-6">
-            <div className="rounded-full w-10 h-10  bg-gradient-to-r from-gray-900 to-white flex justify-center ">
+            <div className="rounded-full w-10 h-10  bg-linear-to-r from-gray-900 to-white flex justify-center ">
                 <LuBuilding2 className="mt-2 w-5 h-5 text-white"/>
 
             </div>
-                <div className="font-bold text-2xl mt-1 bg-gradient-to-r from-gray-800 to-white bg-clip-text text-transparent">LocalFind</div>
+                <div className="font-bold text-2xl mt-1 bg-linear-to-r from-gray-800 to-white bg-clip-text text-transparent">Locate360</div>
 
 
             <div className="absolute right-10 flex gap-4">
@@ -30,7 +30,7 @@ function ReviewsProfile(){
         </div>
          <div className="w-full bg-white p-3 rounded"> 
 
-      <div className='w-full bg-gradient-to-r from-black via-gray-800 to-gray-300
+      <div className='w-full bg-linear-to-r from-black via-gray-800 to-gray-300
       text-white rounded py-16 px-6  flex '>
 
         
@@ -72,8 +72,7 @@ function ReviewsProfile(){
         flex items-center justify-center bg-white text-black absolute right-40 '><FaRegEdit /></div>
 
           <div className='flex items-center absolute right-4 rounded-full border border-black
-     text-white bg-gradient-to-r from-black/75 via-gray-800 to-gray-300
-    text-white px-3 bg-black-500  gap-2 m-2' >
+     text-white bg-linear-to-r from-black/75 via-gray-800 to-gray-300 px-3 bg-black-500  gap-2 m-2' >
             <span><FaRegEdit  /></span>
             <span className='font-medium'> Edit Profile</span>
           </div>
@@ -131,7 +130,7 @@ function ReviewsProfile(){
                 <button className="rounded-2xl w-50 h-7 ml-6 flex gap-3 justify-center hover:bg-gray-100 cursor-pointer"><FaArrowTrendUp className="mt-1" /> Overview</button>
                 <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer"><MdOutlineCalendarToday className="mt-1" />Bookings</button>
                 <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer "><FaRegHeart  className="mt-1" />Saved</button>
-                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3  justify-center hover:bg-gray-100 cursor-pointer bg-gradient-to-r from-gray-900 to-white text-white"><FaRegStar className="mt-1"/>Reviews</button>
+                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3  justify-center hover:bg-gray-100 cursor-pointer bg-linear-to-r from-gray-900 to-white text-white"><FaRegStar className="mt-1"/>Reviews</button>
                 <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer"><IoSettingsOutline className="mt-1"/>Settings</button>
 
             </div>
@@ -139,7 +138,7 @@ function ReviewsProfile(){
 
             <div className="flex p-3">
                 <div className="font-bold text-3xl ml-6">My Reviews</div>
-                <div className="p-2 max-w-max rounded-2xl shadow-md bg-gradient-to-r from-gray-800 to-white absolute right-5 flex text-white gap-2"><FaPlus className="text-white mt-1" />Write Review</div>
+                <div className="p-2 max-w-max rounded-2xl shadow-md bg-linear-to-r from-gray-800 to-white absolute right-5 flex text-white gap-2"><FaPlus className="text-white mt-1" />Write Review</div>
 
             </div>
             <div className="text-gray-500 px-10">0 reviews written</div>

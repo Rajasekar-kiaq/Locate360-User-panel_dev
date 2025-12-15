@@ -22,7 +22,7 @@ function SettingsReview(){
                 <LuBuilding2 className="mt-2 w-5 h-5 text-white"/>
 
             </div>
-                <div className="font-bold text-2xl mt-1 bg-gradient-to-r from-gray-800 to-white bg-clip-text text-transparent">LocalFind</div>
+                <div className="font-bold text-2xl mt-1 bg-gradient-to-r from-gray-800 to-white bg-clip-text text-transparent">Locate360</div>
 
 
             <div className="absolute right-10 flex gap-6">
@@ -36,8 +36,7 @@ function SettingsReview(){
 
       <div className='w-full bg-gradient-to-r from-black via-gray-800 to-gray-300
       text-white rounded py-16 px-6  flex '>
-
-        
+    
 
         <div className="w-20 h-20 border-4 border-white rounded-full
       flex items-center justify-center text-2xl font-bold mr-4">
@@ -77,7 +76,7 @@ function SettingsReview(){
 
           <div className='flex items-center absolute right-4 rounded-full border border-black
      text-white bg-gradient-to-r from-black/75 via-gray-800 to-gray-300
-    text-white px-3 bg-black-500  gap-2 m-2' >
+     px-3 bg-black-500  gap-2 m-2' >
             <span><FaRegEdit  /></span>
             <span className='font-medium'> Edit Profile</span>
           </div>
@@ -194,12 +193,12 @@ function SettingsReview(){
                 </div>
                 <div className="px-6 mt-4 ">
 
-                    <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border-1 border-gray-400 rounded-2xl ">
+                    <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border border-gray-400 rounded-2xl ">
                         <div className="text-left ml-4">Change Password</div></button>
-                    <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border-1 border-gray-400  rounded-2xl ">
+                    <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border border-gray-400  rounded-2xl ">
                         <div className="text-left ml-4">Two-Factor Authentication</div></button>
 
-                    <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border-1 border-gray-400 rounded-2xl ">
+                    <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border border-gray-400 rounded-2xl ">
                         <div className="text-left ml-4">Privact Settings</div></button>
                 </div>
 

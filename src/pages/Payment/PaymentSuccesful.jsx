@@ -10,18 +10,18 @@ function PaymentSuccess(){
     return(
         <> 
         
-        <div className="p-2 mt-10 shadow-sm mt-5 flex gap-4 px-8 ">
+        <div className="p-2 mt-10 shadow-sm flex gap-4 px-8 ">
             <div className="flex"><IoIosArrowBack className="mt-2 w-5 h-5"/><div className="mt-1">Back</div></div>
-            <div className="rounded-full w-10 h-10 ml-3 bg-gradient-to-r from-gray-900 to-white flex justify-center ">
+            <div className="rounded-full w-10 h-10 ml-3 bg-linear-to-r from-gray-900 to-white flex justify-center ">
                 <LuBuilding2 className="mt-2 w-5 h-5 text-white"/>
 
             </div>
-                <div className="font-bold text-2xl mt-1 bg-gradient-to-r from-gray-800 to-white bg-clip-text text-transparent">LocalFind</div>
+                <div className="font-bold text-2xl mt-1 bg-linear-to-r from-gray-800 to-white bg-clip-text text-transparent">Locate360</div>
 
         </div>      
             <div className="w-full rounded-4xl shadow-2xl p-4 ">
                
-                <div className=" w-full h-60 rounded-2xl bg-gradient-to-r from-green-400 to-green-600">
+                <div className=" w-full h-60 rounded-2xl bg-linear-to-r from-green-400 to-green-600">
                    
                         <div className="flex justify-center items-center">
                             <div className="p-4 rounded-full  bg-white mt-5 flex justify-center ">
@@ -84,7 +84,7 @@ function PaymentSuccess(){
 
                 <div className="flex gap-2 mt-8">
 
-                    <button className="w-full rounded-xl border-1 p-3 cursor-pointer hover:shadow-2xl"> 
+                    <button className="w-full rounded-xl border p-3 cursor-pointer hover:shadow-2xl"> 
                         <div className="flex  justify-center items-center">
                             <MdOutlineFileDownload className="text-blue-500 w-6 h-6" />
                         </div>
@@ -95,7 +95,7 @@ function PaymentSuccess(){
                     </button>
          
 
-                    <button className="w-full rounded-xl border-1 cursor-pointer hover:shadow-2xl "> 
+                    <button className="w-full rounded-xl border cursor-pointer hover:shadow-2xl "> 
                         <div className="flex  justify-center items-center">
                             <IoShareSocialOutline  className="text-green-500 w-6 h-6" />
                             
@@ -107,7 +107,7 @@ function PaymentSuccess(){
                     </button>
 
 
-                    <button className="w-full rounded-xl border-1 cursor-pointer hover:shadow-2xl "> 
+                    <button className="w-full rounded-xl border cursor-pointer hover:shadow-2xl "> 
                         <div className="flex justify-center items-center">
                             <BsArrowRepeat  className="text-purple-500 w-6 h-6" />
 

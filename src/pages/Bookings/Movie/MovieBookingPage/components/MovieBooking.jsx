@@ -1,15 +1,14 @@
 import React from "react";
-import Img from '../../../../../assets/MovieBookingImages/MovieImage.jpeg';
 import { FaCheck } from "react-icons/fa6";
 import { IoIosArrowForward } from "react-icons/io";
 import { TbMovie } from "react-icons/tb"; 
-
+ 
 const MovieBooking = () => { 
   return (
     <>
       <div className="px-5 text-white bg-gradient-to-r from-violet-800 to-red-500 m-2">
         <div className="pt-6 pb-2 px-6">
-           <img src={Img} alt="" className="rounded-xl outline-3 outline-violet-600" /> 
+           <img src='/MovieBookingImages/MovieImage.jpeg' alt="" className="rounded-xl outline-3 outline-violet-600" /> 
         <button className="bg-violet-600 rounded-md px-2 py-1 my-6 text-sm flex justify-center gap-1">
           <TbMovie className="my-auto text-white" />
           <h3 className="my-auto text-sm font-normal">Now Booking</h3>

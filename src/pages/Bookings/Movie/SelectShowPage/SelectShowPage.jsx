@@ -6,8 +6,8 @@ import { PiGreaterThan } from "react-icons/pi";
 import { IoLocationOutline } from "react-icons/io5";
 import { HiOutlineTicket } from "react-icons/hi";
 import { FaRegStar } from "react-icons/fa";
-import Home from "./Components/Home";
-import Selectdate from "./Components/SelectDate";
+import Home from "@pages/Bookings/Movie/SelectShowPage/Components/Home";
+import Selectdate from "@pages/Bookings/Movie/SelectShowPage/Components/SelectDate";
 
 const SelectShowPage = () =>{
     return (
@@ -20,7 +20,7 @@ const SelectShowPage = () =>{
                        </div>
                        <div> 
                         <PiBuildingApartmentFill className="display : inline-block w-8 h-8 bg-gray-600 shadow p-2 text-white rounded-lg"/>
-                        <div className=" display : inline-block px-2 font-semibold text-lg ">local-find</div></div>
+                        <div className=" display : inline-block px-2 font-semibold text-lg ">locate360</div></div>
                  </div>
                 <div className=" bg-red-500 px-1 rounded-xl mr-16 text-white">
                     <TfiTicket className="display : inline-block "/>
@@ -33,6 +33,7 @@ const SelectShowPage = () =>{
                
 
                {/* Home compo added */}
+               
               <div> <Home /> </div> 
 
              <div className=" flex flex-row justify-center gap-12 m-6 "> 

@@ -15,7 +15,7 @@ const SearchPageRow1 = ({images})=>{
     return(
 
             <div> 
-                  <div  className=" border-1 border-gray-100 rounded-xl shadow-xl">
+                  <div  className=" border-1 border-gray-100 rounded-xl shadow-xl hover:scale-105">
                         <div> 
                           <div className='bg-cover  h-50 w-full rounded-t-xl ' style={{backgroundImage:`url(${images})`}}>
                               <div className='w-[95%] mx-auto flex justify-between items-center text-sm'>

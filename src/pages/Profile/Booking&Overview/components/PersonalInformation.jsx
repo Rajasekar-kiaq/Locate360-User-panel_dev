@@ -6,7 +6,7 @@ import { CiStar } from "react-icons/ci"
 import { PiMedalLight } from "react-icons/pi"
 
 
-function Dashboard () {
+function PersonalInformation () {
   return (
     <div className="w-[90%] mx-auto rounded-2xl border border-white bg-gray-50
          flex items-center justify-between m-15 px-13 py-3 ">
@@ -83,4 +83,4 @@ function Dashboard () {
   );
 };
 
-export default Dashboard;
+export default PersonalInformation;

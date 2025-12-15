@@ -25,7 +25,7 @@ function Restuarant(){
                     <input type="text" 
                     placeholder='what are you looking for?'
                     className='bg-white border text-black border-gray-600 rounded-2xl
-                    w-[85%] mx-auto ml-5 pl-8 p-2 ' />
+                    w-[86%] mx-auto ml-5 pl-8 p-2 ' />
 
                 </div>
             </p>
@@ -92,26 +92,20 @@ function Restuarant(){
              </div>
 
 
-             <div className="mt-3 gap-2  inline-flex  items-center py-2 ml-100 bg-gray-200 rounded-full ">
-                <p className='ml-3 font-semibold'>Restuarants</p>
-                <span className='font-bold px-2'><RxCross2 /></span>
+             <div className="mt-3   inline-flex  items-center py-2 ml-110 bg-gray-200 rounded-full ">
+                <p className='px-2 font-semibold'>Restuarants</p>
+                <span className='font-bold px-1 text-xs'><RxCross2 /></span>
              </div>
 
                    
-                <div>
-                    <p className="relative left-310 top-120 w-10 h-10 rounded-full flex items-center
-            justify-center bg-gradient-to-r from-gray-700  to-white
-             text-white">
-                        <IoIosMenu />
-                    </p>
-                 </div>
+                
 
 
              <div className='flex gap-5 -mt-7 '>
                 <div className='w-[32%] mt-20'>
                <Filters/>
                 </div >
-                <div className='w-[65%]'>
+                <div className='w-[65%] mt-5'>
               <AllBuisnessCard/>
                 </div>
                 

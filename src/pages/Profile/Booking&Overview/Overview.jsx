@@ -2,8 +2,8 @@ import React from "react";
 import { FaFileAlt } from "react-icons/fa";
 import { IoMdNotifications } from "react-icons/io";
 import { IoMdLogOut } from "react-icons/io";
-import Profile from "./components/Profile"
-import Dashboard from "./components/Dashboard"
+import EditProfile from "./components/EditProfile"
+import PersonalInformation from "./components/PersonalInformation"
 import { FaArrowTrendUp } from "react-icons/fa6";
 import { FaFile } from "react-icons/fa";
 import { FaRegHeart } from "react-icons/fa";
@@ -17,7 +17,7 @@ import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { IoIosMenu } from "react-icons/io";
 import { CiHeart } from "react-icons/ci";
 import { IoIosGift } from "react-icons/io";
-import Salon from "../../../../public/Booking&Overview/salon.jpg"
+import Salon from "@/assets/Booking&Overview/salon.jpg"
 
 function Overview(){
     return(
@@ -49,12 +49,12 @@ function Overview(){
             
 
             <div className="  ">
-               <Profile/>
+               <EditProfile/>
             </div>
 
 
             <div className="-mt-15 ">
-                <Dashboard/>
+                <PersonalInformation/>
             </div>
 
 
@@ -117,16 +117,7 @@ function Overview(){
                       </div>
                       <p className="text-xs ml-10">3 days ago</p>
 
-                      <div className="w-[55%] flex items-center gap-3 rounded-2xl m-3 p-3 ml-75 -mt-9 bg-gray-100 shadow-2xl">
-                        <span><AiOutlineLoading3Quarters /></span>
-                        <p className="font-medium">processing Booking</p>
-                      </div>
-
-                      <div>
-                        <p className="relative left-142 -mt-15 w-10 h-10 rounded-full flex items-center
-                                    justify-center bg-gradient-to-r from-gray-700  to-white
-                                     text-white"><IoIosMenu /></p> 
-                      </div>
+                      
 
                       <div className="flex items-center gap-2 mt-4">
                         <span className="w-8 h-8 rounded-full flex items-center justify-center

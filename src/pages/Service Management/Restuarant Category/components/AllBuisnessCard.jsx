@@ -1,6 +1,6 @@
 import React from "react";
 import { LuPhone } from 'react-icons/lu'
-import pizza from "../../../../public/AllBuisnessCard/pizza.jpeg"
+import pizza from "@/assets/AllBuisnessCard/pizza.jpeg"
 import { TfiMedallAlt } from "react-icons/tfi";
 import { MdOutlineVerified } from "react-icons/md";
 import { CiLocationOn, CiStar } from "react-icons/ci";
@@ -24,9 +24,9 @@ function AllBuisnessCard(){
 
    <div className=' rounded-xl shadow-md bg-white mb-4 overflow-hidden flex-1'>
         <div  >
-           <img src={pizza} className='bg-cover  h-55 w-full '/>
-           <div className='w-[95%] mx-auto flex justify-between items-center text-xs'>
-             <div className='m-3' >
+           <img src={pizza} className='bg-cover  h-75 w-full '/>
+           <div className='w-[95%] mx-auto  flex justify-between items-center text-xs'>
+             <div className='m-3 -mt-130' >
                 <p className='mb-2  bg-gradient-to-r from-amber-300  to-amber-500/50 rounded-lg  text-center px-2 py-0.5 flex items-center'>
                   <span><BsStars/></span><span>Featured</span></p>
                  <p className="flex items-center space-x-1 text-center px-2 py-0.5  bg-blue-500 text-white text-xs  rounded-lg">
@@ -34,13 +34,13 @@ function AllBuisnessCard(){
                       <span>verified</span>
                   </p>
             </div>
-            <div>
+            <div className="-mt-140">
                 <p className='bg-green-500 flex items-center gap-2 text-white text-center px-2 py-0.5 rounded-lg'>
                   <span><GoClock /></span><span>Open Now</span></p>
             </div>
            </div>
-           <div className='flex justify-end mr-5  top-0'>
-               <p className='bg-red-600 h-10 w-10 text-center  rounded-lg text-white  text-xs '>
+           <div className='flex justify-end mr-5  '>
+               <p className='bg-red-600 h-10 w-10 text-center -mt-60 rounded-lg text-white  text-xs '>
                   <span className='block opacity-70 '>Save</span>
                   <span className='block '>28</span>
                   <span className='block '>%</span>
@@ -128,9 +128,9 @@ function AllBuisnessCard(){
     </div>
    <div className=' rounded-xl shadow-md mb-4 bg-white overflow-hidden flex-1'>
         <div >
-           <img src={ pizza }className='bg-cover  h-55 w-full '  />
+           <img src={ pizza }className='bg-cover  h-75 w-full '  />
            <div className='w-[95%] mx-auto flex justify-between items-center text-xs'>
-             <div className='m-3' >
+             <div className='m-3 -mt-130' >
                 <p className='mb-2 bg-gradient-to-r from-amber-300  to-amber-500/50 rounded-lg  text-center px-2 py-0.5 flex items-center'>
                   <span><BsStars/></span><span>Featured</span></p>
                  <p className="flex items-center space-x-1 text-center px-2 py-0.5  bg-blue-500 text-white text-xs  rounded-lg">
@@ -139,7 +139,7 @@ function AllBuisnessCard(){
                   </p>
             </div>
             <div>
-                <p className='bg-green-500 flex items-center gap-2 text-white text-center px-2 py-0.5 rounded-lg'>
+                <p className='bg-green-500 flex items-center -mt-70 gap-2 text-white text-center px-2 py-0.5 rounded-lg'>
                   <span><GoClock /></span><span>Open Now</span>
                 </p>
                
@@ -147,7 +147,7 @@ function AllBuisnessCard(){
           
            </div>
              <div className='flex justify-end mr-5  top-0'>
-               <p className='bg-red-600 h-10 w-10 text-center  rounded-lg text-white  text-xs '>
+               <p className='bg-red-600 h-10 w-10 text-center -mt-60 rounded-lg text-white  text-xs '>
                   <span className='block opacity-70 '>Save</span>
                   <span className='block '>20</span>
                   <span className='block '>%</span>
@@ -240,16 +240,16 @@ function AllBuisnessCard(){
 
     <div className=' rounded-xl shadow-md bg-white mb-4 overflow-hidden flex-1'>
               <div>
-                  <img src={ pizza }className='bg-cover  h-55 w-full '  />
+                  <img src={ pizza }className='bg-cover  h-75 w-full '  />
                  <div className='w-[95%] mx-auto flex justify-between items-center text-xs'>
-                   <div className='m-3' >
+                   <div className='m-3 -mt-130' >
                        <p className="flex items-center space-x-1 text-center px-2 py-1  bg-blue-500 text-white text-xs  rounded-lg">
                             <MdOutlineVerified className="text-xs" />
                             <span>Verified</span>
                         </p>
                   </div>
                   <div>
-                      <p className='bg-green-500 flex items-center gap-2 text-white text-center px-2 py-0.5 rounded-lg'>
+                      <p className='bg-green-500 flex -mt-70 items-center gap-2 text-white text-center px-2 py-0.5 rounded-lg'>
                         <span><GoClock /></span><span>Open Now</span></p>
                   </div>
                  </div>
@@ -341,9 +341,9 @@ function AllBuisnessCard(){
 
             <div className=' rounded-xl shadow-md bg-white overflow-hidden flex-1'>
                 <div >
-                    <img src={ pizza }className='bg-cover  h-55 w-full '  />
+                    <img src={ pizza }className='bg-cover  h-75 w-full '  />
                    <div className='w-[95%] mx-auto flex justify-between items-center text-xs'>
-                     <div className='m-3' >
+                     <div className='m-3 -mt-135' >
                         
                          <p className="flex items-center space-x-1 text-center px-2 py-0.5  bg-blue-500 text-white text-xs  rounded-lg">
                               <MdOutlineVerified className="text-xs" />
@@ -351,7 +351,7 @@ function AllBuisnessCard(){
                           </p>
                     </div>
                     <div>
-                        <p className='bg-green-500 flex items-center gap-2 text-white text-center px-2 py-0.5 rounded-lg'>
+                        <p className='bg-green-500 flex -mt-70 items-center gap-2 text-white text-center px-2 py-0.5 rounded-lg'>
                           <span><GoClock /></span><span>Open Now</span></p>
                     </div>
                    </div>

@@ -4,7 +4,7 @@ import { BiSolidMedal } from "react-icons/bi";
 import { GoVerified } from "react-icons/go"
 import { FaRegEdit } from "react-icons/fa"
 
-function Profile() {
+function EditProfile() {
   return (
     <div className="w-full  bg-white mt-3 rounded"> 
 
@@ -53,7 +53,10 @@ function Profile() {
      text-white bg-gradient-to-r from-black/75 via-gray-800 to-gray-300
     text-white px-3 bg-black-500  gap-2 m-2' >
             <span><FaRegEdit /></span>
+            <button>
             <span className='font-medium'> Edit Profile</span>
+                 
+            </button>
           </div>
 
         </div>
@@ -64,4 +67,4 @@ function Profile() {
 }
 
 
-export default Profile;
+export default EditProfile;

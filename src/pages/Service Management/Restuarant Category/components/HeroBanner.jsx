@@ -1,5 +1,5 @@
 import React from "react";
-import pizza from "../../../../public/HeroBanner/Pizza.jpg";
+import  pizza  from "@/assets/HeroBanner/Pizza.jpg"
 import { PiBuildingOffice } from "react-icons/pi";
 import { FaGreaterThan } from "react-icons/fa6";
 

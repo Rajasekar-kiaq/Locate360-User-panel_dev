@@ -2,14 +2,14 @@ import React from "react";
 import { FaFileAlt } from "react-icons/fa";
 import { IoMdNotifications } from "react-icons/io";
 import { IoMdLogOut } from "react-icons/io";
-import Profile from "./components/Profile"
-import Dashboard from "./components/Dashboard"
+import EditProfile from "./components/EditProfile"
+import PersonalInformation from "./components/PersonalInformation"
 import { FaArrowTrendUp } from "react-icons/fa6";
 import { FaFile } from "react-icons/fa";
 import { FaRegHeart } from "react-icons/fa";
 import { RiStarSLine } from "react-icons/ri";
 import { IoSettingsOutline } from "react-icons/io5";
-import Salon from "../../../../public/Booking&Overview/salon.jpg"
+import Salon from "@/assets/Booking&Overview/salon.jpg"
 import { GrFormView } from "react-icons/gr"
 import { CiCalendarDate } from "react-icons/ci"
 import { LuAlarmClock } from "react-icons/lu";
@@ -44,13 +44,13 @@ function Bookings(){
                         </div>
 
 
-                        <div className="  ">
-               <Profile/>
+                        <div className=" -mt-2 ">
+               <EditProfile/>
             </div>
 
 
             <div className="-mt-15 ">
-                <Dashboard/>
+                <PersonalInformation/>
             </div>
 
 
@@ -82,10 +82,10 @@ function Bookings(){
 
                         <div className=" flex items-center justify-between w-[90%] mx-auto 
                         rounded-2xl m-3 p-3 px-5 ">
-                            <p>
+                            <div>
                                 <p className="font-bold text-2xl">My Bookings</p>
                                 <p className="font-semibold">Manage all your reservations</p>
-                            </p>
+                            </div>
                             <p className="flex items-center gap-2 px-3 text-white
                             bg-gradient-to-r from-black via-gray-400 to-white rounded-2xl">
                                 <span className="font-bold text-3xl -mt-4
@@ -135,19 +135,10 @@ function Bookings(){
                                      </div>
                             </div>
                         </div>
-                        <div className="w-[25%] flex items-center gap-3 rounded-2xl m-3 p-3 ml-250 -mt-20 bg-gray-100 shadow-2xl">
-                                                <span><AiOutlineLoading3Quarters /></span>
-                                                <p className="font-medium">processing Booking</p>
-                                              </div>
-
-                                              <div>
-                            <p className="relative left-315 -mt-15 w-12 h-12 rounded-full flex items-center
-                                                                justify-center bg-gradient-to-r from-gray-700  to-white
-                                                                 text-white"><IoIosMenu /></p> 
-                        </div>
+                        
 
 
-                            <div className="w-[90%] mx-auto bg-white shadow-2xl rounded-2xl mt-8 m-3 p-7
+                            <div className="w-[90%] mx-auto bg-white shadow-2xl rounded-2xl  m-1 p-7
                         flex items-center justify-between">
                             <div className="flex items-center gap-4">
                                 <p>

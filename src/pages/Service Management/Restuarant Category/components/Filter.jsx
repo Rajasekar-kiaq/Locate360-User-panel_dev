@@ -10,7 +10,7 @@ function Filters(){
                 <span className="font-bold  text-2xl"><CiFilter /></span>
 
                 <h1 className=" font-bold text-2xl">Filters</h1>
-                <button className="px-3 py-2 rounded bg-white ml-20 cursor-pointer">Clear All</button>
+                <button className="px-3 py-2 rounded bg-white ml-20 font-bold cursor-pointer">Clear All</button>
 
             </div>
             <h2 className="mt-4 ml-5 font-bold">Categories</h2>

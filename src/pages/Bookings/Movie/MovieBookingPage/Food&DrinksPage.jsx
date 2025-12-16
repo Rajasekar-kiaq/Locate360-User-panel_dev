@@ -1,4 +1,6 @@
 import React from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import MovieBooking from "./components/MovieBooking";
 import { LuPopcorn } from "react-icons/lu";
 import { IoIosArrowForward } from "react-icons/io";
@@ -10,19 +12,25 @@ import { SlCalender } from "react-icons/sl";
 import { LuClock4 } from "react-icons/lu";
 
 const FoodDrinksPage = () => {
+  const navigate = useNavigate();
+
+  const [countA, setCountA] = useState(0);
+  const [countB, setCountB] = useState(0);
+  const [countC, setCountC] = useState(0);
+
   return (
     <>
       <MovieBooking />
-      <div className="mx-2 bg-gray-100">
+      <div className="w-full bg-gray-100">
         <div className="flex justify-center items-center">
-          <div className="w-full max-w-6xl mx-auto my-8 rounded-xl shadow-xl bg-white">
+          <div className="w-full md:mx-6 mx-2 my-8 rounded-xl shadow-xl bg-white">
             <div className="flex justify-start">
               <LuPopcorn className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
               <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
                 Food & Beverages
               </h2>
             </div>
-            <div className="flex flex-col justify-center items-center mx-4">
+            <div className="flex flex-col justify-center items-center md:mx-4 mx-2">
               <div className="border border-gray-300 rounded-xl mx-auto mb-4 w-full rounded-xl flex justify-between">
                 <div className="flex justify-start">
                   <div className="mx-2 my-4 h-10 rounded-xl bg-orange-200">
@@ -37,9 +45,23 @@ const FoodDrinksPage = () => {
                   </div>
                 </div>
                 <div className="flex justify-between my-auto mx-4 h-6 bg-gray-200 rounded-lg">
-                  <button className="text-sm font-medium px-4">-</button>
-                  <span className="text-sm font-medium my-auto">1</span>
-                  <button className="text-sm font-medium px-4">+</button>
+                  <button
+                    onClick={() =>
+                      setCountA((prevCount) => Math.max(0, prevCount - 1))
+                    }
+                    className="text-sm font-medium px-4"
+                  >
+                    -
+                  </button>
+                  <span className="text-sm font-medium my-auto">{countA}</span>
+                  <button
+                    onClick={() =>
+                      setCountA((prevCount) => Math.max(0, prevCount + 1))
+                    }
+                    className="text-sm font-medium px-4"
+                  >
+                    +
+                  </button>
                 </div>
               </div>
               <div className="border border-gray-300 rounded-xl mx-auto mb-4 w-full rounded-xl flex justify-between">
@@ -56,9 +78,23 @@ const FoodDrinksPage = () => {
                   </div>
                 </div>
                 <div className="flex justify-between my-auto mx-4 h-6 bg-gray-200 rounded-lg">
-                  <button className="text-sm font-medium px-4">-</button>
-                  <span className="text-sm font-medium my-auto">1</span>
-                  <button className="text-sm font-medium px-4">+</button>
+                  <button
+                    onClick={() =>
+                      setCountB((prevCount) => Math.max(0, prevCount - 1))
+                    }
+                    className="text-sm font-medium px-4"
+                  >
+                    -
+                  </button>
+                  <span className="text-sm font-medium my-auto">{countB}</span>
+                  <button
+                    onClick={() =>
+                      setCountB((prevCount) => Math.max(0, prevCount + 1))
+                    }
+                    className="text-sm font-medium px-4"
+                  >
+                    +
+                  </button>
                 </div>
               </div>
               <div className="border border-gray-300 rounded-xl mx-auto mb-4 w-full rounded-xl flex justify-between">
@@ -75,9 +111,23 @@ const FoodDrinksPage = () => {
                   </div>
                 </div>
                 <div className="flex justify-between my-auto mx-4 h-6 bg-gray-200 rounded-lg">
-                  <button className="text-sm font-medium px-4">-</button>
-                  <span className="text-sm font-medium my-auto">1</span>
-                  <button className="text-sm font-medium px-4">+</button>
+                  <button
+                    onClick={() =>
+                      setCountC((prevCount) => Math.max(0, prevCount - 1))
+                    }
+                    className="text-sm font-medium px-4"
+                  >
+                    -
+                  </button>
+                  <span className="text-sm font-medium my-auto">{countC}</span>
+                  <button
+                    onClick={() =>
+                      setCountC((prevCount) => Math.max(0, prevCount + 1))
+                    }
+                    className="text-sm font-medium px-4"
+                  >
+                    +
+                  </button>
                 </div>
               </div>
               <div className="border border-gray-300 rounded-xl mx-auto mb-4 w-full rounded-xl flex justify-between">
@@ -119,7 +169,7 @@ const FoodDrinksPage = () => {
           </div>
         </div>
         <div className="flex justify-center items-center mt-4">
-          <div className="w-full max-w-6xl my-8 rounded-xl shadow-xl bg-white">
+          <div className="w-full md:mx-6 mx-2 mb-8 rounded-xl shadow-xl bg-white">
             <div className="flex justify-start">
               <LuTicket className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
               <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
@@ -136,15 +186,15 @@ const FoodDrinksPage = () => {
             <div className="felx flex-col">
               <div className="flex justify-start gap-2">
                 <CiLocationOn className="ml-4 my-auto" />
-                <h2 className="font-normal text-sm">PVR Cinemas Downown</h2>
+                <h2 className="font-semibold text-sm">PVR Cinemas Downown</h2>
               </div>
               <div className="flex justify-start gap-2">
                 <SlCalender className="ml-4 my-auto text-sm" />
-                <h2 className="font-normal text-sm">Tomorrow, Nov</h2>
+                <h2 className="font-semibold text-sm">Tomorrow, Nov</h2>
               </div>
               <div className="flex justify-start gap-2">
                 <LuClock4 className="ml-4 my-auto text-sm" />
-                <h2 className="font-normal text-sm">10:00 AM</h2>
+                <h2 className="font-semibold text-sm">10:00 AM</h2>
               </div>
             </div>
 
@@ -155,25 +205,25 @@ const FoodDrinksPage = () => {
               <h2 className="text-gray-600 text-sm font-normal">
                 A10,A11,B11,A12,B12
               </h2>
-              <h2 className="font-normal text-sm">Tickets:</h2>
-              <h2 className="font-normal text-sm">$1000</h2>
+              <h2 className="font-semibold text-sm">Tickets:</h2>
+              <h2 className="font-semibold text-sm">$1000</h2>
             </div>
 
             <hr className="text-gray-400 mx-4 my-4" />
             <div className="felx flex-col ml-4">
-              <h2 className="font-semibold text-sm">Food & Beverages</h2>
+              <h2 className="font-semibold text-lg">Food & Beverages</h2>
               <div className="my-2 mr-4">
                 <div className="flex justify-between">
-                  <h2 className="font-normal text-sm">Popcorn (Large) x</h2>
-                  <h2 className="font-normal text-sm">$25</h2>
+                  <h2 className="font-semibold text-sm">Popcorn (Large) x</h2>
+                  <h2 className="font-semibold text-sm">$25</h2>
                 </div>
                 <div className="flex justify-between">
-                  <h2 className="font-normal text-sm">Popcorn (Medium) x</h2>
-                  <h2 className="font-normal text-sm">$15</h2>
+                  <h2 className="font-semibold text-sm">Popcorn (Medium) x</h2>
+                  <h2 className="font-semibold text-sm">$15</h2>
                 </div>
                 <div className="flex justify-between">
-                  <h2 className="font-normal text-sm">Coke (Large) x</h2>
-                  <h2 className="font-normal text-sm">$12</h2>
+                  <h2 className="font-semibold text-sm">Coke (Large) x</h2>
+                  <h2 className="font-semibold text-sm">$12</h2>
                 </div>
               </div>
               <h2 className="font-semibold text-sm">Food Total:</h2>
@@ -182,12 +232,12 @@ const FoodDrinksPage = () => {
             <hr className="text-gray-400 mx-4 my-4" />
             <div className="flex flex-col ml-4 mr-4">
               <div className="flex justify-between">
-                <h3 className="text-sm font-normal">Subtotal</h3>
-                <h3 className="font-normal text-sm">$152</h3>
+                <h3 className="text-sm font-semibold">Subtotal</h3>
+                <h3 className="font-semibold text-sm">$152</h3>
               </div>
               <div className="flex justify-between">
-                <h3 className="text-sm font-normal">Convenience Fee</h3>
-                <h3 className="text-sm font-normal">$76</h3>
+                <h3 className="text-sm font-semibold">Convenience Fee</h3>
+                <h3 className="text-sm font-semibold">$76</h3>
               </div>
             </div>
             <hr className="text-gray-400 mx-4 my-4" />
@@ -196,11 +246,17 @@ const FoodDrinksPage = () => {
               <h3 className="text-lg font-semibold">$1596</h3>
             </div>
             <div className="mx-4">
-              <button className="flex justify-center w-full gap-3 bg-gray-600 bg-linear-to-r from-black to-white rounded-xl text-white text-sm p-2 my-4 font-normal">
+              <button
+                onClick={() => navigate("/payments")}
+                className="flex justify-center w-full gap-3 bg-gray-800 rounded-xl text-white text-sm p-2 my-4 font-normal"
+              >
                 <div>Proceed to Payment</div>
                 <IoIosArrowForward className="my-auto" />
               </button>
-              <button className="flex justify-center w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-normal">
+              <button
+                onClick={() => navigate("/selectSeats")}
+                className="flex justify-center w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-normal"
+              >
                 <div>Back</div>
                 <IoIosArrowBack className="my-auto" />
               </button>

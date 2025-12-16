@@ -16,7 +16,7 @@ const DthBillDetails = () => {
           <div className="mx-6 my-6 bg-gray-100 rounded-xl">
             <div className="flex flex-col gap-3 py-4">
               <div className="flex justify-between px-4">
-                <h3 className="font-medium text-xs md:text-smtext-gray-700">
+                <h3 className="font-medium text-xs md:text-sm text-gray-700">
                   Account Number
                 </h3>
                 <h3 className="font-semibold text-xs md:text-sm ">1180766</h3>

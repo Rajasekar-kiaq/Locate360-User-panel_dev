@@ -1,5 +1,6 @@
 import { useState } from "react";
 import FlightTicketsBookingNavbar from "../FlightTicketsBookingNavbar";
+import Img4 from '@assets/FlightBookingTicketsCard/Flight-booking.jpg'
 
 export default function FlightTicketBookingCard() {
   const [tripType, setTripType] = useState("oneway");
@@ -23,9 +24,10 @@ export default function FlightTicketBookingCard() {
   };
 
   return (
-    <div className="w-full md:px-10 px-2">
-        <FlightTicketsBookingNavbar/>
-      <div className="bg-black bg-opacity-90 rounded-2xl p-6 w-full max-w-7xl mx-auto text-white mt-10"style={{backgroundImage:`url(${})`}}>
+    <>
+    <FlightTicketsBookingNavbar/>
+    <div className="w-full md:px-10 px-2 py-4" style={{backgroundImage:`url(${Img4})`}}>
+      <div className="bg-black bg-opacity-90 rounded-2xl p-6 w-full max-w-7xl mx-auto text-white mt-10">
         
       
         <div className="flex gap-6 border-b border-gray-500 pb-3 mb-4">
@@ -109,7 +111,7 @@ export default function FlightTicketBookingCard() {
           </button>
         </div>
       </div>
-      
+      </div>
      
       <section className="w-full max-w-6xl mx-auto  mt-16 mb-10 px-4">
         <h2 className="text-3xl font-bold text-black mb-4 text-center">
@@ -122,7 +124,8 @@ export default function FlightTicketBookingCard() {
           details of your flight and offer you convenience through the entire flight booking process.
         </p>
       </section>
-    </div>
+    
+    </>
   );
 }
 

@@ -4,12 +4,10 @@ import { LuBuilding2 } from "react-icons/lu";
 import { PiLessThanBold } from "react-icons/pi";
 import { IoLocationOutline } from "react-icons/io5";
 import { CiMap } from "react-icons/ci";
-import Img2 from "../../../../public/PlacesOverviewImage/daylight.jpg";
+import Img2 from "@/assets/PlacesOverviewImage/daylight.jpg";
 import { CiHeart } from "react-icons/ci";
 import { FaStar } from "react-icons/fa";
-import Img3 from "../../../../public/PlacesOverviewImage/mountain.jpg";
-// import BusinessCard from '../../components/BuisnessCard';
-// import Card from '../../components/card';
+import Img3 from "@/assets/PlacesOverviewImage/mountain.jpg";
 import { GoClock } from "react-icons/go";
 import { IoNavigateOutline } from "react-icons/io5";
 const PlacesOverviewPage = () => {

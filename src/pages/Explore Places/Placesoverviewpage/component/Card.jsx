@@ -1,0 +1,58 @@
+import { CiHeart } from "react-icons/ci";
+import { FaStar } from "react-icons/fa";
+import { GoClock } from "react-icons/go";
+import { IoNavigateOutline } from "react-icons/io5";
+import { useNavigate } from "react-router-dom";
+
+const Card = ({ data }) => {
+  
+
+  return (
+    <div className="m-2 shadow-2xl rounded-2xl">
+      <div
+        className="bg-cover h-50 w-full rounded-t-xl cursor-pointer"
+        style={{ backgroundImage: `url(${data.image})` }}
+        
+      >
+        <div className="w-[95%] mx-auto flex justify-between items-center text-xs">
+          <div className="m-3">
+            <p className="mb-2 bg-white opacity-50 rounded-lg px-2 py-0.5">
+              {data.category}
+            </p>
+          </div>
+
+          <div className="bg-white opacity-50 px-2 py-0.5 rounded-lg">
+            <CiHeart />
+          </div>
+        </div>
+
+        <div className="mt-20 ml-5">
+          <p className="font-bold">{data.name}</p>
+          <p>{data.location}</p>
+        </div>
+      </div>
+
+      <div className="flex justify-between mt-5 mb-2 px-3">
+        <div>
+          <FaStar className="inline text-amber-300 mr-1" />
+          <span className="font-bold">{data.rating}</span>
+          <span> ({data.reviews})</span>
+          <p>₹{data.price}</p>
+        </div>
+
+        <div>
+          <p className="flex justify-end">
+            <IoNavigateOutline className="mr-1 mt-1.5" />
+            {data.distance}
+          </p>
+          <p>
+            <GoClock className="inline mr-1" />
+            {data.time}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Card;

@@ -1,56 +1,68 @@
-import React from 'react';
-import Img1 from '@/assets/FromOurBlog/restaurant.jpeg';
+import Img1 from "@/assets/FromOurBlog/restaurant.jpeg";
+import { IoBookOutline } from "react-icons/io5";
+import { FaArrowRight } from "react-icons/fa";
+import Card from "@/pages/Blog/FromOurBlog/Card";
 
 const FromOurBlog = () => {
+  const cardsData = [
+    {
+      id: 1,
+      image: Img1,
+      title: "Top 10 Restaurants You Must Try This Winter",
+      description:"Discover the coziest dining spots perfect for the winter season with our curated list of top-rated restaurants.",
+      author: "Sarah Johnson",
+      date: "Dec 15, 2024",
+      views: 1234,
+    },
+    {
+      id: 2,
+      image: Img1,
+      title: "Complete Guide to Home Renovation in 2024",
+      description:"Everything you need to know about planning and executing your dream home renovation project.",
+      author: "Mike Anderson",
+      date: "Dec 12, 2024",
+      views: 2156,
+    },
+    {
+      id: 3,
+      image: Img1,
+      title: "Best Spa Treatments for Stress Relief",
+      description:"Unwind and rejuvenate with these top spa treatments recommended by wellness experts.",
+      author: "Emily Chen",
+      date: "Dec 10, 2024",
+      views: 1876,
+    },
+  ];
+
   return (
-    <>
-    <div className='p-10'>
-        <div className='flex justify-between'>
+    <div className="py-10">
+
+      <div className="flex justify-between items-center">
         <div>
-            <button className='bg-blue-200 text-blue-700 font-semibold px-2 rounded-md'>Latest Articles</button>
-            <p className='text-3xl font-bold'>From Our Blog</p>
-            <p className='text-gray-500'>Tips, guides, and insights for better living</p>
-        </div>
-        <div>
-            <button className='border border-gray-500 rounded-xl px-2 font-semibold'>Read more</button>
-        </div>
-    </div> 
+          <button className="bg-blue-200 text-blue-700 font-semibold px-3 py-1 rounded-md">
+            <IoBookOutline className="inline-block mr-2" />
+            Latest Articles
+          </button>
 
-    <div className='grid grid-cols-3 gap-3 py-5'>
-        <div className='rounded-xl shadow-xl'>
-        <img src={Img1} className='rounded-t-xl h-50 w-full' />
-        <p className='text-2xl font-bold p-2'>Top 10 Restaurants You Must Try This Winter</p>
-        <p className='text-gray-500 px-2 py-1 text-sm'>Discover the coziest dining spots perfect for the winter season with our curated list of top-rated restaurants.</p>
-        <div className='flex justify-between text-gray-500 p-2'>
-        <p>Sarah Johnson Dec 15, 2024</p>
-        <p>1234</p>
+          <p className="text-3xl font-bold">From Our Blog</p>
+          <p className="text-gray-500">
+            Tips, guides, and insights for better living
+          </p>
         </div>
-    </div>
 
-    <div className='rounded-xl shadow-xl'>
-        <img src={Img1} className='rounded-t-xl h-50 w-full' />
-        <p className='text-2xl font-bold p-2'>Complete Guide to Home Renovation in 2024</p>
-        <p className='text-gray-500 px-2 py-1 text-sm'>Everything you need to know about planning and executing your dream home renovation project.</p>
-        <div className='flex justify-between text-gray-500 p-2'>
-        <p>Mike Anderson Dec 12, 2024</p>
-        <p>2156</p>
-        </div>
-    </div>
+        <button className="border border-gray-500 hover:bg-blue-300 rounded-xl px-4 py-2 font-semibold">
+          Read more
+          <FaArrowRight className="inline-block ml-2" />
+        </button>
+      </div>
 
-    <div className='rounded-xl shadow-xl'>
-        <img src={Img1} className='rounded-t-xl h-50 w-full' />
-        <p className='text-2xl font-bold p-2'>Best Spa Treatments for Stress Relief</p>
-        <p className='text-gray-500 px-2 py-1 text-sm'>Unwind and rejuvenate with these top spa treatments recommended by wellness experts.</p>
-        <div className='flex justify-between text-gray-500 p-2'>
-        <p>Sarah Johnson Dec 15, 2024</p>
-        <p>1234</p>
-        </div>
+      <div className="grid grid-cols-3 gap-6 py-6">
+        {cardsData.map((card) => (
+          <Card key={card.id} cardData={card} />
+        ))}
+      </div>
     </div>
-    </div>
-       
-    </div>
-    </>
-  )
-}
+  );
+};
 
-export default FromOurBlog
+export default FromOurBlog;

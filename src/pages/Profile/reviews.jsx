@@ -9,47 +9,63 @@ import { FaPlus } from "react-icons/fa6";
 import { BiSolidMedal } from "react-icons/bi";
 import { GiMedalSkull } from "react-icons/gi";
 import { GoVerified } from "react-icons/go";
+import {useNavigate } from "react-router-dom";
+import SavedProfile from './Saved' 
+import { useState } from "react";
 
 function ReviewsProfile(){
+  const navigate = useNavigate()
+
+  const [Name, setName] = useState("John Doe")
+  const [Email, setEmail] = useState("johndoe@gmail.com")
+  const [isGoldmember, setGoldmember] = useState(true)
+  const [isVerified, setVerified] = useState(true)
+
+  const initials = Name .split(" ") .map(word => word[0]) .join("") .toUpperCase()
+
+  const [Showreview,setShowreview] = useState(true)
+  const [Reviewtext, setReviewtext] = useState("") 
+
+
     return(
         <>
         <div className="p-2 mt-5 shadow-md flex gap-3 px-6">
-            <div className="rounded-full w-10 h-10  bg-linear-to-r from-gray-900 to-white flex justify-center ">
+            <div className="rounded-full w-10 h-10  bg-linear-to-r from-gray-900 to-gray-800 flex justify-center ">
                 <LuBuilding2 className="mt-2 w-5 h-5 text-white"/>
 
             </div>
-                <div className="font-bold text-2xl mt-1 bg-linear-to-r from-gray-800 to-white bg-clip-text text-transparent">Locate360</div>
+                <div className="font-bold text-2xl mt-1 text-gray-600">Locate360</div>
 
 
             <div className="absolute right-10 flex gap-4">
 
                 <div className=" mt-3"><VscBellDot className="w-5 h-5 text-red-500" /></div>
-                <button className="p-2 rounded-2xl shadow-md flex gap-2"><CiLogin className="mt-1" />Logout</button>
+                <button className="p-2 rounded-2xl shadow-md flex gap-2 cursor-pointer "onClick={()=>navigate('/Logout')}><CiLogin className="mt-1" />Logout</button>
             </div>
 
         </div>
          <div className="w-full bg-white p-3 rounded"> 
 
-      <div className='w-full bg-linear-to-r from-black via-gray-800 to-gray-300
+      <div className='w-full bg-linear-to-r from-black to-gray-800
       text-white rounded py-16 px-6  flex '>
 
         
 
         <div className="w-20 h-20 border-4 border-white rounded-full
       flex items-center justify-center text-2xl font-bold mr-4">
-          JD
+          {initials}
         </div>
 
         <div className='flex flex-col relative'>
-              <h1 className='text-4xl font-semibold'>
-            Welcome back, John Doe!
+              <h1 className='text-3xl font-semibold'>
+            Welcome back, {Name .toUpperCase()} 
           </h1>
 
-          <div className='text-sm text-gray-200  absolute mt-11'>
-            johndoe@gmail.com</div>
+          <div className='text-sm text-gray-200  absolute mt-11'>{Email}</div>
                    
+        {isGoldmember && (
 
-          <div className="flex items-center gap-3 absolute mt-25">
+          <div className="flex items-center gap-3 absolute mt-25" >
             <div className="bg-white/20 border border-white px-2 py-1 
           rounded flex items-center">
               <BiSolidMedal size={18} /></div>
@@ -59,23 +75,26 @@ function ReviewsProfile(){
               <GiMedalSkull size={16} />
               Gold Member  </div>
           </div>
+        )}
         </div>
 
-        <p className='flex items-center gap-2 rounded bg-white/20 border border-white w-fit
-            px-2  mb-12 relative top-1 left-5 '>
-          <span className='flex'><GoVerified /></span>
-          <span className='text-xs'>Verified</span>
-        </p>
+        {isVerified && (
+
+          <div className='flex items-center gap-2 rounded bg-white/20 border border-white w-fit
+              px-2  mb-12 relative top-1 left-5 '>
+            <span className='flex'><GoVerified /></span>
+            <span className='text-xs'>Verified</span>
+          </div>
+        )}
 
         <div className='flex items-center gap-4'>
-          <div className='w-8 h-8 rounded-full border-2 border-white
-        flex items-center justify-center bg-white text-black absolute right-40 '><FaRegEdit /></div>
+          
 
-          <div className='flex items-center absolute right-4 rounded-full border border-black
-     text-white bg-linear-to-r from-black/75 via-gray-800 to-gray-300 px-3 bg-black-500  gap-2 m-2' >
-            <span><FaRegEdit  /></span>
+          <button className='flex items-center absolute right-4 rounded-full border border-black
+     bg-gray-100 p-3 text-black gap-2 m-2 cursor:pointer' onClick={()=>navigate('/EditProfilePage')}>
+            <span ><FaRegEdit  /></span>
             <span className='font-medium'> Edit Profile</span>
-          </div>
+          </button>
 
         </div>
 
@@ -83,7 +102,7 @@ function ReviewsProfile(){
     </div>
 
         <div className="flex flex-col lg:flex-row mt-5 gap-8 p-4">
-                <div className="rounded-2xl shadow-xl p-6 w-70 ml-4">
+                <button className="rounded-2xl shadow-xl p-6 w-70 ml-4"  onClick={()=>navigate('/TotalBookings')}>
                     <div className="flex  gap-4">
                         <div className="rounded-2xl p-3 bg-blue-200"><MdOutlineCalendarToday className="text-blue-500"/></div>
                         <div className="relative left-30 mt-4"><FaArrowTrendUp className="w-6 h-5 text-green-500"/></div>
@@ -91,9 +110,9 @@ function ReviewsProfile(){
                         <div className="font-bold mt-3 text-2xl">5</div>
                         <div className="mt-2">Total Bookings</div>
 
-                </div>
+                </button>
 
-               <div className="rounded-2xl shadow-xl p-6 w-70 ml-4">
+               <button className="rounded-2xl shadow-xl p-6 w-70 ml-4" onClick={()=>navigate("/Saved")}>
                     <div className="flex gap-4">
                         <div className="rounded-2xl p-3 bg-red-200"><FaHeart className="text-red-500"/></div>
                         <div className="relative left-30 mt-4"><FaArrowTrendUp className="w-6 h-5 text-green-500"/></div>
@@ -101,9 +120,9 @@ function ReviewsProfile(){
                         <div className="font-bold mt-3 text-2xl">6</div>
                         <div className="mt-2">Saved Places</div>
 
-                </div>
+                </button>
 
-                <div className="rounded-2xl shadow-xl p-6 w-70 ml-4">
+                <button className="rounded-2xl shadow-xl p-6 w-70 ml-4" onClick={()=>navigate("/PreviousVisits")}>
                     <div className="flex gap-4">
                         <div className="rounded-2xl p-3 bg-yellow-200"><FaRegStar  className="text-yellow-500"/></div>
                         <div className="relative left-30 mt-4"><FaArrowTrendUp className="w-6 h-5 text-green-500"/></div>
@@ -111,9 +130,9 @@ function ReviewsProfile(){
                         <div className="font-bold mt-3 text-2xl">0</div>
                         <div className="mt-2">Previous Visits</div>
 
-                </div>
+                </button>
 
-                 <div className="rounded-2xl shadow-xl p-6 w-70 ml-4">
+                 <button className="rounded-2xl shadow-xl p-6 w-70 ml-4" onClick={()=>navigate('/LoyaltyPolicies')}>
                     <div className="flex gap-4">
                         <div className="rounded-2xl p-3 bg-purple-200"><MdOutlineLoyalty  className="text-purple-500"/></div>
                         <div className="relative left-30 mt-4"><FaArrowTrendUp className="w-6 h-5 text-green-500"/></div>
@@ -121,27 +140,49 @@ function ReviewsProfile(){
                         <div className="font-bold mt-3 text-2xl">1,250</div>
                         <div className="mt-2">Loyalty Policies</div>
 
-                </div>                      
+                </button>                      
             </div>
 
             <div className="p-4">
 
             <div className=" flex rounded-2xl mt-20  ml-4 bg-white shadow-sm gap-5">
-                <button className="rounded-2xl w-50 h-7 ml-6 flex gap-3 justify-center hover:bg-gray-100 cursor-pointer"><FaArrowTrendUp className="mt-1" /> Overview</button>
-                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer"><MdOutlineCalendarToday className="mt-1" />Bookings</button>
-                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer "><FaRegHeart  className="mt-1" />Saved</button>
-                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3  justify-center hover:bg-gray-100 cursor-pointer bg-linear-to-r from-gray-900 to-white text-white"><FaRegStar className="mt-1"/>Reviews</button>
-                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer"><IoSettingsOutline className="mt-1"/>Settings</button>
+                <button className="rounded-2xl w-50 h-7 ml-6 flex gap-3 justify-center hover:bg-gray-100 cursor-pointer" onClick={()=>navigate('/Overview')}><FaArrowTrendUp className="mt-1" /> Overview</button>
+                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer " onClick={()=>navigate('/Bookings')}><MdOutlineCalendarToday className="mt-1" />Bookings</button>
+                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer " onClick={()=>navigate('/Saved')}><FaRegHeart  className="mt-1" />Saved</button>
+                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3  justify-center hover:bg-gray-100 cursor-pointer bg-linear-to-r from-gray-900 to-gray-800 text-white" onClick={()=>navigate('/Reviews')}><FaRegStar className="mt-1"/>Reviews</button>
+                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer" onClick={()=>navigate('/Settings')}><IoSettingsOutline className="mt-1"/>Settings</button>
 
             </div>
             </div>
 
             <div className="flex p-3">
                 <div className="font-bold text-3xl ml-6">My Reviews</div>
-                <div className="p-2 max-w-max rounded-2xl shadow-md bg-linear-to-r from-gray-800 to-white absolute right-5 flex text-white gap-2"><FaPlus className="text-white mt-1" />Write Review</div>
+                <button className="p-2 max-w-max rounded-2xl shadow-md bg-linear-to-r from-gray-800 to-gray-700 absolute right-5 flex text-white gap-2"
+                 onClick={()=>setShowreview(true)}><FaPlus className="text-white mt-1" />Write Review</button>
 
             </div>
-            <div className="text-gray-500 px-10">0 reviews written</div>
+            <div className="p-8">
+
+            {Showreview && (
+              <>
+            <div className="mt-4 p-4 shadow-md rounded-xl ">
+            <textarea placeholder="Type your reviews" className="w-full p-2 px-4 rounded border-none" value={Reviewtext}
+             onChange={(e)=>setReviewtext(e.target.value)}></textarea>
+            </div>
+            <div className="flex justify-center items-center">
+
+              <button onClick={()=>setShowreview(false)} className="mt-2 p-3 bg-linear-to-r from-gray-900 to-gray-800 text-white rounded-xl">Submit</button>
+            </div>
+              </>
+            )}
+
+            {Reviewtext && (
+              <div className="mt-4 p-3 rounded shadow-md ">
+                <div className="text-2xl font-bold mb-2">Reviews</div>
+                {Reviewtext}</div>
+            )}
+            
+            </div>
 
         </>
     )

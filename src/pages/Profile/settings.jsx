@@ -13,44 +13,56 @@ import { MdOutlineContactSupport } from "react-icons/md";
 import { BiSolidMedal } from "react-icons/bi";
 import { GiMedalSkull } from "react-icons/gi";
 import { GoVerified } from "react-icons/go";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 function SettingsReview(){
+    const navigate = useNavigate()
+      const [Name, setName] = useState("John Doe")
+  const [Email, setEmail] = useState("johndoe@gmail.com")
+  const [isGoldmember, setGoldmember] = useState(true)
+  const [isVerified, setVerified] = useState(true)
+  const [Prime, setPrime] = useState(true)
+
+  const initials = Name .split(" ") .map(word => word[0]) .join("") .toUpperCase()
+
     return(
         <>
         <div className="p-2 mt-10 shadow-md flex gap-3 px-8 ">
-            <div className="rounded-full w-10 h-10  bg-gradient-to-r from-gray-900 to-white flex justify-center ">
+            <div className="rounded-full w-10 h-10  bg-linear-to-r from-gray-900 to-gray-800 flex justify-center ">
                 <LuBuilding2 className="mt-2 w-5 h-5 text-white"/>
 
             </div>
-                <div className="font-bold text-2xl mt-1 bg-gradient-to-r from-gray-800 to-white bg-clip-text text-transparent">Locate360</div>
+                <div className="font-bold text-2xl mt-1 text-gray-600">Locate360</div>
 
 
             <div className="absolute right-10 flex gap-6">
 
                 <div className=" mt-3"><VscBellDot className="w-5 h-5 text-red-500" /></div>
-                <button className="p-2 rounded-2xl shadow-md flex gap-2"><CiLogin className="mt-1" />Logout</button>
+                <button className="p-2 rounded-2xl shadow-md flex gap-2" onClick={()=>navigate("/LogoutPage")}><CiLogin className="mt-1" />Logout</button>
             </div>
 
         </div>
          <div className="w-full bg-white p-3 rounded"> 
 
-      <div className='w-full bg-gradient-to-r from-black via-gray-800 to-gray-300
+      <div className='w-full bg-linear-to-r from-black  to-gray-800
       text-white rounded py-16 px-6  flex '>
     
 
         <div className="w-20 h-20 border-4 border-white rounded-full
       flex items-center justify-center text-2xl font-bold mr-4">
-          JD
+          {initials}
         </div>
 
         <div className='flex flex-col relative'>
               <h1 className='text-4xl font-semibold'>
-            Welcome back, John Doe!
+            Welcome back, {Name .toUpperCase()}
           </h1>
 
           <div className='text-sm text-gray-200  absolute mt-11'>
-            johndoe@gmail.com</div>
+            {Email}</div>
                    
+        {isGoldmember && (
 
           <div className="flex items-center gap-3 absolute mt-25">
             <div className="bg-white/20 border border-white px-2 py-1 
@@ -62,21 +74,24 @@ function SettingsReview(){
               <GiMedalSkull size={16} />
               Gold Member  </div>
           </div>
+        )}
         </div>
 
-        <p className='flex items-center gap-2 rounded bg-white/20 border border-white w-fit
-            px-2  mb-12 relative top-1 left-5 '>
-          <span className='flex'><GoVerified /></span>
-          <span className='text-xs'>Verified</span>
-        </p>
+        {isVerified && (
+
+            <div className='flex items-center gap-2 rounded bg-white/20 border border-white w-fit
+                px-2  mb-12 relative top-1 left-5 '>
+            <span className='flex'><GoVerified /></span>
+            <span className='text-xs'>Verified</span>
+            </div>
+        )}
 
         <div className='flex items-center gap-4'>
-          <div className='w-8 h-8 rounded-full border-2 border-white
-        flex items-center justify-center bg-white text-black absolute right-40 '><FaRegEdit /></div>
+   
 
           <div className='flex items-center absolute right-4 rounded-full border border-black
-     text-white bg-gradient-to-r from-black/75 via-gray-800 to-gray-300
-     px-3 bg-black-500  gap-2 m-2' >
+     text-black
+     p-3 bg-gray-100  gap-2 m-2' onClick={()=>navigate('/EditProfilePage')}>
             <span><FaRegEdit  /></span>
             <span className='font-medium'> Edit Profile</span>
           </div>
@@ -88,7 +103,7 @@ function SettingsReview(){
 
 
         <div className="flex flex-col lg:flex-row mt-5 gap-8 p-4">
-                <div className="rounded-2xl shadow-xl p-6 w-70 ml-4">
+                <button className="rounded-2xl shadow-xl p-6 w-70 ml-4" onClick={()=>navigate("/TotalBookings")}>
                     <div className="flex  gap-4">
                         <div className="rounded-2xl p-3 bg-blue-200"><MdOutlineCalendarToday className="text-blue-500"/></div>
                         <div className="relative left-30 mt-4"><FaArrowTrendUp className="w-6 h-5 text-green-500"/></div>
@@ -96,9 +111,9 @@ function SettingsReview(){
                         <div className="font-bold mt-3 text-2xl">5</div>
                         <div className="mt-2">Total Bookings</div>
 
-                </div>
+                </button>
 
-               <div className="rounded-2xl shadow-xl p-6 w-70 ml-4">
+               <button className="rounded-2xl shadow-xl p-6 w-70 ml-4" onClick={()=>navigate("/Saved")}>
                     <div className="flex gap-4">
                         <div className="rounded-2xl p-3 bg-red-200"><FaHeart className="text-red-500"/></div>
                         <div className="relative left-30 mt-4"><FaArrowTrendUp className="w-6 h-5 text-green-500"/></div>
@@ -106,9 +121,9 @@ function SettingsReview(){
                         <div className="font-bold mt-3 text-2xl">6</div>
                         <div className="mt-2">Saved Places</div>
 
-                </div>
+                </button>
 
-                <div className="rounded-2xl shadow-xl p-6 w-70 ml-4">
+                <button className="rounded-2xl shadow-xl p-6 w-70 ml-4" onClick={()=>navigate('/PreviousVisits')}>
                     <div className="flex gap-4">
                         <div className="rounded-2xl p-3 bg-yellow-200"><FaRegStar  className="text-yellow-500"/></div>
                         <div className="relative left-30 mt-4"><FaArrowTrendUp className="w-6 h-5 text-green-500"/></div>
@@ -116,9 +131,9 @@ function SettingsReview(){
                         <div className="font-bold mt-3 text-2xl">0</div>
                         <div className="mt-2">Previous Visits</div>
 
-                </div>
+                </button>
 
-                 <div className="rounded-2xl shadow-xl p-6 w-70 ml-4">
+                 <button className="rounded-2xl shadow-xl p-6 w-70 ml-4" onClick={()=>navigate("/LoyaltyPolicies")}>
                     <div className="flex gap-4">
                         <div className="rounded-2xl p-3 bg-purple-200"><MdOutlineLoyalty  className="text-purple-500"/></div>
                         <div className="relative left-30 mt-4"><FaArrowTrendUp className="w-6 h-5 text-green-500"/></div>
@@ -126,17 +141,17 @@ function SettingsReview(){
                         <div className="font-bold mt-3 text-2xl">1,250</div>
                         <div className="mt-2">Loyalty Policies</div>
 
-                </div>                      
+                </button>                      
             </div>
 
             <div className="p-4">
 
             <div className=" flex rounded-2xl mt-20  ml-4 bg-white shadow-sm gap-5">
-                <button className="rounded-2xl w-50 h-7 ml-6 flex gap-3 justify-center hover:bg-gray-100 cursor-pointer"><FaArrowTrendUp className="mt-1" /> Overview</button>
-                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer"><MdOutlineCalendarToday className="mt-1" />Bookings</button>
-                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer "><FaRegHeart  className="mt-1" />Saved</button>
-                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3  justify-center hover:bg-gray-100 cursor-pointer "><FaRegStar className="mt-1"/>Reviews</button>
-                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer bg-gradient-to-r from-gray-900 to-white text-white"><IoSettingsOutline className="mt-1"/>Settings</button>
+                <button className="rounded-2xl w-50 h-7 ml-6 flex gap-3 justify-center hover:bg-gray-100 cursor-pointer" onClick={()=>navigate('/Overview')}><FaArrowTrendUp className="mt-1" /> Overview</button>
+                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer" onClick={()=>navigate('/Bookings')}><MdOutlineCalendarToday className="mt-1" />Bookings</button>
+                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer " onClick={()=>navigate('/Saved')}><FaRegHeart  className="mt-1" />Saved</button>
+                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3  justify-center hover:bg-gray-100 cursor-pointer " onClick={()=>navigate('/Reviews')}><FaRegStar className="mt-1"/>Reviews</button>
+                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer bg-linear-to-r from-gray-900 to-gray-800 text-white" onClick={()=>navigate('/Settings')}><IoSettingsOutline className="mt-1"/>Settings</button>
 
             </div>
             </div>
@@ -154,14 +169,18 @@ function SettingsReview(){
                 <div className="px-6 mt-4 ">
 
                     <div>Full Name</div>
-                    <div className="text-gray-500">John Doe</div>
+                    <div className="text-gray-500">{Name}</div>
 
                     <div className="mt-3">Email</div>
-                    <div className="text-gray-500">john.doe@gmail.com</div>
+                    <div className="text-gray-500">{Email}</div>
 
-                    <div className="mt-3">Prime</div>
 
-                    <button className="mt-3 w-full cursor-pointer p-1 hover:shadow-2xl border-1 border-gray-400 flex gap-2 rounded-2xl justify-center"><FaRegEdit className="mt-1"/><div>Edit Profile</div></button>
+                    {Prime && (
+
+                        <div className="mt-3">Prime</div>   
+                    )}
+
+                    <button className="mt-3 w-full cursor-pointer p-1 hover:shadow-2xl border border-gray-400 flex gap-2 rounded-2xl justify-center " onClick={()=>navigate("/EditProfilePage")}><FaRegEdit className="mt-1"/><div>Edit Profile</div></button>
                 </div>
 
             </div>
@@ -171,11 +190,11 @@ function SettingsReview(){
                     <div><IoMdNotificationsOutline className="mt-2 w-5 h-5" /></div>
                     <div className="font-bold text-2xl">Notifications</div>
                 </div>
-                <div className="px-7 mt-4 ">
+                <div className=" mt-4 flex flex-col items-start relative ">
 
-                    <div>Email Notifications</div>
-                    <div className="mt-3">SMS Alerts</div>
-                    <div className="mt-3">Push Notification</div>
+                    <button className="px-6 cursor-poiter hover:underline" onClick={()=>navigate("/EmailNotification")}>Email Notifications</button>
+                    <button className="mt-3 px-6 cursor-pointer hover:underline" onClick={()=>navigate("/SmsAlerts")}>SMS Alerts</button>
+                    <button className="mt-3 px-6 cursor-pointer hover:underline" onClick={()=>navigate('/PushNotification')}>Push Notification</button>
 
                 </div>
 
@@ -194,12 +213,12 @@ function SettingsReview(){
                 <div className="px-6 mt-4 ">
 
                     <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border border-gray-400 rounded-2xl ">
-                        <div className="text-left ml-4">Change Password</div></button>
+                        <div className="text-left ml-4" onClick={()=>navigate("/ChangePassword")}>Change Password</div></button>
                     <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border border-gray-400  rounded-2xl ">
-                        <div className="text-left ml-4">Two-Factor Authentication</div></button>
+                        <div className="text-left ml-4" onClick={()=>navigate("/TwoFactorAuth")}>Two-Factor Authentication</div></button>
 
                     <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border border-gray-400 rounded-2xl ">
-                        <div className="text-left ml-4">Privact Settings</div></button>
+                        <div className="text-left ml-4" onClick={()=>navigate("/PrivacySettings")}>Privacy Settings</div></button>
                 </div>
 
             </div>
@@ -212,13 +231,13 @@ function SettingsReview(){
                 </div>
                 <div className="px-6 mt-4 ">
 
-                    <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border-1 border-gray-400 rounded-2xl ">
-                        <div className="text-left ml-4">Help Center</div></button>
-                    <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border-1 border-gray-400 rounded-2xl ">
-                        <div className="text-left ml-4">Contact Support</div></button>
+                    <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border border-gray-400 rounded-2xl ">
+                        <div className="text-left ml-4" onClick={()=>navigate("/ContactSupport")}>Help Center</div></button>
+                    <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border border-gray-400 rounded-2xl ">
+                        <div className="text-left ml-4" onClick={()=>navigate("/ContactSupport")}>Contact Support</div></button>
 
-                    <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border-1 border-gray-400  rounded-2xl ">
-                        <div className="text-left ml-4 text-red-500">Delete Account</div></button>
+                    <button className="mt-3 w-full cursor-pointer hover:shadow-2xl p-1 border border-gray-400  rounded-2xl ">
+                        <div className="text-left ml-4 text-red-500" onClick={()=>alert("Are you sure to delete this Account")}>Delete Account</div></button>
                 </div>
 
             </div>

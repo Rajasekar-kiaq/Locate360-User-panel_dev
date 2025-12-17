@@ -5,18 +5,27 @@ import { IoShareSocialOutline } from "react-icons/io5";
 import { BsArrowRepeat } from "react-icons/bs";
 import { LuBuilding2 } from "react-icons/lu";
 import { IoIosArrowBack } from "react-icons/io";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 function PaymentSuccess(){
+    const navigate= useNavigate()
+    const [Mobileno,setMobileno] = useState('9876543210')
+    const [Amount, setAmount] = useState('199')
+
     return(
         <> 
         
         <div className="p-2 mt-10 shadow-sm flex gap-4 px-8 ">
-            <div className="flex"><IoIosArrowBack className="mt-2 w-5 h-5"/><div className="mt-1">Back</div></div>
-            <div className="rounded-full w-10 h-10 ml-3 bg-linear-to-r from-gray-900 to-white flex justify-center ">
+            <button className="flex" onClick={()=>navigate('/PreviousPage')}>
+                <IoIosArrowBack className="mt-2 w-5 h-5"/>
+                <div className="mt-1">Back</div>
+            </button>
+            <div className="rounded-full w-10 h-10 ml-3 bg-gray-900  flex justify-center ">
                 <LuBuilding2 className="mt-2 w-5 h-5 text-white"/>
 
             </div>
-                <div className="font-bold text-2xl mt-1 bg-linear-to-r from-gray-800 to-white bg-clip-text text-transparent">Locate360</div>
+                <div className="font-bold text-2xl mt-1 text-gray-600">Locate360</div>
 
         </div>      
             <div className="w-full rounded-4xl shadow-2xl p-4 ">
@@ -61,12 +70,12 @@ function PaymentSuccess(){
 
                  <div className="flex m-5">
                     <h1 className="text-sm text-gray-600">Mobile Number</h1>
-                    <div className="text-sm absolute right-8 font-bold">9876543210</div>
+                    <div className="text-sm absolute right-8 font-bold">{Mobileno}</div>
                  </div>
 
                  <div className="flex m-5">
                     <h1 className="text-sm text-gray-600">Amount Paid</h1>
-                    <div className=" absolute right-8 text-green-600 font-bold">₹199</div>
+                    <div className=" absolute right-8 text-green-600 font-bold">₹ {Amount}</div>
                  </div>
 
                  <div className="flex m-5">
@@ -84,7 +93,7 @@ function PaymentSuccess(){
 
                 <div className="flex gap-2 mt-8">
 
-                    <button className="w-full rounded-xl border p-3 cursor-pointer hover:shadow-2xl"> 
+                    <button className="w-full rounded-xl border p-3 cursor-pointer hover:shadow-2xl" onClick={()=>navigate('/DownloadReceipt')}> 
                         <div className="flex  justify-center items-center">
                             <MdOutlineFileDownload className="text-blue-500 w-6 h-6" />
                         </div>
@@ -95,7 +104,7 @@ function PaymentSuccess(){
                     </button>
          
 
-                    <button className="w-full rounded-xl border cursor-pointer hover:shadow-2xl "> 
+                    <button className="w-full rounded-xl border cursor-pointer hover:shadow-2xl " onClick={()=>navigate('/SharePage')}> 
                         <div className="flex  justify-center items-center">
                             <IoShareSocialOutline  className="text-green-500 w-6 h-6" />
                             
@@ -107,7 +116,7 @@ function PaymentSuccess(){
                     </button>
 
 
-                    <button className="w-full rounded-xl border cursor-pointer hover:shadow-2xl "> 
+                    <button className="w-full rounded-xl border cursor-pointer hover:shadow-2xl " onClick={()=>navigate('/RepeatPayment')}> 
                         <div className="flex justify-center items-center">
                             <BsArrowRepeat  className="text-purple-500 w-6 h-6" />
 
@@ -120,7 +129,7 @@ function PaymentSuccess(){
 
                 </div>
                                     
-                <button className="mt-6 p-3 rounded-xl w-full bg-black text-white texy-center text-sm cursor-pointer hover:shadow-2xl">Done</button>
+                <button className="mt-6 p-3 rounded-xl w-full bg-black text-white texy-center text-sm cursor-pointer hover:shadow-2xl" onClick={()=>navigate('/NewPage')}>Done</button>
         </div>
        </>
 

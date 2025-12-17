@@ -12,7 +12,7 @@ import ContentBlog from '@/pages/Blog/FromOurBlogDetails/Components/ContentBlog'
 
 const FromOurBlogDetails = () => {
 
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
 
 
   const comments = [

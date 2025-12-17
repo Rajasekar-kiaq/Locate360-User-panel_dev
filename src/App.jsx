@@ -13,10 +13,9 @@ function App() {
 
   return (
     <>
-      {/* <BrowserRouter>
+      <BrowserRouter>
 					<AppRoutes />				
-			</BrowserRouter> */}
-      <FromOurBlogDetails/>
+			</BrowserRouter>
     </>
   )
 }

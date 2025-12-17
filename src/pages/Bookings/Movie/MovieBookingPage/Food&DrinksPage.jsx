@@ -1,23 +1,29 @@
 import React from "react";
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 import MovieBooking from "./components/MovieBooking";
-import { LuPopcorn } from "react-icons/lu";
+import FoodBeverages from "./components/FoodBeverages";
 import { IoIosArrowForward } from "react-icons/io";
 import { IoIosArrowBack } from "react-icons/io";
-import { LuCoffee } from "react-icons/lu";
 import { LuTicket } from "react-icons/lu";
 import { CiLocationOn } from "react-icons/ci";
 import { SlCalender } from "react-icons/sl";
 import { LuClock4 } from "react-icons/lu";
+import { LuPopcorn } from "react-icons/lu";
+// import { LuCoffee } from "react-icons/lu";
 
 const FoodDrinksPage = () => {
+
   const navigate = useNavigate();
 
-  const [countA, setCountA] = useState(0);
-  const [countB, setCountB] = useState(0);
-  const [countC, setCountC] = useState(0);
-
+  const [data, setData] = useState([
+    { id: 1, name: "Popcorn(Large)", price: "$25", items: 0 },
+    { id: 2, name: "Popcorn(Medium)", price: "$15", items: 0 },
+    { id: 3, name: "Coke(Large)", price: "$12", items: 0 },
+    { id: 4, name: "Nachos", price: "$18", items: 0 },
+    { id: 5, name: "Combo(Popcorn + Coke)", price: "$32", items: 0 },
+  ]);
+  
   return (
     <>
       <MovieBooking />
@@ -30,144 +36,24 @@ const FoodDrinksPage = () => {
                 Food & Beverages
               </h2>
             </div>
-            <div className="flex flex-col justify-center items-center md:mx-4 mx-2">
-              <div className="border border-gray-300 rounded-xl mx-auto mb-4 w-full rounded-xl flex justify-between">
-                <div className="flex justify-start">
-                  <div className="mx-2 my-4 h-10 rounded-xl bg-orange-200">
-                    <LuPopcorn className="h-5 w-6 mx-2 my-2 text-orange-600" />
-                  </div>
-                  <div className="px-2 py-2">
-                    <h2 className="font-bold text-xs md:text-sm">
-                      Popcorn(Large)
-                    </h2>
-                    <h2 className="font-bold text-xs md:text-sm">$25</h2>
-                    <h2 className="font-bold text-xs md:text-sm">0</h2>
-                  </div>
-                </div>
-                <div className="flex justify-between my-auto mx-4 h-6 bg-gray-200 rounded-lg">
-                  <button
-                    onClick={() =>
-                      setCountA((prevCount) => Math.max(0, prevCount - 1))
-                    }
-                    className="text-sm font-medium px-4"
-                  >
-                    -
-                  </button>
-                  <span className="text-sm font-medium my-auto">{countA}</span>
-                  <button
-                    onClick={() =>
-                      setCountA((prevCount) => Math.max(0, prevCount + 1))
-                    }
-                    className="text-sm font-medium px-4"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-              <div className="border border-gray-300 rounded-xl mx-auto mb-4 w-full rounded-xl flex justify-between">
-                <div className="flex justify-start">
-                  <div className="mx-2 my-4 h-10 rounded-xl bg-orange-200">
-                    <LuPopcorn className="h-5 w-6 mx-2 my-2 text-orange-600" />
-                  </div>
-                  <div className="px-1 md:px-2 py-2">
-                    <h2 className="font-bold text-xs md:text-sm">
-                      Popcorn(Medium)
-                    </h2>
-                    <h2 className="font-bold text-xs md:text-sm">$15</h2>
-                    <h2 className="font-bold text-xs md:text-sm">0</h2>
-                  </div>
-                </div>
-                <div className="flex justify-between my-auto mx-4 h-6 bg-gray-200 rounded-lg">
-                  <button
-                    onClick={() =>
-                      setCountB((prevCount) => Math.max(0, prevCount - 1))
-                    }
-                    className="text-sm font-medium px-4"
-                  >
-                    -
-                  </button>
-                  <span className="text-sm font-medium my-auto">{countB}</span>
-                  <button
-                    onClick={() =>
-                      setCountB((prevCount) => Math.max(0, prevCount + 1))
-                    }
-                    className="text-sm font-medium px-4"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-              <div className="border border-gray-300 rounded-xl mx-auto mb-4 w-full rounded-xl flex justify-between">
-                <div className="flex justify-start">
-                  <div className="mx-2 my-4 h-10 rounded-xl bg-orange-200">
-                    <LuCoffee className="h-5 w-6 mx-2 my-2 text-orange-600" />
-                  </div>
-                  <div className="px-2 py-2">
-                    <h2 className="font-bold text-xs md:text-sm">
-                      Coke(Large)
-                    </h2>
-                    <h2 className="font-bold text-xs md:text-sm">$12</h2>
-                    <h2 className="font-bold text-xs md:text-sm">0</h2>
-                  </div>
-                </div>
-                <div className="flex justify-between my-auto mx-4 h-6 bg-gray-200 rounded-lg">
-                  <button
-                    onClick={() =>
-                      setCountC((prevCount) => Math.max(0, prevCount - 1))
-                    }
-                    className="text-sm font-medium px-4"
-                  >
-                    -
-                  </button>
-                  <span className="text-sm font-medium my-auto">{countC}</span>
-                  <button
-                    onClick={() =>
-                      setCountC((prevCount) => Math.max(0, prevCount + 1))
-                    }
-                    className="text-sm font-medium px-4"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-              <div className="border border-gray-300 rounded-xl mx-auto mb-4 w-full rounded-xl flex justify-between">
-                <div className="flex justify-start">
-                  <div className="mx-2 my-4 h-10 rounded-xl bg-orange-200">
-                    <LuPopcorn className="h-5 w-6 mx-2 my-2 text-orange-600" />
-                  </div>
-                  <div className="px-2 py-2">
-                    <h2 className="font-bold text-xs md:text-sm">Nachos</h2>
-                    <h2 className="font-bold text-xs md:text-sm">$18</h2>
-                    <h2 className="font-bold text-xs md:text-sm">0</h2>
-                  </div>
-                </div>
-                <button className="my-auto font-medium text-sm text-white px-2 mx-4 h-6 bg-gray-900 rounded-xl">
-                  Add
-                </button>
-              </div>
-              <div className="border border-gray-300 rounded-xl mx-auto mb-4 w-full rounded-xl flex justify-between">
-                <div className="flex justify-start">
-                  <div className="mx-2 my-4 h-10 rounded-xl bg-orange-200">
-                    <LuPopcorn className="h-5 w-6 mx-2 my-2 text-orange-600" />
-                  </div>
-                  <div className="px-auto py-2">
-                    <h2 className="font-bold text-xs md:text-sm ">
-                      Combo(Popcorn + Coke)
-                    </h2>
-                    <h2 className="font-bold text-xs md:text-sm">$32</h2>
-                    <h2 className="font-bold text-xs md:text-sm">0</h2>
-                  </div>
-                </div>
-                <button className="my-auto font-medium text-sm text-white px-2 mx-4 h-6 bg-gray-900 rounded-xl">
-                  Add
-                </button>
-              </div>
+            <div>
+              {data.map((item) => (
+                <FoodBeverages
+                  key={item.id}
+                  name={item.name}
+                  price={item.price}
+                  items={item.items}
+                />
+              ))}
+            </div>
+            <div className="md:mx-4 mx-2">
               <button className="border border-gray-200 w-full rounded-xl h-6 mb-4 font-normal text-sm">
                 Skip & Continue
               </button>
             </div>
           </div>
         </div>
+
         <div className="flex justify-center items-center mt-4">
           <div className="w-full md:mx-6 mx-2 mb-8 rounded-xl shadow-xl bg-white">
             <div className="flex justify-start">

@@ -6,6 +6,7 @@ import { IoIosArrowForward } from "react-icons/io";
 import { TbMovie } from "react-icons/tb";
 
 const MovieBooking = () => {
+  
   const navigate = useNavigate();
 
   return (

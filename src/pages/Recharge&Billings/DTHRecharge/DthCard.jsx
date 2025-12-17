@@ -4,7 +4,9 @@ import { PiTelevisionSimpleBold } from "react-icons/pi";
 import { FaArrowRight } from "react-icons/fa6";
 
 const DthCard = () => {
+
   const navigate = useNavigate();
+  
   return (
     <>
       <div className="flex justify-center items-center">

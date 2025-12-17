@@ -13,18 +13,10 @@ function App() {
 
   return (
     <>
-      <BrowserRouter>
+      {/* <BrowserRouter>
 					<AppRoutes />				
-			</BrowserRouter>
-
-      {/* <FromOurBlog/> */}
-      {/* <FromOurBlogDetails/> */}
-      {/* <PlacesOverviewPage/> */}
-      {/* <FlightTicketBookingCard/> */}
-      {/* <Card/> */}
-      
-      
-
+			</BrowserRouter> */}
+      <FromOurBlogDetails/>
     </>
   )
 }

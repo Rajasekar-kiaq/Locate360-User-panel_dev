@@ -8,54 +8,63 @@ import { HiOutlineTicket } from "react-icons/hi";
 import { FaRegStar } from "react-icons/fa";
 import Home from "@pages/Bookings/Movie/SelectShowPage/Components/Home";
 import Selectdate from "@pages/Bookings/Movie/SelectShowPage/Components/SelectDate";
+import { useNavigate } from "react-router-dom";
 
 const SelectShowPage = () =>{
+
+  const navigate = useNavigate();
+
+  const HandleTheater = (theater) =>{
+     console.log(theater);
+     navigate(`/selectseats/${theater}`);
+
+  }
     return (
         <div> 
             {/* Navbar */}
-            <div className=" flex flex-row justify-between m-4"> 
-                 <div className = "flex flex-row justify-between ml-16 " > 
-                       <div className=" px-2"> <FaLessThan className=" display : inline-block"/>
-                       <div className=" px-2 display : inline-block">  Back </div> 
+            <div className=" flex flex-row justify-between"> 
+                 <div className = "flex flex-row justify-between " > 
+                       <div className=" px-2 hover:bg-blue-100 rounded-lg"> <FaLessThan className=" display : inline-block"/>
+                       <div onClick ={()=> navigate("/")}className=" px-2 display : inline-block ">  Back </div> 
                        </div>
                        <div> 
                         <PiBuildingApartmentFill className="display : inline-block w-8 h-8 bg-gray-600 shadow p-2 text-white rounded-lg"/>
                         <div className=" display : inline-block px-2 font-semibold text-lg ">locate360</div></div>
                  </div>
-                <div className=" bg-red-500 px-1 rounded-xl mr-16 text-white">
+                <div className=" bg-red-500 px-1 rounded-xl  text-white">
                     <TfiTicket className="display : inline-block "/>
                     <div className=" display: inline-block p-1 ">The Quantum Paradox </div>
                 </div>
              </div> 
 
 
-        <div className=" m-6 ">
+        <div>
                
 
                {/* Home compo added */}
                
-              <div> <Home /> </div> 
+              <div className=" w-full "> <Home /> </div> 
 
-             <div className=" flex flex-row justify-center gap-12 m-6 "> 
+             <div className=" flex flex-row justify-center gap-12 mt-6 mb-4"> 
                  <div >
                    <div className=" display : inline-block px-2  bg-gray-500 rounded-xl mr-2 text-white"> 1 </div>
-                   <p className=" display : inline-block mr-3 font:black "> Select Show </p>
+                   <button className=" display : inline-block mr-3 font:black hover:scale-105"> Select Show </button>
                    <PiGreaterThan className=" display : inline-block text-gray-500 " />
                  </div>
                  <div>
                    <div className=" display : inline-block px-2 bg-gray-300 rounded-xl mr-2 "> 2 </div>
-                   <p className=" display : inline-block mr-3 "> Select Seats </p>
+                   <button className=" display : inline-block mr-3 hover:scale-105 "> Select Seats </button>
                    <PiGreaterThan className=" display : inline-block text-gray-500 " />
                  </div>
                  <div>
                    <div className=" display : inline-block px-2  bg-gray-300 rounded-xl mr-2"> 3 </div>
-                   <p className=" display : inline-block mr-3 "> Food & Drinks </p>
+                   <button className=" display : inline-block mr-3 hover:scale-105 "> Food & Drinks </button>
                    <PiGreaterThan className=" display : inline-block text-gray-500 " />
 
                  </div>
                  <div>
                    <div className=" display : inline-block px-2 bg-gray-300 rounded-xl mr-2 "> 4 </div>
-                   <p className=" display : inline-block mr-3 "> Payment </p>
+                   <button className=" display : inline-block mr-3 hover:scale-105 "> Payment </button>
 
                  </div>
              </div>
@@ -65,18 +74,21 @@ const SelectShowPage = () =>{
 
              <div className=" flex flex-col gap-2 m-3 shadow-xl p-6  ml-12 mr-12">
                 <p className=" text-gray-800 font-bold text-xl mb-2 "> <IoLocationOutline className=" display : inline-block"/>  Select Theater</p>
-                <div className=" border-2 rounded-md border-gray-400 p-3"> 
+                <button onClick = { () => HandleTheater("pvr")}
+                className=" border-2 rounded-md border-gray-400 p-3 hover:bg-blue-200 text-left "> 
                     <p className=" font-bold text-xl"> PVR Cinema Downtown </p>
                     <p>  <IoLocationOutline className=" display : inline-block font-semibold "/>  123km Main St . 2.5 </p>
-                </div>
-                <div className=" border-2 rounded-md border-gray-400 p-3">
+                </button>
+                <button onClick = { () => HandleTheater("innox") }
+                className=" border-2 rounded-md border-gray-400 p-3 hover:bg-blue-200 text-left ">
                     <p className=" font-bold text-xl" > INNOX Megaplex </p>
                     <p> <IoLocationOutline className=" display : inline-block font-semibold "/> 456 km Central Ave. 3.2 </p>
-                </div>
-                <div className=" border-2 rounded-md border-gray-400 p-3">
+                </button>
+                <button onClick = { () => HandleTheater("cinemall") }
+                className=" border-2 rounded-md border-gray-400 p-3 hover:bg-blue-200 text-left">
                     <p className=" font-bold text-xl" > Cinepolis Mall</p>
                     <p> <IoLocationOutline className=" display : inline-block font-semibold "/> 789 km Shopping District. 4.1</p>
-                </div>
+                </button>
              </div>
 
              </div>
@@ -106,7 +118,7 @@ const SelectShowPage = () =>{
                         <div> ₹ 0.0</div>
                      </div>
 
-                     <div className="flex flex-row justify-center bg-gradient-to-r from-blue-900 to-white p-4 text-white py-2 ">
+                     <div className="flex flex-row justify-center bg-blue-900 p-4 text-white py-2 ">
                         <div > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div> </div>
                 </div>
             </div>

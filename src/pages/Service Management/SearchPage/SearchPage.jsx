@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { FaBuilding } from "react-icons/fa";
 import Imgh from "@assets/SearchPageImg/imgh.jpg";
 import SearchPageRow1 from "@pages/Service Management/SearchPage/Components/SearchPGRow1";
@@ -16,9 +16,65 @@ import Img11 from "@assets/SearchPageImg/images11.jpg";
 import { LuArrowUpDown } from "react-icons/lu";
 import { FaAngleDown } from "react-icons/fa";
 import { TfiMenuAlt } from "react-icons/tfi";
+import { useNavigate } from "react-router-dom";
 
 const SearchPage = () => {
+    const navigate = useNavigate();
+    const [carddata,setcarddata] = useState([
+        {
+            id : 1,
+            img : Img1,
+            name : "The Grand",
+            star : "4.5",
+            reviews : 234,
+            opinion : "Popular Choice",
+            info : " Fine Dining experience with Authentic Indian cuisine and modern ambiance",
+            location : "123 Main Street, Downtown ",
+            km : " 1.2 km away ",
+            amount : "&&&"
 
+        },
+        {
+            id : 2,
+            img : Img2,
+            name : "The Grand",
+            star : "4.5",
+            reviews : 234,
+            opinion : "Popular Choice",
+            info : " Fine Dining experience with Authentic Indian cuisine and modern ambiance",
+            location : "123 Main Street, Downtown ",
+            km : " 1.2 km away ",
+            amount : "&&&"
+
+        },
+        {
+            id : 3,
+            img : Img3,
+            name : "The Grand",
+            star : "4.5",
+            reviews : 234,
+            opinion : "Popular Choice",
+            info : " Fine Dining experience with Authentic Indian cuisine and modern ambiance",
+            location : "123 Main Street, Downtown ",
+            km : " 1.2 km away ",
+            amount : "&&&"
+
+        },
+        {
+            id : 4,
+            img : Img4,
+            name : "The Grand",
+            star : "4.5",
+            reviews : 234,
+            opinion : "Popular Choice",
+            info : " Fine Dining experience with Authentic Indian cuisine and modern ambiance",
+            location : "123 Main Street, Downtown ",
+            km : " 1.2 km away ",
+            amount : "&&&"
+
+        }
+    ]
+    )
 
     return (
 
@@ -27,8 +83,8 @@ const SearchPage = () => {
             <div
                 className="h-90 bg-cover bg-center flex flex-col justify-center px-6 text-white"
                 style={{ backgroundImage: `url(${Imgh})` }}>
-                <div className="ml-15"><p className=" text-semibold text-xl opacity-90">
-                    Home › <span className="font-semibold m-2">All Categories</span>
+                <div onClick={ ()=> navigate("/")} className="ml-15"><p className=" text-semibold text-xl opacity-90">
+                    Home  › <span className="font-semibold m-2">All Categories</span>
                 </p>
                     <h1 className="text-6xl font-extrabold mt-1">Search Results</h1>
 
@@ -53,50 +109,11 @@ const SearchPage = () => {
 
             </div>
 
-            <div className=" flex flex-col lg:flex-row justify-end">
-
-                <div> </div>
-
-
-                <div>
-                    <div className=" flex flex-col lg:flex-row mt-4 ml-4 flex-row gap-3 justify-end">
-
-                        <SearchPageRow1 images={Img1} />
-                        <SearchPageRow1 images={Img2} />
-                        <SearchPageRow1 images={Img3} />
-
-                    </div>
-
-
-                    <div className=" flex flex-col lg:flex-row mt-4 ml-4 flex-row gap-3 justify-end">
-
-                        <SearchPageRow1 images={Img4} />
-                        <SearchPageRow1 images={Img5} />
-                        <SearchPageRow1 images={Img6} />
-
-                    </div>
-
-
-                    <div className=" flex flex-col lg:flex-row mt-4 ml-4 flex-row gap-3 justify-end">
-
-                        <SearchPageRow1 images={Img7} />
-                        <SearchPageRow1 images={Img8} />
-                        <SearchPageRow1 images={Img9} />
-
-                    </div>
-
-
-                    <div className=" flex flex-col lg:flex-row mt-4 ml-4 flex-row gap-3 justify-end">
-
-                        <SearchPageRow1 images={Img10} />
-                        <SearchPageRow1 images={Img11} />
-                        <SearchPageRow1 images={Img6} />
-
-                    </div>
-
-
-                </div>
-
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                {carddata.map((images)=>(
+                    <SearchPageRow1 key={images.id} images={images}/>
+                         
+                )) }
             </div>
 
         </div>

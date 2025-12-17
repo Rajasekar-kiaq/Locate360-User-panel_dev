@@ -3,7 +3,7 @@ import Img from '@assets/MovieImg/Image 2025.jpeg';
 
 const Home = () => {
   return (
-    <div className='px-5 text-white bg-gradient-to-r from-violet-900 to-red-200 m-2'>
+    <div className='px-3 w-full text-white bg-gradient-to-r from-violet-900 to-red-200 mt-2'>
         <img src={Img} alt="" className='rounded-2xl p-2 w-32' />
         <button className='bg-violet-300 rounded-md text-sm flex'>
           Now Booking

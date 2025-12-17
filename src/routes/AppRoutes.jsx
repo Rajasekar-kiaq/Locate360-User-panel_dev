@@ -10,7 +10,7 @@ const AppRoutes = () => {
           <Route path="/" element={<MainLayout />}>
             <Route index element={<Navigate to="/dashboard" />} />
             <Route path="dashboard" element={<Dashboard />} />
-            <Route path="selectshowpage" element ={<SelectShowPage/>} />
+            <Route path="/selectshowpage" element ={<SelectShowPage/>} />
             <Route path="/searchpage" element = {<SearchPage />} />
 
           </Route>

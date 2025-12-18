@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { CiSearch } from "react-icons/ci";
 import { FaRegHeart } from "react-icons/fa";
 import { CiBookmark } from "react-icons/ci";
@@ -6,7 +6,24 @@ import { MdGridOn } from "react-icons/md";
 import { IoIosList } from "react-icons/io";
 
 
-function SavedBusiness() {
+const SavedBusiness=()=> {
+  const [buttonClicked,setButtonClicked]=useState()
+  const [allInput,setAllInput]=useState()
+  const [allSearch,setAllSearch]=useState({allInput:""})
+  const data=[{
+    
+  }]
+
+  const handleSearch=()=>{
+    setAllSearch(allInput)
+    console.log(allInput)
+  }
+  const filteredSearchData= data.filter(item => {
+    if(allSearch.allInput){
+      const SearchValue = allSearch.allInput.toLowerCase();
+    }
+  
+  })
   return (
     <div>
     <div className='bg-linear-to-tr min-h-screen from-pink-100 to-green-100'>
@@ -22,33 +39,45 @@ function SavedBusiness() {
            
         </div>
         <div className='flex items-center gap-5 mt-3'>
-            <button className='flex items-center p-3 gap-1 bg-white shadow-lg rounded-r-xl'>
+            <button onClick={()=>setButtonClicked("GridView")} className={` ${buttonClicked==="GridView"?"bg-orange-600 text-white":"bg-white"} flex items-center p-3 gap-1 shadow-lg rounded-r-xl`}>
                 <span><MdGridOn /></span>
                 <span>Grid View</span>
             </button>
-            <button className='bg-orange-600 p-3 shadow-lg  flex items-center rounded-lg text-white'>
+            <button onClick={()=>setButtonClicked("ListView")} className={` ${buttonClicked==="ListView"?"bg-orange-600 text-white":"bg-white"}  p-3 shadow-lg  flex items-center rounded-lg `}>
                 <span><IoIosList /></span>
                 <span>List View</span>
             </button>
         </div>
         <div>
             <div className='flex gap-2 mt-5 '>
-                <div className='flex items-center flex-2  border border-gray-200 rounded-lg'>
+                <div className='flex items-center flex-3  border border-gray-200 rounded-lg'>
                    <span className='pl-3'> <CiSearch/></span>
-                <input type="text" name="" placeholder='Search businesses,categories,locations...'
-                className='  p-2 w-full  '
+                <input type="text" name="" onChange={(e)=>setAllInput(e.target.value)} placeholder='Search businesses,categories,locations...'
+                className='  p-2 w-full outline-0  '
                 />
                 </div>
-             <input type="text flex-1" className=' border border-gray-200 p-2 rounded-lg '/>
-            <input type="text flex-1" className=' border border-gray-200 p-2 rounded-lg ' />
+                <input type="text " className=' border flex-1 border-gray-200 p-2 rounded-lg ' />
+             <button type="text " className=' border flex-1 border-gray-200 p-2 rounded-lg ' onClick={handleSearch}><CiSearch/></button>
+            {/* <input type="text flex-1" className=' border border-gray-200 p-2 rounded-lg ' /> */}
          </div>  
         </div> 
         <div className='flex items-center justify-center mt-25 text-gray-300'>
-        <div className='flex flex-col'>
+        {(filteredSearchData.length >0)? (
+          filteredSearchData.map(()=>{
+            return(
+              <>
+              <div>data</div>
+              </>
+            )
+          })
+        ):(
+          <div className='flex flex-col'>
             <span className='text-4xl flex justify-center mb-3 '><FaRegHeart /></span>
             <p className='text-xl text-center'>No businesses found</p>
             <p className='text-sm text-center'>Try adjusting your filters or search</p>
         </div>
+        )
+        }
       </div>
       </div>
       

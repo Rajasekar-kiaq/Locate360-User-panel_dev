@@ -4,16 +4,18 @@ import { IoIosArrowBack } from "react-icons/io";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { RxCross2 } from "react-icons/rx";
 import { FaCheck } from "react-icons/fa6";
+import { useNavigate } from 'react-router-dom';
 
 
 
-function PasswordSetting() {
+const  PasswordSetting=()=> {
     const [showCurrentPassword,setShowCurrentPassword]=useState(false)
     const [showConfirmPassword,setShowConfirmPassword]=useState(false)
     const [showNewPassword,setShowNewPassword]=useState(false)
     const [currentPassword,setCurrentPassword]=useState('')
     const [password,setPassword]=useState('')
     const [confirmNewPassword,setConfirmNewPassword]=useState('')
+    const Navigate=useNavigate()
      const Validations={
         length:password.length >=8,
         upper:/[A-Z]/.test(password),
@@ -46,20 +48,20 @@ function PasswordSetting() {
         
      }
   return (
-    <div>
+    <div className=' border-gray-100 bg-gray-100' >
       
         <div className='bg-white shadow-lg py-3 px-20'>
-            <button className='flex items-center gap-1'>
+            <button className='flex items-center gap-1' onClick={()=>Navigate("/dashboard")}>
                 <span><IoIosArrowBack /></span>
                 <span>Back to Dashboard</span>
             </button>
         </div>
        
-        <form className='w-[90%] mx-auto mt-5  bg-gray-50 shadow-t-lg'>
+        <form className='w-[90%] mx-auto mt-5   rounded-t-xl shadow-t-lg'>
             <div>
                 <h2 className='text-3xl font-bold'>Change Password</h2>
             </div>
-            <div className='mt-5 p-4 bg-white shadow-xl rounded-xl'>
+            <div className='mt-5 p-4 bg-white  shadow-xl rounded-xl'>
                 <div className='flex items-center gap-1 px-2'>
                     <span><LuLock /></span>
                 <h4 className='font-bold'>Update Your Password</h4>
@@ -119,7 +121,7 @@ function PasswordSetting() {
                 </div>
                 
             </div>
-            <div className='mt-5 p-3 bg-white shadow-xl px-5 relative rounded-xl'>
+            <div className='mt-5 p-3  bg-white shadow-xl px-5 relative rounded-xl'>
                     <div className='flex items-center gap-2'>
                         <span className='text-blue-500'><LuShield /></span>
                         <h4 className='font-bold'>Security Tips</h4>
@@ -145,13 +147,13 @@ function PasswordSetting() {
             </div>
             <div className='flex items-center gap-2 mb-2 rounded-xl  overflow-hidden bg-white mt-4'>
                 <button  onClick={handleSubmit}
-                className='  flex-1 flex items-center justify-center shadow-lg text-white gap-2 p-1 text-sm rounded-xl  border bg-linear-to-r from-black/45 via-black/25 '>
+                className='  flex-1 flex items-center justify-center shadow-lg  gap-2 p-1 text-sm rounded-xl  border border-gray-50 bg-gray-300'>
                     <span> <LuLock /></span>
                     <span>Change Password</span>
                 </button>
 
                 <button onClick={handleCancel}
-                 className='flex-1 shadow-lg bg-white p-1 text-sm rounded-xl border  border-gray-100'>Cancel</button>
+                 className='flex-1 shadow-lg  p-1 text-sm rounded-xl border bg-gray-300  border-gray-100'>Cancel</button>
             </div>
         </form>
         

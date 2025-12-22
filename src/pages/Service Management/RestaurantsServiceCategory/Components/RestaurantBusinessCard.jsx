@@ -12,9 +12,10 @@ import { AiOutlineThunderbolt } from "react-icons/ai";
 import { PiDotOutlineFill } from "react-icons/pi";
 import { GrLocation } from "react-icons/gr";
 import { FaUserGroup } from "react-icons/fa6";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const RestaurantBuisnessCard=({search,filterRating,filterPrice,view})=> {
+  const {id}=useParams()
   const Navigate=useNavigate()
     const datas=[{
     title:"The Grand",
@@ -217,7 +218,7 @@ if(filterPrice){
     
             <div className="flex mb-4 gap-x-3 w-full">
               
-             <div onClick={()=>Navigate("/restaurentCategory/call")}
+             <div onClick={()=>Navigate("/restaurentCategory/call/id")}
               className="flex items-center justify-center gap-x-1.5 flex-1 bg-white text-sm font-semibold px-5 py-2 border-2 border-gray-200 rounded-xl">
                 <LuPhone />
                 <button>Call</button>

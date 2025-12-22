@@ -7,8 +7,8 @@ import { IoShareSocialOutline } from "react-icons/io5";
 import { FaRegThumbsUp } from "react-icons/fa";
 import { CiBookmarkPlus } from "react-icons/ci";
 import { useNavigate } from 'react-router-dom';
-import HeroBlog from '@/pages/Blog/FromOurBlogDetails/Components/HeroBlog';
-import ContentBlog from '@/pages/Blog/FromOurBlogDetails/Components/ContentBlog';
+import HeroBlog from '@/pages/Blog/FromOurBlog/HeroBlog';
+import ContentBlog from '@/pages/Blog/FromOurBlog/ContentBlog';
 
 const FromOurBlogDetails = () => {
 
@@ -30,6 +30,13 @@ const FromOurBlogDetails = () => {
       text: "Very helpful article. Thanks for sharing!",
       likes: 8,
     },
+    {
+      id: 3,
+      name: "Emily Davis",
+      time: "5 day ago",
+      text: "Excellent write-up! Shared this with my team",
+      likes: 15,
+    }
   ];
   
   return (
@@ -37,7 +44,7 @@ const FromOurBlogDetails = () => {
       <div className='flex justify-between p-3'>
           <div className='flex'>
               <button className='cursor-pointer bg-white hover:bg-blue-300  rounded-3xl w-10 h-10' onClick={()=>navigate("/fromourblog")}><PiLessThanBold className='ml-2.5' /></button><p className='m-1'>Back</p> 
-              <LuBuilding2 className='m-2 bg-black text-white w-6 h-6 rounded-md p-1 ' /><p className='m-1 text-xl font-semibold'>LocalFind</p>
+              <LuBuilding2 className='m-2 bg-black text-white w-6 h-6 rounded-md p-1 ' /><p className='m-1 text-xl font-semibold'>User Panel</p>
           </div>
           <div className='flex gap-1'>
                 <IoShareSocialOutline className='w-8 h-8 border border-gray-200 rounded-2xl p-1 m-2'/>
@@ -49,7 +56,7 @@ const FromOurBlogDetails = () => {
           <ContentBlog/>
         
 
-        <div className='my-5 p-5 shadow-2xl rounded-xl'>
+        <div className='my-5 p-5 shadow'>
           <p className='text-2xl font-bold'>Comments </p>
     
           <input
@@ -83,7 +90,7 @@ const FromOurBlogDetails = () => {
 
         </div>
 
-        <div className='my-5 p-5 shadow-2xl rounded-xl '>
+        <div className='my-5 p-5 shadow'>
           <div className='flex gap-3 my-2'>
             <p className='bg-gray-300 w-10 h-10 rounded-3xl pl-4 pt-1.5'>S</p>
             <p className='text-xl font-semibold pt-1.5'>Sarah Johnson</p>
@@ -93,7 +100,7 @@ const FromOurBlogDetails = () => {
 
         </div>
 
-        <div className='my-5 p-5 shadow-2xl rounded-xl'>
+        <div className='my-5 p-5 shadow'>
           <p className='text-xl font-semibold my-2'>Related Articles</p>
           <div className='flex gap-3 my-2'>
             <div>
@@ -126,14 +133,14 @@ const FromOurBlogDetails = () => {
           </div>
         </div>
 
-        <div className='my-5 p-5 shadow-2xl rounded-xl'>
+        <div className='my-5 p-5 shadow'>
           <p className='text-2xl font-bold my-2'>Categories</p>
           <button className='border border-gray-300 rounded-xl px-2 m-2 hover:bg-green-100'>Travel</button>
-          <button className='border border-gray-300 rounded-xl px-2 m-2'>Food</button>
-          <button className='border border-gray-300 rounded-xl px-2 m-2'>Lifestyle</button>
-          <button className='border border-gray-300 rounded-xl px-2 m-2'>Business</button>
-          <button className='border border-gray-300 rounded-xl px-2 m-2'>Technology</button>
-          <button className='border border-gray-300 rounded-xl px-2 m-2'>Health</button>
+          <button className='border border-gray-300 rounded-xl px-2 m-2 hover:bg-green-100'>Food</button>
+          <button className='border border-gray-300 rounded-xl px-2 m-2 hover:bg-green-100'>Lifestyle</button>
+          <button className='border border-gray-300 rounded-xl px-2 m-2 hover:bg-green-100'>Business</button>
+          <button className='border border-gray-300 rounded-xl px-2 m-2 hover:bg-green-100'>Technology</button>
+          <button className='border border-gray-300 rounded-xl px-2 m-2 hover:bg-green-100'>Health</button>
 
         </div>
     </div>

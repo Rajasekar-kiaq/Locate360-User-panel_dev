@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { IoEyeOutline } from "react-icons/io5";
 
-function Card({ cardData }) {
+const Card = ({ cardData }) => {
   const navigate = useNavigate();
 
   const handleClick = () => {

@@ -6,7 +6,7 @@ import { IoShareSocialOutline } from "react-icons/io5";
 const ContentBlog = () => {
   return (
     <div>
-      <div className=" my-5 p-5 shadow-2xl rounded-xl">
+      <div className=" my-5 p-5 shadow">
         <p>
           Discover the coziest dining spots perfect for the winter season with
           our curated list of top-rated restaurants.

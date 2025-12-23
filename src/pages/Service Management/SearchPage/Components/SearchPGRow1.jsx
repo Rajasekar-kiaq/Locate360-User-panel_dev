@@ -19,9 +19,8 @@ const SearchPageRow1 = ({images})=>{
    const HandleAvailability = (id) => navigate(`/availability/${id}`);
 
     return(
-
             <div > 
-                  <div  className=" border-1 border-gray-100 rounded-xl shadow-xl mt-3 hover:scale-105">
+                  <div  className=" border-1 border-gray-100 rounded-xl shadow-xl mt-6 hover:scale-105">
                         <div onClick ={()=> HandleClick(images.id)} > 
                           <div className='bg-cover  h-50 w-full rounded-t-xl ' style={{backgroundImage:`url(${images.img})`}}>
                               <div className='w-[95%] mx-auto flex justify-between items-center text-sm'>
@@ -30,22 +29,31 @@ const SearchPageRow1 = ({images})=>{
                                    <div> <WiStars className=" display : inline-block "/> Featured</div></div>
                                </div>
                                  <div>
-                                    <p className='flex bg-green-500 text-white items-center gap-2 text-gray text-center px-2 py-0.5 rounded-lg'>
-                                     <span><FaRegClock className=" display : inline-block " /> Open Now </span>
-                                    </p>
+                                    
+                                     <div>{images.status === "Open Now" && (
+                                      <div>
+                                       <div className='flex bg-green-500 text-white items-center gap-2 text-gray text-center px-2 py-0.5 rounded-lg'>
+                                         <FaRegClock className="display : inline-block" /> {images.status}
+                                      </div>
+                                      </div>
+                                     )}
+                                    </div>
+                                    
                              </div>
                                </div>
-               
-                               <div className='ml-3 px-1 rounded-lg text-white bg-blue-700 w-24 text-md mr-44'>
-                                 <div className=" display : inline-block "> <MdOutlineVerified  className =" display : inline-block "/> Verified </div>  
-                                </div>
+                            <div>
+                              { images.verify == "Verified" &&
+                               (<div className='ml-3 px-1 rounded-lg text-white bg-blue-700 w-24 text-md mr-44'>
+                                 <div className=" display : inline-block "> <MdOutlineVerified  className =" display : inline-block "/> {images.verify} </div>  
+                                </div>)}
+                            </div>  
                              </div>     
                         </div> 
             
                         <div className=" px-6 mb-4">
                         <div className=" flex flex-row justify-between gap-20 mt-2 ">
                            <div className=" font-semibold text-2xl"> {images.name} </div>
-                            <div className="pb-3" > Restaurants </div> 
+                            <div className="pb-3" > {images.categories} </div> 
                         </div>
                          <div className=" flex flex-row justify-between ">
                            <div className=" flex flex-row justify-start">
@@ -76,7 +84,7 @@ const SearchPageRow1 = ({images})=>{
                          <div className=" mb-3"> {images.info} </div>
                          <div> <p> <CiLocationOn className=" display : inline-block  text-sm mb-1 text-red-500"/> {images.location} </p></div>
                          <div className=" flex flex-row justify-between mt-1"> 
-                            <div><CiLollipop className=" text-red-700 display : inline-block"/> {images.km} </div>
+                            <div><CiLollipop className=" text-red-700 display : inline-block"/> {images.km} km away </div>
                             <div className=" text-red-600 text-lg mb-1">{images.amount}</div>
             
                          </div>

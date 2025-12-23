@@ -1,12 +1,7 @@
 import React, { useState } from 'react';
 import { MdOutlineDateRange } from "react-icons/md";
 
-const Selectdate = () => {
-
-  const[date, setdate] = useState("");
-  console.log(date);
-  
-  
+const Selectdate = ({setdate}) => {
 
   return (
     <div className='border-gray-100 border-1 rounded-xl px-4'>

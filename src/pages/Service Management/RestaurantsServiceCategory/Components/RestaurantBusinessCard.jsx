@@ -15,7 +15,8 @@ import { FaUserGroup } from "react-icons/fa6";
 import { useNavigate, useParams } from 'react-router-dom';
 
 const RestaurantBuisnessCard=({search,filterRating,filterPrice,view})=> {
-  const {id}=useParams()
+ 
+const { params } = useParams(); 
   const Navigate=useNavigate()
     const datas=[{
     title:"The Grand",
@@ -35,7 +36,7 @@ const RestaurantBuisnessCard=({search,filterRating,filterPrice,view})=> {
    Oprice:"$",
 
 },
-{
+{  
     title:"Pizza Paradise",
    location:"45 College Street,University Dist",
    featured:true,
@@ -53,7 +54,7 @@ const RestaurantBuisnessCard=({search,filterRating,filterPrice,view})=> {
   Oprice:"$$",
 
 },
-{
+{  
     title:"Sushi Master",
    location:"789 Harbor View,Waterfro",
    featured:false,
@@ -70,7 +71,7 @@ const RestaurantBuisnessCard=({search,filterRating,filterPrice,view})=> {
     Oprice:"$$$$",
 
 },
-{
+{  
     title:"Cafe Mocha",
    location:"22 Park Lane, Arts Distr",
    featured:false,
@@ -127,20 +128,19 @@ if(filterPrice){
   return (
 
     <div className='w-full flex '>
-       <div className={`grid ${view==="grid"?"grid-cols-3":"grid-cols-1 w-full"}   gap-5`}>
+       <div className={`grid ${view==="grid"?"lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 max-sm:w-[95%] max-sm:mx-auto max-sm:grid-cols-1 ":"lg:grid-cols-1 w-full md:m-4 sm:m-4 "}   gap-5`}>
     
       { 
       filteredData.length >0 ?(
         filteredData.map((items,index)=>{
         return(
-         
           <div key={index} className=''>
-          <div className='  rounded-xl shadow-md bg-white overflow-hidden flex-1'>
-            <div className='bg-cover  h-55  ' style={{backgroundImage:`url(${items.image})`}}>
-                {/* <img src={pizza} alt="" /> */}
+          <div className='  rounded-xl shadow-md bg-white overflow-hidden flex-1' >
+            <div className='bg-cover  h-55  hover:shadow-2xl "
+ ' style={{backgroundImage:`url(${items.image})`}} onClick={()=>Navigate(`/restaurentCategory/:${index}`)}>
                <div className='w-[95%] mx-auto flex justify-between items-center text-xs'>
                  <div className='m-3' >
-                    <p className={`${items.featured?"visible":"hidden"} mb-2  bg-gradient-to-r from-amber-300  to-amber-500/50 rounded-lg  text-center px-2 py-0.5 flex items-center`}>
+                    <p className={`${items.featured?"visible":"hidden"} mb-2  bg-linear-to-r from-amber-300  to-amber-500/50 rounded-lg  text-center px-2 py-0.5 flex items-center`}>
                       <span><BsStars/></span><span>Featured</span>
                       </p>
                      <p className="flex items-center space-x-1 text-center px-2 py-0.5  bg-blue-500 text-white text-xs  rounded-lg">
@@ -173,7 +173,7 @@ if(filterPrice){
                <p className='bg-blue-950/90  px-3 py-1 text-white  rounded-lg text-sm'>{items.rating}</p>
               
                 <p className="text-xs">
-                  <span className="flex items-center gap-0.5 text-lg pt-2">
+                  <span className="flex items-center gap-0.5 lg:text-lg pt-2">
                     <span className='flex items-center gap-0.5 text-yellow-300'><FaStar /><FaStar /><FaStar /><FaStar /></span><FaStar className='text-gray-100' />
                   </span>
     
@@ -181,12 +181,10 @@ if(filterPrice){
                   <span className="block">reviews</span>
                 </p>
               </div>
-              <div>
                 <p className='text-xs p-1 bg-green-300/60 gap-1 px-2 py-0.5 flex justify-center items-center  text-green-700 rounded-xl'>
                  <span><TfiMedallAlt /></span>
                  <span>Excellent</span>
                 </p>
-              </div>
             </div>
             <div>
             <div>

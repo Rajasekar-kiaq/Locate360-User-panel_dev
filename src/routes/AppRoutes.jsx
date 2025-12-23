@@ -16,6 +16,7 @@ const AppRoutes = () => {
             <Route path="/restaurentCategory" element={<RestaurantsServiceCategory/>}/>
             <Route path="/restaurentCategory/availability" element={<SeeAvailability/>}/>
             <Route path="/restaurentCategory/call/:id" element={<Call/>}/>
+            <Route path='/restaurentCategory/:index' element={<Call/>}/>
             <Route path="/passwordupdate" element={<PasswordSetting/>}/>
             <Route path="/savedbusiness" element={<SavedBusiness/>}/>
           </Route> 

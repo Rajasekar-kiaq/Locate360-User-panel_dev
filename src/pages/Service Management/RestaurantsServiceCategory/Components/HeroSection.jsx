@@ -6,7 +6,7 @@ const HeroSection=()=> {
   return (
     <div className="w-full">
       <div
-        className="w-[95%] mx-auto my-10 h-60 text-white relative bg-cover bg-center rounded-xl"
+        className="lg:w-[95%] md:w-[95%] md:mx-auto sm:w-[95%] sm:mx-auto  max-sm:w-[95%] max-sm:mx-auto mx-auto my-10 h-60 text-white relative bg-cover bg-center rounded-xl"
         style={{ backgroundImage: `url(${Restaurant})` }}
       >
         <div className="flex gap-3 items-center absolute top-10 left-10">

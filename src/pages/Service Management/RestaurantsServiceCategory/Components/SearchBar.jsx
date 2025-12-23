@@ -17,9 +17,9 @@ const SearchBar=({input,setInput,location,setLocation,setSearch})=> {
     <div className=' bg-black/40 '>
 
     
-    <div className=' w-[95%] mx-auto flex items-center shadow-t-xl rounded-lg  '>
+    <div className=' w-[95%] mx-auto flex items-center shadow-t-xl rounded-lg max-sm:block max-sm:  '>
 
-             <div className="flex  flex-1items-center  gap-2 ">
+             <div className="flex  flex-1items-center  gap-2 max-sm:pt-5 ">
               <img
                 src={`${Pizza}`}
                 alt="logo"

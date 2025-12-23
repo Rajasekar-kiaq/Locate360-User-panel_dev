@@ -50,18 +50,18 @@ const  PasswordSetting=()=> {
   return (
     <div className=' border-gray-100 bg-gray-100' >
       
-        <div className='bg-white shadow-lg py-3 px-20'>
+        <div className='bg-white shadow-lg py-3 px-20 max-sm:px-3'>
             <button className='flex items-center gap-1' onClick={()=>Navigate("/dashboard")}>
                 <span><IoIosArrowBack /></span>
                 <span>Back to Dashboard</span>
             </button>
         </div>
        
-        <form className='w-[90%] mx-auto mt-5   rounded-t-xl shadow-t-lg'>
+        <form className='w-[90%] mx-auto mt-5 max-sm:mt-2  rounded-t-xl shadow-t-lg'>
             <div>
-                <h2 className='text-3xl font-bold'>Change Password</h2>
+                <h2 className='text-3xl max-sm:text-xl font-bold'>Change Password</h2>
             </div>
-            <div className='mt-5 p-4 bg-white  shadow-xl rounded-xl'>
+            <div className='mt-5 max-sm:mt-2 p-4 max-sm:p-2 bg-white  shadow-xl rounded-xl'>
                 <div className='flex items-center gap-1 px-2'>
                     <span><LuLock /></span>
                 <h4 className='font-bold'>Update Your Password</h4>

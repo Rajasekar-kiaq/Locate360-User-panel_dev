@@ -1,11 +1,13 @@
 import React from "react";
-import  pizza  from "@/assets/HeroBanner/Pizza.jpg"
+import  pizza  from "@/assets/RestaurantOverviewPage/HeroBanner/pizza.jpg"
 import { PiBuildingOffice } from "react-icons/pi";
 import { FaGreaterThan } from "react-icons/fa6";
+import { useNavigate } from "react-router-dom";
 
-function HeroSection() {
+const HeroSection=()=> {
+  const navigate=useNavigate()
   return (
-    <div className="w-full">
+    <div className="w-full md:640px">
       <div
         className="relative"
        
@@ -13,7 +15,8 @@ function HeroSection() {
         <img src={pizza} className="w-full h-60 object-cover"/>
         <div className="">
         <div className="flex gap-3 items-center absolute left-10 top-9 text-white ">
-          <p className="opacity-70">Home</p>
+          <p className="opacity-70"
+          onClick={()=>navigate("/home")}>Home</p>
           <FaGreaterThan className="opacity-70" />
           <p className="font-semibold opacity-70">Restaurants</p>
         </div>

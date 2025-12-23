@@ -18,11 +18,11 @@ import { CiLogin } from "react-icons/ci";
 import { LuBuilding2 } from "react-icons/lu";
 import { VscBellDot } from "react-icons/vsc";
 import SavedPageCard from "./Components/Savedplaces";
+import GeneralDetails from "./Components/detailsCard";
 
 
 
-
-function SavedProfile(){
+const SavedProfile=()=>{
 
     const navigate = useNavigate()
 
@@ -33,11 +33,12 @@ function SavedProfile(){
 
   const initials = Name .split(" ") .map(word => word[0]) .join("") .toUpperCase()
 
-  const [Carddata, setCarddata]= useState([
+   const [Carddata, setCarddata]= useState([
      {
             id : 1,
             img : Imgh,
             name : "The Grand Palace Restraurant",
+            category: "Restaurant",
             star : "4.5",
             location : "Ahmedabad",
             km : " (3.2 kms)  ",
@@ -47,6 +48,7 @@ function SavedProfile(){
             id : 2,
             img : Imgh,
             name : "Pizza Paradise",
+            category: "Cafe",
             star : "4.5",
             location : "Ahmedabad ",
             km : " (3.2 kms)"
@@ -55,6 +57,7 @@ function SavedProfile(){
             id : 3,
             img : Imgh,
             name : "Sushi Masters",
+            category: "Restaurant",
             star : "4.5",
             location : "Ahmedabad",
             km : "(3.2 kms) "
@@ -64,6 +67,7 @@ function SavedProfile(){
             id : 4,
             img : Imgh,
             name : "The Holiday Inn",
+            category: "Hotel",
             star : "4.5",
             location : "Ahmedabad",
             km : "(3.2 kms)"
@@ -73,6 +77,7 @@ function SavedProfile(){
             id : 5,
             img : Imgh,
             name : "The Budget Stay",
+            category: "Hotel",
             star : "4.5",
             location : "Ahmedabad",
             km : "(3.2 kms)"
@@ -82,6 +87,7 @@ function SavedProfile(){
             id : 6,
             img : Imgh,
             name : "Rest in Motel",
+            category: "Hotel",
             star : "4.5",
             location : "Ahmedabad",
             km : "(3.2 kms)"
@@ -89,9 +95,55 @@ function SavedProfile(){
 
   ])
 
+    const Details = [
+    {
+      id: 1,
+      navi: "/TotalBookings",
+      no: 5,
+      name: "Total Bookings",
+      icon: MdOutlineCalendarToday,
+      iconBg: "bg-blue-200",
+      iconColor: "text-blue-600",
+    },
+    {
+      id: 2,
+      navi: "/Saved",
+      no: 6,
+      name: "Saved Places",
+      icon: FaHeart,
+      iconBg: "bg-red-200",
+      iconColor: "text-red-500",
+    },
+    {
+      id: 3,
+      navi: "/PreviousVisits",
+      no: 0,
+      name: "Previous Visits",
+      icon: FaRegStar,
+      iconBg: "bg-yellow-200",
+      iconColor: "text-yellow-500",
+    },
+    {
+      id: 4,
+      navi: "/LoyaltyPolicies",
+      no: "1,250",
+      name: "Loyalty Policies",
+      icon: MdOutlineLoyalty,
+      iconBg: "bg-purple-200",
+      iconColor: "text-purple-600",
+    }
+  ]
+  const [OpenFilter, setOpenFilter]= useState(false)
+  
+const [SelectedFilter, setSelectedFilter] = useState("All")
+
+const fliterCards = SelectedFilter === "All"? Carddata : Carddata.filter(
+  (card)=>card.category === SelectedFilter
+)
+  
     return(
         <>
-                <div className="p-2 mt-10 shadow-md flex gap-3 px-8 ">
+         <div className="p-2 mt-10 flex gap-3 px-8 ">
             <div className="rounded-full w-10 h-10  bg-linear-to-r from-gray-900 to-gray-800 flex justify-center ">
                 <LuBuilding2 className="mt-2 w-5 h-5 text-white"/>
 
@@ -109,21 +161,18 @@ function SavedProfile(){
          <div className="w-full bg-white p-3 rounded"> 
 
       <div className='w-full bg-linear-to-r from-black  to-gray-900
-      text-white rounded py-16 px-6  flex '>
+      text-white rounded py-16 px-3  flex '>
 
         
-
         <div className="w-20 h-20 border-4 border-white rounded-full
-      flex items-center justify-center text-2xl font-bold mr-4">
-          {initials}
-        </div>
+      flex items-center justify-center text-2xl font-bold mr-4">{initials}</div>
 
         <div className='flex flex-col relative'>
-              <h1 className='text-4xl font-semibold'>
+              <h1 className='text-3xl font-semibold'>
             Welcome back, {Name .toUpperCase()}
           </h1>
 
-          <div className='text-sm text-gray-200  absolute mt-11'>
+          <div className='text-sm text-gray-200  absolute mt-20 lg:mt-11'>
             {Email}</div>
                    
         {isGoldmember && (
@@ -145,7 +194,7 @@ function SavedProfile(){
         {isVerified && (
 
             <div className='flex items-center gap-2 rounded bg-white/20 border border-white w-fit
-                px-2  mb-12 relative top-1 left-5 '>
+                px-2  mb-12 relative top-24 lg:top-1 right-7 lg:left-5 '>
             <span className='flex'><GoVerified /></span>
             <span className='text-xs'>Verified</span>
             </div>
@@ -154,7 +203,7 @@ function SavedProfile(){
         <div className='flex items-center gap-4'>
           
 
-          <button className='flex items-center absolute right-4 rounded-full border border-black
+          <button className='flex items-center absolute right-12 rounded-full border border-black
      text-black bg-gray-200
      p-3 bg-black-500  gap-2 m-2' onClick={()=>navigate('/EditProfilePage')}>
             <span><FaRegEdit  /></span>
@@ -166,76 +215,70 @@ function SavedProfile(){
       </div>
     </div>
 
-        <div className="w-full rounded-2xl shadow-xl px-5">
-            <div className="flex flex-col lg:flex-row mt-5 gap-8 p-4">
-                <button className="rounded-2xl shadow-xl p-6 w-70 ml-4"  onClick={()=>navigate("/TotalBookings")}>
-                    <div className="flex  gap-4">
-                        <div className="rounded-2xl p-3 bg-blue-200"><MdOutlineCalendarToday className="text-blue-500"/></div>
-                        <div className="relative left-30 mt-4"><FaArrowTrendUp className="w-6 h-5 text-green-500"/></div>
-                    </div>
-                        <div className="font-bold mt-3 text-2xl">5</div>
-                        <div className="mt-2">Total Bookings</div>
+    <div className="flex flex-col lg:flex-row gap-2 mt-8">
+          {Details.map((item)=>(
+            <GeneralDetails key={item.id} value={item} />
+         ) )}
+                                   
+        </div>
 
-                </button>
-
-               <button className="rounded-2xl shadow-xl p-6 w-70 ml-4" onClick={()=>navigate("/Saved")}>
-                    <div className="flex gap-4">
-                        <div className="rounded-2xl p-3 bg-red-200"><FaHeart className="text-red-500"/></div>
-                        <div className="relative left-30 mt-4"><FaArrowTrendUp className="w-6 h-5 text-green-500"/></div>
-                    </div>
-                        <div className="font-bold mt-3 text-2xl">6</div>
-                        <div className="mt-2">Saved Places</div>
-
-                </button>
-
-                <button className="rounded-2xl shadow-xl p-6 w-70 ml-4" onClick={()=>navigate("/PreviousVisites")}>
-                    <div className="flex gap-4">
-                        <div className="rounded-2xl p-3 bg-yellow-200"><FaRegStar  className="text-yellow-500"/></div>
-                        <div className="relative left-30 mt-4"><FaArrowTrendUp className="w-6 h-5 text-green-500"/></div>
-                    </div>
-                        <div className="font-bold mt-3 text-2xl">0</div>
-                        <div className="mt-2">Previous Visits</div>
-
-                </button>
-
-                 <button className="rounded-2xl shadow-xl p-6 w-70 ml-4" onClick={()=>navigate("/LoyaltyPolicies")}>
-                    <div className="flex gap-4">
-                        <div className="rounded-2xl p-3 bg-purple-200"><MdOutlineLoyalty  className="text-purple-500"/></div>
-                        <div className="relative left-30 mt-4"><FaArrowTrendUp className="w-6 h-5 text-green-500"/></div>
-                    </div>
-                        <div className="font-bold mt-3 text-2xl">1,250</div>
-                        <div className="mt-2">Loyalty Policies</div>
-
-                </button>                      
-            </div>
-
-            <div className=" flex  rounded-2xl mt-20  ml-4 bg-white shadow-sm gap-5">
-                <button className="rounded-2xl w-50 h-7 ml-6 flex gap-3 justify-center hover:bg-gray-100 cursor-pointer" onClick={()=>navigate('/Overview')}><FaArrowTrendUp className="mt-1" /> Overview</button>
-                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer"><MdOutlineCalendarToday className="mt-1" onClick={()=>navigate('/Bookings')} />Bookings</button>
-                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center cursor-pointer bg-linear-to-r from-gray-900 to-gray-800 text-white"><FaRegHeart  className="mt-1" onClick={()=>navigate('/Saved')} />Saved</button>
-                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3  justify-center hover:bg-gray-100 cursor-pointer" onClick={()=>navigate('/Reviews')}><FaRegStar className="mt-1"/>Reviews</button>
-                <button className="rounded-2xl w-50 h-7 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer" onClick={()=>navigate('/Settings')}><IoSettingsOutline className="mt-1"/>Settings</button>
+             <div className=" flex flex-col lg:flex-row rounded-2xl mt-10 ml-4 bg-white shadow-sm gap-0 lg:gap-30 p-1">
+                <button className="rounded-2xl p-3 ml-0 lg:ml-12 flex gap-3 justify-center hover:bg-gray-100 cursor-pointer" onClick={()=>navigate('/Overview')}><FaArrowTrendUp className="mt-1" /> Overview</button>
+                <button className="rounded-2xl p-3 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer " onClick={()=>navigate('/Bookings')}><MdOutlineCalendarToday className="mt-1" />Bookings</button>
+                <button className="rounded-2xl p-3 bg-white flex gap-3  justify-center hover:bg-gray-100 cursor-pointer bg-linear-to-r from-gray-900 to-gray-800 text-white" onClick={()=>navigate('/Saved')}><FaRegStar className="mt-1"/>Saved</button>
+                <button className="rounded-2xl p-3 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer " onClick={()=>navigate('/Reviews')}><FaRegHeart  className="mt-1" />Reviews</button>
+                <button className="rounded-2xl p-3 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer" onClick={()=>navigate('/Settings')}><IoSettingsOutline className="mt-1"/>Settings</button>
 
             </div>
 
             <div className="flex mt-10 px-5">
 
                 <div className="font-bold text-2xl">Saved Places</div>
-                <button className="w-max-w text-center absolute right-6 p-1 rounded-2xl  shadow-md flex gap-2 cursor-pointer " onClick={()=>navigate("/FilterPage")}><FiFilter className="mt-1.5" />Filter</button>
+                <div>
+
+          <button className="w-max-w text-center absolute right-6 p-2 bg-white rounded-2xl  shadow-md flex gap-2 cursor-pointer "
+              onClick={()=>setOpenFilter(!OpenFilter)}><FiFilter className="mt-1.5" />Filter</button>
+            {OpenFilter && (
+          <div className="absolute right-6 mt-12 w-40  shadow-lg rounded-lg ">
+          <button onClick={()=>{setSelectedFilter("Restaurant"); setOpenFilter(false)  }} className="block w-full text-left px-4 py-2 hover:bg-gray-100">
+            Restaurants
+          </button>
+          <button  onClick={()=>{setSelectedFilter("Hotel"); setOpenFilter(false)  }} className="block w-full text-left px-4 py-2 hover:bg-gray-100">
+            Hotels
+          </button>
+          <button  onClick={()=>{setSelectedFilter("Cafe"); setOpenFilter(false)  }} className="block w-full text-left px-4 py-2 hover:bg-gray-100">
+            Cafe
+          </button>
+          <button  onClick={()=>{setSelectedFilter("All"); setOpenFilter(false)  }} className="block w-full text-left px-4 py-2 hover:bg-gray-100">
+            Clear Filter
+          </button>
+        </div>
+      )}
+
+                </div>
             </div>
             <div className="text-gray-500 px-5">6 Businessess Booked</div>
 
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
-                {Carddata.map((saved)=>(
+          <div>
+          
+              <div className="mt-35 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+                {fliterCards.length>0?(
+                  fliterCards.map((saved)=>(
                     <SavedPageCard key={saved.id} value={saved}/>
-                         
-                )) }
+
+                  ))):(
+                    <p>No results Found</p>
+                  )
+            
+                }
+               
             </div>
-        </div>
+        </div>  
         
         </>
 
     )
 }
+
 export default SavedProfile;

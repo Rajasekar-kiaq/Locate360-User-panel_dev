@@ -1,6 +1,11 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import MainLayout from '../layout/MainLayout'
 import Dashboard from '../pages/Dashboard/Dashboard'
+import SelectedSeatsComp from '@/pages/Bookings/Movie/SelectSeatPage'
+import ReviewsProfile from '@/pages/Profile/Reviews'
+import SavedProfile from '@/pages/Profile/Saved'
+import SettingsReview from '@/pages/Profile/Settings'
+import MovieDetails from '@/pages/Bookings/Movie/components/moviedetails'
 
 
 const AppRoutes = () => {
@@ -9,10 +14,14 @@ const AppRoutes = () => {
           <Route path="/" element={<MainLayout />}>
             <Route index element={<Navigate to="/dashboard" />} />
             <Route path="dashboard" element={<Dashboard />} />
-             
+            <Route path= "SelectSeatPage" element={<SelectedSeatsComp/>}/>
+            <Route path= "reviews" element={<ReviewsProfile/>}/>
+            <Route path= "Saved" element={<SavedProfile/>}/>
+            <Route path= "settings" element={<SettingsReview/>}/>          
           </Route>
 
           <Route path="*" element={<Navigate to="/dashboard" />} />
+
     </Routes>
   )
 }

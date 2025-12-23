@@ -4,22 +4,35 @@ import { HiOutlineTicket } from "react-icons/hi";
 import { PiLessThan } from "react-icons/pi";
 import { LuBuilding2 } from "react-icons/lu";
 import { useState } from "react";
-import { CiLocationOn } from "react-icons/ci";
-import { CiCalendar } from "react-icons/ci";
-import { GoClock } from "react-icons/go";
 import { RiSofaLine } from "react-icons/ri";
 import Img from '@assets/Images/Image 2025.jpeg'
 import { useNavigate } from "react-router-dom";
+import MovieDetails from "./components/moviedetails";
+import TheaterDetailsComp from "./components/theaterdetails";
+import { TiTick } from "react-icons/ti";
 
 
-function SelectedSeatsComp(){
 
-    const navigate = useNavigate()
-    const [Moviename, setMoviename] = useState("The Quantum Paradox")
-    const [Duration, setDuration] = useState("2h 30m")
-    const [Certificate, setCertificate] = useState("UA")
-    const [Movieyear, setMovieyear] = useState("2025")
+const SelectedSeatsComp=()=>{
 
+const navigate = useNavigate()
+
+  const [DetailsMovie ,setDetailsMovie] = useState({
+        Moviename:"The Quantum Paradox",
+        Duration:"2h 30m",
+        Certificate:"UA",
+        Movieyear:2025,
+        Genre:"Sci-Fi, Thriller"
+})
+
+const [DetailsTheater, setDetailsTheater]= useState({
+    moviename: "The Quantum Paradox",
+    Genre:"Sci-Fi, Thriller",
+    Theatername:"PVR Cinemas Downtown",
+    Date:"Tomorrow Nov 20",
+    Timing:"10:00 AM"
+
+})
 const rows = ["A","B","C","D","E","F","G","H","I","J"];
   const seatsPerRow = 15;
 
@@ -33,29 +46,34 @@ const rows = ["A","B","C","D","E","F","G","H","I","J"];
     );
   };
 
+ const seatPricemap ={
+    J:300, I:300, H:300,
+    G:200, F:200, E:200,
+    D:160, C:160, B:160, A:160
+ }
 
-    return(
-        <>
+ const ConvPricemap={
+    J:39, I:39 , H:39,
+    G:29, F:29, E:29,
+    D:19, C:19, B:19, A:19
+ }
 
-        <div className="mt-5 ">
+ const totalSeatPrice = selectedSeats.reduce(
+    (sum, seat)=> sum+seatPricemap[seat[0]],0
+ )
 
-    <div className='px-5 text-white bg-linear-to-r from-violet-900 to-orange-100 m-2'>
-        <img src={Img} alt="" className='rounded-2xl p-2 w-32' />
-        <button className='bg-violet-600 p-1 px-8 rounded-md text-sm flex'>
-          Now Booking
-          </button>
-        <p className='md:text-5xl font-bold text-3xl m-2'>{Moviename}</p>
-        <div className='flex gap-4 m-2'>
-        <div>
-            <button className='bg-violet-600 p-1 rounded-md px-2 text-sm'>Sci-Fi, Thirller</button>
+ const ConvinenceFees = selectedSeats.reduce(
+    (sum1,seat)=> sum1+ConvPricemap[seat[0]],0
+ )
+
+ return(
+     <>
+
+        <div className="mt-5">
+
+        <div className="">
+            <MovieDetails value={DetailsMovie}/>
         </div>
-        <div>{Duration}</div>
-        <div>{Certificate}</div>
-        <div>{Movieyear}</div>
-        </div>
-        <div className='p-2'>Experience the ultimate cinematic adventure with state-of-the-art sound</div>
-
-    </div>
  
 
     <div className="shadow-2xl bg-gray-200 p-3">
@@ -68,9 +86,7 @@ const rows = ["A","B","C","D","E","F","G","H","I","J"];
             <LuBuilding2 className="text-white"/>
         </div>
         <div className="font-bold text-2xl mt-0.5">Locate360</div>
-        <div className="p-2 w-47 gap-3 rounded bg-orange-400 absolute right-8 flex ">
-            <HiOutlineTicket className="mt-1 text-white" /> <div className="text-sm text-white ">{Moviename}</div>
-        </div>
+      
         </div>
     </div>
 
@@ -83,7 +99,7 @@ const rows = ["A","B","C","D","E","F","G","H","I","J"];
         <PiGreaterThan className=" mt-3 text-sm" />
 
          <button className=" p-2 w-10 rounded-3xl bg-linear-to-r from-gray-900 to-gray-800 cursor-pointer" onClick={()=>navigate("/SelectedSeats")}>
-                <div className="text-center text-white">2</div>
+                <div className="text-center text-white"><TiTick className=" w-6 h-6"/></div>
         </button>
         <h1 className="mt-2 text-sm">Select Seat</h1>
 
@@ -148,16 +164,16 @@ const rows = ["A","B","C","D","E","F","G","H","I","J"];
 
 
         
-    <div className=" p-5 ml-2  mt-5 mr-5 bg-gray-100 shadow-xl rounded-2xl  ">
+    <div className=" ml-2 mt-4  bg-white shadow-xl p-1 rounded-2xl  ">
 
 
-        <div className="bg-white  h-100 w-150 ml-6 rounded-md  ">
-            <h1 className="font-bold text-md mt-8 ml-5"> Select Seats</h1> 
+            <h1 className="font-bold text-2xl mt-4 ml-5 "> Select Seats</h1> 
+        <div className=" w-full  rounded-md p-2 mt-4">
              
-    <div className = " flex flex-col ml-5 h-80 mt-5">
+    <div className = "w-full flex flex-col ml-5 mt-5">
       {rows.map((row) => (
           <div key={row} className="flex mb-2 items-center">
-          <span className="w-6 mr-6 font-bold">{row}</span>
+          <span className="w-6 mr-2  font-bold">{row}</span>
           {Array.from({ length: seatsPerRow }, (_, i) => {
               const seatId = `${row}${i + 1}`;
               const isSelected = selectedSeats.includes(seatId);
@@ -165,14 +181,12 @@ const rows = ["A","B","C","D","E","F","G","H","I","J"];
                   <div
                   key={seatId}
                   className={`w-6 h-4 m-1  flex items-center justify-center rounded cursor-pointer
-                    ${isSelected ? "bg-green-500 text-white" : "bg-gray-100 hover:bg-gray-700"}
+                    ${isSelected ? "bg-green-500 text-white" : "bg-gray-100 hover:bg-yellow-200"}
                     `}
                     onClick={() => toggleSeat(seatId)}>{i + 1}
               </div>
             );
-        })}
-
-          
+        })}  
         </div>
        
     ))}
@@ -181,47 +195,25 @@ const rows = ["A","B","C","D","E","F","G","H","I","J"];
         </div>
 
 
-            <div className="flex gap-2 justify-center">
+            <div className="flex gap-2 justify-center mb-2">
                 <div className="  border rounded-xl p-3 mt-4 bg-white"></div>
                     <h1 className="mt-4.5 text-sm">Available</h1>
                     <div className=" ml-3 rounded-xl p-3 w-4  mt-4 bg-green-500"></div>
                     <h1 className="mt-4.5 text-sm">Selected</h1>
-                    <div className=" bg-gray-500 ml-3 rounded-xl p-3 w-4  mt-4"></div>
+                    <div className=" bg-gray-700 ml-3 rounded-xl p-3 w-4  mt-4"></div>
                     <h1 className="mt-4.5 text-sm">Booked</h1>
 
             </div>
         </div>
      
-        <div className=" m-4 shadow-2xl rounded-2xl p-8 ">            
+        <div className=" m-1 shadow-2xl rounded-2xl p-8 ">            
                 <div className=" flex flex-col gap-4 ">
-                        <p className=" font-bold text-xl"> <HiOutlineTicket className=" display : inline-block"/> Booking Summary </p>
-                    <div className=" ml-12 mb-2 ">
-                         <div className=" font-bold text-xl" > The Quantum Paradox </div>
-                         <div> Sci-Fi, Thriller </div>
-                         <div className=" text-orange-900 bg-yellow-300 px-1 mt-1 display : inline-block "> <FaRegStar className=" display : inline-block " />
-                              <p className=" display : inline-block ml-1 "> 4.5 </p>
-                          </div>
-                    </div>
-                    <hr className=" text-gray-400" />
-                    
-                    <div className="mt-2 flex gap-2">
-                        <CiLocationOn  className="w-5 h-5 mt-1"  /> 
-                        <div>PVR Cinemas Downtown</div>
-                    </div>
-                    <div className="flex gap-2">
-                        <CiCalendar className="w-5 h-5 mt-1"  /> 
-                        <div>Tomorrow Nov 20</div>
+                    <p className=" font-bold text-xl"> <HiOutlineTicket className=" display : inline-block"/> Booking Summary </p>
+                   
+                   <TheaterDetailsComp value={DetailsTheater}/>
 
-                    </div>
-                    <div className="flex gap-2">
-                        <GoClock className="w-5 h-5 mt-1 " /> 
-                        <div>10:00 AM</div>
-                    </div>
-
-                     <hr className=" text-gray-400" />
-
-                     <div className="font-bold">Selected Seats ({selectedSeats.length})</div>
-                     <div className="text-gray-500">Selected Seats: {selectedSeats.join(", ")}</div>
+                     <div className="font-bold text-2xl">Selected Seats ({selectedSeats.length})</div>
+                     <div className="text-gray-600">Selected Seats: {selectedSeats.join(", ")}</div>
                      <div className="flex gap-2">Tickets :<div> {selectedSeats.length}</div></div>
 
                     <hr className=" text-gray-400" />
@@ -231,25 +223,25 @@ const rows = ["A","B","C","D","E","F","G","H","I","J"];
                     <div className=" flex flex-col gap-2 mt-2">
                         <div className=" flex flex-row justify-between">
                             <div> Subtotal</div>
-                            <div> ₹ {selectedSeats.length*200}</div>
+                            <div> ₹ {totalSeatPrice}</div>
                         </div>
                         <div className=" flex flex-row justify-between">
                             <div> Convinience Fee</div>
-                            <div> ₹ 30</div>
+                            <div> ₹ {ConvinenceFees}</div>
                         </div>
                      <hr className=" text-gray-400" />
                      </div>
                      <div className=" flex flex-row justify-between font-bold text-xl" >
                         <div>Total Amount</div>
-                        <div> ₹ {selectedSeats.length*160+30}</div>
+                        <div> ₹ {totalSeatPrice+ConvinenceFees}</div>
                      </div>
 
-                    <button className="flex flex-row justify-center cursor-pointer hover:shadow-2xl bg-gray-400 p-2  text-white rounded-xl  " onClick={()=>navigate('Food&DrinksPage')}>
-                        <div className="text-center">Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> 
+                    <button className="flex flex-row justify-center cursor-pointer hover:shadow-2xl bg-green-400 p-2 font-bold rounded-xl  " onClick={()=>navigate('Food&DrinksPage')}>
+                        <div className="text-center">Continue <PiGreaterThan className=" display : inline-block ml-2 " /> 
                          </div>
                       </button>
 
-                        <button className="flex flex-row justify-center border cursor-pointer hover:shadow-2xl rounded-3xl p-4 py-2 " onClick={()=>navigate('SelectShowPage')}>
+                        <button className="flex flex-row justify-center border cursor-pointer hover:shadow-2xl rounded-3xl p-4 py-2 font-bold " onClick={()=>navigate('SelectShowPage')}>
                                 <div ><PiLessThan className=" display : inline-block mr-3 mb-0.5 " /> Back 
                             </div>
                          </button>

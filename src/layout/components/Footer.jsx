@@ -12,7 +12,7 @@ const Footer = () => {
             src="/Images/icon.png"
              alt="logo"
              className="w-8 h-8 p-1 rounded-full bg-gray-100" />
-            <h2 className="text-2xl font-semibold">LocalFind</h2>
+            <h2 className="text-2xl font-semibold">Locate 360</h2>
           </div>
           <p className="text-sm leading-6">
             Your trusted local business directory connecting communities with

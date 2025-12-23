@@ -1,6 +1,9 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
-export const ContactInfo = () => {
+export const RestaurantContactInfo = () => {
+  const navigate = useNavigate();
+
   return (
     <div className=" mx-auto p-6 bg-white rounded-xl shadow-xl">
       <h2 className="text-xl font-bold  mb-4">
@@ -11,13 +14,13 @@ export const ContactInfo = () => {
           <p className="font-medium">
             <i class="ri-phone-line"></i> Phone
           </p>
-          <p className="text-gray-700 p-2">+1 234-567-8900</p>
+          <p className="text-gray-700 p-2 cursor-pointer">+1 234-567-8900</p>
         </div>
         <div>
           <p className="font-medium">
             <i class="ri-map-pin-line"></i> Address
           </p>
-          <p className="text-gray-700 p-2">123 Main Street, Downtown</p>
+          <p className="text-gray-700 p-2 cursor-pointer">123 Main Street, Downtown</p>
         </div>
         <div>
           <p className="font-medium">
@@ -35,49 +38,49 @@ export const ContactInfo = () => {
       </h2>
       <table className="w-full border-gray-200">
         <tbody>
-          <tr>
+          <tr className="hover:bg-gray-100 hover:font-semibold bg-rounded-2xl">
             <td className="py-2 text-gray-700">Monday</td>
             <td className="py-2 text-right text-gray-700">
               10:00 AM - 10:00 PM
             </td>
           </tr>
 
-          <tr>
+          <tr className="hover:bg-gray-100 hover:font-semibold bg-rounded-2xl">
             <td className="py-2 text-gray-700">Tuesday</td>
             <td className="py-2 text-right text-gray-700">
               10:00 AM - 10:00 PM
             </td>
           </tr>
 
-          <tr>
+          <tr className="hover:bg-gray-100 hover:font-semibold bg-rounded-2xl">
             <td className="py-2 text-gray-700">Wednesday</td>
             <td className="py-2 text-right text-gray-700">
               10:00 AM - 10:00 PM
             </td>
           </tr>
 
-          <tr className="bg-gray-100">
-            <td className="py-2 font-semibold rounded-l-xl">Thursday</td>
-            <td className="py-2 text-right font-semibold rounded-r-xl">
+          <tr className="hover:bg-gray-100 hover:font-semibold bg-rounded-2xl">
+            <td className="py-2 text-gray-700">Thursday</td>
+            <td className="py-2 text-right">
               10:00 AM - 10:00 PM
             </td>
           </tr>
 
-          <tr>
+          <tr className="hover:bg-gray-100 hover:font-semibold bg-rounded-2xl">
             <td className="py-2 text-gray-700">Friday</td>
             <td className="py-2 text-right text-gray-700">
               10:00 AM - 11:00 PM
             </td>
           </tr>
 
-          <tr>
+          <tr className="hover:bg-gray-100 hover:font-semibold bg-rounded-2xl">
             <td className="py-2 text-gray-700">Saturday</td>
             <td className="py-2 text-right text-gray-700">
               10:00 AM - 11:00 PM
             </td>
           </tr>
 
-          <tr>
+          <tr className="hover:bg-gray-100 hover:font-semibold bg-rounded-2xl">
             <td className="py-2 text-gray-700">Sunday</td>
             <td className="py-2 text-right text-gray-700">
               10:00 AM - 09:00 PM
@@ -91,15 +94,15 @@ export const ContactInfo = () => {
       <h2 className="text-xl font-bold mt-8 mb-2">Follow Us</h2>
 
       <div className="flex space-x-4 text-sm">
-        <button className="p-2 border rounded-full">
+        <button className="p-2 border rounded-full cursor-pointer" onClick={()=>navigate('https://www.facebook.com/')}>
           <i class="ri-facebook-circle-line"></i>
         </button>
 
-        <button className="p-2 border rounded-full">
+        <button className="p-2 border rounded-full cursor-pointer" onClick={()=>navigate('https://x.com/')}>
           <i class="ri-twitter-line"></i>
         </button>
 
-        <button className="p-2 border rounded-full">
+        <button className="p-2 border rounded-full cursor-pointer" onClick={()=>navigate('https://www.instagram.com/')}>
           <i class="ri-instagram-line"></i>
         </button>
       </div>

@@ -14,6 +14,8 @@ import { LiaFilterSolid } from "react-icons/lia";
 import { FaStar } from "react-icons/fa";
 import { FaRegClock } from "react-icons/fa";
 import { MdOutlineVerified } from "react-icons/md";
+import SearchList from "./Components/SearchList";
+import { CiGrid41 } from "react-icons/ci";
 
 const SearchPage = () => {
     const navigate = useNavigate();
@@ -119,6 +121,11 @@ const SearchPage = () => {
     const [amount,setamount] = useState("ALL");
     const [open,setopen] = useState("ALL");
     const [verify,setverify] = useState("ALL");
+    const [list,setlist] = useState(true);
+
+    const HandleList = () =>{
+        setlist(!list);
+    }
 
 
     return (
@@ -140,50 +147,60 @@ const SearchPage = () => {
                 </div>
             </div>
 
-            <div className=" flex flex-row justify-end ">
+            {/* <div className=" flex flex-row justify-end ">
                 <button className=" px-3 py-2 border-1 border-gray-300 mt-2 text-xl font-semibold rounded-2xl">
                     <LuArrowUpDown className=" display : inline-block w-4 h-4 mr-2" />
                     Most Relevant
                     <FaAngleDown className=" display : inline-block ml-4" /> </button>
 
-
-                <div className=" border-1 border-gray-200 px-3 mt-2 ml-2 mr-2 rounded-lg py-2 bg-gray-300">
-                    <div className=" bg-white px-4 py-2 mr-2 w-10 h-7 rounded-xl display : inline-block ">  </div><TfiMenuAlt className=" display : inline-block mb-4 text-xl font-bold " />
-                </div>
-
-            </div>
+            </div> */}
              
 
-            <div className="flex flex-row justify-end "> 
+            <div className="flex flex-row justify-start "> 
             <div className=" w-50"> 
+              <div className="flex flex-row justify-between mt-4">
+
                 <div> 
                    <LiaFilterSolid  className="inline-block font-bold text-xl "/> <p className=" display : inline-block font-bold text-xl">Filters  </p> 
                 </div>
 
+                <div  onClick = {() =>HandleList()}className=" border-1 border-gray-200 px-4 mt-1 ml-1 mr-1 rounded-lg py-1 bg-gray-300 mr-5 ">
+                    {/* <div className=" bg-white px-2 py-1 mr-2 w-4 h-4 rounded-xl display : inline-block ">  </div> */}
+                    
+                    {
+                        list ?
+                        <CiGrid41 className=" display : inline-block  text-xl font-bold  mb-1" /> :
+                        <TfiMenuAlt className=" display : inline-block  text-xl font-bold  mb-1"/>                         
+                    }
+                    
+                </div>
+              </div>
+                
+
                 <div> 
                     <p className=" font-semibold mt-2 "> Categories </p>
                     <div>
-                        <div> 
+                        <div className="hover:font-bold "> 
                            <input type="radio" name="cat" onChange={() => setcategories("Restaurants")} />
                            <label> Restaurants </label>
                         </div> 
-                        <div>
+                        <div className="hover:font-bold ">
                            <input type="radio" name="cat" onChange={() => setcategories("Hotels")} />
                            <label> Hotels </label>
                         </div>
-                        <div> 
+                        <div className="hover:font-bold "> 
                            <input type="radio" name="cat" onChange={() => setcategories("Homeservices")} />
                            <label> Homeservices </label>
                         </div>
-                        <div>
+                        <div className="hover:font-bold ">
                            <input type="radio" name="cat" onChange={() => setcategories("Contractors")} />
                            <label> Contractors </label>
                         </div>
-                        <div>
+                        <div className="hover:font-bold ">
                            <input type="radio" name="cat" onChange={() => setcategories("AutoServices")} />
                            <label> AutoServices </label>
                         </div>
-                        <div>
+                        <div className="hover:font-bold">
                             <input type="radio" name="cat" onChange={() => setcategories("Beauty & SPA")} />
                             <label> Beauty & SPA </label>
                         </div>
@@ -195,19 +212,19 @@ const SearchPage = () => {
                 <div>
                     <p className=" font-semibold mt-2"> Minimum Ratings </p>
                     <div>
-                        <div onClick={()=> setstar(4.5)} > 
+                        <div className="hover:font-bold " onClick={()=> setstar(4.5)} > 
                             <button > <FaStar className=" display : inline-block text-yellow-400"/> 4.5
                          <span className="inline"> + </span> </button>
                         </div>
-                        <div onClick={()=> setstar(4)}>
+                        <div className="hover:font-bold " onClick={()=> setstar(4)}>
                             <button  > <FaStar className=" display : inline-block text-yellow-400"/> 4
                          <span className="inline"> + </span> </button>
                         </div>
-                        <div onClick={()=> setstar(3.5)} > 
+                        <div className="hover:font-bold " onClick={()=> setstar(3.5)} > 
                             <button > <FaStar className=" display : inline-block text-yellow-400"/> 3.5
                          <span className="inline"> + </span> </button>
                         </div>
-                        <div onClick={()=> setstar(3)} >    
+                        <div className="hover:font-bold " onClick={()=> setstar(3)} >    
                          <button  > <FaStar className=" display : inline-block text-yellow-400"/> 3
                          <span className="inline"> + </span> </button>
                          </div> 
@@ -216,16 +233,16 @@ const SearchPage = () => {
                 <div>
                     <p className="font-semibold mt-2"> Price Range </p>
                     <div> 
-                        <div onClick={() => setamount("$")} className=" border-1 px-3 mt-2 py-1 hover:bg-blue-200 border-gray-300 rounded w-26 mr-2 inline-block rounded-xl text-center mt-2">  <button> 
+                        <div onClick={() => setamount("$")} className=" border-1 px-3 mt-2 py-1 hover:bg-blue-200 hover:font-bold border-gray-300 rounded w-26 mr-2 inline-block rounded-xl text-center mt-2">  <button> 
                             $
                         </button> </div>
-                        <div onClick={() => setamount("$$")} className=" border-1 px-3 py-1 hover:bg-blue-200 border-gray-300 rounded w-26 inline-block rounded-xl text-center mt-2" > <button> 
+                        <div onClick={() => setamount("$$")} className=" border-1 px-3 py-1 hover:bg-blue-200 hover:font-bold border-gray-300 rounded w-26 inline-block rounded-xl text-center mt-2" > <button> 
                             $$
                         </button> </div>
-                        <div onClick={() => setamount("$$$")} className=" border-1 mt-2 px-3 hover:bg-blue-200 py-1 border-gray-300 rounded w-26 mr-2 inline-block rounded-xl text-center mt-2"> <button> 
+                        <div onClick={() => setamount("$$$")} className=" border-1 mt-2 px-3 hover:bg-blue-200 hover:font-bold py-1 border-gray-300 rounded w-26 mr-2 inline-block rounded-xl text-center mt-2"> <button> 
                             $$$
                         </button> </div>
-                        <div onClick={() => setamount("$$$$")} className=" border-1 px-3 py-1 hover:bg-blue-200 border-gray-300 rounded w-26 inline-block rounded-xl text-center mt-2" > <button> 
+                        <div onClick={() => setamount("$$$$")} className=" border-1 px-3 py-1 hover:bg-blue-200 hover:font-bold border-gray-300 rounded w-26 inline-block rounded-xl text-center mt-2" > <button> 
                             $$$$
                         </button> </div>
                     </div> 
@@ -234,28 +251,46 @@ const SearchPage = () => {
 
                 <div onClick={() =>{
                     setopen("Open Now") }}>
-                    <p className='flex bg-green-500 text-white items-center gap-2 text-gray text-center w-30 mt-3 px-2 py-0.5 rounded-lg'>
+                    <p className='flex bg-green-500 text-white items-center gap-2 text-gray text-center w-30 mt-3 hover:scale-105 px-2 py-0.5 rounded-lg'>
                      <span><FaRegClock className=" display : inline-block " /> Open Now </span>
                     </p>
                 </div>
 
                 <div onClick={() =>{
                     setverify("Verified") }} 
-                className='px-1 rounded-lg text-white bg-blue-700 w-24 text-md mr-44 w-30 mt-2 '>
+                className='px-1 rounded-lg text-white bg-blue-700 w-24 text-md mr-44 w-30 mt-2 hover:scale-105'>
                     <div className=" display : inline-block "> <MdOutlineVerified  className =" display : inline-block "/> Verified </div>  
                    </div>
                 
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {  list ?
+                
+               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {carddata
                    .filter(item =>
                           (categories === "ALL" || item.categories === categories) &&
                           (amount === "ALL" || item.amount === amount) && (open === "ALL" || item.status === open)
                         && (verify === "ALL" || item.verify === verify) && (star === "ALL" || Number(item.star) >= Number(star)))
                    .map(item => (
-                          <SearchPageRow1 key={item.id} images={item} />)) }                      
-            </div>
+                         <div >
+                          <SearchPageRow1 key={item.id} images={item} />
+                          </div>)) }                      
+            </div> 
+
+              :
+
+            <div className="flex flex-col gap-4">
+               { carddata
+                   .filter(item =>
+                          (categories === "ALL" || item.categories === categories) &&
+                          (amount === "ALL" || item.amount === amount) && (open === "ALL" || item.status === open)
+                        && (verify === "ALL" || item.verify === verify) && (star === "ALL" || Number(item.star) >= Number(star)))
+                   .map(item => (
+                         <div >
+                          <SearchList key={item.id} images={item} />
+                          </div>))      }               
+            </div> }
          </div>
      </div>
     );

@@ -20,7 +20,7 @@ const SearchPageRow1 = ({images})=>{
 
     return(
             <div > 
-                  <div  className=" border-1 border-gray-100 rounded-xl shadow-xl mt-6 hover:scale-105">
+                  <div  className=" border-1 border-gray-100 hover:bg-pink-100 bg-gray-300 rounded-xl shadow-xl mt-6 hover:scale-105">
                         <div onClick ={()=> HandleClick(images.id)} > 
                           <div className='bg-cover  h-50 w-full rounded-t-xl ' style={{backgroundImage:`url(${images.img})`}}>
                               <div className='w-[95%] mx-auto flex justify-between items-center text-sm'>

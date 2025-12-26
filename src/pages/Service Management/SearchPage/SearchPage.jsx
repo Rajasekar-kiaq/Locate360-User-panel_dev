@@ -147,36 +147,36 @@ const SearchPage = () => {
                 </div>
             </div>
 
-            {/* <div className=" flex flex-row justify-end ">
+            <div className=" flex flex-row justify-end ">
                 <button className=" px-3 py-2 border-1 border-gray-300 mt-2 text-xl font-semibold rounded-2xl">
                     <LuArrowUpDown className=" display : inline-block w-4 h-4 mr-2" />
                     Most Relevant
                     <FaAngleDown className=" display : inline-block ml-4" /> </button>
 
-            </div> */}
+                <div  onClick = {() =>HandleList()}className=" border-1 border-gray-200 px-4 mt-3 ml-1 mr-1 rounded-lg py-1 bg-gray-300 mr-5 ">
+                    {/* <div className=" bg-white px-2 py-1 mr-2 w-4 h-4 rounded-xl display : inline-block ">  </div> */}
+                    
+                    {
+                        list ?
+                        <CiGrid41 className=" display : inline-block  text-xl font-bold w-6 h-6 mb-1" /> :
+                        <TfiMenuAlt className=" display : inline-block  text-xl font-bold w-6 h-6 mb-1"/>                         
+                    }
+                    
+                </div>
+
+            </div>
              
 
             <div className="flex flex-row justify-start "> 
-            <div className=" w-50"> 
+            <div className=" w-50 border-1 border-gray-300 mr-4 px-4 mt-4 rounded-sm"> 
               <div className="flex flex-row justify-between mt-4">
 
                 <div> 
                    <LiaFilterSolid  className="inline-block font-bold text-xl "/> <p className=" display : inline-block font-bold text-xl">Filters  </p> 
                 </div>
 
-                <div  onClick = {() =>HandleList()}className=" border-1 border-gray-200 px-4 mt-1 ml-1 mr-1 rounded-lg py-1 bg-gray-300 mr-5 ">
-                    {/* <div className=" bg-white px-2 py-1 mr-2 w-4 h-4 rounded-xl display : inline-block ">  </div> */}
-                    
-                    {
-                        list ?
-                        <CiGrid41 className=" display : inline-block  text-xl font-bold  mb-1" /> :
-                        <TfiMenuAlt className=" display : inline-block  text-xl font-bold  mb-1"/>                         
-                    }
-                    
-                </div>
-              </div>
                 
-
+              </div>
                 <div> 
                     <p className=" font-semibold mt-2 "> Categories </p>
                     <div>
@@ -280,7 +280,7 @@ const SearchPage = () => {
 
               :
 
-            <div className="flex flex-col gap-4">
+            <div className="flex lg:flex-col gap-4 ">
                { carddata
                    .filter(item =>
                           (categories === "ALL" || item.categories === categories) &&

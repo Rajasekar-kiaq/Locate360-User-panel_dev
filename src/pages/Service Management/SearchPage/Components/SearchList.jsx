@@ -20,7 +20,7 @@ const SearchList = ({images})=>{
 
     return(
             <div > 
-                  <div  className=" flex flex-row gap-2 justify-between bg-gray-300 px-5 hover:bg-pink-100 py-4 border-1 border-gray-100 rounded-xl shadow-sm hover: shadow-pink-200 mt-6 hover:scale-105">
+                  <div  className=" flex flex-row gap-2 justify-between hover:scale-101 bg-gray-300 px-5 py-4 border-1 border-gray-100 rounded-xl shadow-sm  mt-6 ">
                         <div onClick ={()=> HandleClick(images.id)} > 
                           <div className='bg-cover  h-50 w-70 rounded-xl ' style={{backgroundImage:`url(${images.img})`}}>
                               <div className='w-[95%] mx-auto flex justify-between items-center text-sm'>

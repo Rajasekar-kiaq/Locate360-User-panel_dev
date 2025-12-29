@@ -6,6 +6,7 @@ import PlacesOverviewPage from './pages/Explore Places/Placesoverviewpage/Places
 import FromOurBlog from './pages/Blog/FromOurBlog/FromOurBlog'
 import FlightTicketBookingCard from './pages/Bookings/FlightTicketsBooking/Component/FlightTicketBookingCard'
 import Card from './pages/Blog/FromOurBlog/Card'
+import LoginPage from '@/pages/Auth/Login/LoginPage'
 
 
 
@@ -15,6 +16,8 @@ function App() {
     <>
       <BrowserRouter>
 					<AppRoutes />
+          {/* <LoginPage/> */}
+          
 			</BrowserRouter>
     </>
   )

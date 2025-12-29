@@ -15,7 +15,7 @@ const MainLayout = () => {
         <Outlet />
       </div>
 
-      <div className="w-full  shadow-md fixed bottom-0 left-0 bg-black text-white z-50">
+      <div className="w-full  shadow-md  bottom-0 left-0 bg-black text-white z-50">
         <Footer />
       </div>
     </div>

@@ -23,6 +23,7 @@ const navigate =useNavigate()
 console.log("minprice",minPrice)
 console.log(search,"search")
   const data=[{
+    id:0,
     title:"The Grand Palace Restaurant",
    location:"123 Main Street,Downtown",
    image:pizza,
@@ -39,7 +40,8 @@ console.log(search,"search")
    cprice:"$",
 
 },
-{
+{ 
+    id:1,
     title:"Pizza Paradise",
    location:"45 College Street,University Dist",
    featured:true,
@@ -56,7 +58,8 @@ console.log(search,"search")
   cprice:"$$",
 
 },
-{
+{   
+  id:2,
     title:"Sushi Master",
    location:"789 Harbor View,Waterfro",
    featured:false,
@@ -73,6 +76,7 @@ console.log(search,"search")
 
 },
 {
+  id:3,
     title:"Cafe Mocha",
    location:"22 Park Lane, Arts Distr",
    featured:false,
@@ -125,7 +129,7 @@ console.log(search,"search")
            src={items.image}
            alt={items.title}
             className='bg-cover  h-75 w-full '
-           onClick={()=>navigate(`/OverViewPages/${index}`)}/>
+           onClick={()=>navigate(`/restaurantDetailing/${items.id}`)}/>
            <div className='   flex justify-between items-center text-xs'>
              <div className='m-3 -mt-130' >
                 <p className ={` ${items.featured?"visible":"hidden"} mb-2  bg-gradient-to-r from-amber-300  to-amber-500/50 rounded-lg  text-center px-2 py-0.5 flex items-center`}>

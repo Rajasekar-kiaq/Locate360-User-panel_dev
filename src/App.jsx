@@ -1,7 +1,10 @@
 import './App.css'
 import { BrowserRouter } from 'react-router-dom'
 import AppRoutes from './routes/AppRoutes'
-import Restuarant from './pages/Service Management/Restuarant Category/RestuarantOverView'
+import RestaurantDetailingView from './pages/Service Management/Restuarant Category/RestaurantDetailingView'
+import HeroBannerSection from './pages/Service Management/Restuarant Category/components/HeroBannerSection'
+import MyEnquiries from './pages/Service Management/Restuarant Category/components/MyEnquiries'
+
 function App() {
 
   return (
@@ -9,9 +12,8 @@ function App() {
       <BrowserRouter>
           
                
-          
 					   <AppRoutes />  
-           {/* <Restuarant/> */}
+             {/* <MyEnquiries/> */}
 			</BrowserRouter>
       
     </>

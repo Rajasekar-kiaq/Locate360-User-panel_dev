@@ -3,7 +3,6 @@ import { BrowserRouter } from 'react-router-dom'
 import AppRoutes from './routes/AppRoutes'
 import RestaurantDetailingView from './pages/Service Management/Restuarant Category/RestaurantDetailingView'
 import HeroBannerSection from './pages/Service Management/Restuarant Category/components/HeroBannerSection'
-import MyEnquiries from './pages/Service Management/Restuarant Category/components/MyEnquiries'
 
 function App() {
 
@@ -13,7 +12,6 @@ function App() {
           
                
 					   <AppRoutes />  
-             {/* <MyEnquiries/> */}
 			</BrowserRouter>
       
     </>

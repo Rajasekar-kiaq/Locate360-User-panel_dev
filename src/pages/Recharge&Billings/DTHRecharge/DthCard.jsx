@@ -106,7 +106,7 @@ const DthCard = () => {
           <div className="mx-6">
             <button
               onClick={fetchBill}
-              className="my-4 bg-gray-800 rounded-xl w-full flex justify-center gap-3 p-1"
+              className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1"
             >
               <h2 className="font-semibold text-white text-xs md:text-sm">
                 Fetch Bill

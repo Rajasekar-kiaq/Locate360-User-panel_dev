@@ -1,10 +1,8 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import Img from "@/assets/MovieBookingImages/MovieImage.jpeg";
 import { TbMovie } from "react-icons/tb";
 
 const MovieBooking = () => {
-  const navigate = useNavigate();
 
   return (
     <>

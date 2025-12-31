@@ -205,7 +205,7 @@ const FoodDrinksPage = () => {
             <div className="mx-4">
               <button
                 onClick={() => navigate("/payments")}
-                className="flex justify-center w-full gap-3 bg-gray-800 rounded-xl text-white text-sm p-2 my-4 font-normal"
+                className="flex justify-center w-full gap-3 bg-gray-800 hover:bg-black rounded-xl text-white text-sm p-2 my-4 font-normal"
               >
                 <div>Proceed to Payment</div>
                 <IoIosArrowForward className="my-auto" />

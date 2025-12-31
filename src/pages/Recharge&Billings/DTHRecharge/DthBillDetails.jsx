@@ -67,10 +67,10 @@ const DthBillDetails = () => {
           </div>
           <div className="mx-6">
             <button
-              onClick={() => navigate("/paymentPage")} //Navigate to Payment Page
-              className="my-4 bg-gray-800 rounded-xl w-full flex justify-center gap-3 p-1"
+              className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1"
             >
-              <h2 className="font-semibold text-white text-xs md:text-sm">
+              <h2 onClick={() => navigate("/paymentPage")} //Navigate to Payment Page
+               className="font-semibold text-white text-xs md:text-sm">
                 Pay Now
               </h2>
               <FaArrowRight className="my-auto text-white" />

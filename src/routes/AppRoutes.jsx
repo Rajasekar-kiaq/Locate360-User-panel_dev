@@ -6,6 +6,8 @@ import RestaurantsServiceCategory from '@/pages/Service Management/RestaurantsSe
 import SeeAvailability from '@/pages/Service Management/RestaurantsServiceCategory/Components/SeeAvailability'
 import PasswordSetting from '@/pages/Profile/PasswordSettings/PasswordSetting'
 import SavedBusiness from '@/pages/Service Management/SavedBusiness/SavedBusiness'
+import SignupPage from '@/pages/Auth/SignupPage'
+import LoginPage from '@/pages/Auth/LoginPage'
 
 const AppRoutes = () => {
   return (
@@ -19,7 +21,11 @@ const AppRoutes = () => {
             <Route path='/restaurentCategory/:index' element={<Call/>}/>
             <Route path="/passwordupdate" element={<PasswordSetting/>}/>
             <Route path="/savedbusiness" element={<SavedBusiness/>}/>
+            
+            <Route path='/login' element={<LoginPage/>}/>
+
           </Route> 
+          <Route path='/signup' element={<SignupPage/>}/>
           <Route path="*" element={<Navigate to="/dashboard" />} />
     </Routes>
   )

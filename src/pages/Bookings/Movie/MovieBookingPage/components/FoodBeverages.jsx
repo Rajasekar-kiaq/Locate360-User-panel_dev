@@ -3,7 +3,6 @@ import { LuPopcorn } from "react-icons/lu";
 import { useState } from "react";
 
 const FoodBeverages = (data) => {
-  
   const [count, setCount] = useState(0);
 
   return (

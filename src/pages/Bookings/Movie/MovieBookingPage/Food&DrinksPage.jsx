@@ -10,10 +10,12 @@ import { CiLocationOn } from "react-icons/ci";
 import { SlCalender } from "react-icons/sl";
 import { LuClock4 } from "react-icons/lu";
 import { LuPopcorn } from "react-icons/lu";
+import { MdArrowBackIosNew } from "react-icons/md";
+import { PiBuildingOfficeBold } from "react-icons/pi";
+import { TbMovie } from "react-icons/tb";
 // import { LuCoffee } from "react-icons/lu";
 
 const FoodDrinksPage = () => {
-
   const navigate = useNavigate();
 
   const [data, setData] = useState([
@@ -23,13 +25,82 @@ const FoodDrinksPage = () => {
     { id: 4, name: "Nachos", price: "$18", items: 0 },
     { id: 5, name: "Combo(Popcorn + Coke)", price: "$32", items: 0 },
   ]);
-  
+
   return (
     <>
-      <MovieBooking />
+      <div className="md:flex justify-between md:px-16 px-4 py-4">
+        <div className="flex justify-start md:gap-5 gap-3">
+          <button className="flex md:gap-2 gap-1">
+            <MdArrowBackIosNew className="my-auto text-sm" />
+            <h3 className="font-medium my-auto text-sm">Back</h3>
+          </button>
+          <button className="flex md:gap-2 gap-1">
+            <div className="bg-gray-500 rounded-2xl p-2">
+              <PiBuildingOfficeBold className="my-auto text-white text-xl " />
+            </div>
+            <h2 className="font-bold text-lg my-auto">LocalFind</h2>
+          </button>
+        </div>
+        <button className="flex justify-center gap-2 mt-3 md:mt-0 px-4 py-1  bg-orange-400 rounded-md">
+          <TbMovie className="my-auto text-white text-sm" />
+          <h3 className="my-auto text-sm font-medium">The Quantum Paradox</h3>
+        </button>
+      </div>
+      <div>
+        <div className="w-full">
+          <MovieBooking />
+        </div>
+        <div className="flex flex-col md:flex-row mx-4 md:justify-center my-4 gap-5">
+          <button className="flex gap-2 ">
+            <h3 className="bg-gray-800 rounded-2xl text-white text-xs my-auto px-3 py-2">
+              1
+            </h3>
+            <div
+              onClick={() => navigate("/selectShow")} //Navigate to Select Show Page
+              className="font-semibold text-sm my-auto"
+            >
+              Select Show
+            </div>
+            <IoIosArrowForward className="my-auto" />
+          </button>
+          <button
+            onClick={() => navigate("/selectSeats")} //Navigate to Select Seats Page
+            className="flex gap-2 "
+          >
+            <h3 className="text-white text-xs my-auto bg-gray-800 rounded-2xl px-3 py-2">
+              2
+            </h3>
+            <h3 className="font-semibold text-sm my-auto">Select Seats</h3>
+            <IoIosArrowForward className="my-auto" />
+          </button>
+          <button
+            onClick={() => navigate("/foodDrinks")}
+            className="flex gap-2 "
+          >
+            <h3 className="text-white text-xs my-auto bg-gray-800 rounded-2xl px-3 py-2">
+              3
+            </h3>
+            <h3 className="font-semibold text-sm my-auto">Food & Drinks</h3>
+            <IoIosArrowForward className="my-auto" />
+          </button>
+          <button
+            onClick={() => navigate("/payments")} //Navigate to Payments Page
+            className="flex gap-2 "
+          >
+            <h3 className="text-white text-xs my-auto bg-gray-500 rounded-2xl px-3 py-2">
+              4
+            </h3>
+            <h3 className="font-semibold text-sm my-auto text-gray-500">
+              Payments
+            </h3>
+          </button>
+        </div>
+        <hr className="text-gray-200" />
+      </div>
+
       <div className="w-full bg-gray-100">
         <div className="flex justify-center items-center">
-          <div className="w-full md:mx-6 mx-2 my-8 rounded-xl shadow-xl bg-white">
+          <div className="w-full md:mx-16 mx-4 my-8 rounded-xl shadow-xl bg-white">
             <div className="flex justify-start">
               <LuPopcorn className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
               <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
@@ -47,7 +118,7 @@ const FoodDrinksPage = () => {
               ))}
             </div>
             <div className="md:mx-4 mx-2">
-              <button className="border border-gray-200 w-full rounded-xl h-6 mb-4 font-normal text-sm">
+              <button className="border border-gray-200 w-full rounded-xl h-6 mb-4 font-medium text-sm">
                 Skip & Continue
               </button>
             </div>
@@ -55,7 +126,7 @@ const FoodDrinksPage = () => {
         </div>
 
         <div className="flex justify-center items-center mt-4">
-          <div className="w-full md:mx-6 mx-2 mb-8 rounded-xl shadow-xl bg-white">
+          <div className="w-full md:mx-16 mx-1 mb-8 rounded-xl shadow-xl bg-white">
             <div className="flex justify-start">
               <LuTicket className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
               <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
@@ -141,7 +212,7 @@ const FoodDrinksPage = () => {
               </button>
               <button
                 onClick={() => navigate("/selectSeats")}
-                className="flex justify-center w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-normal"
+                className="flex justify-center w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-medium"
               >
                 <div>Back</div>
                 <IoIosArrowBack className="my-auto" />

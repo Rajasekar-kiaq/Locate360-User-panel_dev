@@ -1,16 +1,72 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PiTelevisionSimpleBold } from "react-icons/pi";
 import { FaArrowRight } from "react-icons/fa6";
 
 const DthCard = () => {
+  const [customerId, setCustomerId] = useState("");
+  const [provider, setProvider] = useState("");
 
   const navigate = useNavigate();
-  
+
+  const [data, setData] = useState([
+    {
+      id: 1,
+      accNumber: "1180766",
+      name: "Jhon Doe",
+      provider: "Airtel Digital TV",
+      period: "Nov 2025",
+      amtPay: "$91",
+    },
+    {
+      id: 2,
+      accNumber: "1180777",
+      name: "James Smith",
+      provider: "Tata Play",
+      period: "Dec 2025",
+      amtPay: "$110",
+    },
+    {
+      id: 3,
+      accNumber: "1188653",
+      name: "Michael Jhonson",
+      provider: "Dish TV",
+      period: "Jan 2026",
+      amtPay: "$95",
+    },
+    {
+      id: 4,
+      accNumber: "1180799",
+      name: "Robert Williams",
+      provider: "Sun Direct",
+      period: "Feb 2026",
+      amtPay: "$136",
+    },
+    {
+      id: 5,
+      accNumber: "1180722",
+      name: "Maria Brown",
+      provider: "d2h",
+      period: "Mar 2026",
+      amtPay: "$102",
+    },
+  ]);
+
+  const fetchBill = () => {
+    const matchBill = data.find(
+      (bill) => bill.accNumber === customerId && bill.provider === provider
+    );
+    if (matchBill) {
+      navigate("/billDetails", { state: matchBill });
+    } else {
+      alert("Bill not found");
+    }
+  };
+
   return (
     <>
       <div className="flex justify-center items-center">
-        <div className="w-full max-w-6xl mx-auto my-8 rounded-xl shadow-xl ">
+        <div className="w-full max-w-6xl mx-auto my-8 rounded-xl shadow-xl bg-white ">
           <div className="bg-violet-600 rounded-t-xl bg-linear-to-r from-purple-400 to-violet-600">
             <div className="flex justify-start gap-2 p-4">
               <div className="bg-purple-300 rounded-3xl my-auto p-3">
@@ -31,7 +87,9 @@ const DthCard = () => {
             <input
               type="text"
               className="border border-gray-300 w-full text-sm rounded p-1 my-1"
-              placeholder="123456789"
+              placeholder="1234567"
+              value={customerId}
+              onChange={(e) => setCustomerId(e.target.value)}
             />
           </div>
           <div className="mx-6 my-4">
@@ -41,11 +99,13 @@ const DthCard = () => {
             <input
               type="text"
               className="border border-gray-300 w-full text-sm rounded p-1 my-1"
+              value={provider}
+              onChange={(e) => setProvider(e.target.value)}
             />
           </div>
           <div className="mx-6">
             <button
-              onClick={() => navigate("/billDetails")}
+              onClick={fetchBill}
               className="my-4 bg-gray-800 rounded-xl w-full flex justify-center gap-3 p-1"
             >
               <h2 className="font-semibold text-white text-xs md:text-sm">

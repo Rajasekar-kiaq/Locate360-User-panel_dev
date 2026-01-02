@@ -222,47 +222,54 @@ const fliterCards = SelectedFilter === "All"? Carddata : Carddata.filter(
                                    
         </div>
 
-             <div className=" flex flex-col lg:flex-row rounded-2xl mt-10 ml-4 bg-white shadow-sm gap-0 lg:gap-30 p-1">
+             <div className=" flex flex-col lg:flex-row rounded-2xl mt-10 ml-4 bg-white shadow-sm justify-between p-1">
                 <button className="rounded-2xl p-3 ml-0 lg:ml-12 flex gap-3 justify-center hover:bg-gray-100 cursor-pointer" onClick={()=>navigate('/Overview')}><FaArrowTrendUp className="mt-1" /> Overview</button>
                 <button className="rounded-2xl p-3 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer " onClick={()=>navigate('/Bookings')}><MdOutlineCalendarToday className="mt-1" />Bookings</button>
                 <button className="rounded-2xl p-3 bg-white flex gap-3  justify-center hover:bg-gray-100 cursor-pointer bg-linear-to-r from-gray-900 to-gray-800 text-white" onClick={()=>navigate('/Saved')}><FaRegStar className="mt-1"/>Saved</button>
                 <button className="rounded-2xl p-3 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer " onClick={()=>navigate('/Reviews')}><FaRegHeart  className="mt-1" />Reviews</button>
-                <button className="rounded-2xl p-3 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer" onClick={()=>navigate('/Settings')}><IoSettingsOutline className="mt-1"/>Settings</button>
+                <button className="rounded-2xl p-3 mr-0 lg:mr-12 bg-white flex gap-3 justify-center hover:bg-gray-100 cursor-pointer" onClick={()=>navigate('/Settings')}><IoSettingsOutline className="mt-1"/>Settings</button>
 
             </div>
 
             <div className="flex mt-10 px-5">
 
-                <div className="font-bold text-2xl">Saved Places</div>
-                <div>
+                <div className="font-bold text-4xl ">Saved Places
+                  <div className="text-gray-500 text-lg ">6 Businessess Booked</div>
+                  </div>
 
-          <button className="w-max-w text-center absolute right-6 p-2 bg-white rounded-2xl  shadow-md flex gap-2 cursor-pointer "
-              onClick={()=>setOpenFilter(!OpenFilter)}><FiFilter className="mt-1.5" />Filter</button>
+            
+         <div className="relative w-fit ml-auto">
+
+
+          <button className="w-max-w text-center  p-2 bg-white rounded-2xl shadow-md flex  gap-2 cursor-pointer "
+              onClick={()=>setOpenFilter(!OpenFilter)}><FiFilter className="mt-1.5" />Filter
+              </button>
             {OpenFilter && (
-          <div className="absolute right-6 mt-12 w-40  shadow-lg rounded-lg ">
-          <button onClick={()=>{setSelectedFilter("Restaurant"); setOpenFilter(false)  }} className="block w-full text-left px-4 py-2 hover:bg-gray-100">
+              
+              <div className="bg-white absolute z-10 right-0 mt-5 w-40 shadow-lg rounded-lg">
+
+
+          <button onClick={()=>{setSelectedFilter("Restaurant"); setOpenFilter(false)  }} className=" w-full text-left px-4 py-2 hover:bg-gray-100">
             Restaurants
           </button>
-          <button  onClick={()=>{setSelectedFilter("Hotel"); setOpenFilter(false)  }} className="block w-full text-left px-4 py-2 hover:bg-gray-100">
+          <button  onClick={()=>{setSelectedFilter("Hotel"); setOpenFilter(false)  }} className="w-full text-left px-4 py-2 hover:bg-gray-100">
             Hotels
           </button>
-          <button  onClick={()=>{setSelectedFilter("Cafe"); setOpenFilter(false)  }} className="block w-full text-left px-4 py-2 hover:bg-gray-100">
+          <button  onClick={()=>{setSelectedFilter("Cafe"); setOpenFilter(false)  }} className=" w-full text-left px-4 py-2 hover:bg-gray-100">
             Cafe
           </button>
-          <button  onClick={()=>{setSelectedFilter("All"); setOpenFilter(false)  }} className="block w-full text-left px-4 py-2 hover:bg-gray-100">
+          <button  onClick={()=>{setSelectedFilter("All"); setOpenFilter(false)  }} className=" w-full text-left px-4 mb-3 hover:bg-gray-100">
             Clear Filter
           </button>
-        </div>
-      )}
-
-                </div>
-            </div>
-            <div className="text-gray-500 px-5">6 Businessess Booked</div>
-
-
-          <div>
+          </div>
           
-              <div className="mt-35 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+)}
+                  </div>
+</div>
+
+          
+              <div className=" grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+
                 {fliterCards.length>0?(
                   fliterCards.map((saved)=>(
                     <SavedPageCard key={saved.id} value={saved}/>
@@ -274,7 +281,6 @@ const fliterCards = SelectedFilter === "All"? Carddata : Carddata.filter(
                 }
                
             </div>
-        </div>  
         
         </>
 

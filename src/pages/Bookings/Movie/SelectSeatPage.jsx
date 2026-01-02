@@ -167,10 +167,10 @@ const rows = ["A","B","C","D","E","F","G","H","I","J"];
     <div className=" ml-2 mt-4  bg-white shadow-xl p-1 rounded-2xl  ">
 
 
-            <h1 className="font-bold text-2xl mt-4 ml-5 "> Select Seats</h1> 
-        <div className=" w-full  rounded-md p-2 mt-4">
+    <h1 className="font-bold text-2xl mt-4 ml-5 lg:ml-62 "> Select Seats</h1> 
+        <div className=" w-full  rounded-md p-2 ">
              
-    <div className = "w-full flex flex-col ml-5 mt-5">
+    <div className = "w-full flex flex-col ml-5 mt-4 lg:ml-60">
       {rows.map((row) => (
           <div key={row} className="flex mb-2 items-center">
           <span className="w-6 mr-2  font-bold">{row}</span>
@@ -180,8 +180,8 @@ const rows = ["A","B","C","D","E","F","G","H","I","J"];
               return (
                   <div
                   key={seatId}
-                  className={`w-6 h-4 m-1  flex items-center justify-center rounded cursor-pointer
-                    ${isSelected ? "bg-green-500 text-white" : "bg-gray-100 hover:bg-yellow-200"}
+                  className={`w-8 h-6 m-1  flex items-center justify-center rounded cursor-pointer
+                    ${isSelected ? "bg-green-500 text-white" : "bg-gray-200 shadow-md hover:bg-yellow-200"}
                     `}
                     onClick={() => toggleSeat(seatId)}>{i + 1}
               </div>

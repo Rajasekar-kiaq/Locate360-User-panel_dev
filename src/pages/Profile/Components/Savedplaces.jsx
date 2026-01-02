@@ -12,11 +12,10 @@ const SavedPageCard=({ value })=> {
  
   return (
     <>
-    <div className="">
 
-    <div className="bg-white w-full rounded-xl shadow-lg overflow-hidden hover:shadow-sm mt-5 p-2">
-       <div className=" h-50 w-full bg-no-repeat bg-cover bg-center relative overflow-hidden" style={{backgroundImage:`url(${value.img})`}} >
-            <button className="absolute top-6 right-6 w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center cursor-pointer z-10">
+    <div className=" bg-white w-full rounded-xl shadow-lg  hover:shadow-sm mt-5 p-2">
+       <div className=" h-50 w-full bg-no-repeat bg-cover bg-center relative " style={{backgroundImage:`url(${value.img})`}} >
+            <button className="absolute top-6 right-6 w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center cursor-pointer">
                 <FaHeart className="text-red-500 w-5 h-5" />  
             </button>
         </div>
@@ -45,7 +44,7 @@ const SavedPageCard=({ value })=> {
         <button className=" mt-3 p-1 w-full text-center text-white rounded-3xl cursor-pointer bg-black" onClick={()=>navigate('/ViewDetailsPage')}>View Details</button>
       </div>
     </div>
-    </div>
+
     </>
   )
 }

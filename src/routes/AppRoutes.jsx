@@ -5,7 +5,8 @@ import SelectedSeatsComp from '@/pages/Bookings/Movie/SelectSeatPage'
 import ReviewsProfile from '@/pages/Profile/Reviews'
 import SavedProfile from '@/pages/Profile/Saved'
 import SettingsReview from '@/pages/Profile/Settings'
-import MovieDetails from '@/pages/Bookings/Movie/components/moviedetails'
+import MoveListsComp from '@/pages/Bookings/Movie/MovieListPage'
+import AllServicesCategoryComp from '@/pages/Service Management/All-Services-Category/AllServicesCategoryPage'
 
 
 const AppRoutes = () => {
@@ -17,7 +18,11 @@ const AppRoutes = () => {
             <Route path= "SelectSeatPage" element={<SelectedSeatsComp/>}/>
             <Route path= "reviews" element={<ReviewsProfile/>}/>
             <Route path= "Saved" element={<SavedProfile/>}/>
-            <Route path= "settings" element={<SettingsReview/>}/>          
+            <Route path= "settings" element={<SettingsReview/>}/>   
+            <Route path= "movieslists" element={<MoveListsComp/>}/>  
+            <Route path= "allservices" element={<AllServicesCategoryComp/>}/>          
+
+
           </Route>
 
           <Route path="*" element={<Navigate to="/dashboard" />} />

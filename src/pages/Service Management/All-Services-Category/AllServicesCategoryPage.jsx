@@ -280,16 +280,6 @@ const [Search, setSearch] = useState("")
       
     return(
         <>
-        {/* <div className="flex relative ">
-            <div className="rounded-full p-2 bg-gray-400 text-white"><LuBuilding2 /></div>
-            <div className="font-bold mt-0.5 ml-2 text-2xl">Locate360</div>
-            <div className="flex  gap-4 absolute right-2">
-                <div className=" font-semibold">Home</div>
-                <div className="font-semibold">For Business</div>
-                <div className=" font-semibold">My Account</div>
-
-            </div>
-        </div> */}
 
         <div className="w-full h-auto" style={{backgroundImage:`url(${imgbg})`}}>
             <div className="flex flex-col items-center gap-4 pt-20">
@@ -306,18 +296,19 @@ const [Search, setSearch] = useState("")
             
                     <input type="text" value={Search} onChange={(e)=>{setSearch(e.target.value)}} className=" outline-0 bg-stone-100 rounded-xl shadow-md p-3 w-auto lg:w-120 md:w-120 flex gap-2 mt-4 mb-8 cursor-pointer pl-10" placeholder="Search Categories...."  />
                     
-                </form>
-
-            
+                </form>      
                 
             </div>
         </div>
+                 {Search.trim().length >0 && filteredData.length ===0 &&(
+                    <div className="font-bold text-center pt-4">No results Found</div>)}
         <div className="px-10 pt-4 grid grid-cols-1 lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-4">
-    
-                 {filteredData.map((saved)=>(
-                   <AllCategoryComp key={saved.id} value={saved}/>
-                  ))
-            
+
+
+                     {filteredData.map((saved)=>(
+                         <AllCategoryComp key={saved.id} value={saved}/>
+                        )
+                  )
                 }
 
         </div>

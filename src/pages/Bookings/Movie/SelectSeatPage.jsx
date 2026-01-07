@@ -124,7 +124,7 @@ const rows = ["A","B","C","D","E","F","G","H","I","J"];
             <div className="flex mt-3 gap-4">
                 <RiSofaLine  className="w-5 h-5 mt-1 ml-3"/>
                 <h1 className=" font-bold mb-1">Select Seats</h1>
-                <h1 className="font-bold absolute right-6">{selectedSeats.length} selected</h1>
+                <h1 className="font-bold absolute right-10">{selectedSeats.length} selected</h1>
             </div>
 
         </div>
@@ -167,10 +167,10 @@ const rows = ["A","B","C","D","E","F","G","H","I","J"];
     <div className=" ml-2 mt-4  bg-white shadow-xl p-1 rounded-2xl  ">
 
 
-    <h1 className="font-bold text-2xl mt-4 ml-5 lg:ml-62 "> Select Seats</h1> 
-        <div className=" w-full  rounded-md p-2 ">
+    <h1 className="font-bold text-2xl mt-4 ml-5 lg:text-center "> Select Seats</h1> 
+        <div className=" rounded-md p-2 ">
              
-    <div className = "w-full flex flex-col ml-5 mt-4 lg:ml-60">
+    <div className = " flex flex-col ml-5 mt-4 lg:items-center ">
       {rows.map((row) => (
           <div key={row} className="flex mb-2 items-center">
           <span className="w-6 mr-2  font-bold">{row}</span>

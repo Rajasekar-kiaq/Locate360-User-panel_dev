@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "../layout/MainLayout";
 import Dashboard from "../pages/Dashboard/Dashboard";
-import FoodDrinksPage from "@/pages/Bookings/Movie/MovieBookingPage/Food&DrinksPage";
+import FoodDrinksPage from "@/pages/Bookings/MovieBookingPage/Food&DrinksPage";
 import DthBillDetails from "@/pages/Recharge&Billings/DTHRecharge/DthBillDetails";
 import DthCard from "@/pages/Recharge&Billings/DTHRecharge/DthCard";
 

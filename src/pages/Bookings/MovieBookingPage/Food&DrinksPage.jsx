@@ -1,8 +1,8 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import MovieBooking from "./components/MovieBooking";
-import FoodBeverages from "./components/FoodBeverages";
+import MovieBooking from "./MovieBooking";
+import FoodBeverages from "./FoodBeverages";
 import { IoIosArrowForward } from "react-icons/io";
 import { IoIosArrowBack } from "react-icons/io";
 import { LuTicket } from "react-icons/lu";

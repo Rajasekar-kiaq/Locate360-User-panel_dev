@@ -3,7 +3,6 @@ import Img from "@/assets/MovieBookingImages/MovieImage.jpeg";
 import { TbMovie } from "react-icons/tb";
 
 const MovieBooking = () => {
-
   return (
     <>
       <div className="md:px-16 px-4 text-white bg-gradient-to-r from-violet-800 to-red-500">
@@ -22,15 +21,17 @@ const MovieBooking = () => {
           </p>
           <div className="flex gap-4 my-2">
             <div>
-              <button className="bg-violet-600 rounded-md px-2 text-sm">
+              <button className="bg-violet-600 rounded-md px-2 md:text-sm text-xs">
                 Sci-Fi, Thirller
               </button>
             </div>
-            <div>2h 30min</div>
-            <div>UA</div>
-            <div>2025</div>
+            <div className="md:text-sm text-xs font-normal my-auto">
+              2h 30min
+            </div>
+            <div className="md:text-sm text-xs font-normal my-auto">UA</div>
+            <div className="md:text-sm text-xs font-normal my-auto">2025</div>
           </div>
-          <div className="pt-2">
+          <div className="pt-2 font-medium text-sm md:text-lg">
             Experience the ultimate cinematic adventure with state-of-the-art
             sound
           </div>

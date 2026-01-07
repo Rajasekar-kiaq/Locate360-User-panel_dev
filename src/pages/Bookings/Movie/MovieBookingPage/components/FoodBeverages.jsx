@@ -13,7 +13,7 @@ const FoodBeverages = (data) => {
             <div className="mx-2 my-4 h-10 rounded-xl bg-orange-200">
               <LuPopcorn className="h-5 w-6 mx-2 my-2 text-orange-600" />
             </div>
-            <div className="px-2 py-2">
+            <div className="md:px-2 py-2">
               <h2 className="font-bold text-xs md:text-sm">{data.name}</h2>
               <h2 className="font-bold text-xs md:text-sm">{data.price}</h2>
               <h2 className="font-bold text-xs md:text-sm">{data.items}</h2>
@@ -24,16 +24,18 @@ const FoodBeverages = (data) => {
               onClick={() =>
                 setCount((prevCount) => Math.max(0, prevCount - 1))
               }
-              className="text-sm font-medium px-4"
+              className="text-sm font-medium md:px-4 px-1"
             >
               -
             </button>
-            <span className="text-sm font-medium my-auto">{count}</span>
+            <span className="md:text-sm px-1 text-xs font-medium my-auto">
+              {count}
+            </span>
             <button
               onClick={() =>
                 setCount((prevCount) => Math.max(0, prevCount + 1))
               }
-              className="text-sm font-medium px-4"
+              className="text-sm font-medium md:px-4 px-1"
             >
               +
             </button>

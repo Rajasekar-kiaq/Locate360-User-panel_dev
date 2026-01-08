@@ -2,7 +2,6 @@ import { CiHeart } from "react-icons/ci";
 import { FaStar } from "react-icons/fa";
 import { GoClock } from "react-icons/go";
 import { IoNavigateOutline } from "react-icons/io5";
-import { useNavigate } from "react-router-dom";
 
 const Card = ({ data }) => {
   

@@ -112,7 +112,7 @@ const Restuarant = () => {
                 <div>
 
 
-                    <div className="mt-5 w-full  md:w-full xl:w-[150%] mx-auto">
+                    <div className="mt-5 w-full  md:w-full xl:w-[145%] mx-auto">
 
                         {category === "Restaurants" && (
                             <AllBuisnessCard

@@ -46,6 +46,39 @@ const Filters = ({ category, setCategory, setMinRating, setMinPrice }) => {
         price: 11234
     }]
 
+    const ratings = [{
+        title: "4.5+",
+        Number: 4.5
+    },
+    {
+        title: "4+",
+        Number: 4
+    },
+    {
+        title: "3.5+",
+        Number: 3.5
+    }, {
+        title: "3+",
+        Number: 3
+    }]
+
+    const price = [{
+        title: "$",
+        Number: 1
+    },
+    {
+        title: "$$",
+        Number: 2
+    },
+    {
+        title: "$$$",
+        Number: 3
+    },
+    {
+        title: "$$$$",
+        Number: 4
+    }]
+
     return (
         <>
             <div className=" mt-4 p-4 shadow-lg rounded-2xl bg-white w-full  ">
@@ -90,62 +123,54 @@ const Filters = ({ category, setCategory, setMinRating, setMinPrice }) => {
 
                 <h2 className="mt-20 ml-5 font-bold">Minimum Rating</h2>
 
-                <div className="mt-3 ml-4 p-4 w-[90%] mx-auto rounded-2xl shadow-lg bg-gray-100">
-                    <div className="flex relative"
-                        onClick={() => setMinRating(4.5)}>
-                        <span>⭐</span>
-                        <p className="ml-5 text-l font-bold absolute left-5">4.5 +</p>
+
+                {
+                    ratings.map((items, index) => {
+                        return (
+                            <div key={index}>
+                                <div className="mt-3 ml-4 p-4 w-[90%] mx-auto rounded-2xl shadow-lg bg-gray-100">
+
+                                    <div className="flex relative"
+                                        onClick={() => setMinRating(items.Number)}>
+                                        <span>⭐</span>
+                                        <p className="ml-5 text-l font-bold absolute left-5">{items.title}</p>
 
 
-                    </div>
-                </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )
+                    })
+                }
 
-                <div className="mt-3 ml-4 p-4 w-[90%] mx-auto rounded-2xl shadow-lg bg-gray-100">
-                    <div className="flex relative"
-                        onClick={() => setMinRating(4)}>
-                        <span>⭐</span>
-                        <p className="ml-5 text-l font-bold absolute left-5">4 +</p>
 
-                    </div>
-                </div>
 
-                <div className="mt-3 ml-4 p-4 w-[90%] mx-auto rounded-2xl shadow-lg bg-gray-100">
-                    <div className="flex relative"
-                        onClick={() => setMinRating(3.5)}>
-                        <span >⭐</span>
-                        <p className="ml-5 text-l font-bold absolute left-5">3.5 +</p>
 
-                    </div>
-                </div>
 
-                <div className="mt-3 ml-4 p-4 w-[90%] mx-auto rounded-2xl shadow-lg bg-gray-100">
-                    <div className="flex relative"
-                        onClick={() => setMinRating(3)}>
-                        <span className="">⭐</span>
-                        <p className="ml-5 text-l font-bold absolute left-5">3 +</p>
 
-                    </div>
-                </div>
+
 
 
                 <h2 className="mt-20 ml-5 font-bold">Price Range</h2>
-                <div className="mt-3 ml-5 ">
+                <div className="mt-3 ml-5 grid grid-cols-2">
 
-                    <button className="rounded-2xl border-1 lg:w-20 md:w-12 p-2 border-gray-300 cursor-pointer "
-                        onClick={() => setMinPrice(1)}>$</button>
-                    <button className=" ml-7 rounded-2xl border-1 lg:w-20 md:w-12 p-2 border-gray-300 cursor-pointer "
-                        onClick={() => setMinPrice(2)} >$$</button>
+                    {
+                        price.map((items, index) => {
+                            return (
+                                <div key={index}>
+
+                                    <button className="rounded-2xl border-1 lg:w-20 md:w-12 p-2 mt-2 border-gray-300 cursor-pointer "
+                                        onClick={() => setMinPrice(items.Number)}>{items.title}</button>
+                                </div>
+                            )
+                        })
+                    }
+
+
 
                 </div>
 
-                <div className="mt-3 ml-5">
 
-                    <button className="rounded-2xl border-1  p-2  lg:w-20 md:w-12 cursor-pointer border-gray-300 "
-                        onClick={() => setMinPrice(3)}>$$$</button>
-                    <button className=" ml-7 rounded-2xl border-1 lg:w-20 md:w-12 p-2 border-gray-300 cursor-pointer"
-                        onClick={() => setMinPrice(4)} >$$$$</button>
-
-                </div>
 
 
                 <div className="mt-20 ml-5 flex items-center">

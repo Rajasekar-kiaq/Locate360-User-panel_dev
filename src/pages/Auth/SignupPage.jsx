@@ -42,9 +42,9 @@ const IndiaCode = PhoneNumberValue.startsWith("+91") || PhoneNumberValue.startsW
     <div>
 
    
-  <div className="max-h-screen max-w-full overflow-hidden mx-auto bg-linear-to-br p-12 from-slate-50 via-indigo-50 to-slate-100   ">
+  <div className="max-h-screen max-w-full  mx-auto bg-linear-to-br p-12 from-slate-50 via-indigo-50 to-slate-100   ">
   
-   <div className="w-[80%] rounded-xl   relative  mx-auto grid grid-cols-2 min-[800px]:px-10 bg-white/70 py-11    ">
+   <div className="w-[80%] rounded-xl   relative  mx-auto grid md:grid-cols-2 sm:grid-cols-1 min-[800px]:px-10 bg-white/70 py-11    ">
     <div className=" flex bg-linear-to-br md:p-8 max-md:p-4 from-indigo-900 via-indigo-800 to-slate-900 shadow-2xl shadow-indigo-900/40 ">
           <div>
            <h1 className="text-center text-white font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl ">

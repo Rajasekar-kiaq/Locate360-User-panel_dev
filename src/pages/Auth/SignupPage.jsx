@@ -16,6 +16,7 @@ const SignupPage = () => {
    const [loading,setLoading]=useState(false)
  const PhoneNumberValue=watch("phonenumber") || ""
 const IndiaCode = PhoneNumberValue.startsWith("+91") || PhoneNumberValue.startsWith("91");
+const phone=PhoneNumberValue.startsWith("0")
   const Submit = (data) => {
     const UserList=JSON.parse(localStorage.getItem("UserList"))||[]
        const updatedList=Array.isArray(UserList)?
@@ -42,16 +43,16 @@ const IndiaCode = PhoneNumberValue.startsWith("+91") || PhoneNumberValue.startsW
     <div>
 
    
-  <div className="max-h-screen max-w-full  mx-auto bg-linear-to-br p-12 from-slate-50 via-indigo-50 to-slate-100   ">
+  <div className="max-h-full     bg-linear-to-br p-12 from-slate-50 via-indigo-50 to-slate-100   ">
   
-   <div className="w-[80%] rounded-xl   relative  mx-auto grid md:grid-cols-2 sm:grid-cols-1 min-[800px]:px-10 bg-white/70 py-11    ">
+   <div className="lg:w-[85%] md:w-[95%] rounded-xl   relative  mx-auto grid min-[680px]:grid-cols-2   min-[800px]:px-10 bg-white/70 py-11    ">
     <div className=" flex bg-linear-to-br md:p-8 max-md:p-4 from-indigo-900 via-indigo-800 to-slate-900 shadow-2xl shadow-indigo-900/40 ">
-          <div>
+          <div className="w-full mx-auto sm:p-4 md:p-6  lg:p-8 rounded-2xl">
            <h1 className="text-center text-white font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl ">
            Locate<span className="text-amber-300 px-2">360</span>
           </h1>
-          <img  src={booking} className="pt-4 mx-auto w-40 sm:w-56 md:w-72 transition-transform duration-300 hover:scale-105" alt="" />
-          <p className="lg:text-2xl md:text-xl text-white/50 text-center font-serif  pt-2 leading-relaxed">
+          <img  src={booking} className="pt-4 mx-auto w-40 sm:w-56 md:w-72  sm:flex sm:items-center justify-center transition-transform duration-300 hover:scale-105" alt="" />
+          <p className="lg:text-2xl md:text-xl sm:text-2xl text-white/50 text-center font-serif  pt-2 leading-relaxed">
           One click. One booking. Endless memories ahead.</p>
     
   <p
@@ -69,7 +70,7 @@ const IndiaCode = PhoneNumberValue.startsWith("+91") || PhoneNumberValue.startsW
           </div>
     </div>
    
-    <div className="bg-slate-300 p-4 sm:p-6 md:p-8   flex items-center justify-center shadow-2xl shadow-amber-800/40  ">
+    <div className="bg-slate-300 p-4 sm:p-2 max-[680px]-p-6 md:p-1 lg:p-8   flex items-center justify-center shadow-2xl shadow-amber-800/40  ">
       <div className="w-full mx-auto sm:p-4 md:p-6  lg:p-8 rounded-2xl  ">
         <h2 className="text-xl font-serif font-bold text-center text-blue-950 mb-6 sm:text-2xl md:text-3xl lg:text-4xl">
           Create <span className="text-blue-800">Account</span> 
@@ -114,7 +115,7 @@ const IndiaCode = PhoneNumberValue.startsWith("+91") || PhoneNumberValue.startsW
                     message:"enter the valid phone number"
                 }})}
         
-              maxLength={IndiaCode ?"13":"10"}
+              maxLength={IndiaCode ?"13": phone ?"11":"10"}
               className={`w-full rounded-lg border px-10 py-2 focus:outline-none focus:ring-2 
                 ${errors.phonenumber ? "border-red-700 focus:ring-red-700/70"
                     : "border-slate-900/10 focus:ring-blue-900"} `}

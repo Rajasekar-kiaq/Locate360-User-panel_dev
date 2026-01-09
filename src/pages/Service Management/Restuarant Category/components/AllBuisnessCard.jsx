@@ -115,7 +115,7 @@ const AllBuisnessCard = ({ minRating, search, icon, minPrice, grid }) => {
 
               "")
 
-            .filter((items) => items.rating >= minRating)
+            .filter((items) => (items.rating) >= (minRating))
             .filter((items) => items.price.length >= minPrice)
             .map((items, index) => {
               return (

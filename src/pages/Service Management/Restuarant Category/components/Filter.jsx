@@ -146,11 +146,6 @@ const Filters = ({ category, setCategory, setMinRating, setMinPrice }) => {
 
 
 
-
-
-
-
-
                 <h2 className="mt-20 ml-5 font-bold">Price Range</h2>
                 <div className="mt-3 ml-5 grid grid-cols-2">
 

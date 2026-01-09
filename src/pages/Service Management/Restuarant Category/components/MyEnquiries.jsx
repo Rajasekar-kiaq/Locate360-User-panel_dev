@@ -138,7 +138,7 @@ const MyEnquiries = ({ setCategory }) => {
                   {...register("phoneNumber", {
                     required: "phone Number is required",
                     pattern: {
-                      value: /^[0-9]{10}$/,
+                      value: /^(?:\[0-9]{10}|0[0-9]{10})$/,
                       message: "invalid phone number"
                     }
                   })} />

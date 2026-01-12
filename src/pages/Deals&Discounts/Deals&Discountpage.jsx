@@ -5,8 +5,7 @@ import datacards from "./data";
 
 const DealsDiscountPage = () =>{
     const [dddatacards] = useState(datacards);
-
-
+    
     return (
       <div>
 

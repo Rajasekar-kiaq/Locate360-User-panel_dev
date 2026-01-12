@@ -6,7 +6,7 @@ import SelectShowPage from '@pages/Bookings/Movie/SelectShowPage/SelectShowPage'
 import SearchPage from '@pages/Service Management/SearchPage/SearchPage'
 import DealsDiscountPage2 from '@/pages/Deals&Discounts/Deals&Discountpage2'
 import DealsDiscountPage from '@/pages/Deals&Discounts/Deals&Discountpage'
-import FoodDrinksPage from '@/pages/Bookings/MovieBookingPage/Food&DrinksPage'
+import FoodDrinksPage from '@/pages/Bookings/Movie/MovieBookingPage/Food&DrinksPage.jsx'
 import DthCard from '@/pages/Recharge&Billings/DTHRecharge/DthCard'
 import DthBillDetails from '@/pages/Recharge&Billings/DTHRecharge/DthBillDetails'
 import {routePath} from "./routePath.js"

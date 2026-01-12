@@ -2,8 +2,12 @@ import React from "react";
 import { useLocation } from "react-router-dom";
 import { PiTelevisionSimpleBold } from "react-icons/pi";
 import { FaArrowRight } from "react-icons/fa6";
+import { useNavigate } from "react-router-dom";
 
 const DthBillDetails = () => {
+
+  const navigate = useNavigate()
+
   const { state } = useLocation();
 
   if (!state) {

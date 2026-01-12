@@ -6,7 +6,7 @@ export const routePath = {
     dashboard : base + 'dashboard',
     selectshowpage : base + 'selectshowpage',
     searchpage : base+"searchpage",
-    dealsdiscountpage1 : base + "dealsdiscountdpage",
+    dealsdiscountpage1 : base + "dealsdiscountpage1",
     dealsdiscountpage2 : base + "dealsdiscountpage2" } ,
 
     auth : {

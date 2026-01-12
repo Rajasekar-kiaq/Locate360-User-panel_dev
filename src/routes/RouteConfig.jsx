@@ -8,7 +8,7 @@ import PasswordSetting from '@/pages/Auth/Profile/PasswordSettings/PasswordSetti
 import SavedBusiness from '@/pages/App/Service Management/SavedBusiness/SavedBusiness'
 import SignupPage from '@/pages/Auth/SignupPage'
 import LoginPage from '@/pages/Auth/LoginPage'
-import { routePath } from './routerPath'
+import { routePath } from './routePath'
 import Restuarant from '../pages/App/Service Management/Restuarant Category/RestuarantOverView'
 import MyEnquiries from '../components/RestaurantCategory/MyEnquiries'
 import RestaurantDetailingView from '../pages/App/Service Management/Restuarant Category/RestaurantDetailingView'

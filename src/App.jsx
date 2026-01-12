@@ -1,6 +1,6 @@
 import './App.css'
 import RouteConfig from './routes/RouteConfig'
-import RouteConfig from './routes/RouteConfig'
+
 
 function App() {
 

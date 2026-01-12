@@ -13,7 +13,7 @@ import { PiDotOutlineFill } from "react-icons/pi";
 import { GrLocation } from "react-icons/gr";
 import { FaUserGroup } from "react-icons/fa6";
 import { useNavigate, useParams } from 'react-router-dom';
-import { routePath } from '@/routes/routerPath';
+import { routePath } from '@/routes/routePath';
 
 const RestaurantBuisnessCard=({search,filterRating,filterPrice,view})=> {
  

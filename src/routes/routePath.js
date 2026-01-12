@@ -1,6 +1,6 @@
 const base ="/"
 
-export const routerPath={
+export const routePath={
     
     app:{
         home: base + "home",

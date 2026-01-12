@@ -5,7 +5,7 @@ import { RestaurantDetailingPage } from "@/pages/app/Service Management/Restaura
 import FlightTicketInfo from "@/componennts/Flight_booking/FlightTicketInfo";
 import FlightAvailable from "@/componennts/Flight_booking/FlightAvailable";
 import PassengerDetails from "@/componennts/Flight_booking/PassengerDetails";
-import { routerPath } from "./routerPath";
+import { routePath } from "./routePath";
 import { ElectricityCard } from "@/componennts/ElectricityBilling/ElectricityCard";
 import { ElectricityBillDetails } from "@/componennts/ElectricityBilling/ElectricityBillDetails";
 
@@ -16,14 +16,14 @@ const RouteConfig = () => {
         <Route index element={<Navigate to="/dashboard" />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route
-          path={routerPath.app.Restaurantdetailingpage}
+          path={routePath.app.Restaurantdetailingpage}
           element={<RestaurantDetailingPage />}
         />
-        <Route path={routerPath.app.ElectricityCard} element={<ElectricityCard/>}/>
-        <Route path={routerPath.app.ElectricityBillDetails} element={<ElectricityBillDetails/>}/>
-        <Route path={routerPath.app.FlightTicketInfo} element={<FlightTicketInfo/>}/>
-        <Route path={routerPath.app.FlightAvailable} element={<FlightAvailable/>}/>
-        <Route path={routerPath.app.PassengerDetails} element={<PassengerDetails/>}/>
+        <Route path={routePath.app.ElectricityCard} element={<ElectricityCard/>}/>
+        <Route path={routePath.app.ElectricityBillDetails} element={<ElectricityBillDetails/>}/>
+        <Route path={routePath.app.FlightTicketInfo} element={<FlightTicketInfo/>}/>
+        <Route path={routePath.app.FlightAvailable} element={<FlightAvailable/>}/>
+        <Route path={routePath.app.PassengerDetails} element={<PassengerDetails/>}/>
       </Route>
 
       <Route path="*" element={<Navigate to="/dashboard" />} />

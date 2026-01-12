@@ -1,4 +1,4 @@
-import RouteConfig from "./Route.config.jsx";
+import RouteConfig from "./routeConfig";
 
 const AppRoutes = () => {
   return (

@@ -1,18 +1,12 @@
 import "./App.css";
 import { BrowserRouter } from "react-router-dom";
-import AppRoutes from "./routes/AppRoutes";
-import FlightTicketInfo from "./pages/Bookings/Flight_booking/FlightTicketInfo";
-// import FlightAvailable from "./pages/Bookings/Flight_booking/FlightAvailable";
-// import PassengerDetails from "./pages/Bookings/Flight_booking/PassengerDetails";
-
-
+import RouteConfig from "./routes/RouteConfig";
 
 function App() {
   return (
     <>
       <BrowserRouter>
-        <AppRoutes />
-        {/* <FlightTicketInfo/> */}
+        <RouteConfig />
       </BrowserRouter>
     </>
   );

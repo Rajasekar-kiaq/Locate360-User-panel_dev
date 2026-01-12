@@ -1,5 +1,16 @@
 import React from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 export const ElectricityBillDetails = () => {
+
+  const navigate =useNavigate();
+  const {state} = useLocation();
+
+  const billValue =[{
+    accNo: state?.accNo,
+    provider : state?.provider,
+
+  }]
+
   return (
     <>
       <div className="m-10 bg-white rounded-2xl shadow-2xl">
@@ -14,12 +25,13 @@ export const ElectricityBillDetails = () => {
         </div>
 
         <div className="rounded-2xl bg-gray-200 border border-gray-400 m-5">
-          <div className="w-full flex justify-between p-3">
+          {billValue.map((item)=>(
+            <div className="w-full flex justify-between p-3">
             <table class="table-auto w-full text-gray-600 font-semibold text-md border-separate border-spacing-3">
               <tbody>
                 <tr>
                   <td className="text-left">Account Number</td>
-                  <td className="text-right">21654567845641</td>
+                  <td className="text-right">{item.accNo}</td>
                 </tr>
                 <tr>
                   <td className="text-left">Consumer Name</td>
@@ -27,7 +39,7 @@ export const ElectricityBillDetails = () => {
                 </tr>
                 <tr>
                   <td className="text-left">Service Provider</td>
-                  <td className="text-right">Tata Power</td>
+                  <td className="text-right">{item.provider}</td>
                 </tr>
                 <tr>
                   <td className="text-left">Billing Period</td>
@@ -36,6 +48,8 @@ export const ElectricityBillDetails = () => {
               </tbody>
             </table>
           </div>
+          ))}
+          
 
           <hr className="text-gray-300 mx-5" />
           <div className="flex justify-between font-bold mx-3 p-3">

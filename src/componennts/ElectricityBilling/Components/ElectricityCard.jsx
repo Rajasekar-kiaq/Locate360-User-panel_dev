@@ -1,5 +1,20 @@
-import React from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 export const ElectricityCard=()=> {
+
+  const [accNo , setAccNo]=useState("");
+  const [provider , setProvider] =useState("");
+
+  const navigate = useNavigate();
+
+  const handleSearch = () =>{
+    navigate("ElectricityBillDetails", {
+      state:{
+        accNo,
+        provider,
+      }
+    })
+  }
   return (
     <>
       <div className="m-10">
@@ -21,18 +36,22 @@ export const ElectricityCard=()=> {
             <p className="font-semibold">Account Number / Consumer Number</p>
             <input
               type="text"
-              placeholder="21654567845641"
+              value={accNo}
+              placeholder=""
+              onChange={(e)=>setAccNo(e.target.value)}
               className="border border-gray-100 p-2 mt-2 rounded-md w-full"
             />
 
             <p className="font-semibold mt-4">Service Provider</p>
             <input
               type="text "
+              value={provider}
+              onChange={(e)=>setProvider(e.target.value)}
               className="border border-gray-100 p-2 mt-2 rounded-md w-full"
             />
           </div>
           <div className="mx-5">
-            <button className="bg-cyan-950 mb-5 rounded-md text-white w-full py-2">
+            <button onClick={handleSearch} className="bg-cyan-950 mb-5 rounded-md text-white w-full py-2">
               Fetch Bill <i class="ri-arrow-right-line"></i>
             </button>
           </div>

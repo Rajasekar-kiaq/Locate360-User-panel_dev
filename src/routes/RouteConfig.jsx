@@ -5,7 +5,7 @@ import Dashboard from '@/pages/Dashboard/Dashboard'
 import FoodDrinksPage from '@/pages/Bookings/Movie/MovieBookingPage/Food&DrinksPage'
 import DthCard from '@/pages/Recharge&Billings/DTHRecharge/DthCard'
 import DthBillDetails from '@/pages/Recharge&Billings/DTHRecharge/DthBillDetails'
-import {routePath} from "./Route.js"
+import {routePath} from "./routePath.js"
 
 const RouteConfig = () => {
   return (

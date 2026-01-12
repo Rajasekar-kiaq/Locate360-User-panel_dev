@@ -1,12 +1,12 @@
 import React from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { routePath } from "./routePath";
 import MainLayout from "@/layout/MainLayout";
 import Dashboard from "@/pages/Dashboard/Dashboard";
 import FromOurBlog from "@/pages/Blog/FromOurBlog/FromOurBlog";
 import FromOurBlogDetails from "@/pages/Blog/FromOurBlog/FromOurBlogDetails";
 import PlacesOverviewPage from "@/pages/Explore Places/Placesoverviewpage/PlacesOverviewPage";
-import LoginPage from "@/pages/Auth/LoginPage";
+import LoginPage from "@/pages/Auth/Login/LoginPage";
 import VerifyOTP from "@/pages/Auth/Login/VerifyOTP";
 
 const RouteConfig = () => {
@@ -14,6 +14,7 @@ const RouteConfig = () => {
     <div>
       <Routes>
         <Route path={routePath.app.mainlayout} element={<MainLayout />} />
+        <Route index element={<Navigate to="/dashboard" />} />
         <Route path={routePath.app.dashboard} element={<Dashboard />} />
         <Route path={routePath.app.fromourblog} element={<FromOurBlog />} />
         <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />

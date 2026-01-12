@@ -1,5 +1,5 @@
 import React from "react";
-import RouteConfig from "./Route.config";
+import RouteConfig from "./RouteConfig";
 
 const AppRoutes = () =>{
 

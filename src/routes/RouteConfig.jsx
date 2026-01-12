@@ -1,17 +1,17 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import MainLayout from '../layout/MainLayout'
-import Dashboard from '../pages/App/Dashboard/Dashboard'
+import Dashboard from '../pages/app/Dashboard/Dashboard'
 import Call from '@/components/RestarentServiceCategory/Call'
-import RestaurantsServiceCategory from '@/pages/App/Service Management/RestaurantsServiceCategory/RestaurantsServiceCategory'
+import RestaurantsServiceCategory from '@/pages/app/Service Management/RestaurantsServiceCategory/RestaurantsServiceCategory'
 import SeeAvailability from '@/components/RestarentServiceCategory/SeeAvailability'
 import PasswordSetting from '@/pages/Auth/Profile/PasswordSettings/PasswordSetting'
-import SavedBusiness from '@/pages/App/Service Management/SavedBusiness/SavedBusiness'
+import SavedBusiness from '@/pages/app/Service Management/SavedBusiness/SavedBusiness'
 import SignupPage from '@/pages/Auth/SignupPage'
 import LoginPage from '@/pages/Auth/LoginPage'
 import { routePath } from './routePath'
-import Restuarant from '../pages/App/Service Management/Restuarant Category/RestuarantOverView'
+import Restuarant from '../pages/app/Service Management/Restuarant Category/RestuarantOverView'
 import MyEnquiries from '../components/RestaurantCategory/MyEnquiries'
-import RestaurantDetailingView from '../pages/App/Service Management/Restuarant Category/RestaurantDetailingView'
+import RestaurantDetailingView from '../pages/app/Service Management/Restuarant Category/RestaurantDetailingView'
 import Overview from "../components/RestaurantCategory/OverView.jsx"
 
 const RouteConfig = () => {

@@ -1,13 +1,13 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "../layout/MainLayout";
 import Dashboard from "../pages/app/Dashboard/Dashboard";
-import { RestaurantDetailingPage } from "@/componennts/Restaurant/RestaurantDetailingPage";
+import { RestaurantDetailingPage } from "@/pages/app/Service Management/Restaurant/RestaurantDetailingPage";
 import FlightTicketInfo from "@/componennts/Flight_booking/FlightTicketInfo";
 import FlightAvailable from "@/componennts/Flight_booking/FlightAvailable";
 import PassengerDetails from "@/componennts/Flight_booking/PassengerDetails";
 import { routerPath } from "./routerPath";
-import { ElectricityCard } from "@/componennts/ElectricityBilling/Components/ElectricityCard";
-import { ElectricityBillDetails } from "@/componennts/ElectricityBilling/Components/ElectricityBillDetails";
+import { ElectricityCard } from "@/componennts/ElectricityBilling/ElectricityCard";
+import { ElectricityBillDetails } from "@/componennts/ElectricityBilling/ElectricityBillDetails";
 
 const RouteConfig = () => {
   return (
@@ -26,7 +26,7 @@ const RouteConfig = () => {
         <Route path={routerPath.app.PassengerDetails} element={<PassengerDetails/>}/>
       </Route>
 
-      {/* <Route path="*" element={<Navigate to="/dashboard" />} /> */}
+      <Route path="*" element={<Navigate to="/dashboard" />} />
     </Routes>
   );
 };

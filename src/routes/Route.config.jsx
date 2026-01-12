@@ -1,0 +1,28 @@
+import React from 'react'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import MainLayout from '@/layout/MainLayout'
+import Dashboard from '@/pages/Dashboard/Dashboard'
+import FoodDrinksPage from '@/pages/Bookings/MovieBookingPage/Food&DrinksPage'
+import DthCard from '@/pages/Recharge&Billings/DTHRecharge/DthCard'
+import DthBillDetails from '@/pages/Recharge&Billings/DTHRecharge/DthBillDetails'
+import {routePath} from "./Route.js"
+
+const RouteConfig = () => {
+  return (
+    <>
+     <Routes>
+      <Route path={routePath.app.mainlayout} element={<MainLayout />}>
+        <Route index element={<Navigate to="/dashboard" />} />
+        <Route path={routePath.app.dashboard} element={<Dashboard />} />
+        <Route path={routePath.app.fooddrinks} element={<FoodDrinksPage />} />
+        <Route path={routePath.app.dthcard} element={<DthCard />} />
+        <Route path={routePath.app.billdetails} element={<DthBillDetails />} />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/dashboard" />} />
+    </Routes>
+    </>
+  )
+}
+
+export default RouteConfig

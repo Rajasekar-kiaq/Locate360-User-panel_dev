@@ -56,7 +56,7 @@ const FoodDrinksPage = () => {
               1
             </h3>
             <div
-              onClick={() => navigate("/selectShow")} //Navigate to Select Show Page
+              onClick={() => navigate("/selectshow")} //Navigate to Select Show Page
               className="font-semibold text-sm my-auto  cursor-pointer"
             >
               Select Show
@@ -64,7 +64,7 @@ const FoodDrinksPage = () => {
             <IoIosArrowForward className="my-auto" />
           </button>
           <button
-            onClick={() => navigate("/selectSeats")} //Navigate to Select Seats Page
+            onClick={() => navigate("/selectseats")} //Navigate to Select Seats Page
             className="flex gap-2 "
           >
             <h3 className="text-white text-xs my-auto bg-gray-800 rounded-2xl px-3 py-2">
@@ -74,7 +74,7 @@ const FoodDrinksPage = () => {
             <IoIosArrowForward className="my-auto" />
           </button>
           <button
-            onClick={() => navigate("/foodDrinks")}
+            onClick={() => navigate("/fooddrinks")}
             className="flex gap-2 "
           >
             <h3 className="text-white text-xs my-auto bg-gray-800 rounded-2xl px-3 py-2">
@@ -210,7 +210,7 @@ const FoodDrinksPage = () => {
                 <IoIosArrowForward className="my-auto" />
               </button>
               <button
-                onClick={() => navigate("/selectSeats")}
+                onClick={() => navigate("/selectseats")}
                 className="flex justify-center hover:bg-gray-100 cursor-pointer w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-medium"
               >
                 <div>Back</div>

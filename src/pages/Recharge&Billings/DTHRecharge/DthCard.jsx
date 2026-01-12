@@ -57,7 +57,7 @@ const DthCard = () => {
       (bill) => bill.accNumber === customerId && bill.provider === provider
     );
     if (matchBill) {
-      navigate("/billdetails", { state: matchBill });
+      navigate("/billDetails", { state: matchBill });
     } else {
       alert("Bill not found");
     }

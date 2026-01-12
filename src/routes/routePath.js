@@ -11,5 +11,6 @@ export const routePath = {
     fromourblog: base + "fromourblog",
     blog: base + "blog/:id",
     placesoverview: base + "placesoverview",
+    flightbooking: base + "flightbooking",
   },
 };

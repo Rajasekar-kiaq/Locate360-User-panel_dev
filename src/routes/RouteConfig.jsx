@@ -8,6 +8,7 @@ import FromOurBlogDetails from "@/pages/Blog/FromOurBlog/FromOurBlogDetails";
 import PlacesOverviewPage from "@/pages/Explore Places/Placesoverviewpage/PlacesOverviewPage";
 import LoginPage from "@/pages/Auth/Login/LoginPage";
 import VerifyOTP from "@/pages/Auth/Login/VerifyOTP";
+import FlightTicketBookingCard from "../pages/Bookings/FlightTicketsBooking/FlightTicketBookingCard";
 
 const RouteConfig = () => {
   return (
@@ -19,6 +20,8 @@ const RouteConfig = () => {
         <Route path={routePath.app.fromourblog} element={<FromOurBlog />} />
         <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
         <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />
+        <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard />} />
+
 
         <Route path={routePath.auth.loginpage} element={<LoginPage />} />
         <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} />

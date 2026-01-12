@@ -6,6 +6,7 @@ import { SeeAvailability } from '../components/RestaurantCategory/SeeAvailabilit
 import Call from '../components/RestaurantCategory/Call'
 import MyEnquiries from '../components/RestaurantCategory/MyEnquiries'
 import RestaurantDetailingView from '../pages/App/Service Management/Restuarant Category/RestaurantDetailingView'
+import Overview from "../components/RestaurantCategory/OverView.jsx"
 import routePath from './routePath'
 const RouteConfig = () => {
   return (
@@ -19,7 +20,7 @@ const RouteConfig = () => {
         <Route path={routePath.app.call} element={<Call />} />
         <Route path={routePath.app.myEnquiries} element={<MyEnquiries />} />
         <Route path={routePath.app.restaurantDetailingView} element={<RestaurantDetailingView />} />
-
+         <Route path={routePath.app.overView} element={<Overview/>}/>
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" />} />
 

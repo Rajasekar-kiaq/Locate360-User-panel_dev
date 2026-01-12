@@ -129,7 +129,7 @@ const AllBuisnessCard = ({ minRating, search, icon, minPrice, grid }) => {
                         src={items.image}
                         alt={items.title}
                         className='bg-cover  h-75 w-full '
-                        onClick={() => navigate(`/restaurantDetailing/${items.id}`)} />
+                        onClick={() => navigate(`/OverView`)} />
                       <div className='   flex justify-between items-center text-xs'>
                         <div className='m-3 -mt-130' >
                           <p className={` ${items.featured ? "visible" : "hidden"} mb-2  bg-gradient-to-r from-amber-300  to-amber-500/50 rounded-lg  text-center px-2 py-0.5 flex items-center`}>

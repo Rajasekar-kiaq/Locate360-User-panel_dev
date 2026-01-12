@@ -1,14 +1,11 @@
 import './App.css'
-import { BrowserRouter } from 'react-router-dom'
-import AppRoutes from './routes/AppRoutes'
-import RestaurantDetailingView from './pages/Service Management/Restuarant Category/RestaurantDetailingView'
-import HeroBannerSection from './pages/Service Management/Restuarant Category/components/HeroBannerSection'
+import RouteConfig from './routes/RouteConfig'
 
 function App() {
 
   return (
     <>
-      <AppRoutes />
+      <RouteConfig />
     </>
   )
 }

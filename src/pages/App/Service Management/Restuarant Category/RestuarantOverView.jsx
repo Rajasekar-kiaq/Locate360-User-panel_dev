@@ -6,15 +6,15 @@ import { LuArrowDownUp } from "react-icons/lu";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
 import { TfiMenuAlt } from "react-icons/tfi";
 import { CgMenuGridO } from "react-icons/cg";
-import HeroSection from "./Components/HeroBanner";
-import Filters from "./Components/Filter"
+import HeroSection from "../../../../components/RestaurantCategory/HeroBanner";
+import Filters from "../../../../components/RestaurantCategory/Filter"
 import { IoIosMenu } from "react-icons/io";
-import AllBuisnessCard from "./Components/AllBuisnessCard"
-import Hotels from './components/Hotels';
-import HomeService from './components/HomeService';
-import Contractors from './components/Contractors';
-import Beauty from './components/Beauty&spa';
-import AutoServices from './components/AutoServices';
+import AllBuisnessCard from "../../../../components/RestaurantCategory/AllBuisnessCard"
+import Hotels from '../../../../components/RestaurantCategory/Hotels';
+import HomeService from '../../../../components/RestaurantCategory/HomeService';
+import Contractors from '../../../../components/RestaurantCategory/Contractors';
+import Beauty from '../../../../components/RestaurantCategory/Beauty&spa';
+import AutoServices from '../../../../components/RestaurantCategory/AutoServices';
 import { RxCross2 } from "react-icons/rx";
 
 

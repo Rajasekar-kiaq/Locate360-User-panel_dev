@@ -3,8 +3,8 @@ import { IoIosArrowBack } from "react-icons/io"
 import { CiFileOn } from "react-icons/ci"
 import { CiHeart } from "react-icons/ci"
 import { CiShare2 } from "react-icons/ci"
-import HeroBannerSection from './components/HeroBannerSection'
-import MyEnquiries from './components/MyEnquiries'
+import HeroBannerSection from '../../../../components/RestaurantCategory/HeroBannerSection'
+import MyEnquiries from '../../../../components/RestaurantCategory/MyEnquiries'
 import { TbInfoSquareRounded } from "react-icons/tb";
 import { MdOutlineVerifiedUser } from "react-icons/md";
 import { FaRegStar } from "react-icons/fa6"

@@ -7,6 +7,25 @@ import Home from "@pages/Bookings/Movie/SelectShowPage/Home";
 import SelectTheater from "./SelectTheater";
 
 const SelectShowPage = () =>{
+
+  const selectpageindex = [
+    {
+      id : 1,
+      name : "Select Show"
+    },
+    {
+      id : 2,
+      name : "Select Seats"
+    },
+    {
+      id : 3,
+      name : "Food & Drinks"
+    },
+    {
+      id : 4,
+      name : "Payment"
+    },
+  ]
   
     return (
         <div> 
@@ -28,41 +47,26 @@ const SelectShowPage = () =>{
 
 
         <div>
-               
+
                {/* Home compo added */}
                
               <div className=" w-full "> <Home /> </div> 
 
              <div className=" flex flex-row justify-center gap-12 mt-6 mb-4"> 
+                 { selectpageindex.map((items) => (
                  <div >
-                   <div className=" display : inline-block px-2  bg-gray-500 rounded-xl mr-2 text-white"> 1 </div>
-                   <button className=" display : inline-block mr-3 font:black hover:scale-105"> Select Show </button>
+                   <div className=" display : inline-block px-2  bg-gray-500 rounded-xl mr-2 text-white"> {items.id} </div>
+                   <button className=" display : inline-block mr-3 font:black hover:scale-105"> {items.name}</button>
                    <PiGreaterThan className=" display : inline-block text-gray-500 " />
                  </div>
-                 <div>
-                   <div className=" display : inline-block px-2 bg-gray-300 rounded-xl mr-2 "> 2 </div>
-                   <button className=" display : inline-block mr-3 hover:scale-105 "> Select Seats </button>
-                   <PiGreaterThan className=" display : inline-block text-gray-500 " />
-                 </div>
-                 <div>
-                   <div className=" display : inline-block px-2  bg-gray-300 rounded-xl mr-2"> 3 </div>
-                   <button className=" display : inline-block mr-3 hover:scale-105 "> Food & Drinks </button>
-                   <PiGreaterThan className=" display : inline-block text-gray-500 " />
-
-                 </div>
-                 <div>
-                   <div className=" display : inline-block px-2 bg-gray-300 rounded-xl mr-2 "> 4 </div>
-                   <button className=" display : inline-block mr-3 hover:scale-105 "> Payment </button>
-
-                 </div>
+                 )) }
              </div>
+             
            </div>
              <div className=" ml-12 mr-12">
               <SelectTheater />
              </div>
            </div>
-        
-
 )
 }
 

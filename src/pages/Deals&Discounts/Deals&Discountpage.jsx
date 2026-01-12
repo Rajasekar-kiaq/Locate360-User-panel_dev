@@ -4,7 +4,7 @@ import DDCardPage from "./DDcardpage";
 import datacards from "./data";
 
 const DealsDiscountPage = () =>{
-    const [dddatacards, setdddatacards] = useState(datacards);
+    const [dddatacards] = useState(datacards);
 
 
     return (

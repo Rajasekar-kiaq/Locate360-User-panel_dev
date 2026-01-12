@@ -15,6 +15,25 @@ const DealsDiscountPage2 = () =>{
     const [state,setstate] = useState("col");
     const [dddata,setdddata] = useState(data);
 
+    const dealsButton = [
+        {  
+            id : 1, 
+            name : "All Offers"
+        },
+        {  
+            id : 2, 
+            name : "Food & Dining"
+        },
+        {  
+            id : 3, 
+            name : "Spa & Wellness"
+        },
+        {  
+            id : 4, 
+            name : "Shopping"
+        }
+    ]
+
 
     return(
        <div> 
@@ -40,7 +59,6 @@ const DealsDiscountPage2 = () =>{
                         
                      </div>
 
-
                 <div> 
 
                     <div className="h-90 bg-cover bg-center flex flex-col justify-center px-6 text-white mt-2 bg-gradient-to-br from-orange-500 to-pink-700">            
@@ -65,11 +83,9 @@ const DealsDiscountPage2 = () =>{
 
                                 <div className="shadow-md py-4 px-1">
                                         <div className=" flex flex-row justify-start gap-6 ml-16">
-                                            <div className="hover:bg-black hover:text-white text-black rounded-xl border-1 border-gray-400 px-4 py-1"> All Offers </div>
-                                            <div className="hover:bg-black hover:text-white text-black rounded-xl border-1 border-gray-400 px-4 py-1"> Food & Dining </div>
-                                            <div className="hover:bg-black hover:text-white text-black rounded-xl border-1 border-gray-400 px-4 py-1"> Spa & Wellness</div>
-                                            <div className="hover:bg-black hover:text-white text-black rounded-xl border-1 border-gray-400 px-4 py-1"> Shopping </div>
-
+                                           { dealsButton.map((items) => (
+                                            <div key={items.id}className="hover:bg-black hover:text-white text-black rounded-xl border-1 border-gray-400 px-4 py-1"> {items.name } </div>
+                                           ))}
                                         </div>
                                     </div>
                     <div className="mt-4">

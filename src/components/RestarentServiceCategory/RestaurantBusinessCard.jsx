@@ -13,6 +13,7 @@ import { PiDotOutlineFill } from "react-icons/pi";
 import { GrLocation } from "react-icons/gr";
 import { FaUserGroup } from "react-icons/fa6";
 import { useNavigate, useParams } from 'react-router-dom';
+import { routePath } from '@/routes/routerPath';
 
 const RestaurantBuisnessCard=({search,filterRating,filterPrice,view})=> {
  
@@ -137,7 +138,7 @@ if(filterPrice){
           <div key={index} className=''>
           <div className='  rounded-xl shadow-md bg-white overflow-hidden flex-1' >
             <div className='bg-cover  h-55  hover:shadow-2xl "
- ' style={{backgroundImage:`url(${items.image})`}} onClick={()=>Navigate(`/restaurentCategory/:${index}`)}>
+ ' style={{backgroundImage:`url(${items.image})`}} onClick={()=>Navigate(`${routePath.app.restaurentservicecategory}/${index}`)}>
                <div className='w-[95%] mx-auto flex justify-between items-center text-xs'>
                  <div className='m-3' >
                     <p className={`${items.featured?"visible":"hidden"} mb-2  bg-linear-to-r from-amber-300  to-amber-500/50 rounded-lg  text-center px-2 py-0.5 flex items-center`}>
@@ -216,13 +217,13 @@ if(filterPrice){
     
             <div className="flex mb-4 gap-x-3 w-full">
               
-             <div onClick={()=>Navigate("/restaurentCategory/call/id")}
+             <div onClick={()=>Navigate(`${routePath.app.restaurentservicecategory}/call/:id`)}
               className="flex items-center justify-center gap-x-1.5 flex-1 bg-white text-sm font-semibold px-5 py-2 border-2 border-gray-200 rounded-xl">
                 <LuPhone />
                 <button>Call</button>
               </div>
             
-              <div onClick={()=>Navigate("/restaurentCategory/availability")}
+              <div onClick={()=>Navigate(`${routePath.app.restaurentservicecategory}/availability `)}
                className=" flex-1 text-white bg-orange-500 px-5 py-2 border-2 border-gray-200 rounded-xl">
                 <button>See Availability</button>
                 

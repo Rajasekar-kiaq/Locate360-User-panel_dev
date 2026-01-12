@@ -1,18 +1,18 @@
-import SearchBar from '@/pages/Service Management/RestaurantsServiceCategory/Components/SearchBar'
+import SearchBar from '@/components/RestarentServiceCategory/SearchBar'
 import Pizza from '@/assets/RestaurantsServiceCategory/pizza.jpeg'
-import HeroSection from '@/pages/Service Management/RestaurantsServiceCategory/Components/HeroSection'
-import Filters from '@/pages/Service Management/RestaurantsServiceCategory/Components/FilterPage'
+import HeroSection from '@/components/RestarentServiceCategory/HeroSection'
+import Filters from '@/components/RestarentServiceCategory/FilterPage'
 import { GrMenu } from "react-icons/gr";
 import { RxCross2 } from "react-icons/rx";
 import { FaAngleDown } from "react-icons/fa";
 import { TbArrowsUpDown } from "react-icons/tb";
-import RestaurantBuisnessCard from '@/pages/Service Management/RestaurantsServiceCategory/Components/RestaurantBusinessCard'
+import RestaurantBuisnessCard from '@/components/RestarentServiceCategory/RestaurantBusinessCard'
 import { useState } from 'react';
-import Hotels from '@/pages/Service Management/RestaurantsServiceCategory/Components/Hotels';
-import HomeServices from '@/pages/Service Management/RestaurantsServiceCategory/Components/HomeServices';
-import Contractors from '@/pages/Service Management/RestaurantsServiceCategory/Components/Contractors';
-import AutoServices from '@/pages/Service Management/RestaurantsServiceCategory/Components/AutoServices';
-import BeautySpa from '@/pages/Service Management/RestaurantsServiceCategory/Components/BeautySpa';
+import Hotels from '@/components/RestarentServiceCategory/Hotels';
+import HomeServices from '@/components/RestarentServiceCategory/HomeServices';
+import Contractors from '@/components/RestarentServiceCategory/Contractors';
+import AutoServices from '@/components/RestarentServiceCategory/AutoServices';
+import BeautySpa from '@/components/RestarentServiceCategory/BeautySpa';
 import { MdGridOn } from 'react-icons/md';
 import { FaFilter } from "react-icons/fa";
 

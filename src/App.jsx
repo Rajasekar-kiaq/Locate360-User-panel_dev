@@ -1,15 +1,13 @@
 import './App.css'
-import { BrowserRouter } from 'react-router-dom'
-import AppRoutes from './routes/AppRoutes'
+import RouteConfig from './routes/RouteConfig'
 
 function App() {
 
   return (
     <>
-      <BrowserRouter>
-					<AppRoutes />
-				
-			</BrowserRouter>
+     
+					<RouteConfig />
+
       
     </>
   )

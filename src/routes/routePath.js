@@ -16,6 +16,13 @@ export const routePath={
          myEnquiries: base + " myEnquiries",
          call: base + "call",
          SeeAvailability: base + "seeAvailability",
-         overView : base + "Overview" 
+         overView : base + "Overview" ,
+        Restaurantdetailingpage : base + "Restaurantdetailingpage",
+        ElectricityCard : base + "ElectricityCard",
+        ElectricityBillDetails : base + "ElectricityCard/ElectricityBillDetails",
+        FlightTicketInfo : base + "FlightTicketInfo",
+        FlightAvailable :  base + "FlightTicketInfo/FlightAvailable",
+        PassengerDetails : base + "FlightTicketInfo/FlightAvailable/PassengerDetails",
+  
     }
 }

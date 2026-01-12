@@ -37,7 +37,6 @@ const RouteConfig = () => {
         <Route path={`${routePath.app.restaurentservicecategory}/availability`} element={<SeeAvailability/>}/>
         <Route path={`${routePath.app.restaurentservicecategory}/call/:id`} element={<Call/>}/>
         <Route path={`${routePath.app.restaurentservicecategory}/:index`} element={<Call/>}/>
-        <Route path={routePath.auth.passwordupdate} element={<PasswordSetting/>}/>
         <Route path={routePath.app.savedbusiness} element={<SavedBusiness/>}/>
         <Route path={routePath.auth.login} element={<LoginPage/>}/>
         <Route path={routePath.app.Restaurantdetailingpage} element={<RestaurantDetailingPage />} />
@@ -49,6 +48,7 @@ const RouteConfig = () => {
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" />} />
         <Route path={routePath.auth.register} element={<SignupPage/>}/>
+        <Route path={routePath.auth.passwordupdate} element={<PasswordSetting/>}/>
     </Routes>
   )
 }

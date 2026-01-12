@@ -1,5 +1,5 @@
 import { useState } from "react";
-import FlightTicketsBookingNavbar from "../FlightTicketsBookingNavbar";
+import FlightTicketsBookingNavbar from "./FlightTicketsBookingNavbar";
 import Img4 from '@assets/FlightBookingTicketsCard/Flight-booking.jpg'
 
 export default function FlightTicketBookingCard() {

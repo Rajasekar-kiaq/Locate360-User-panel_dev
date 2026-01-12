@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FaBuilding } from "react-icons/fa";
 import Imgh from "@assets/SearchPageImg/imgh.jpg";
-import SearchPageRow1 from "@pages/Service Management/SearchPage/Components/SearchPGRow1";
+import SearchPageRow1 from "@/pages/Service Management/SearchPage/SearchPGRow1";
 import Img1 from "@assets/SearchPageImg/images1.jpg";
 import Img2 from "@assets/SearchPageImg/images2.jpg";
 import Img3 from "@assets/SearchPageImg/images3.jpg";
@@ -14,7 +14,7 @@ import { LiaFilterSolid } from "react-icons/lia";
 import { FaStar } from "react-icons/fa";
 import { FaRegClock } from "react-icons/fa";
 import { MdOutlineVerified } from "react-icons/md";
-import SearchList from "./Components/SearchList";
+import SearchList from "./SearchList";
 import { CiGrid41 } from "react-icons/ci";
 
 const SearchPage = () => {

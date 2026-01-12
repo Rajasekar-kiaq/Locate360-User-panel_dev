@@ -6,10 +6,10 @@ import { PiGreaterThan } from "react-icons/pi";
 import { IoLocationOutline } from "react-icons/io5";
 import { HiOutlineTicket } from "react-icons/hi";
 import { FaRegStar } from "react-icons/fa";
-import Home from "@pages/Bookings/Movie/SelectShowPage/Components/Home";
-import Selectdate from "@pages/Bookings/Movie/SelectShowPage/Components/SelectDate";
+import Home from "@/pages/Bookings/Movie/SelectShowPage/Home";
+import Selectdate from "@/pages/Bookings/Movie/SelectShowPage/SelectDate";
 import { useNavigate } from "react-router-dom";
-import Time from "./Components/Time";
+import Time from "./Time";
 
 const SelectShowPage = () =>{
 

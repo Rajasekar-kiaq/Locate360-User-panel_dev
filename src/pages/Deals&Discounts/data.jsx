@@ -1,8 +1,7 @@
-import imgd1 from "../../../assets/DDPage/Imgd1.jpg";
-import imgd2 from "../../../assets/DDPage/Imgd2.jpg";
-import imgd3 from "../../../assets/DDPage/Imgd3.jpg";
-import imgd4 from "../../../assets/DDPage/Imgd4.jpg";
-
+import imgd1 from "../../assets/DDPage/Imgd1.jpg";
+import imgd2 from "../../assets/DDPage/Imgd2.jpg";
+import imgd3 from "../../assets/DDPage/Imgd3.jpg";
+import imgd4 from "../../assets/DDPage/Imgd4.jpg";
 
 const Data = [
 

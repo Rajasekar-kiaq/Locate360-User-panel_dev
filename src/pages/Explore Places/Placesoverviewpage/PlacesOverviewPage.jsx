@@ -8,8 +8,6 @@ import Navbar from "@/pages/Explore Places/Placesoverviewpage/Navbar"
 
 const PlacesOverviewPage = () => {
 
-  // const navigate = useNavigate();
-
   const [activeCategory, setActiveCategory] = useState("All");
 
   const places = [
@@ -110,12 +108,6 @@ const PlacesOverviewPage = () => {
         key={category}
         onClick={() => {
           setActiveCategory(category);
-
-          // if (category === "All") {
-          //   navigate();
-          // } else {
-          //   navigate();
-          // }
         }}
         className={`m-2 p-2 rounded-2xl border border-gray-300
         ${activeCategory === category ? "bg-black text-white" : ""}`}

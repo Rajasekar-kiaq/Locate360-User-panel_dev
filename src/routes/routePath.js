@@ -10,9 +10,15 @@ export const routePath = {
     dealsdiscountpage2 : base + "dealsdiscountpage2",
     fooddrinks: base + "fooddrinks",
     dthcard: base + "dthcard",
-    billdetails: base + "billdetails", } ,
+    billdetails: base + "billdetails",
+    fromourblog: base + "fromourblog",
+    blog: base + "blog/:id",
+    placesoverview: base + "placesoverview",
+    flightbooking: base + "flightbooking",
+  } ,
 
     auth : {
-
+      loginpage: base + "loginpage",
+      verifyotp: base + "verifyotp",
     }
   }

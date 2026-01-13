@@ -1,11 +1,11 @@
 import React from "react";
-import { RestaurantHero } from "@/componennts/Restaurant/RestaurantHero";
-import { RestaurantAboutFeatures } from "@/componennts/Restaurant/RestaurantAboutFeatures";
-import { RestaurantRating } from "@/componennts/Restaurant/RestaurantRatings";
+import { RestaurantHero } from "@/components/Restaurant/RestaurantHero";
+import { RestaurantAboutFeatures } from "@/components/Restaurant/RestaurantAboutFeatures";
+import { RestaurantRating } from "@/components/Restaurant/RestaurantRatings";
 // import { RestaurantCustomerReview } from "@/pages/Service Management/Restaurant/Components/RestaurantCustomerreview";
-import { RestaurantContactInfo } from "@/componennts/Restaurant/RestaurantContactInfo";
-import { RestaurantBusinessCard } from "@/componennts/Restaurant/RestaurantBusinessCard";
-import { RestaurantNavbar } from "@/componennts/Restaurant/RestaurantNavbar";
+import { RestaurantContactInfo } from "@/components/Restaurant/RestaurantContactInfo";
+import { RestaurantBusinessCard } from "@/components/Restaurant/RestaurantBusinessCard";
+import { RestaurantNavbar } from "@/components/Restaurant/RestaurantNavbar";
 
 
 export const RestaurantDetailingPage = () => {

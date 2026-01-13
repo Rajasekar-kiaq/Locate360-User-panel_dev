@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import bg from "@assets/flight-bg.jpg";
+import bg from "@assets/FlightBooking/flight-bg.jpg";
 import { useNavigate } from "react-router-dom";
 
 const FlightTicketInfo = () => {

@@ -8,7 +8,6 @@ import SeeAvailability from '@/components/RestarentServiceCategory/SeeAvailabili
 import PasswordSetting from '@/pages/Auth/Profile/PasswordSettings/PasswordSetting'
 import SavedBusiness from '@/pages/App/Service Management/SavedBusiness/SavedBusiness'
 import SignupPage from '@/pages/Auth/SignupPage'
-import LoginPage from '@/pages/Auth/LoginPage'
 import { routePath } from './routePath'
 import Restuarant from '../pages/App/Service Management/Restuarant Category/RestuarantOverView'
 import MyEnquiries from '../components/RestaurantCategory/MyEnquiries'
@@ -20,11 +19,24 @@ import FlightAvailable from "@/components/Flight_booking/FlightAvailable";
 import PassengerDetails from "@/components/Flight_booking/PassengerDetails";
 import { ElectricityCard } from "@/components/ElectricityBilling/ElectricityCard";
 import { ElectricityBillDetails } from "@/components/ElectricityBilling/ElectricityBillDetails";
+import SelectShowPage from '@pages/App/Bookings/Movie/SelectShowPage/SelectShowPage'
+import SearchPage from '@pages/App/Service Management/SearchPage/SearchPage'
+import DealsDiscountPage2 from '@/pages/App/Deals&Discounts/Deals&Discountpage2'
+import DealsDiscountPage from '@/pages/App/Deals&Discounts/Deals&Discountpage'
+import FoodDrinksPage from '@/pages/App/Bookings/Movie/MovieBookingPage/Food&DrinksPage.jsx'
+import DthCard from '@/pages/App/Recharge&Billings/DTHRecharge/DthCard'
+import DthBillDetails from '@/pages/App/Recharge&Billings/DTHRecharge/DthBillDetails'
+import FromOurBlog from "@/pages/App/Blog/FromOurBlog/FromOurBlog";
+import PlacesOverviewPage from "@/pages/App/Explore Places/Placesoverviewpage/PlacesOverviewPage";
+import LoginPage from "@/pages/Auth/Login/LoginPage";
+import VerifyOTP from "@/pages/Auth/Login/VerifyOTP";
+import FromOurBlogDetails from '@/pages/App/Blog/FromOurBlog/FromOurBlogDetails'
+import FlightTicketBookingCard from '@/pages/App/Bookings/FlightTicketsBooking/FlightTicketBookingCard'
 
 const RouteConfig = () => {
   return (
     <Routes>
-      <Route path="/" element={<AppLayout />}>
+      <Route path={routePath.app.applayout} element={<AppLayout />}>
         <Route index element={<Navigate to="/dashboard" />} />
         <Route path={routePath.app.dashboard} element={<Dashboard />} />
         <Route path={routePath.app.restaurant} element={<Restuarant />} />
@@ -45,11 +57,23 @@ const RouteConfig = () => {
         <Route path={routePath.app.FlightTicketInfo} element={<FlightTicketInfo/>}/>
         <Route path={routePath.app.FlightAvailable} element={<FlightAvailable/>}/>
         <Route path={routePath.app.PassengerDetails} element={<PassengerDetails/>}/>
+        <Route path={routePath.app.selectshowpage} element={<SelectShowPage />} />
+        <Route path={routePath.app.searchpage} element={<SearchPage />} />
+        <Route path={routePath.app.dealsdiscountpage2} element={<DealsDiscountPage2 />} />
+        <Route path={routePath.app.dealsdiscountpage1} element={< DealsDiscountPage />} />
+        <Route path={routePath.app.fooddrinks} element={<FoodDrinksPage />} />
+        <Route path={routePath.app.dthcard} element={<DthCard />} />
+        <Route path={routePath.app.billdetails} element={<DthBillDetails />} />
+        <Route path={routePath.app.fromourblog} element={<FromOurBlog />} />
+        <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
+        <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />
+        <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard/>} />
       </Route>
-      <Route path='/' element={<AuthLayout/>}>
+      <Route path={routePath.auth.authlayout} element={<AuthLayout/>}>
         <Route path={routePath.auth.register} element={<SignupPage/>}/>
         <Route path={routePath.auth.passwordupdate} element={<PasswordSetting/>}/>
-        <Route path={routePath.auth.login} element={<LoginPage/>}/>
+        <Route path={routePath.auth.loginpage} element={<LoginPage />} />
+        <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} />
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" />} />
     </Routes>

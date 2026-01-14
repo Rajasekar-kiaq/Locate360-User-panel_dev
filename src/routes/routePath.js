@@ -2,11 +2,14 @@ const base="/"
 
 export const routePath={
     auth:{
+        authlayout:base,
         register:base + "register",
-        login:base + "login",
+        loginpage: base + "loginpage",
+        verifyotp: base + "verifyotp",
         passwordupdate: base + "passwordupdate"
     },
     app:{
+        applayout : base,
         home:base + "home",
         dashboard:base + "dashboard",
         restaurentservicecategory: base + "restaurentservicecategory",
@@ -23,6 +26,17 @@ export const routePath={
         FlightTicketInfo : base + "FlightTicketInfo",
         FlightAvailable :  base + "FlightTicketInfo/FlightAvailable",
         PassengerDetails : base + "FlightTicketInfo/FlightAvailable/PassengerDetails",
+        selectshowpage : base + 'selectshowpage',
+    searchpage : base+"searchpage",
+    dealsdiscountpage1 : base + "dealsdiscountpage1",
+    dealsdiscountpage2 : base + "dealsdiscountpage2",
+    fooddrinks: base + "fooddrinks",
+    dthcard: base + "dthcard",
+    billdetails: base + "billdetails",
+    fromourblog: base + "fromourblog",
+    blog: base + "blog/:id",
+    placesoverview: base + "placesoverview",
+    flightbooking: base + "flightbooking",
   
     }
 }

@@ -9,12 +9,12 @@ import DealsDiscountPage from '@/pages/App/Deals&Discounts/Deals&Discountpage'
 import FoodDrinksPage from '@/pages/App/Bookings/Movie/MovieBookingPage/Food&DrinksPage.jsx'
 import DthCard from '@/pages/App/Recharge&Billings/DTHRecharge/DthCard'
 import DthBillDetails from '@/pages/App/Recharge&Billings/DTHRecharge/DthBillDetails'
-// import FromOurBlog from "@/pages/App/Blog/FromOurBlog/FromOurBlog";
-// import FromOurBlogDetails from "@/pages/App/Blog/FromOurBlog/FromOurBlogDetails";
-// import PlacesOverviewPage from "@/pages/App/Explore Places/Placesoverviewpage/PlacesOverviewPage";
-// import LoginPage from "@/pages/Auth/Login/LoginPage";
-// import VerifyOTP from "@/pages/Auth/Login/VerifyOTP";
-// import FlightTicketBookingCard from "@/pages/App/Bookings/FlightTicketsBooking/FlightTicketBookingCard";
+import FromOurBlog from "@/pages/App/Blog/FromOurBlog/FromOurBlog";
+import FromOurBlogDetails from "@/pages/App/Blog/FromOurBlog/FromOurBlogDetails";
+import PlacesOverviewPage from "@/pages/App/Explore Places/Placesoverviewpage/PlacesOverviewPage";
+import LoginPage from "@/pages/Auth/Login/LoginPage";
+import VerifyOTP from "@/pages/Auth/Login/VerifyOTP";
+import FlightTicketBookingCard from "@/pages/App/Bookings/FlightTicketsBooking/FlightTicketBookingCard";
 import { routePath } from "./routePath.js"
 import AppLayout from "@/layout/AppLayout.jsx";
 import AuthLayout from '@/layout/AuthLayout.jsx'
@@ -37,16 +37,16 @@ const RouteConfig = () => {
             <Route path={routePath.app.dthcard} element={<DthCard />} />
             <Route path={routePath.app.billdetails} element={<DthBillDetails />} />
 
-            {/* <Route path={routePath.app.fromourblog} element={<FromOurBlog />} />
+            <Route path={routePath.app.fromourblog} element={<FromOurBlog />} />
             <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
             <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />
-            <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard />} /> */}
+            <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard />} />
 
           </Route>
 
           <Route path='/' element={<AuthLayout />}>
-            {/* <Route path={routePath.auth.loginpage} element={<LoginPage />} />
-            <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} /> */}
+            <Route path={routePath.auth.loginpage} element={<LoginPage />} />
+            <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} />
           </Route>
         </Route>
 

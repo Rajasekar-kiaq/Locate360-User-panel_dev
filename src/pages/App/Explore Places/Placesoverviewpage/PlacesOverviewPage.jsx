@@ -1,10 +1,10 @@
-import Hero from "@/pages/Explore Places/Placesoverviewpage/Hero";
-import Card from "@/pages/Explore Places/Placesoverviewpage/Card";
+import Hero from "@/components/Placesoverviewpage/Hero";
+import Card from "@/components/Placesoverviewpage/Card";
 import Img2 from "@/assets/PlacesOverviewImage/daylight.jpg";
 import Img3 from "@/assets/PlacesOverviewImage/mountain.jpg";
 import { CiMap } from "react-icons/ci";
 import { useState } from "react";
-import Navbar from "@/pages/Explore Places/Placesoverviewpage/Navbar"
+import Navbar from "@/components/Placesoverviewpage/Navbar"
 
 const PlacesOverviewPage = () => {
 

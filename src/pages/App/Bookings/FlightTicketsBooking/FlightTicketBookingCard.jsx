@@ -1,6 +1,6 @@
 import { useState } from "react";
-import FlightTicketsBookingNavbar from "./FlightTicketsBookingNavbar";
 import Img4 from "@/assets/FlightBookingTicketsCard/flight-booking.jpg";
+import FlightTicketsBookingNavbar from "@/components/Flightticketbooking/FlightTicketsBookingNavbar";
 
 export default function FlightTicketBookingCard() {
   const [tripType, setTripType] = useState("oneway");

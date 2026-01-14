@@ -2,13 +2,13 @@ import React from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { routePath } from "./routePath";
 import MainLayout from "@/layout/MainLayout";
-import Dashboard from "@/pages/Dashboard/Dashboard";
-import FromOurBlog from "@/pages/Blog/FromOurBlog/FromOurBlog";
-import FromOurBlogDetails from "@/pages/Blog/FromOurBlog/FromOurBlogDetails";
-import PlacesOverviewPage from "@/pages/Explore Places/Placesoverviewpage/PlacesOverviewPage";
+import Dashboard from "@/pages/App/Dashboard/Dashboard";
 import LoginPage from "@/pages/Auth/Login/LoginPage";
 import VerifyOTP from "@/pages/Auth/Login/VerifyOTP";
-import FlightTicketBookingCard from "@/pages/Bookings/FlightTicketsBooking/FlightTicketBookingCard";
+import FromOurBlogDetails from "@/pages/App/Blog/FromOurBlog/FromOurBlogDetails";
+import FromOurBlog from "@/pages/App/Blog/FromOurBlog/FromOurBlog";
+import PlacesOverviewPage from "@/pages/App/Explore Places/Placesoverviewpage/PlacesOverviewPage";
+import FlightTicketBookingCard from "@/pages/App/Bookings/FlightTicketsBooking/FlightTicketBookingCard";
 
 const RouteConfig = () => {
   return (
@@ -21,7 +21,6 @@ const RouteConfig = () => {
         <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
         <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />
         <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard />} />
-
 
         <Route path={routePath.auth.loginpage} element={<LoginPage />} />
         <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} />

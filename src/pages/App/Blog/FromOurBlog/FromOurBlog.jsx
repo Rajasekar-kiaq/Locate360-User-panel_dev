@@ -1,7 +1,7 @@
 import Img1 from "@/assets/FromOurBlog/restaurant.jpeg";
 import { IoBookOutline } from "react-icons/io5";
 import { FaArrowRight } from "react-icons/fa";
-import Card from "@/pages/Blog/FromOurBlog/Card";
+import Card from "@/components/Fromourblog/Card";
 
 const FromOurBlog = () => {
   const cardsData = [

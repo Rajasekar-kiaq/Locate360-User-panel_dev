@@ -10,14 +10,15 @@ import FoodDrinksPage from '@/pages/App/Bookings/Movie/MovieBookingPage/Food&Dri
 import DthCard from '@/pages/App/Recharge&Billings/DTHRecharge/DthCard'
 import DthBillDetails from '@/pages/App/Recharge&Billings/DTHRecharge/DthBillDetails'
 import FromOurBlog from "@/pages/App/Blog/FromOurBlog/FromOurBlog";
-import FromOurBlogDetails from "@/pages/App/Blog/FromOurBlog/FromOurBlogDetails";
 import PlacesOverviewPage from "@/pages/App/Explore Places/Placesoverviewpage/PlacesOverviewPage";
 import LoginPage from "@/pages/Auth/Login/LoginPage";
 import VerifyOTP from "@/pages/Auth/Login/VerifyOTP";
-import FlightTicketBookingCard from "@/pages/App/Bookings/FlightTicketsBooking/FlightTicketBookingCard";
+
 import { routePath } from "./routePath.js"
 import AppLayout from "@/layout/AppLayout.jsx";
 import AuthLayout from '@/layout/AuthLayout.jsx'
+import FlightTicketBookingCard from '@/pages/App/Bookings/FlightTicketsBooking/FlightTicketBookingCard.jsx';
+import FromOurBlogDetails from '@/pages/App/Blog/FromOurBlog/FromOurBlogDetails.jsx';
 
 const RouteConfig = () => {
   return (
@@ -40,7 +41,7 @@ const RouteConfig = () => {
             <Route path={routePath.app.fromourblog} element={<FromOurBlog />} />
             <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
             <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />
-            <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard />} />
+            <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard/>} />
 
           </Route>
 

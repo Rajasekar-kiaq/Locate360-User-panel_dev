@@ -7,7 +7,7 @@ import { IoShareSocialOutline } from "react-icons/io5";
 import { FaRegThumbsUp } from "react-icons/fa";
 import { CiBookmarkPlus } from "react-icons/ci";
 import { useNavigate } from 'react-router-dom';
-import HeroBlog from '@/pages/Blog/FromOurBlog/HeroBlog';
+import HeroBlog from '/Blog/FromOurBlog/HeroBlog';
 import ContentBlog from '@/pages/Blog/FromOurBlog/ContentBlog';
 
 const FromOurBlogDetails = () => {

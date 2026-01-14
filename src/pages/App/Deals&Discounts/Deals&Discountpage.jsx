@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FaTag } from "react-icons/fa6";
-import DDCardPage from "./DDcardpage";
-import datacards from "./data";
+import DDCardPage from "../../../components/Deals&Discount/DDcardpage";
+import datacards from "../../../components/Deals&Discount/data";
 
 const DealsDiscountPage = () =>{
     const [dddatacards] = useState(datacards);

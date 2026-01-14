@@ -1,8 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import MovieBooking from "./MovieBooking";
-import FoodBeverages from "./FoodBeverages";
 import { IoIosArrowForward } from "react-icons/io";
 import { IoIosArrowBack } from "react-icons/io";
 import { LuTicket } from "react-icons/lu";
@@ -13,6 +11,8 @@ import { LuPopcorn } from "react-icons/lu";
 import { MdArrowBackIosNew } from "react-icons/md";
 import { PiBuildingOfficeBold } from "react-icons/pi";
 import { TbMovie } from "react-icons/tb";
+import FoodBeverages from "@/components/MovieBookingPage/FoodBeverages";
+import MovieBooking from "@/components/MovieBookingPage/MovieBooking";
 // import { LuCoffee } from "react-icons/lu";
 
 const FoodDrinksPage = () => {

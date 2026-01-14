@@ -3,8 +3,8 @@ import { TfiTicket } from "react-icons/tfi";
 import { FaLessThan } from "react-icons/fa6";
 import { PiBuildingApartmentFill } from "react-icons/pi";
 import { PiGreaterThan } from "react-icons/pi";
-import Home from "@pages/Bookings/Movie/SelectShowPage/Home";
-import SelectTheater from "./SelectTheater";
+import SelectTheater from "@/components/SelectShowPage/SelectTheater";
+import Home from "@/components/SelectShowPage/Home";
 
 const SelectShowPage = () =>{
 

@@ -23,9 +23,8 @@ import FromOurBlogDetails from '@/pages/App/Blog/FromOurBlog/FromOurBlogDetails.
 const RouteConfig = () => {
   return (
     <>
-      <Routes>
+       <Routes>
 
-        <Route path='/' element={<AppLayout />}>
           <Route path={routePath.app.mainlayout} element={<AppLayout />}>
             <Route index element={<Navigate to="/dashboard" />} />
             <Route path={routePath.app.dashboard} element={<Dashboard />} />
@@ -48,7 +47,7 @@ const RouteConfig = () => {
           <Route path='/' element={<AuthLayout />}>
             <Route path={routePath.auth.loginpage} element={<LoginPage />} />
             <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} />
-          </Route>
+          
         </Route>
 
         <Route path="*" element={<Navigate to="/dashboard" />} />

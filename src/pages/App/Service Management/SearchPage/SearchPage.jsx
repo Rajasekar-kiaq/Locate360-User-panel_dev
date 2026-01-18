@@ -301,15 +301,13 @@ const SearchPage = () => {
                     </div>
 
                     <div onClick={() => updateFilter("open", !filters.open)}>
-                        <p className={`flex items-center gap-2 px-2 py-1 rounded-lg 
-    ${filters.open ? "bg-green-600 text-white" : "bg-gray-200"}`}>
+                        <p className= "flex items-center gap-2 px-2 py-1 mt-2 mb-2 bg-green-300 hover:bg-green-600 hover:text-white rounded-lg ">
                             <FaRegClock /> Open Now
                         </p>
                     </div>
 
                     <div onClick={() => updateFilter("verified", !filters.verified)}>
-                        <p className={`flex items-center gap-2 px-2 py-1 rounded-lg
-    ${filters.verified ? "bg-blue-700 text-white" : "bg-gray-200"}`}>
+                        <p className= "flex items-center gap-2 px-2 py-1 bg-blue-300 hover:bg-blue-600 hover:text-white rounded-lg ">
                             <MdOutlineVerified /> Verified
                         </p>
                     </div>

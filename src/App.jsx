@@ -1,12 +1,17 @@
 import './App.css'
-import RouteConfig from './routes/RouteConfig';
+import RouteConfig from './routes/RouteConfig'
+
 
 function App() {
   return (
     <>
-					<RouteConfig />			 
+     
+					<RouteConfig />
+
+      
     </>
   );
 }
 
 export default App;
+

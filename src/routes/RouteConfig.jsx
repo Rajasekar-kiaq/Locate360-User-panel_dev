@@ -1,59 +1,88 @@
-import React from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
-import MainLayout from '@/layout/AppLayout.jsx'
-import Dashboard from '@/pages/App/Dashboard/Dashboard.jsx';
-import SelectShowPage from '@pages/App/Bookings/Movie/SelectShowPage/SelectShowPage'
-import SearchPage from '@pages/App/Service Management/SearchPage/SearchPage'
-import DealsDiscountPage2 from '@/pages/App/Deals&Discounts/Deals&Discountpage2'
-import DealsDiscountPage from '@/pages/App/Deals&Discounts/Deals&Discountpage'
-import FoodDrinksPage from '@/pages/App/Bookings/Movie/MovieBookingPage/Food&DrinksPage.jsx'
-import DthCard from '@/pages/App/Recharge&Billings/DTHRecharge/DthCard'
-import DthBillDetails from '@/pages/App/Recharge&Billings/DTHRecharge/DthBillDetails'
-import FromOurBlog from "@/pages/App/Blog/FromOurBlog/FromOurBlog";
-import PlacesOverviewPage from "@/pages/App/Explore Places/Placesoverviewpage/PlacesOverviewPage";
-import LoginPage from "@/pages/Auth/Login/LoginPage";
-import VerifyOTP from "@/pages/Auth/Login/VerifyOTP";
-
-import { routePath } from "./routePath.js"
-import AppLayout from "@/layout/AppLayout.jsx";
-import AuthLayout from '@/layout/AuthLayout.jsx'
-import FlightTicketBookingCard from '@/pages/App/Bookings/FlightTicketsBooking/FlightTicketBookingCard.jsx';
-import FromOurBlogDetails from '@/pages/App/Blog/FromOurBlog/FromOurBlogDetails.jsx';
+import { lazy,Suspense } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { routePath } from './routePath';
+const SelectShowPage = lazy(()=> import('@pages/App/Bookings/Movie/SelectShowPage/SelectShowPage'));
+const SearchPage = lazy(()=> import('@pages/App/Service Management/SearchPage/SearchPage'));
+const DealsDiscountPage2 = lazy(()=> import('@/pages/App/Deals&Discounts/Deals&Discountpage2'));
+const DealsDiscountPage = lazy(()=> import('@/pages/App/Deals&Discounts/Deals&Discountpage'));
+const FoodDrinksPage = lazy(()=> import('@/pages/App/Bookings/Movie/MovieBookingPage/Food&DrinksPage.jsx'));
+const DthCard = lazy(()=> import('@/pages/App/Recharge&Billings/DTHRecharge/DthCard'));
+const DthBillDetails = lazy(()=> import('@/pages/App/Recharge&Billings/DTHRecharge/DthBillDetails'));
+const FromOurBlog = lazy(()=> import("@/pages/App/Blog/FromOurBlog/FromOurBlog"));
+const PlacesOverviewPage = lazy(()=> import("@/pages/App/Explore Places/Placesoverviewpage/PlacesOverviewPage"));
+const LoginPage = lazy(()=> import("@/pages/Auth/Login/LoginPage"));
+const VerifyOTP = lazy(()=> import("@/pages/Auth/Login/VerifyOTP"));
+const FromOurBlogDetails = lazy(()=> import('@/pages/App/Blog/FromOurBlog/FromOurBlogDetails'));                               
+const FlightTicketBookingCard = lazy(()=> import('@/pages/App/Bookings/FlightTicketsBooking/FlightTicketBookingCard'));
+const AppLayout = lazy(()=> import('../layout/AppLayout'));
+const AuthLayout = lazy(()=> import('../layout/AuthLayout'));
+const Dashboard = lazy(()=> import('../pages/App/Dashboard/Dashboard'));
+const Call = lazy(()=> import('@/components/RestarentServiceCategory/Call'));
+const RestaurantsServiceCategory = lazy(()=> import('@/pages/App/Service Management/RestaurantsServiceCategory/RestaurantsServiceCategory'));
+const SeeAvailability = lazy(()=> import('@/components/RestarentServiceCategory/SeeAvailability'));
+const PasswordSetting = lazy(()=> import('@/pages/Auth/Profile/PasswordSettings/PasswordSetting'));
+const SavedBusiness = lazy(()=> import('@/pages/App/Service Management/SavedBusiness/SavedBusiness'));
+const SignupPage = lazy(()=> import('@/pages/Auth/SignupPage'));
+const Restuarant = lazy(()=> import('../pages/App/Service Management/Restuarant Category/RestuarantOverView'));
+const MyEnquiries = lazy(()=> import('../components/RestaurantCategory/MyEnquiries'));
+const RestaurantDetailingView = lazy(()=> import('../pages/App/Service Management/Restuarant Category/RestaurantDetailingView'));
+const Overview = lazy(()=> import("../components/RestaurantCategory/OverView.jsx"));
+const RestaurantDetailingPage = lazy(()=> import("@/pages/App/Service Management/Restaurant/RestaurantDetailingPage"));
+const FlightTicketInfo = lazy(()=> import("@/components/Flight_booking/FlightTicketInfo"));
+const FlightAvailable = lazy(()=> import("@/components/Flight_booking/FlightAvailable"));
+const PassengerDetails = lazy(()=> import("@/components/Flight_booking/PassengerDetails"));
+const ElectricityCard = lazy(()=> import("@/components/ElectricityBilling/ElectricityCard"));
+const  ElectricityBillDetails  = lazy(()=> import("@/components/ElectricityBilling/ElectricityBillDetails"));
 
 const RouteConfig = () => {
   return (
-    <>
-       <Routes>
+    <Suspense fallback = {<div> Loading....</div>}>
+    <Routes>
+      <Route path={routePath.app.applayout} element={<AppLayout />}>
+        <Route index element={<Navigate to="/dashboard" />} />
+        <Route path={routePath.app.dashboard} element={<Dashboard />} />
+        <Route path={routePath.app.selectshowpage} element={<SelectShowPage />} />
+        <Route path={routePath.app.searchpage} element={<SearchPage />} />
+        <Route path={routePath.app.dealsdiscountpage2} element={<DealsDiscountPage2 />} />
+        <Route path={routePath.app.dealsdiscountpage1} element={<DealsDiscountPage />} />
+        <Route path={routePath.app.fooddrinks} element={<FoodDrinksPage />} />
+        <Route path={routePath.app.dthcard} element={<DthCard />} />
+        <Route path={routePath.app.billdetails} element={<DthBillDetails />} />
+        <Route path={routePath.app.fromourblog} element={<FromOurBlog />} />
+        <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
+        <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />
+        <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard/>} />
 
-          <Route path={routePath.app.mainlayout} element={<AppLayout />}>
-            <Route index element={<Navigate to="/dashboard" />} />
-            <Route path={routePath.app.dashboard} element={<Dashboard />} />
-            <Route path={routePath.app.selectshowpage} element={<SelectShowPage />} />
-            <Route path={routePath.app.searchpage} element={<SearchPage />} />
-            <Route path={routePath.app.dealsdiscountpage2} element={<DealsDiscountPage2 />} />
-            <Route path={routePath.app.dealsdiscountpage1} element={< DealsDiscountPage />} />
-
-            <Route path={routePath.app.fooddrinks} element={<FoodDrinksPage />} />
-            <Route path={routePath.app.dthcard} element={<DthCard />} />
-            <Route path={routePath.app.billdetails} element={<DthBillDetails />} />
-
-            <Route path={routePath.app.fromourblog} element={<FromOurBlog />} />
-            <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
-            <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />
-            <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard/>} />
-
-          </Route>
-
-          <Route path='/' element={<AuthLayout />}>
-            <Route path={routePath.auth.loginpage} element={<LoginPage />} />
-            <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} />
-          
-        </Route>
-
-        <Route path="*" element={<Navigate to="/dashboard" />} />
-      </Routes>
-    </>
+        <Route path={routePath.app.restaurant} element={<Restuarant />} />
+        <Route path={routePath.app.SeeAvailability} element={<SeeAvailability />} />
+        <Route path={routePath.app.call} element={<Call />} />
+        <Route path={routePath.app.myEnquiries} element={<MyEnquiries />} />
+        <Route path={routePath.app.restaurantDetailingView} element={<RestaurantDetailingView />} />
+        <Route path={routePath.app.overView} element={<Overview/>}/>
+        <Route path={routePath.app.dashboard} element={<Dashboard />} />
+        <Route path={routePath.app.restaurentservicecategory} element={<RestaurantsServiceCategory/>}/>
+        <Route path={`${routePath.app.restaurentservicecategory}/availability`} element={<SeeAvailability/>}/>
+        <Route path={`${routePath.app.restaurentservicecategory}/call/:id`} element={<Call/>}/>
+        <Route path={`${routePath.app.restaurentservicecategory}/:index`} element={<Call/>}/>
+        <Route path={routePath.app.savedbusiness} element={<SavedBusiness/>}/>
+        <Route path={routePath.app.Restaurantdetailingpage} element={<RestaurantDetailingPage />} />
+        <Route path={routePath.app.ElectricityCard} element={<ElectricityCard/>}/>
+        <Route path={routePath.app.ElectricityBillDetails} element={<ElectricityBillDetails/>}/>
+        <Route path={routePath.app.FlightTicketInfo} element={<FlightTicketInfo/>}/>
+        <Route path={routePath.app.FlightAvailable} element={<FlightAvailable/>}/>
+        <Route path={routePath.app.PassengerDetails} element={<PassengerDetails/>}/>
+        
+      </Route>
+      <Route path={routePath.auth.authlayout} element={<AuthLayout/>}>
+        <Route path={routePath.auth.register} element={<SignupPage/>}/>
+        <Route path={routePath.auth.passwordupdate} element={<PasswordSetting/>}/>
+        <Route path={routePath.auth.loginpage} element={<LoginPage />} />
+        <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/dashboard" />} />
+    </Routes>
+    </Suspense>
   )
 }
 
-export default RouteConfig;
+export default RouteConfig  

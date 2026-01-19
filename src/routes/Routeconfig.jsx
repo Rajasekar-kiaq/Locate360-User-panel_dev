@@ -20,8 +20,7 @@ const RouteConfig = () => {
         <Route path={routePath.app.saved} element={<SavedProfile />} />
         <Route path={routePath.app.settings} element={<SettingsReview />} />
         <Route path={routePath.app.movieslists} element={<MoveListsComp />} />
-        <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />}
-        />
+        <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />}/>
       </Route>
 
       <Route path="*" element={<Navigate to="/dashboard" />} />

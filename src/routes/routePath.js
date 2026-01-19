@@ -38,7 +38,8 @@ export const routePath = {
         FlightTicketInfo : base + "FlightTicketInfo",
         FlightAvailable :  base + "FlightTicketInfo/FlightAvailable",
         PassengerDetails : base + "FlightTicketInfo/FlightAvailable/PassengerDetails",
-        
-  
+        flightBookingCard: base + "flightBookingcard",
+        serviceCategories: base + "serviceCategories",
     }
 }
+

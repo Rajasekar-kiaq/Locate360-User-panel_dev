@@ -34,6 +34,8 @@ const FlightAvailable = lazy(()=> import("@/components/Flight_booking/FlightAvai
 const PassengerDetails = lazy(()=> import("@/components/Flight_booking/PassengerDetails"));
 const ElectricityCard = lazy(()=> import("@/components/ElectricityBilling/ElectricityCard"));
 const  ElectricityBillDetails  = lazy(()=> import("@/components/ElectricityBilling/ElectricityBillDetails"));
+const Flight = lazy(()=> import("@/pages/app/Bookings/FlightTicketsBooking/Mydeen-FlightTicketBookingCard"));
+const ServiceCategories = lazy(()=> import("@/pages/app/Service Management/ServiceCategories/ServiceCategories"));
 
 const RouteConfig = () => {
   return (
@@ -73,6 +75,8 @@ const RouteConfig = () => {
         <Route path={routePath.app.FlightTicketInfo} element={<FlightTicketInfo/>}/>
         <Route path={routePath.app.FlightAvailable} element={<FlightAvailable/>}/>
         <Route path={routePath.app.PassengerDetails} element={<PassengerDetails/>}/>
+        <Route path={routePath.app.flightBookingCard} element={<Flight />} />
+        <Route path={routePath.app.serviceCategories} element={<ServiceCategories />} />
         
       </Route>
       <Route path={routePath.auth.authlayout} element={<AuthLayout/>}>
@@ -80,6 +84,7 @@ const RouteConfig = () => {
         <Route path={routePath.auth.passwordupdate} element={<PasswordSetting/>}/>
         <Route path={routePath.auth.loginpage} element={<LoginPage />} />
         <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} />
+        
       </Route>
       <Route path="*" element={<Navigate to="/error" />} />
     </Routes>
@@ -87,4 +92,5 @@ const RouteConfig = () => {
   )
 }
 
-export default RouteConfig  
+export default RouteConfig;
+

@@ -1,6 +1,7 @@
 import { lazy,Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { routePath } from './routePath';
+const Error = lazy(()=> import('@/pages/Error/Error'));
 const SelectShowPage = lazy(()=> import('@pages/App/Bookings/Movie/SelectShowPage/SelectShowPage'));
 const SearchPage = lazy(()=> import('@pages/App/Service Management/SearchPage/SearchPage'));
 const DealsDiscountPage2 = lazy(()=> import('@/pages/App/Deals&Discounts/Deals&Discountpage2'));
@@ -39,7 +40,7 @@ const RouteConfig = () => {
     <Suspense fallback = {<div> Loading....</div>}>
     <Routes>
       <Route path={routePath.app.applayout} element={<AppLayout />}>
-        <Route index element={<Navigate to="/dashboard" />} />
+        <Route index element={<Navigate to="/loginpage" />} />
         <Route path={routePath.app.dashboard} element={<Dashboard />} />
         <Route path={routePath.app.selectshowpage} element={<SelectShowPage />} />
         <Route path={routePath.app.searchpage} element={<SearchPage />} />
@@ -52,6 +53,7 @@ const RouteConfig = () => {
         <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
         <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />
         <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard/>} />
+        <Route path={routePath.app.error} element={<Error/>} />
 
         <Route path={routePath.app.restaurant} element={<Restuarant />} />
         <Route path={routePath.app.SeeAvailability} element={<SeeAvailability />} />
@@ -79,7 +81,7 @@ const RouteConfig = () => {
         <Route path={routePath.auth.loginpage} element={<LoginPage />} />
         <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} />
       </Route>
-      <Route path="*" element={<Navigate to="/dashboard" />} />
+      <Route path="*" element={<Navigate to="/error" />} />
     </Routes>
     </Suspense>
   )

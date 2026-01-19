@@ -12,6 +12,7 @@ export const routePath = {
         applayout : base,
         home:base + "home",
         dashboard:base + "dashboard",
+        error : base + "error",
         selectshowpage : base + 'selectshowpage',
         searchpage : base+"searchpage",
         dealsdiscountpage1 : base + "dealsdiscountpage1",

@@ -1,8 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import MainLayout from '../layout/MainLayout'
 import Dashboard from '../pages/Dashboard/Dashboard'
-import Flight from "@/pages/Bookings/app/FlightTicketBookingCard";
-import ServiceCategories from "@/pages/Service Management/app/ServiceCategories";
+import Flight from "@/pages/app/FlightTicketBookingCard";
+import ServiceCategories from "@/pages/app/ServiceCategories";
 
 
 

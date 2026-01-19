@@ -1,6 +1,6 @@
 import { TbMovie } from "react-icons/tb";
 import { IoIosArrowRoundForward } from "react-icons/io";
-import MovieListDetailsComp from "../../../../components/MovieListPage/movielistdetails";
+import MovieListDetailsComp from "@/components/MovieListPage/movielistdetails";
 import img from "@assets/Images/Image 2025.jpeg";
 import img1 from "@assets/Images/img1.jpg";
 import img2 from "@assets/Images/img2.jpg";

@@ -5,10 +5,9 @@ import { PiLessThan } from "react-icons/pi";
 import { LuBuilding2 } from "react-icons/lu";
 import { useState } from "react";
 import { RiSofaLine } from "react-icons/ri";
-import Img from "@assets/Images/Image 2025.jpeg";
 import { useNavigate } from "react-router-dom";
-import MovieDetails from "../../../../components/SelectSeatPage/moviedetails";
-import TheaterDetailsComp from "../../../../components/SelectSeatPage/theaterdetails";
+import MovieDetails from "@/components/SelectSeatPage/moviedetails";
+import TheaterDetailsComp from "@/components/SelectSeatPage/theaterdetails";
 import { TiTick } from "react-icons/ti";
 
 const SelectedSeatsComp = () => {

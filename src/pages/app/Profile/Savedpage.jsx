@@ -17,8 +17,8 @@ import { useState } from "react";
 import { CiLogin } from "react-icons/ci";
 import { LuBuilding2 } from "react-icons/lu";
 import { VscBellDot } from "react-icons/vsc";
-import SavedPageCard from "../../../components/SavedPage/Savedplaces";
-import GeneralDetails from "../../../components/B-Common/detailsCard";
+import SavedPageCard from "@/components/SavedPage/Savedplaces";
+import GeneralDetails from "@/components/Profile-Common/detailsCard";
 
 const SavedProfile = () => {
   const navigate = useNavigate();

@@ -10,9 +10,8 @@ import { BiSolidMedal } from "react-icons/bi";
 import { GiMedalSkull } from "react-icons/gi";
 import { GoVerified } from "react-icons/go";
 import { useNavigate } from "react-router-dom";
-import SavedProfile from "./Savedpage";
 import { useState } from "react";
-import GeneralDetails from "../../../components/B-Common/detailsCard";
+import GeneralDetails from "@/components/Profile-Common/detailsCard";
 
 const ReviewsProfile = () => {
   const navigate = useNavigate();

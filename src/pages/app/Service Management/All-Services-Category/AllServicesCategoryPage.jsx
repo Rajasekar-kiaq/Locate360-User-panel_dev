@@ -2,7 +2,7 @@ import { LuBuilding2 } from "react-icons/lu";
 import imgbg from '@assets/Images/bg1.jpg'
 import { FaStar } from "react-icons/fa";
 import { useState } from "react";
-import CategoryComp from "../../../components/AllServiceCategoryPage/Categories";
+import CategoryComp from "@/components/AllServiceCategoryPage/Categories";
 import img4 from '@assets/Images/Image 2025.jpeg'
 import img1 from '@assets/Images/img1.jpg'
 import img2 from '@assets/Images/img2.jpg'
@@ -28,8 +28,7 @@ import { LuHeartPulse } from "react-icons/lu";
 import { LuMusic } from "react-icons/lu";
 import { MdOutlineFitnessCenter } from "react-icons/md";
 import { FaArrowRight } from "react-icons/fa6";
-
-import AllCategoryComp from "../../../components/AllServiceCategoryPage/Allcategories";
+import AllCategoryComp from "@/components/AllServiceCategoryPage/Allcategories";
 import { useNavigate } from "react-router-dom";
 
 

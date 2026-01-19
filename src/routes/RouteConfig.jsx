@@ -36,6 +36,12 @@ const ElectricityCard = lazy(()=> import("@/components/ElectricityBilling/Electr
 const  ElectricityBillDetails  = lazy(()=> import("@/components/ElectricityBilling/ElectricityBillDetails"));
 const Flight = lazy(()=> import("@/pages/app/Bookings/FlightTicketsBooking/Mydeen-FlightTicketBookingCard"));
 const ServiceCategories = lazy(()=> import("@/pages/app/Service Management/ServiceCategories/ServiceCategories"));
+const SelectedSeatsComp = lazy(()=> import("@/pages/app/Bookings/Movie/SelectSeatPage.jsx"));
+const ReviewsProfile = lazy(()=> import("@/pages/app/Profile/ReviewsPage.jsx"));
+const SavedProfile = lazy(()=> import("@/pages/app/Profile/Savedpage.jsx"));
+const SettingsReview = lazy(()=> import("@/pages/app/Profile/SettingsPage.jsx"));
+const MoveListsComp = lazy(()=> import("@/pages/app/Bookings/Movie/MovieListPage.jsx"));
+const AllServicesCategoryComp = lazy(()=> import("@/pages/app/Service Management/All-Services-Category/AllServicesCategoryPage.jsx"));
 
 const RouteConfig = () => {
   return (
@@ -77,6 +83,12 @@ const RouteConfig = () => {
         <Route path={routePath.app.PassengerDetails} element={<PassengerDetails/>}/>
         <Route path={routePath.app.flightBookingCard} element={<Flight />} />
         <Route path={routePath.app.serviceCategories} element={<ServiceCategories />} />
+        <Route path={routePath.app.selectedseats} element={<SelectedSeatsComp />}/>
+        <Route path={routePath.app.reviews} element={<ReviewsProfile />} />
+        <Route path={routePath.app.saved} element={<SavedProfile />} />
+        <Route path={routePath.app.settings} element={<SettingsReview />} />
+        <Route path={routePath.app.movieslists} element={<MoveListsComp />} />
+        <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />}/>
         
       </Route>
       <Route path={routePath.auth.authlayout} element={<AuthLayout/>}>

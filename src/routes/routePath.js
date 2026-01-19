@@ -40,6 +40,12 @@ export const routePath = {
         PassengerDetails : base + "FlightTicketInfo/FlightAvailable/PassengerDetails",
         flightBookingCard: base + "flightBookingcard",
         serviceCategories: base + "serviceCategories",
+        selectedseats :base+'selectSeatPage',
+        reviews :base+'reviews',
+        saved:base+'saved',
+        settings:base+'settings',
+        allservices:base+'allservices',
+        movieslists:base+'movieslists'
     }
 }
 

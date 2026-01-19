@@ -1,10 +1,10 @@
 import React from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import MainLayout from '@/layout/MainLayout'
-import Dashboard from '@/pages/Dashboard/Dashboard'
-import FoodDrinksPage from '@/pages/Bookings/Movie/MovieBookingPage/Food&DrinksPage'
-import DthCard from '@/pages/Recharge&Billings/DTHRecharge/DthCard'
-import DthBillDetails from '@/pages/Recharge&Billings/DTHRecharge/DthBillDetails'
+import Dashboard from '@/pages/app/Dashboard/Dashboard.jsx'
+import FoodDrinksPage from '@/pages/app/Bookings/Movie/MovieBookingPage/Food&DrinksPage.jsx'
+import DthCard from '@/pages/app/Recharge&Billings/DTHRecharge/DthCard.jsx'
+import DthBillDetails from '@/pages/app/Recharge&Billings/DTHRecharge/DthBillDetails.jsx'
 import {routePath} from "./routePath.js"
 
 const RouteConfig = () => {

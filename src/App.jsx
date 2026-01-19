@@ -1,6 +1,6 @@
 import './App.css'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import AppRoutes from './routes/AppRoutes'
+import RouteConfig from './routes/Routeconfig'
 
 
 function App() {
@@ -8,7 +8,7 @@ function App() {
   return (
     <>
       <BrowserRouter>
-					<AppRoutes />
+					<RouteConfig/>
 			</BrowserRouter>
    
 

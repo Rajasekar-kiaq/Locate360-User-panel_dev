@@ -1,10 +1,5 @@
-import { BiSolidMedal } from "react-icons/bi";
-import { CiLogin } from "react-icons/ci";
 import { FaStar, FaRegStar , FaHeart } from "react-icons/fa";
-import { GiMedalSkull } from "react-icons/gi";
-import { LuBuilding2 } from "react-icons/lu";
 import { MdLocationOn } from "react-icons/md";
-import { VscBellDot } from "react-icons/vsc";
 import { useNavigate } from "react-router-dom";
 
 const SavedPageCard=({ value })=> {

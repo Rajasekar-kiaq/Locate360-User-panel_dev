@@ -14,6 +14,7 @@ export const routePath={
         dashboard:base + "dashboard",
         restaurentservicecategory: base + "restaurentservicecategory",
         savedbusiness:base + "savedbusiness", 
+        grandpalace:base + "restaurentservicecategory/0",
          restaurant: base + "restaurant",
          restaurantDetailingView: base + "restaurantDetailing",
          myEnquiries: base + " myEnquiries",

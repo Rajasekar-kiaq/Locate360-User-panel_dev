@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { CiFilter } from "react-icons/ci";
 import { FaRegClock } from "react-icons/fa";
 import { GoVerified } from "react-icons/go";
@@ -6,7 +7,8 @@ const FilterPage = ({ setClicked,clicked,setFilterRating,setFilterPrice,setFilte
   const handleCategory = (value) => {
     setClicked((prev) => (prev === value ? "" : value));
   };
-
+const [click,setClick]=useState("")
+const [clickPrice,setPriceClick]=useState("")
   const handleCancel = () => {
     setClicked("");
     setFilterPrice("");
@@ -71,9 +73,11 @@ const FilterPage = ({ setClicked,clicked,setFilterRating,setFilterPrice,setFilte
         {Ratings.map((rating) => (
           <button
             key={rating}
-            onClick={() => setFilterRating(rating)}
-            className="flex items-center justify-center gap-1 rounded-xl bg-gray-50 py-3 font-bold shadow hover:bg-gray-100"
-          >
+            onClick={() =>{ setFilterRating(rating)
+              setClick(rating)
+            }}
+            className={`flex items-center justify-center gap-1 rounded-xl py-3 font-bold shadow  ${click===rating ? "bg-gray-300":"bg-gray-50"}
+            `}>
             ⭐ {rating}+
           </button>
         ))}
@@ -84,9 +88,11 @@ const FilterPage = ({ setClicked,clicked,setFilterRating,setFilterPrice,setFilte
         {["$", "$$", "$$$", "$$$$"].map((price) => (
           <button
             key={price}
-            onClick={() => setFilterPrice(price)}
-            className="rounded-xl border py-2 font-bold hover:bg-gray-100"
-          >
+            onClick={() => {setFilterPrice(price)
+              setPriceClick(price)
+            }}
+            className={`rounded-xl border py-2 font-bold  ${clickPrice===price?"bg-gray-300":"bg-gray-50"}
+            `}>
             {price}
           </button>
         ))}

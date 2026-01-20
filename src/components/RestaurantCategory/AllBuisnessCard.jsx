@@ -95,11 +95,11 @@ const AllBuisnessCard = ({ minRating, search, icon, minPrice, grid }) => {
   return (
 
     <>
-      <div className={`w-full  rounded-2xl  gap-5 m-4 mt-4 grid grid-cols-1 shadow-lg   overflow-hidden`}>
+      <div className={`max-xl:w-[140%] w-full  rounded-2xl  gap-5 m-4 mt-4  shadow-lg   overflow-hidden`}>
 
 
 
-        <div className={`grid gap-4  ${grid === "grid" ? " grid grid-cols-3 w-[73%]  " : "grid grid-cols-1"}`}>
+        <div className={`grid  gap-4  ${grid === "grid" ? " grid grid-cols-3 lg:w-[70%] max-lg:w-[70%]   max-[810px]:grid-cols-2  " : "grid grid-cols-1"}`}>
           {data
             .filter((items) =>
 

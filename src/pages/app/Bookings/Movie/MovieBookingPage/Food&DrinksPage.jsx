@@ -1,7 +1,10 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+<<<<<<< HEAD
 import MovieBooking from "@/components/MovieBookingPage/MovieBooking";
+=======
+>>>>>>> 20b88eb8973951fc19d2fbaaf9275fe683ef6e46
 import { IoIosArrowForward } from "react-icons/io";
 import { IoIosArrowBack } from "react-icons/io";
 import { LuTicket } from "react-icons/lu";
@@ -13,7 +16,12 @@ import { MdArrowBackIosNew } from "react-icons/md";
 import { PiBuildingOfficeBold } from "react-icons/pi";
 import { TbMovie } from "react-icons/tb";
 import FoodBeverages from "@/components/MovieBookingPage/FoodBeverages";
+<<<<<<< HEAD
 import { LuCoffee } from "react-icons/lu";
+=======
+import MovieBooking from "@/components/MovieBookingPage/MovieBooking";
+// import { LuCoffee } from "react-icons/lu";
+>>>>>>> 20b88eb8973951fc19d2fbaaf9275fe683ef6e46
 
 const FoodDrinksPage = () => {
   const navigate = useNavigate();

@@ -1,7 +1,7 @@
 import { lazy,Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { routePath } from './routePath';
-const BillDetailsTravelBooking = lazy(()=> import('@/pages/app/Billdetails&travelbooking/BillDetailsTravelBooking'));
+const BillTravel = lazy(() => import('@/pages/app/Billdetails&travelbooking/BillTravel'));
 const Error = lazy(()=> import('@/pages/app/Error/Error'));
 const SelectShowPage = lazy(()=> import('@/pages/app/Bookings/Movie/SelectShowPage/SelectShowPage'));
 const SearchPage = lazy(()=> import('@/pages/app/Service Management/SearchPage/SearchPage'));
@@ -90,7 +90,7 @@ const RouteConfig = () => {
         <Route path={routePath.app.settings} element={<SettingsReview />} />
         <Route path={routePath.app.movieslists} element={<MoveListsComp />} />
         <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />}/>
-        <Route path={routePath.app.billdetailstravelbooking} element={<BillDetailsTravelBooking/>}/>
+        <Route path={routePath.app.billdetailstravelbooking} element={<BillTravel/>}/>
         
       </Route>
       <Route path={routePath.auth.authlayout} element={<AuthLayout/>}>

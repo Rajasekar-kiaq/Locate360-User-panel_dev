@@ -28,7 +28,7 @@ export const routePath = {
         restaurentservicecategory: base + "restaurentservicecategory",
         restaurant: base + "restaurant",
         restaurantDetailingView: base + "restaurantDetailing",
-        myEnquiries: base + " myEnquiries",
+        myEnquiries: base + "myEnquiries",
         call: base + "call",
         SeeAvailability: base + "seeAvailability",
         overView : base + "Overview" ,
@@ -45,7 +45,8 @@ export const routePath = {
         saved:base+'saved',
         settings:base+'settings',
         allservices:base+'allservices',
-        movieslists:base+'movieslists'
+        movieslists:base+'movieslists',
+        billdetailstravelbooking : base + "billdetailstravelbooking",
     }
 }
 

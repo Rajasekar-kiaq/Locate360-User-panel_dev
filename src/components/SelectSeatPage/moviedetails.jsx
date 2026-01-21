@@ -1,5 +1,5 @@
 
-import Img from '@assets/Images/Image 2025.jpeg';
+import Img from '@/assets/Images/Image 2025.jpeg';
 import { HiOutlineTicket } from "react-icons/hi";
 
 

@@ -11,7 +11,7 @@ import { IoSettingsOutline } from "react-icons/io5";
 import { FaRegHeart } from "react-icons/fa";
 import { FiFilter } from "react-icons/fi";
 import { FaStar } from "react-icons/fa";
-import Imgh from "@assets/Images/hotel_interior.jpg";
+import Imgh from "@/assets/Images/hotel_interior.jpg";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { CiLogin } from "react-icons/ci";

@@ -1,12 +1,12 @@
 import { TbMovie } from "react-icons/tb";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import MovieListDetailsComp from "@/components/MovieListPage/movielistdetails";
-import img from "@assets/Images/Image 2025.jpeg";
-import img1 from "@assets/Images/img1.jpg";
-import img2 from "@assets/Images/img2.jpg";
-import img3 from "@assets/Images/img3.jpg";
-import img5 from "@assets/Images/img5.jpg";
-import img6 from "@assets/Images/img6.jpg";
+import img from "@/assets/Images/Image 2025.jpeg";
+import img1 from "@/assets/Images/img1.jpg";
+import img2 from "@/assets/Images/img2.jpg";
+import img3 from "@/assets/Images/img3.jpg";
+import img5 from "@/assets/Images/img5.jpg";
+import img6 from "@/assets/Images/img6.jpg";
 import { useNavigate } from "react-router-dom";
 
 const MoveListsComp = () => {

@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { FaBuilding } from "react-icons/fa";
-import Imgh from "@assets/SearchPageImg/imgh.jpg";
+import Imgh from "@/assets/SearchPageImg/imgh.jpg";
 import SearchPageRow1 from "@/components/SearchPage/SearchPGRow1";
-import Img1 from "@assets/SearchPageImg/images1.jpg";
-import Img2 from "@assets/SearchPageImg/images2.jpg";
-import Img3 from "@assets/SearchPageImg/images3.jpg";
-import Img4 from "@assets/SearchPageImg/images4.jpg";
+import Img1 from "@/assets/SearchPageImg/images1.jpg";
+import Img2 from "@/assets/SearchPageImg/images2.jpg";
+import Img3 from "@/assets/SearchPageImg/images3.jpg";
+import Img4 from "@/assets/SearchPageImg/images4.jpg";
 import { LuArrowUpDown } from "react-icons/lu";
 import { FaAngleDown } from "react-icons/fa";
 import { TfiMenuAlt } from "react-icons/tfi";

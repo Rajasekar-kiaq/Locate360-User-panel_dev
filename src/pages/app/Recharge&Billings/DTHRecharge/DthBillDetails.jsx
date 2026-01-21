@@ -5,8 +5,7 @@ import { FaArrowRight } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 
 const DthBillDetails = () => {
-
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const { state } = useLocation();
 
@@ -70,11 +69,11 @@ const DthBillDetails = () => {
             </div>
           </div>
           <div className="mx-6">
-            <button
-              className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1"
-            >
-              <h2 onClick={() => navigate("/paymentpage")} //Navigate to Payment Page
-               className="font-semibold text-white text-xs md:text-sm">
+            <button className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1">
+              <h2
+                onClick={() => navigate("/paymentpage")} //Navigate to Payment Page
+                className="font-semibold text-white text-xs md:text-sm"
+              >
                 Pay Now
               </h2>
               <FaArrowRight className="my-auto text-white" />

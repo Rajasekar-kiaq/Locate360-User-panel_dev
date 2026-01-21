@@ -100,7 +100,7 @@ const RouteConfig = () => {
         <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} />
         
       </Route>
-      <Route path="*" element={<Navigate to="/error" />} />
+      {/* <Route path="*" element={<Navigate to="/error" />} /> */}
     </Routes>
     </Suspense>
   )

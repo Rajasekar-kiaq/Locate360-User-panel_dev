@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
-import MainLayout from '../layout/MainLayout'
+import AppLayout from '../layout/AppLayout'
 import Dashboard from '../pages/App/Dashboard/Dashboard'
 import Restuarant from '../pages/App/Service Management/Restuarant Category/RestuarantOverView'
 import { SeeAvailability } from '../components/RestaurantCategory/SeeAvailability'
@@ -11,9 +11,9 @@ import routePath from './routePath'
 const RouteConfig = () => {
   return (
     <Routes>
-      <Route path="/" element={<MainLayout />}>
+      <Route path={routePath.app.AppLayout} element={<AppLayout />}>
         <Route index element={<Navigate to="/dashboard" />} />
-        <Route path="dashboard" element={<Dashboard />} />
+        <Route path={routePath.app.dashboard} element={<Dashboard />} />
 
         <Route path={routePath.app.restaurant} element={<Restuarant />} />
         <Route path={routePath.app.SeeAvailability} element={<SeeAvailability />} />

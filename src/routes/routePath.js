@@ -1,11 +1,12 @@
-import React from 'react'
-import { SeeAvailability } from '../components/RestaurantCategory/SeeAvailability'
+
 
 const base = "/"
 
 export const routePath = {
 
     app: {
+        AppLayout:base,
+        dashboard:base + "dashboard",
         restaurant: base + "restaurant",
         restaurantDetailingView: base + "restaurantDetailing",
         myEnquiries: base + " myEnquiries",

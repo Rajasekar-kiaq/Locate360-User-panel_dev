@@ -12,7 +12,7 @@ const Data = [
                     offer : "30% OFF",
                     details : " On all lunch Orders",
                     coupon : "LUNCH30",
-                    mname : " The Grand Palace Restaurants",
+                    mname : " The Grand Palace",
                     date : "Untill Dec 31, 2024"       },
         
                  {

@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { FaBuilding } from "react-icons/fa";
-import Imgh from "@assets/SearchPageImg/imgh.jpg";
+import Imgh from "@/assets/SearchPageImg/imgh.jpg";
 import SearchPageRow1 from "@/components/SearchPage/SearchPGRow1";
-import Img1 from "@assets/SearchPageImg/images1.jpg";
-import Img2 from "@assets/SearchPageImg/images2.jpg";
-import Img3 from "@assets/SearchPageImg/images3.jpg";
-import Img4 from "@assets/SearchPageImg/images4.jpg";
+import Img1 from "@/assets/SearchPageImg/images1.jpg";
+import Img2 from "@/assets/SearchPageImg/images2.jpg";
+import Img3 from "@/assets/SearchPageImg/images3.jpg";
+import Img4 from "@/assets/SearchPageImg/images4.jpg";
 import { LuArrowUpDown } from "react-icons/lu";
 import { FaAngleDown } from "react-icons/fa";
 import { TfiMenuAlt } from "react-icons/tfi";
@@ -301,15 +301,13 @@ const SearchPage = () => {
                     </div>
 
                     <div onClick={() => updateFilter("open", !filters.open)}>
-                        <p className={`flex items-center gap-2 px-2 py-1 rounded-lg 
-    ${filters.open ? "bg-green-600 text-white" : "bg-gray-200"}`}>
+                        <p className= "flex items-center gap-2 px-2 py-1 mt-2 mb-2 bg-green-300 hover:bg-green-600 hover:text-white rounded-lg ">
                             <FaRegClock /> Open Now
                         </p>
                     </div>
 
                     <div onClick={() => updateFilter("verified", !filters.verified)}>
-                        <p className={`flex items-center gap-2 px-2 py-1 rounded-lg
-    ${filters.verified ? "bg-blue-700 text-white" : "bg-gray-200"}`}>
+                        <p className= "flex items-center gap-2 px-2 py-1 bg-blue-300 hover:bg-blue-600 hover:text-white rounded-lg ">
                             <MdOutlineVerified /> Verified
                         </p>
                     </div>

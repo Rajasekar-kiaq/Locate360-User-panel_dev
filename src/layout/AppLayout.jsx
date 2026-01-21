@@ -5,7 +5,7 @@ import Footer from './components/Footer'
 
 const AppLayout = () => {
   return (
-    <div className="flex flex-col min-h-screen w-full bg-[#EBEFF3] overflow-hidden">
+    <div className="flex flex-col min-h-screen w-full overflow-hidden">
       
       <div className="w-full h-[90px] flex  shadow-md fixed top-0 left-0  bg-white z-50">
         <Navbar />

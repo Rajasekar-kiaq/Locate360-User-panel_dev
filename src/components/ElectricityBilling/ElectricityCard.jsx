@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-export const ElectricityCard=()=> {
+const ElectricityCard=()=> {
 
   const [accNo , setAccNo]=useState("");
   const [provider , setProvider] =useState("");
@@ -60,3 +60,6 @@ export const ElectricityCard=()=> {
     </>
   )
 }
+
+
+export default ElectricityCard;

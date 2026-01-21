@@ -8,7 +8,7 @@ import { RestaurantBusinessCard } from "@/components/Restaurant/RestaurantBusine
 import { RestaurantNavbar } from "@/components/Restaurant/RestaurantNavbar";
 
 
-export const RestaurantDetailingPage = () => {
+const RestaurantDetailingPage = () => {
   return (
     <>
       <div className="">
@@ -29,3 +29,5 @@ export const RestaurantDetailingPage = () => {
     </>
   )
 }
+
+export default RestaurantDetailingPage;

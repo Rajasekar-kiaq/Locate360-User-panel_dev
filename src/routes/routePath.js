@@ -1,6 +1,6 @@
 const base="/"
 
-export const routePath={
+export const routePath = {
     auth:{
         authlayout:base,
         register:base + "register",
@@ -12,9 +12,21 @@ export const routePath={
         applayout : base,
         home:base + "home",
         dashboard:base + "dashboard",
+        error : base + "error",
+        selectshowpage : base + 'selectshowpage',
+        searchpage : base+"searchpage",
+        dealsdiscountpage1 : base + "dealsdiscountpage1",
+        dealsdiscountpage2 : base + "dealsdiscountpage2",
+        fooddrinks: base + "fooddrinks",
+        dthcard: base + "dthcard",
+        billdetails: base + "billdetails",
+        fromourblog: base + "fromourblog",
+        blog: base + "blog/:id",
+        placesoverview: base + "placesoverview",
+        flightbooking: base + "flightbooking",
+        savedbusiness:base + "savedbusiness", 
         restaurentservicecategory: base + "restaurentservicecategory",
         savedbusiness:base + "savedbusiness", 
-        grandpalace:base + "restaurentservicecategory/0",
          restaurant: base + "restaurant",
          restaurantDetailingView: base + "restaurantDetailing",
          myEnquiries: base + " myEnquiries",
@@ -27,17 +39,15 @@ export const routePath={
         FlightTicketInfo : base + "FlightTicketInfo",
         FlightAvailable :  base + "FlightTicketInfo/FlightAvailable",
         PassengerDetails : base + "FlightTicketInfo/FlightAvailable/PassengerDetails",
-        selectshowpage : base + 'selectshowpage',
-    searchpage : base+"searchpage",
-    dealsdiscountpage1 : base + "dealsdiscountpage1",
-    dealsdiscountpage2 : base + "dealsdiscountpage2",
-    fooddrinks: base + "fooddrinks",
-    dthcard: base + "dthcard",
-    billdetails: base + "billdetails",
-    fromourblog: base + "fromourblog",
-    blog: base + "blog/:id",
-    placesoverview: base + "placesoverview",
-    flightbooking: base + "flightbooking",
-  
+        flightBookingCard: base + "flightBookingcard",
+        serviceCategories: base + "serviceCategories",
+        selectedseats :base+'selectSeatPage',
+        reviews :base+'reviews',
+        saved:base+'saved',
+        settings:base+'settings',
+        allservices:base+'allservices',
+        movieslists:base+'movieslists',
+        billdetailstravelbooking : base + "billdetailstravelbooking",
     }
 }
+

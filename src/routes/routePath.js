@@ -33,7 +33,7 @@ export const routePath = {
          call: base + "call",
          SeeAvailability: base + "seeAvailability",
          overView : base + "Overview" ,
-        Restaurantdetailingpage : base + "Restaurantdetailingpage",
+        Restaurantdetailingview : base + "allservices"+base+"restaurentservicecategory"+base+":id",
         ElectricityCard : base + "ElectricityCard",
         ElectricityBillDetails : base + "ElectricityCard/ElectricityBillDetails",
         FlightTicketInfo : base + "FlightTicketInfo",
@@ -49,6 +49,7 @@ export const routePath = {
         movieslists:base+'movieslists',
         billdetailstravelbooking : base + "billdetailstravelbooking",
         movie : base+"movie"+base+":value",
+        enquirey:base + "enquirey"
     }
 }
 

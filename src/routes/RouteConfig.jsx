@@ -2,6 +2,7 @@ import { lazy,Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { routePath } from './routePath';
 const BillTravel = lazy(() => import('@/pages/app/Billdetails&travelbooking/BillTravel'));
+import Enquirey3 from '@/components/RestaurantCategory/Enquirey';
 const Error = lazy(()=> import('@/pages/app/Error/Error'));
 const SelectShowPage = lazy(()=> import('@/pages/app/Bookings/Movie/SelectShowPage/SelectShowPage'));
 const SearchPage = lazy(()=> import('@/pages/app/Service Management/SearchPage/SearchPage'));
@@ -76,7 +77,7 @@ const RouteConfig = () => {
         <Route path={`${routePath.app.restaurentservicecategory}/call/:id`} element={<Call/>}/>
         <Route path={routePath.app.grandpalace} element={<RestaurantDetailingView/>}/>
         <Route path={routePath.app.savedbusiness} element={<SavedBusiness/>}/>
-        <Route path={routePath.app.Restaurantdetailingpage} element={<RestaurantDetailingPage />} />
+        <Route path={routePath.app.Restaurantdetailingview} element={<RestaurantDetailingView />} />
         <Route path={routePath.app.ElectricityCard} element={<ElectricityCard/>}/>
         <Route path={routePath.app.ElectricityBillDetails} element={<ElectricityBillDetails/>}/>
         <Route path={routePath.app.FlightTicketInfo} element={<FlightTicketInfo/>}/>
@@ -93,6 +94,8 @@ const RouteConfig = () => {
         <Route path={routePath.app.billdetailstravelbooking} element={<BillTravel/>}/>
 
         <Route path={routePath.app.movie} element={<SelectShowPage/>}/>
+        <Route path={routePath.app.billdetailstravelbooking} element={<BillTravel/>}/>
+        <Route path={routePath.app.enquirey} element={<Enquirey3/>}/>
         
       </Route>
       <Route path={routePath.auth.authlayout} element={<AuthLayout/>}>

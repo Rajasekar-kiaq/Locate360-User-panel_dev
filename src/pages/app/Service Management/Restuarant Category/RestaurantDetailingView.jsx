@@ -12,7 +12,7 @@ import { LuMessageCircle } from "react-icons/lu";
 import { FaRegThumbsUp } from "react-icons/fa";
 import { CiFlag1 } from "react-icons/ci";
 import { FaArrowTrendUp } from "react-icons/fa6";
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import pizza from "@/assets/RestaurantOverviewPage/AllBuisnessCard/pizza.jpeg"
 import { AiOutlineThunderbolt } from "react-icons/ai";
 import { FaUserGroup } from "react-icons/fa6";
@@ -40,6 +40,7 @@ const RestaurantDetailingView = () => {
   const [comment, setComment] = useState("")
   const [value, setValue] = useState("")
   const [count, setCount] = useState(0)
+
   console.log("Comment", comment)
   const handleSavedClick = () => {
     setIsSaved(!isSaved)
@@ -59,6 +60,25 @@ const RestaurantDetailingView = () => {
 
 
   const data = [{
+
+    id: 1,
+    title: "The Grand Palace Restaurant",
+    location: "123 Main Street,Downtown",
+    image: pizza,
+    featured: true,
+    rating: 4.5,
+    percentage: "28%",
+    views: "234",
+    content: "Popular choice",
+    desc: "Fine dining experience with authentic indian cuisine and modern ambiance",
+    km: "1.2km",
+    discount: true,
+    icon: <FaArrowTrendUp />,
+    price: "$$$$$$",
+    cprice: "$",
+  },
+  {
+    id: 4,
     title: "Cafe Mocha",
     location: "22 Park Lane, Arts Distr",
     featured: false,
@@ -75,6 +95,7 @@ const RestaurantDetailingView = () => {
 
   },
   {
+    id: 2,
     title: "Pizza Paradise",
     location: "45 College Street,University Dist",
     featured: true,
@@ -92,6 +113,7 @@ const RestaurantDetailingView = () => {
 
   },
   {
+    id: 3,
     title: "Sushi Master",
     location: "789 Harbor View,Waterfro",
     featured: false,
@@ -108,6 +130,7 @@ const RestaurantDetailingView = () => {
 
   },
   ]
+
 
   const commentData = [{
     title: "John Doe",
@@ -135,6 +158,13 @@ const RestaurantDetailingView = () => {
 
 
   ]
+
+  const {id} = useParams();
+  const [selectedTitle, setSelectedTitle] = useState(data[0])
+
+  const similarCards = data.filter(items => items.title !== selectedTitle.title)
+
+
   return (
     <div className=' rounded-2xl shadow-lg bg-gray-white pb-2  '>
 
@@ -173,12 +203,20 @@ const RestaurantDetailingView = () => {
       </div >
       <div className='w-[95%] mx-auto -mt-2 relative'
       >
-        <HeroBannerSection
-          category={category}
-          setCategory={setCategory}
+        {
 
+          // data.map((items) => (
 
-        />
+          //   items.id === id &&
+
+            <HeroBannerSection
+              selectedTitle={selectedTitle}
+              // item = {items}
+              category={category}
+              setCategory={setCategory} />
+            // ) )
+            }
+
         <div className={`absolute top-0 left-[30%]  md:w-[50%] `}
         >
           {category === "My Enquiries" && (
@@ -384,7 +422,7 @@ const RestaurantDetailingView = () => {
               <p className='font-bold text-2xl'>Similar Buisness</p>
             </div>
             <div className='grid grid-cols-3 gap-3 mx-auto -mt-3'>
-              {data
+              {similarCards
                 .map((items, index) => {
                   return (
                     <div key={index}>
@@ -398,7 +436,7 @@ const RestaurantDetailingView = () => {
                                 src={items.image}
                                 alt={items.title}
                                 className='bg-cover  h-75  '
-                                onClick={() => navigate(`/OverViewPages/${index}`)} />
+                                onClick={() => setSelectedTitle(items)} />
                               <div className='   flex justify-between items-center text-xs'>
                                 <div className='m-3 -mt-130' >
                                   <p className={` ${items.featured ? "visible" : "hidden"} mb-2  bg-gradient-to-r from-amber-300  to-amber-500/50 rounded-lg  text-center px-2 py-0.5 flex items-center`}>

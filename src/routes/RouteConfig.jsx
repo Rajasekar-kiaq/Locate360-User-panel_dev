@@ -74,7 +74,7 @@ const RouteConfig = () => {
         <Route path={routePath.app.restaurentservicecategory} element={<RestaurantsServiceCategory/>}/>
         <Route path={`${routePath.app.restaurentservicecategory}/availability`} element={<SeeAvailability/>}/>
         <Route path={`${routePath.app.restaurentservicecategory}/call/:id`} element={<Call/>}/>
-        <Route path={`${routePath.app.restaurentservicecategory}/:index`} element={<Call/>}/>
+        <Route path={routePath.app.grandpalace} element={<RestaurantDetailingView/>}/>
         <Route path={routePath.app.savedbusiness} element={<SavedBusiness/>}/>
         <Route path={routePath.app.Restaurantdetailingpage} element={<RestaurantDetailingPage />} />
         <Route path={routePath.app.ElectricityCard} element={<ElectricityCard/>}/>

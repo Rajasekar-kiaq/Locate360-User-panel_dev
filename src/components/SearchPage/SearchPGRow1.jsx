@@ -14,7 +14,7 @@ const SearchPageRow1 = ({images})=>{
 
    const navigate = useNavigate();
 
-   const HandleClick = (id) => navigate(`/carddetails/${id}`);
+   const HandleClick = (id) => navigate(`/restaurentservicecategory/${id-1}`);
    const HandleCall = (id) => navigate(`/call/${id}`);
    const HandleAvailability = (id) => navigate(`/availability/${id}`);
 

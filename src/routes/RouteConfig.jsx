@@ -45,6 +45,9 @@ const SettingsReview = lazy(()=> import("@/pages/app/Profile/SettingsPage.jsx"))
 const MoveListsComp = lazy(()=> import("@/pages/app/Bookings/Movie/MovieListPage.jsx"));
 const AllServicesCategoryComp = lazy(()=> import("@/pages/app/Service Management/All-Services-Category/AllServicesCategoryPage.jsx"));
 
+import Profile from "@/pages/app/Profile/ProfilePage.jsx";
+
+
 const RouteConfig = () => {
   return (
     <Suspense fallback = {<div> Loading....</div>}>
@@ -86,9 +89,7 @@ const RouteConfig = () => {
         <Route path={routePath.app.flightBookingCard} element={<Flight />} />
         <Route path={routePath.app.serviceCategories} element={<ServiceCategories />} />
         <Route path={routePath.app.selectedseats} element={<SelectedSeatsComp />}/>
-        <Route path={routePath.app.reviews} element={<ReviewsProfile />} />
-        <Route path={routePath.app.saved} element={<SavedProfile />} />
-        <Route path={routePath.app.settings} element={<SettingsReview />} />
+        <Route path={routePath.app.profile} element={<Profile />} />
         <Route path={routePath.app.movieslists} element={<MoveListsComp />} />
         <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />}/>
         <Route path={routePath.app.billdetailstravelbooking} element={<BillTravel/>}/>

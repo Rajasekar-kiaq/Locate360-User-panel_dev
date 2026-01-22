@@ -171,7 +171,7 @@ const RestaurantDetailingView = () => {
         <div className='flex items-center justify-between p-2 lg:w-[95%] md:w-[95%] mx-auto bg-white m-2   lg:ml-6 xl:ml-8 '>
           <div className='ml-15'>
             <div className='flex gap-3 items-center font-bold'>
-              <span onClick={() => navigate("/Restaurant")}
+              <span onClick={() => navigate("/allservices/restaurentservicecategory/")}
                 className=''><IoIosArrowBack /></span>
               <p className=''>Back to Results</p>
               <span className='w-10 h-10 text-2xl flex items-center justify-center bg-gray-300 border border-gray-500 text-gray-500 rounded-full'><CiFileOn /></span>
@@ -203,16 +203,16 @@ const RestaurantDetailingView = () => {
       >
         {
 
-          data.map((items) => (
+          // data.map((items) => (
 
-            items.id === id &&
+          //   items.id === id &&
 
             <HeroBannerSection
               selectedTitle={selectedTitle}
-              item = {items}
+              // item = {items}
               category={category}
               setCategory={setCategory} />
-            ) )
+            // ) )
             }
 
         <div className={`absolute top-0 left-[30%]  md:w-[50%] `}
@@ -386,8 +386,6 @@ const RestaurantDetailingView = () => {
 
 
                     )}
-
-
 
                   </div>
                   <div className='absolute right-5'><CiFlag1 /></div>

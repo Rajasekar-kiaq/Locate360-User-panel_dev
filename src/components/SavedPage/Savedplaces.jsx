@@ -19,7 +19,7 @@ const SavedPageCard=({ value })=> {
         
 
         <div className="flex flex-col  gap-3 ">
-          <h2 className="font-bold text-2xl">{value.name}</h2>
+          <h2 className="font-bold text-2xl md:text-xl">{value.name}</h2>
           <div className="flex items-center gap-1 text-sm ">
             <FaStar className="text-yellow-400" />
             <FaStar className="text-yellow-400" />

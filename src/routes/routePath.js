@@ -42,14 +42,17 @@ export const routePath = {
         flightBookingCard: base + "flightBookingcard",
         serviceCategories: base + "serviceCategories",
         selectedseats :base+'selectSeatPage',
-        reviews :base+'reviews',
-        saved:base+'saved',
-        settings:base+'settings',
         allservices:base+'allservices',
         movieslists:base+'movieslists',
         billdetailstravelbooking : base + "billdetailstravelbooking",
         movie : base+"movie"+base+":value",
-        enquirey:base + "enquirey"
+        enquirey:base + "enquirey",
+        profile:base+'profile',
+
+
+    },
+    auth:{
+
     }
 }
 

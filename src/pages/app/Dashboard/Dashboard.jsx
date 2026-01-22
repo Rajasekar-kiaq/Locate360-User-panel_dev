@@ -1,8 +1,24 @@
+import HeroSection from '@/components/MainPage/HeroSection'
 import React from 'react'
+import DealsDiscountPage from '../Deals&Discounts/Deals&Discountpage'
+import RestaurantBuisnessCard from '@/components/RestarentServiceCategory/RestaurantBusinessCard'
+import MoveListsComp from '../Bookings/Movie/MovieListPage'
+import FromOurBlog from '../Blog/FromOurBlog/FromOurBlog'
 
 const Dashboard = () => {
   return (
-    <div>Dashboard</div>
+    <div className='flex flex-col gap-8' >
+
+      <HeroSection/>
+      <DealsDiscountPage/>
+      <div className='flex flex-row justify-between'>
+          <RestaurantBuisnessCard  view = {"grid"}/>
+      </div>
+      <MoveListsComp/>
+      <FromOurBlog />
+
+
+    </div>
   )
 }
 

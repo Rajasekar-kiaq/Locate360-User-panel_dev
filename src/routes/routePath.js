@@ -30,7 +30,7 @@ export const routePath = {
         savedbusiness: base + "savedbusiness",
         restaurant: base + "restaurant",
         restaurantDetailingView: base + "restaurantDetailing",
-        myEnquiries: base + " myEnquiries",
+        myEnquiries: base + "myEnquiries",
         call: base + "call",
         SeeAvailability: base + "seeAvailability",
         overView: base + "Overview",
@@ -58,8 +58,14 @@ export const routePath = {
         BusAvailable: base + "BusBookingInfo/BusAvailable",
         BusPassengerDetails: base + "BusBookingInfo/BusAvailable/BusPassengerDetails",
         BusBookingConfirm: base + "BusBookingInfo/BusAvailable/BusPassengerDetails/BusBookingConfirm",
-
-
+        selectedseats :base+'selectSeatPage',
+        reviews :base+'reviews',
+        saved:base+'saved',
+        settings:base+'settings',
+        allservices:base+'allservices',
+        movieslists:base+'movieslists',
+        billdetailstravelbooking : base + "billdetailstravelbooking",
+        herosection:base+"hero"
     }
 }
 

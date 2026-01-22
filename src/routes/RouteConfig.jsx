@@ -12,6 +12,7 @@ const BusBookingInfo = lazy(() => import('@/components/BusBooking/BusBookingInfo
 const BusAvailable = lazy(() => import('@/components/BusBooking/BusAvailable'));
 const BusPassengerDetails = lazy(() => import('@/components/BusBooking/BusPassengerDetails'));
 const BusBookingConfirm = lazy(() => import('@/components/BusBooking/BusBookingConfirm'));
+const HeroSection = lazy(()=> import('@/components/MainPage/HeroSection'));
 const Error = lazy(()=> import('@/pages/app/Error/Error'));
 const SelectShowPage = lazy(()=> import('@/pages/app/Bookings/Movie/SelectShowPage/SelectShowPage'));
 const SearchPage = lazy(()=> import('@/pages/app/Service Management/SearchPage/SearchPage'));
@@ -123,6 +124,7 @@ const RouteConfig = () => {
         <Route path={routePath.auth.passwordupdate} element={<PasswordSetting/>}/>
         <Route path={routePath.auth.loginpage} element={<LoginPage />} />
         <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} />
+        <Route path={routePath.app.herosection} element={<HeroSection/>} />
         
         
       </Route>

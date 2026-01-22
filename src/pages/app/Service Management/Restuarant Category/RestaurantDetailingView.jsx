@@ -40,6 +40,7 @@ const RestaurantDetailingView = () => {
   const [comment, setComment] = useState("")
   const [value, setValue] = useState("")
   const [count, setCount] = useState(0)
+
   console.log("Comment", comment)
   const handleSavedClick = () => {
     setIsSaved(!isSaved)
@@ -59,6 +60,24 @@ const RestaurantDetailingView = () => {
 
 
   const data = [{
+
+    id: 0,
+        title: "The Grand Palace Restaurant",
+        location: "123 Main Street,Downtown",
+        image: pizza,
+        featured: true,
+        rating: 4.5,
+        percentage: "28%",
+        views: "234",
+        content: "Popular choice",
+        desc: "Fine dining experience with authentic indian cuisine and modern ambiance",
+        km: "1.2km",
+        discount: true,
+        icon: <FaArrowTrendUp />,
+        price: "$$$$$$",
+        cprice: "$",
+  },
+  {
     title: "Cafe Mocha",
     location: "22 Park Lane, Arts Distr",
     featured: false,
@@ -109,6 +128,7 @@ const RestaurantDetailingView = () => {
   },
   ]
 
+
   const commentData = [{
     title: "John Doe",
     initial: "JD",
@@ -135,6 +155,11 @@ const RestaurantDetailingView = () => {
 
 
   ]
+  const [selectedTitle,setSelectedTitle]=useState(data[0])
+
+  const similarCards =  data.filter(items =>items.title !== selectedTitle.title)
+
+
   return (
     <div className=' rounded-2xl shadow-lg bg-gray-white pb-2  '>
 
@@ -174,6 +199,7 @@ const RestaurantDetailingView = () => {
       <div className='w-[95%] mx-auto -mt-2 relative'
       >
         <HeroBannerSection
+        selectedTitle={selectedTitle}
           category={category}
           setCategory={setCategory}
 
@@ -384,7 +410,7 @@ const RestaurantDetailingView = () => {
               <p className='font-bold text-2xl'>Similar Buisness</p>
             </div>
             <div className='grid grid-cols-3 gap-3 mx-auto -mt-3'>
-              {data
+              {similarCards
                 .map((items, index) => {
                   return (
                     <div key={index}>
@@ -398,7 +424,7 @@ const RestaurantDetailingView = () => {
                                 src={items.image}
                                 alt={items.title}
                                 className='bg-cover  h-75  '
-                                onClick={() => navigate(`/OverViewPages/${index}`)} />
+                                onClick={() =>setSelectedTitle(items)} />
                               <div className='   flex justify-between items-center text-xs'>
                                 <div className='m-3 -mt-130' >
                                   <p className={` ${items.featured ? "visible" : "hidden"} mb-2  bg-gradient-to-r from-amber-300  to-amber-500/50 rounded-lg  text-center px-2 py-0.5 flex items-center`}>

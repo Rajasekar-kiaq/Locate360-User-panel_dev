@@ -1,6 +1,7 @@
 import { lazy,Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { routePath } from './routePath';
+import Enquirey3 from '@/components/RestaurantCategory/Enquirey';
 const BillDetailsTravelBooking = lazy(()=> import('@/pages/app/Billdetails&travelbooking/BillDetailsTravelBooking'));
 const Error = lazy(()=> import('@/pages/app/Error/Error'));
 const SelectShowPage = lazy(()=> import('@/pages/app/Bookings/Movie/SelectShowPage/SelectShowPage'));
@@ -43,6 +44,7 @@ const SavedProfile = lazy(()=> import("@/pages/app/Profile/Savedpage.jsx"));
 const SettingsReview = lazy(()=> import("@/pages/app/Profile/SettingsPage.jsx"));
 const MoveListsComp = lazy(()=> import("@/pages/app/Bookings/Movie/MovieListPage.jsx"));
 const AllServicesCategoryComp = lazy(()=> import("@/pages/app/Service Management/All-Services-Category/AllServicesCategoryPage.jsx"));
+const Enquirey = lazy(()=>import("@/components/RestaurantCategory/Enquirey"));
 
 const RouteConfig = () => {
   return (
@@ -91,6 +93,7 @@ const RouteConfig = () => {
         <Route path={routePath.app.movieslists} element={<MoveListsComp />} />
         <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />}/>
         <Route path={routePath.app.billdetailstravelbooking} element={<BillDetailsTravelBooking/>}/>
+        <Route path={routePath.app.enquirey} element={<Enquirey/>}/>
         
       </Route>
       <Route path={routePath.auth.authlayout} element={<AuthLayout/>}>

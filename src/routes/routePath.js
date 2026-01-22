@@ -38,6 +38,7 @@ export const routePath = {
         FlightTicketInfo : base + "FlightTicketInfo",
         FlightAvailable :  base + "FlightTicketInfo/FlightAvailable",
         PassengerDetails : base + "FlightTicketInfo/FlightAvailable/PassengerDetails",
+        BookingConfirmed : base + "FlightTicketInfo/FlightAvailable/PassengerDetails/BookingConfirmed",
         flightBookingCard: base + "flightBookingcard",
         serviceCategories: base + "serviceCategories",
         selectedseats :base+'selectSeatPage',
@@ -47,6 +48,14 @@ export const routePath = {
         allservices:base+'allservices',
         movieslists:base+'movieslists',
         billdetailstravelbooking : base + "billdetailstravelbooking",
+        HotelInfo : base + "HotelInfo",
+        HotelAvailable : base + "HotelInfo/HotelAvailable",
+        BookingDetails : base + "HotelInfo/HotelAvailable/BookingDetails",
+        BookingConfirm : base + "HotelInfo/HotelAvailable/BookingDetails/BookingConfirm",
+        BusBookingInfo : base + "BusBookingInfo",
+        BusAvailable : base + "BusBookingInfo/BusAvailable",
+        BusPassengerDetails : base + "BusBookingInfo/BusAvailable/BusPassengerDetails",
+        BusBookingConfirm : base + "BusBookingInfo/BusAvailable/BusPassengerDetails/BusBookingConfirm",
     }
 }
 

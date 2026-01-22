@@ -5,8 +5,12 @@ const FlightAvailable = () => {
 
   const navigate = useNavigate()
 
-  const handleSearch=()=>{
-    navigate("passengerdetails")
+  const handleSearch=(flightName)=>{
+    navigate("passengerdetails",{
+      state:{
+        flightName,
+      },
+    })
   }
 
   const {state}=useLocation();
@@ -88,7 +92,7 @@ const FlightAvailable = () => {
                     <p className="text-sm">Price per Person</p>
                     <p className="font-bold text-2xl">&#8377; {item.price}</p>
                   </div>
-                  <button className="bg-black p-2 text-white rounded-lg" onClick={handleSearch}>
+                  <button className="bg-black p-2 text-white rounded-lg" onClick={()=>handleSearch(item.flightName)}>
                     Book Now <i class="ri-arrow-right-line"></i>
                   </button>
                 </div>

@@ -1,15 +1,26 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { data, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const PassengerDetails = () => {
-  const {register, handleSubmit, formState:{errors},}= useForm();
-
-  const onSubmit = (data) =>{
-    console.log(data);
-    
-  }
+  const {state} = useLocation();
   const navigate = useNavigate();
+  const {register, handleSubmit, formState:{errors},}= useForm();
+  const generateBookingId =()=>{
+        return "BK" + Date.now() + Math.floor(Math.random() * 1000)
+  }
+  
+  const onSubmit = (data) =>{
+    const bookingId = generateBookingId();
+      navigate("BookingConfirmed",{
+      state:{
+      passenger:data.name,
+      flightName:state?.flightName,
+      bookingId,
+    },
+    })     
+  };
+
   return (
     <>
       <div className="m-10 ">
@@ -95,8 +106,7 @@ const PassengerDetails = () => {
 
             <button
             type="submit"
-              className="bg-black text-white p-2 my-4 w-full rounded-lg cursor-pointer"
-              
+            className="bg-black text-white p-2 my-4 w-full rounded-lg cursor-pointer"
             >
               Proceed to Payment <i class="ri-arrow-right-line"></i>
             </button>

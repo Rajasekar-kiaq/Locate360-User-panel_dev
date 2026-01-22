@@ -2,7 +2,16 @@ import { lazy,Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { routePath } from './routePath';
 const BillTravel = lazy(() => import('@/pages/app/Billdetails&travelbooking/BillTravel'));
-import Enquirey3 from '@/components/RestaurantCategory/Enquirey';
+const Enquirey3 = lazy(() => import('@/components/RestaurantCategory/Enquirey'));
+const BookingConfirmed = lazy(() => import('@/components/Flight_booking/BookingConfirmed'));
+const HotelInfo = lazy(() => import('@/components/HotelBooking/HotelInfo'));
+const HotelAvailable = lazy(() => import('@/components/HotelBooking/HotelAvailable'));
+const BookingDetails = lazy(() => import('@/components/HotelBooking/BookingDetails'));
+const BookingConfirm = lazy(() => import('@/components/HotelBooking/BookingConfirm'));
+const BusBookingInfo = lazy(() => import('@/components/BusBooking/BusBookingInfo'));
+const BusAvailable = lazy(() => import('@/components/BusBooking/BusAvailable'));
+const BusPassengerDetails = lazy(() => import('@/components/BusBooking/BusPassengerDetails'));
+const BusBookingConfirm = lazy(() => import('@/components/BusBooking/BusBookingConfirm'));
 const Error = lazy(()=> import('@/pages/app/Error/Error'));
 const SelectShowPage = lazy(()=> import('@/pages/app/Bookings/Movie/SelectShowPage/SelectShowPage'));
 const SearchPage = lazy(()=> import('@/pages/app/Service Management/SearchPage/SearchPage'));
@@ -86,6 +95,7 @@ const RouteConfig = () => {
         <Route path={routePath.app.FlightTicketInfo} element={<FlightTicketInfo/>}/>
         <Route path={routePath.app.FlightAvailable} element={<FlightAvailable/>}/>
         <Route path={routePath.app.PassengerDetails} element={<PassengerDetails/>}/>
+        <Route path={routePath.app.BookingConfirmed} element={<BookingConfirmed/>}/>
         <Route path={routePath.app.flightBookingCard} element={<Flight />} />
         <Route path={routePath.app.serviceCategories} element={<ServiceCategories />} />
         <Route path={routePath.app.selectedseats} element={<SelectedSeatsComp />}/>
@@ -95,8 +105,17 @@ const RouteConfig = () => {
         <Route path={routePath.app.billdetailstravelbooking} element={<BillTravel/>}/>
 
         <Route path={routePath.app.movie} element={<SelectShowPage/>}/>
-        <Route path={routePath.app.billdetailstravelbooking} element={<BillTravel/>}/>
         <Route path={routePath.app.enquirey} element={<Enquirey3/>}/>
+        <Route path={routePath.app.HotelInfo} element={<HotelInfo/>}/>
+        <Route path={routePath.app.BookingConfirm} element={<BookingConfirm/>}/>
+        <Route path={routePath.app.BusPassengerDetails} element={<BusPassengerDetails/>}/>
+        <Route path={routePath.app.BusBookingConfirm} element={<BusBookingConfirm/>}/>
+        <Route path={routePath.app.HotelAvailable} element={<HotelAvailable/>}/>
+        <Route path={routePath.app.BookingDetails} element={<BookingDetails/>}/>
+        
+        <Route path={routePath.app.BusBookingInfo} element={<BusBookingInfo/>}/>
+        <Route path={routePath.app.BusAvailable} element={<BusAvailable/>}/>
+        
         
       </Route>
       <Route path={routePath.auth.authlayout} element={<AuthLayout/>}>
@@ -104,6 +123,7 @@ const RouteConfig = () => {
         <Route path={routePath.auth.passwordupdate} element={<PasswordSetting/>}/>
         <Route path={routePath.auth.loginpage} element={<LoginPage />} />
         <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} />
+        
         
       </Route>
       {/* <Route path="*" element={<Navigate to="/error" />} /> */}

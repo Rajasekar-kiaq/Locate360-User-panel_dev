@@ -10,9 +10,26 @@ const FlightTicketInfo = () => {
   const [departure, setDeparture]=useState("");
   const [arrival, setArrival]=useState("");
 
+  const [err , setErr] =useState({});
+  const [date , setDate] =useState("");
+
   const navigate = useNavigate();
 
   const handleSearch=()=>{
+    let newErr ={};
+    if (!departure.trim()) {
+      newErr.departure="pls enter departure city"
+    }
+    if (!arrival.trim()) {
+      newErr.arrival="pls enter arrival city"
+    }
+    if (!date.trim()) {
+      newErr.date="pls select the jurney date"
+    }
+    if(Object.keys(newErr).length > 0){
+      setErr(newErr);
+      return;
+    }
     navigate("flightavailable",{
     state:{
           departure,
@@ -66,15 +83,12 @@ const FlightTicketInfo = () => {
                         <i class="ri-map-pin-line"></i>
                       </div>
 
-                      <input
-                        type="text"
-                        name="from"
-                        value={departure}
-                        placeholder=" Type Departure City" onChange={(e)=>setDeparture(e.target.value)}
-                        required
-                        className="border-none  text-sm outline-0 w-full"
-                      />
+                      <input type="text" name="from" value={departure} placeholder=" Type Departure City" onChange={(e)=>setDeparture(e.target.value)}
+                        className="border-none  text-sm outline-0 w-full" />
                     </div>
+                      {err.departure && (
+                        <p className="text-red-500 text-sm mt-1">{err.departure}</p>
+                      )}
                   </div>
 
                   <div className="grid w-full">
@@ -86,16 +100,12 @@ const FlightTicketInfo = () => {
                         <i class="ri-map-pin-line"></i>
                       </div>
 
-                      <input
-                        type="text"
-                        name="to"
-                        value={arrival}
-                        placeholder=" Type Destination City"
-                        onChange={(e)=>setArrival(e.target.value)}
-                        required
-                        className="border-none  text-sm outline-0 "
-                      />
+                      <input type="text" name="to" value={arrival} placeholder=" Type Destination City" onChange={(e)=>setArrival(e.target.value)}
+                       className="border-none  text-sm outline-0 "/>
                     </div>
+                    {err.arrival && (
+                        <p className="text-red-500 text-sm mt-1">{err.arrival}</p>
+                    )}
                   </div>
                 </div>
 
@@ -103,67 +113,36 @@ const FlightTicketInfo = () => {
                 <div className=" lg:flex mt-4 w-full items-center justify-between gap-5 md:grid grid-cols-2">
                   <div className="grid w-full">
                     <span className="text-white">* Departure</span>
-                    <input
-                      type="date"
-                      required
-                      className="bg-white rounded-md my-2 h-10"
-                    />
+                    <input type="date" value={date} onChange={(e)=>{setDate(e.target.value)}} className="bg-white rounded-md my-2 h-10"/>
+                    {err.date && (
+                      <p className="text-red-500 text-sm mt-1">{err.date}</p>
+                    )}
                   </div>
 
                   <div className="grid w-full">
                     <span className="text-white">* Adult 12*</span>
                     <div className="bg-white h-10 rounded-md flex  justify-between px-2 required:">
-                      <button
-                        className="items-start"
-                        onClick={() => setCount(count - 1)}
-                      >
-                        -
-                      </button>
+                      <button className="items-start" onClick={() => setCount(count - 1)}> - </button>
                       <span className="items-center flex">{count}</span>
-                      <button
-                        className="items-end"
-                        onClick={() => setCount(count + 1)}
-                      >
-                        +
-                      </button>
+                      <button className="items-end" onClick={() => setCount(count + 1)}> + </button>
                     </div>
                   </div>
 
                   <div className="grid w-full">
                     <span className="text-white">Children 2-12*</span>
                     <div className="bg-white h-10 rounded-md flex justify-between px-2">
-                      <button
-                        className="items-start"
-                        onClick={() => setChildCount(childCount - 1)}
-                      >
-                        -
-                      </button>
+                      <button className="items-start" onClick={() => setChildCount(childCount - 1)}> - </button>
                       <span className="items-center flex">{childCount}</span>
-                      <button
-                        className="items-end"
-                        onClick={() => setChildCount(childCount + 1)}
-                      >
-                        +
-                      </button>
+                      <button className="items-end" onClick={() => setChildCount(childCount + 1)}> + </button>
                     </div>
                   </div>
 
                   <div className="grid w-full">
                     <span className="text-white">Infants 0-2*</span>
                     <div className="bg-white h-10 rounded-md flex justify-between px-2">
-                      <button
-                        className="items-start"
-                        onClick={() => setInfants(infants - 1)}
-                      >
-                        -
-                      </button>
+                      <button className="items-start" onClick={() => setInfants(infants - 1)}> - </button>
                       <span className="items-center flex">{infants}</span>
-                      <button
-                        className="items-end"
-                        onClick={() => setInfants(infants + 1)}
-                      >
-                        +
-                      </button>
+                      <button className="items-end" onClick={() => setInfants(infants + 1)}> + </button>
                     </div>
                   </div>
                 </div>
@@ -176,21 +155,11 @@ const FlightTicketInfo = () => {
 
               <div className="w-full justify-between flex mt-5">
                 <div className="items-start">
-                  <button
-                    className="text-blue-600 text-sm font-semibold"
-                    onClick={() => navigate()}
-                  >
-                    + Class of travel
-                  </button>
+                  <button className="text-blue-600 text-sm font-semibold" onClick={() => navigate()}> + Class of travel </button>
                 </div>
 
                 <div className="items-end">
-                  <button
-                    className="bg-blue-600 px-10   py-2 rounded-md text-white text-sm"
-                    onClick={handleSearch}
-                  >
-                    SEARCH
-                  </button>
+                  <button className="bg-blue-600 px-10   py-2 rounded-md text-white text-sm" onClick={handleSearch}>SEARCH </button>
                 </div>
               </div>
             </div>

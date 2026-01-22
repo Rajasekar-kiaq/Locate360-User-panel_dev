@@ -155,15 +155,13 @@ const RestaurantDetailingView = () => {
 
   },
 
-
-
   ]
 
   const {id} = useParams();
+  console.log(id);
   const [selectedTitle, setSelectedTitle] = useState(data[0])
 
   const similarCards = data.filter(items => items.title !== selectedTitle.title)
-
 
   return (
     <div className=' rounded-2xl shadow-lg bg-gray-white pb-2  '>
@@ -205,16 +203,16 @@ const RestaurantDetailingView = () => {
       >
         {
 
-          // data.map((items) => (
+          data.map((items) => (
 
-          //   items.id === id &&
+            items.id === id &&
 
             <HeroBannerSection
               selectedTitle={selectedTitle}
-              // item = {items}
+              item = {items}
               category={category}
               setCategory={setCategory} />
-            // ) )
+            ) )
             }
 
         <div className={`absolute top-0 left-[30%]  md:w-[50%] `}

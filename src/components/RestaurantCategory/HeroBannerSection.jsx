@@ -79,7 +79,7 @@ const HeroBannerSection = ({ category, setCategory, selectedTitle,item }) => {
         className={`${viewPhotos ? "blur-sm" : ''} relative`}
 
       >
-        <img src={pizza} className="w-full h-90 object-cover" />
+        <img src={item.image} className="w-full h-90 object-cover" />
         <div className="">
           <div className="flex gap-3 items-center absolute left-10 top-25 text-white ">
             <p className="bg-orange-600 p-2 rounded-2xl flex gap-2 items-center"
@@ -89,7 +89,7 @@ const HeroBannerSection = ({ category, setCategory, selectedTitle,item }) => {
             <p className="bg-white text-black p-2 rounded-2xl flex gap-2 items-center">Restaurants</p>
           </div>
           <h2 className="text-4xl font-bold absolute left-10 top-37 text-white  ">
-            {selectedTitle.title}
+            {item.title}
           </h2>
 
           <div >
@@ -150,13 +150,7 @@ const HeroBannerSection = ({ category, setCategory, selectedTitle,item }) => {
                   </ul>
                 )
               })}
-
-
             </div>
-
-
-
-
 
           </div>
 

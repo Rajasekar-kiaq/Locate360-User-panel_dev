@@ -1,14 +1,3 @@
-<<<<<<< HEAD
-import React from 'react'
-
-const SignupPage = () => {
-  return (
-    <div>SignupPage</div>
-  )
-}
-
-export default SignupPage
-=======
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { HiOutlineMail } from "react-icons/hi";
@@ -182,4 +171,3 @@ const phone=PhoneNumberValue.startsWith("0")
 };
 
 export default SignupPage;
->>>>>>> 20b88eb8973951fc19d2fbaaf9275fe683ef6e46

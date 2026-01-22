@@ -1,14 +1,8 @@
 import React from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
-import MainLayout from '@/layout/MainLayout'
-import Dashboard from '@/pages/app/Dashboard/Dashboard.jsx'
-import FoodDrinksPage from '@/pages/app/Bookings/Movie/MovieBookingPage/Food&DrinksPage.jsx'
-import DthCard from '@/pages/app/Recharge&Billings/DTHRecharge/DthCard.jsx'
-import DthBillDetails from '@/pages/app/Recharge&Billings/DTHRecharge/DthBillDetails.jsx'
 import {routePath} from "./routePath.js"
 import { lazy,Suspense } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom'
-import { routePath } from './routePath';
+import MoviePaymentMethod from '@/components/MovieBookingPage/MoviePaymentMethod.jsx';
 const BillDetailsTravelBooking = lazy(()=> import('@/pages/app/Billdetails&travelbooking/BillDetailsTravelBooking'));
 const Error = lazy(()=> import('@/pages/app/Error/Error'));
 const SelectShowPage = lazy(()=> import('@/pages/app/Bookings/Movie/SelectShowPage/SelectShowPage'));
@@ -51,6 +45,8 @@ const SavedProfile = lazy(()=> import("@/pages/app/Profile/Savedpage.jsx"));
 const SettingsReview = lazy(()=> import("@/pages/app/Profile/SettingsPage.jsx"));
 const MoveListsComp = lazy(()=> import("@/pages/app/Bookings/Movie/MovieListPage.jsx"));
 const AllServicesCategoryComp = lazy(()=> import("@/pages/app/Service Management/All-Services-Category/AllServicesCategoryPage.jsx"));
+const PaymentMethod = lazy(() => import("@/pages/app/Recharge&Billings/DTHRecharge/PaymentMethod.jsx"))
+const PaymentSuccess = lazy(() => import("@/pages/app/Recharge&Billings/DTHRecharge/PaymentSuccess.jsx"))
 
 const RouteConfig = () => {
   return (
@@ -64,8 +60,11 @@ const RouteConfig = () => {
         <Route path={routePath.app.dealsdiscountpage2} element={<DealsDiscountPage2 />} />
         <Route path={routePath.app.dealsdiscountpage1} element={<DealsDiscountPage />} />
         <Route path={routePath.app.fooddrinks} element={<FoodDrinksPage />} />
+        <Route path={routePath.app.moviepayment} element={<MoviePaymentMethod />} />
         <Route path={routePath.app.dthcard} element={<DthCard />} />
         <Route path={routePath.app.billdetails} element={<DthBillDetails />} />
+        <Route path={routePath.app.paymentmethod} element={<PaymentMethod />} />
+        <Route path={routePath.app.paymentsuccess} element={<PaymentSuccess />} />
         <Route path={routePath.app.fromourblog} element={<FromOurBlog />} />
         <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
         <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />

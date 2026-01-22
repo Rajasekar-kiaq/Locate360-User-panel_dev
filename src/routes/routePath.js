@@ -25,7 +25,7 @@ export const routePath = {
         placesoverview: base + "placesoverview",
         flightbooking: base + "flightbooking",
         savedbusiness:base + "savedbusiness", 
-        restaurentservicecategory: base + "restaurentservicecategory",
+        restaurentservicecategory: base+"allservices"+base+"restaurentservicecategory",
         savedbusiness:base + "savedbusiness", 
          restaurant: base + "restaurant",
          restaurantDetailingView: base + "restaurantDetailing",

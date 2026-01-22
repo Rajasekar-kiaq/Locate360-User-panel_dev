@@ -1,6 +1,7 @@
 import { lazy,Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { routePath } from './routePath';
+import HeroSection from '@/components/MainPage/HeroSection';
 const BillDetailsTravelBooking = lazy(()=> import('@/pages/app/Billdetails&travelbooking/BillDetailsTravelBooking'));
 const Error = lazy(()=> import('@/pages/app/Error/Error'));
 const SelectShowPage = lazy(()=> import('@/pages/app/Bookings/Movie/SelectShowPage/SelectShowPage'));
@@ -98,6 +99,7 @@ const RouteConfig = () => {
         <Route path={routePath.auth.passwordupdate} element={<PasswordSetting/>}/>
         <Route path={routePath.auth.loginpage} element={<LoginPage />} />
         <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} />
+        <Route path={routePath.app.herosection} element={<HeroSection/>} />
         
       </Route>
       <Route path="*" element={<Navigate to="/error" />} />

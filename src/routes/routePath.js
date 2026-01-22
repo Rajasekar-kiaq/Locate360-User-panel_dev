@@ -48,6 +48,7 @@ export const routePath = {
         allservices:base+'allservices',
         movieslists:base+'movieslists',
         billdetailstravelbooking : base + "billdetailstravelbooking",
+        herosection:base+"hero"
     }
 }
 

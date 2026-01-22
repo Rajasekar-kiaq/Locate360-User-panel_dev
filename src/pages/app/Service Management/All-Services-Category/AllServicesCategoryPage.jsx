@@ -41,7 +41,7 @@ const AllServicesCategoryComp=()=>{
         name:"Restaurants",
         no:"15,420",
         icon: GiKnifeFork,
-        navi: "/Restraurantpage"
+        navi: "/restaurentservicecategory"
         },
         {id:2,
         img:img2,

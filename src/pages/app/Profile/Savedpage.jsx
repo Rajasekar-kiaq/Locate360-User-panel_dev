@@ -1,5 +1,5 @@
 import { FiFilter } from "react-icons/fi";
-import Imgh from "@assets/Images/hotel_interior.jpg";
+import Imgh from "@/assets/Images/hotel_interior.jpg";
 import { useState } from "react";
 import SavedPageCard from "@/components/SavedPage/Savedplaces";
 

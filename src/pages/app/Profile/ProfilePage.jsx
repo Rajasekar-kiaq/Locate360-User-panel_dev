@@ -8,7 +8,7 @@ import HeaderDetails from "@/components/Profile/headerdetails";
 import { useState } from "react";
 import OverviewProfile from "./OverviewPage";
 import BookingProfile from "./BookingsPage";
-import SavedProfile from "./Savedpage";
+import SavedProfile from "./SavedPage";
 import ReviewsProfile from "./ReviewsPage";
 import SettingsReview from "./SettingsPage";
 

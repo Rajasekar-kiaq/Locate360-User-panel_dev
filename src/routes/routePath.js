@@ -10,8 +10,6 @@ export const routePath ={
         movieslists:base+'movieslists',
         profile:base+'profile',
 
-
-
     },
     auth:{
 

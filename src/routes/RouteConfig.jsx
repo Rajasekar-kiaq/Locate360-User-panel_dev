@@ -91,6 +91,8 @@ const RouteConfig = () => {
         <Route path={routePath.app.movieslists} element={<MoveListsComp />} />
         <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />}/>
         <Route path={routePath.app.billdetailstravelbooking} element={<BillTravel/>}/>
+
+        <Route path={routePath.app.movie} element={<SelectShowPage/>}/>
         
       </Route>
       <Route path={routePath.auth.authlayout} element={<AuthLayout/>}>

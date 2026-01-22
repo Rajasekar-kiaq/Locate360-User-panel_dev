@@ -29,7 +29,7 @@ const FoodDrinksPage = () => {
   return (
     <>
       <div className="md:flex justify-between md:px-5 px-2 py-4 bg-white">
-        <div className="flex justify-start md:gap-5 gap-3">
+      {/*  <div className="flex justify-start md:gap-5 gap-3">
           <button className="flex md:gap-2 gap-1 cursor-pointer">
             <MdArrowBackIosNew className="my-auto text-sm" />
             <h3 className="font-medium my-auto text-sm">Back</h3>
@@ -94,7 +94,7 @@ const FoodDrinksPage = () => {
               Payments
             </h3>
           </button>
-        </div>
+         </div>  */}
         <hr className="text-gray-200" />
       </div>
 

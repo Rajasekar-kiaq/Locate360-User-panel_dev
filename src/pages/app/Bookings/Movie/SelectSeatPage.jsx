@@ -80,11 +80,11 @@ const SelectedSeatsComp = () => {
   return (
     <>
       <div className="mt-5">
-        <div className="">
+        {/* <div className="">
           <MovieDetails value={DetailsMovie} />
         </div>
 
-        <div className="shadow-2xl bg-gray-200 p-3">
+       <div className="shadow-2xl bg-gray-200 p-3">
           <div className="flex gap-4 ">
             <button className="flex gap-2 ml-4 text-sm mt-1">
               {" "}
@@ -100,7 +100,7 @@ const SelectedSeatsComp = () => {
           </div>
         </div>
 
-        <div className="flex justify-center shadow-2xl bg-gray-100 p-3 gap-3 ">
+         <div className="flex justify-center shadow-2xl bg-gray-100 p-3 gap-3 ">
           <button
             className=" p-2 w-10 rounded-3xl bg-linear-to-r from-gray-900 to-gray-800 cursor-pointer"
             onClick={() => navigate("/SelectShow")}
@@ -139,9 +139,9 @@ const SelectedSeatsComp = () => {
             <div className="text-center text-white">4</div>
           </button>
           <h1 className="mt-2 text-sm">Payment</h1>
-        </div>
+        </div> */}
 
-        <div className=" mt-10 w-full rounded-2xl shadow-2xl">
+        <div className=" px-10 mt-10 w-full rounded-2xl shadow-2xl">
           <div className="flex mt-3 gap-4">
             <RiSofaLine className="w-5 h-5 mt-1 ml-3" />
             <h1 className=" font-bold mb-1">Select Seats</h1>

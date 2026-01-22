@@ -1,3 +1,4 @@
+
 const base = '/'
 
 export const routePath ={
@@ -5,11 +6,10 @@ export const routePath ={
         mainlayout : base,
         dashboard: base+'dashboard',
         selectedseats :base+'selectSeatPage',
-        reviews :base+'reviews',
-        saved:base+'saved',
-        settings:base+'settings',
         allservices:base+'allservices',
-        movieslists:base+'movieslists'
+        movieslists:base+'movieslists',
+        profile:base+'profile',
+
 
 
     },

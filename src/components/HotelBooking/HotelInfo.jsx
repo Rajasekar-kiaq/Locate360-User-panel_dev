@@ -47,14 +47,14 @@ const HotelInfo = () => {
     <>
       <div className="bg-white">
         {/* nav */}
-        <div className="mx-10 flex gap-5">
-          <button className="p-2" onClick={()=>navigate()}>
+        <div className="mx-10 flex">
+          <button className="p-2 hover:bg-gray-200 px-5 rounded-md" onClick={()=>navigate("/FlightTicketInfo")}>
             <i class="ri-flight-takeoff-fill"></i> Flight
           </button>
-          <button className="bg-black text-white p-2" onClick={()=>navigate()}>
+          <button className="bg-black text-white p-2 px-5 rounded-md" onClick={()=>navigate("/HotelInfo")}>
             <i class="ri-hotel-line"></i> Hotel
           </button>
-          <button className="p-2" onClick={()=>navigate()}>
+          <button className="p-2 hover:bg-gray-200 px-5 rounded-md" onClick={()=>navigate("/BusBookingInfo")}>
             <i class="ri-bus-line"></i> Bus
           </button>
         </div>

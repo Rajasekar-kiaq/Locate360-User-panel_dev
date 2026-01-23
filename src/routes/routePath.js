@@ -56,6 +56,7 @@ export const routePath = {
         BusAvailable : base + "BusBookingInfo/BusAvailable",
         BusPassengerDetails : base + "BusBookingInfo/BusAvailable/BusPassengerDetails",
         BusBookingConfirm : base + "BusBookingInfo/BusAvailable/BusPassengerDetails/BusBookingConfirm",
+        TravelTicketBooking : base + "TravelTicketBooking",
     }
 }
 

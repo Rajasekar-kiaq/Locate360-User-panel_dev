@@ -10,6 +10,7 @@ import BusBookingInfo from '@/components/BusBooking/BusBookingInfo';
 import BusAvailable from '@/components/BusBooking/BusAvailable';
 import BusPassengerDetails from '@/components/BusBooking/BusPassengerDetails';
 import BusBookingConfirm from '@/components/BusBooking/BusBookingConfirm';
+import TravelTicketBooking from '@/components/TravelTicketBooking/TravelTicketBooking';
 const BillDetailsTravelBooking = lazy(()=> import('@/pages/app/Billdetails&travelbooking/BillDetailsTravelBooking'));
 const Error = lazy(()=> import('@/pages/app/Error/Error'));
 const SelectShowPage = lazy(()=> import('@/pages/app/Bookings/Movie/SelectShowPage/SelectShowPage'));
@@ -109,6 +110,7 @@ const RouteConfig = () => {
         <Route path={routePath.app.BusAvailable} element={<BusAvailable/>}/>
         <Route path={routePath.app.BusPassengerDetails} element={<BusPassengerDetails/>}/>
         <Route path={routePath.app.BusBookingConfirm} element={<BusBookingConfirm/>}/>
+        <Route path={routePath.app.TravelTicketBooking} element={<TravelTicketBooking/>}/>
         
       </Route>
       <Route path={routePath.auth.authlayout} element={<AuthLayout/>}>

@@ -57,7 +57,7 @@ const Curated = () =>{
                     <div className="border-1 border-gray-3x00 p-1 px-2 rounded-lg h-10 mr-4"> View All <FaArrowRight className="display : inline-block"/></div>
                 </div>
 
-                <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-2">
+                <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-2 hover:shadow-lg">
                     {
                         data.map((items)=>(
                     <div

@@ -94,7 +94,6 @@ const Icons = () => {
             name : "more",
         },
 
-        
     ]
     return(
       <div>

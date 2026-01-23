@@ -5,19 +5,30 @@ import RestaurantBuisnessCard from '@/components/RestarentServiceCategory/Restau
 import MoveListsComp from '../Bookings/Movie/MovieListPage'
 import FromOurBlog from '../Blog/FromOurBlog/FromOurBlog'
 import Curated from '@/components/MainPage/Curated'
+import InstantServices from '@/components/Dashboard/instantservices'
+import TrendingNow from '@/components/Dashboard/Trending'
+import PopularCities from '@/components/Dashboard/popularCities'
+import Download from '@/components/Dashboard/download'
+import Card from '@/components/MainPage/Card'
 
 const Dashboard = () => {
   return (
     <div className='flex flex-col gap-8' >
 
       <HeroSection/>
+      <InstantServices />
+      <Card />
       <Curated />
       <DealsDiscountPage/>
-      <div className='flex flex-row justify-between'>
+      <div className='flex flex-row justify-between px-4'>
           <RestaurantBuisnessCard  view = {"grid"}/>
       </div>
       <MoveListsComp/>
-      <FromOurBlog />
+      <div className='px-4'>
+      <FromOurBlog/> </div>
+      <TrendingNow />
+      <PopularCities />
+      <Download />
 
     </div>
   )

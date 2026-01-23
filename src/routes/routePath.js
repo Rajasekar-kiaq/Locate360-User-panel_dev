@@ -68,6 +68,8 @@ export const routePath = {
         billdetailstravelbooking : base + "billdetailstravelbooking",
         herosection:base+"hero",
         billsrecharge: base + "billdetailstravelbooking" + base + ':id',
-    }
+        profile:base+'profile',
+
+    },
 }
 

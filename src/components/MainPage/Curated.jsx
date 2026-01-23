@@ -49,19 +49,19 @@ const Curated = () =>{
     
 
         return(
-            <div> 
-                <div className="bg-orange-500 rounded-md text-white w-50 px-4"><BsStars className="display : inline-block"/> Featured Collections</div>
+            <div className="px-3"> 
+                <div className="bg-orange-500 rounded-md text-white w-50"><BsStars className="display : inline-block"/> Featured Collections</div>
                 <div className="flex flex-row justify-between"> 
                    <div> <p className="text-3xl mt-4 font-bold"> Curated Just for you </p>
                     <p className="text-gray-700"> Explore handpicked collections of top rated bussiness</p></div>
-                    <div className="border-1 border-gray-3x00 p-1 px-2 rounded-lg h-10"> View All <FaArrowRight className="display : inline-block"/></div>
+                    <div className="border-1 border-gray-3x00 p-1 px-2 rounded-lg h-10 mr-4"> View All <FaArrowRight className="display : inline-block"/></div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-5">
+                <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-2">
                     {
                         data.map((items)=>(
                     <div
-                            className="bg-cover h-50 w-110  rounded-xl cursor-pointer px-3 mt-6"
+                            className="bg-cover h-50 w-104 rounded-xl cursor-pointer px-3 mt-6"
                             style={{ backgroundImage: `url(${items.img})` }}
                             
                           >

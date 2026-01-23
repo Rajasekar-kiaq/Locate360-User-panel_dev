@@ -8,7 +8,7 @@ const BillTravelComp = ({ items }) => {
 
     const navigate = useNavigate();
     const [data] = useState(outdata);
-    const HandleClick = (id) => navigate(`/billtravel/${id}`);
+    const HandleClick = (id) => navigate(`/billdetailstravelbooking/${id}`);
 
     return (
 

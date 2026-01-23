@@ -19,10 +19,8 @@ export const routePath = {
         dealsdiscountpage2 : base + "dealsdiscountpage2",
         fooddrinks: base + "fooddrinks",
         moviepayment: base + "moviepayment",
-        dthcard: base + "dthcard",
-        billdetails: base + "dthcard/billdetails",
-        paymentmethod: base + "dthcard/billdetails/paymentmethod",
-        paymentsuccess: base + "dthcard/billdetails/paymentmethod/paymentsuccess",
+        paymentmethod: base + "paymentmethod",
+        paymentsuccess: base + "paymentsuccess",
         fromourblog: base + "fromourblog",
         blog: base + "blog/:id",
         placesoverview: base + "placesoverview",
@@ -50,6 +48,7 @@ export const routePath = {
         allservices:base+'allservices',
         movieslists:base+'movieslists',
         billdetailstravelbooking : base + "billdetailstravelbooking",
+        billsrecharge: base + "billdetailstravelbooking" + base + ':id',
     }
 }
 

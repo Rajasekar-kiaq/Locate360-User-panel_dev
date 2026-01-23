@@ -13,7 +13,7 @@ const BillTravel = () => {
                        
                 {  
                 data.map((item) => (
-                <BillTravelComp items={item} /> ))
+                <BillTravelComp key={item.id} items={item} /> ))
                }
             
             </div> 

@@ -14,8 +14,8 @@ import { IoMdTrain } from "react-icons/io";
 export const outdata = [
   {
     id: 1,
-    title: "Bills & Recharge",
-    details: "Pay Your bills & Recharge instantly with localFind",
+    title: "Travel & Booking",
+    details: "Instant ticket booking for your Best Travel Experience ",
     data: [
       {
         name: " flight ",
@@ -53,8 +53,8 @@ export const outdata = [
   },
   {
     id: 2,
-    title: "Travel & Booking",
-    details: "Instant ticket booking for your Best Travel Experience ",
+    title: "Bills & Recharge",
+    details: "Pay Your bills & Recharge instantly with localFind ",
     data: [
       {
         id: 1,

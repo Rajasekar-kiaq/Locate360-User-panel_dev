@@ -17,8 +17,11 @@ import { GoLaw } from "react-icons/go";
 import { CiBank } from "react-icons/ci";
 import { MdOutlineRealEstateAgent } from "react-icons/md";
 import { MdMoreHoriz } from "react-icons/md";
+import { useNavigate } from "react-router-dom";
 
 const Icons = () => {
+
+    const navigate = useNavigate();
 
     const data = [
         {
@@ -92,6 +95,7 @@ const Icons = () => {
         {
             icon: <MdMoreHoriz className=" bg-gray-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "more",
+            navi : "/allservices",
         },
 
     ]
@@ -101,7 +105,7 @@ const Icons = () => {
         <div className="grid lg:grid-cols-9">
             {
                 data.map((items)=>(
-                    <div className="flex flex-col p-6  text-center gap-2">
+                    <div onClick ={ () => navigate(items.navi)}className="flex flex-col p-6  text-center gap-2">
                         <div> {items.icon }</div>
                         <div>{items.name}</div>
                     </div>

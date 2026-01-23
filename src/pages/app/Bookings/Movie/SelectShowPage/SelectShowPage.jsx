@@ -7,6 +7,7 @@ import SelectTheater from "@/components/SelectShowPage/SelectTheater";
 import { useLocation, useParams } from "react-router-dom";
 import SelectedSeatsComp from "../SelectSeatPage";
 import FoodDrinksPage from "../MovieBookingPage/Food&DrinksPage";
+import MoviePaymentMethod from "../MovieBookingPage/MoviePaymentMethod";
 
 const SelectShowPage = () => {
 
@@ -112,6 +113,13 @@ const SelectShowPage = () => {
                 <div>
                   <FoodDrinksPage />
                 </div>
+              }
+
+              {
+                button === "Payment" &&
+                <div>
+                  <MoviePaymentMethod/>
+                  </div>
               }
 
           </div>

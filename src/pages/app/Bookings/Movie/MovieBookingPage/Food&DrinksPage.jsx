@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import MovieBooking from "@/components/MovieBookingPage/MovieBooking";
 import { IoIosArrowForward } from "react-icons/io";
 import { IoIosArrowBack } from "react-icons/io";
 import { LuTicket } from "react-icons/lu";
@@ -12,24 +13,59 @@ import { MdArrowBackIosNew } from "react-icons/md";
 import { PiBuildingOfficeBold } from "react-icons/pi";
 import { TbMovie } from "react-icons/tb";
 import FoodBeverages from "@/components/MovieBookingPage/FoodBeverages";
-import MovieBooking from "@/components/MovieBookingPage/MovieBooking";
-// import { LuCoffee } from "react-icons/lu";
+import { LuCoffee } from "react-icons/lu";
 
 const FoodDrinksPage = () => {
   const navigate = useNavigate();
 
+
+
   const [data, setData] = useState([
-    { id: 1, name: "Popcorn(Large)", price: "$25", items: 0 },
-    { id: 2, name: "Popcorn(Medium)", price: "$15", items: 0 },
-    { id: 3, name: "Coke(Large)", price: "$12", items: 0 },
-    { id: 4, name: "Nachos", price: "$18", items: 0 },
-    { id: 5, name: "Combo(Popcorn + Coke)", price: "$32", items: 0 },
+    { id: 1, name: "Popcorn(Large)", icon: LuPopcorn, price: "$25", items: 0 },
+    { id: 2, name: "Popcorn(Medium)", icon: LuPopcorn, price: "$15", items: 0 },
+    { id: 3, name: "Coke(Large)", icon: LuCoffee, price: "$12", items: 0 },
+    { id: 4, name: "Nachos", icon: LuPopcorn, price: "$18", items: 0 },
+    {
+      id: 5,
+      name: "Combo(Popcorn + Coke)",
+      icon: LuPopcorn,
+      price: "$32",
+      items: 0,
+    },
   ]);
+
+  const [book, setBook] = useState([
+    {
+      id: 1,
+      count: 1,
+      name: "Select Show",
+      icon: IoIosArrowForward,
+    },
+    {
+      id: 2,
+      count: 2,
+      name: "Select Seats",
+      icon: IoIosArrowForward,
+    },
+    {
+      id: 3,
+      count: 3,
+      name: "Food & Drinks",
+      icon: IoIosArrowForward,
+    },
+    {
+      id: 4,
+      count: 4,
+      name: "Payments",
+      icon: IoIosArrowForward,
+    },
+  ]);
+
 
   return (
     <>
-      <div className="md:flex justify-between md:px-5 px-2 py-4 bg-white">
-      {/*  <div className="flex justify-start md:gap-5 gap-3">
+     {/* <div className="md:flex justify-between md:px-5 px-2 py-4 bg-white">
+         <div className="flex justify-start md:gap-5 gap-3">
           <button className="flex md:gap-2 gap-1 cursor-pointer">
             <MdArrowBackIosNew className="my-auto text-sm" />
             <h3 className="font-medium my-auto text-sm">Back</h3>
@@ -51,78 +87,55 @@ const FoodDrinksPage = () => {
           <MovieBooking />
         </div>
         <div className="flex flex-col md:flex-row mx-4 md:justify-center my-4 gap-5">
-          <button className="flex gap-2 ">
-            <h3 className="bg-gray-800 rounded-2xl text-white text-xs my-auto px-3 py-2">
-              1
-            </h3>
-            <div
-              onClick={() => navigate("/selectshow")} //Navigate to Select Show Page
-              className="font-semibold text-sm my-auto  cursor-pointer"
-            >
-              Select Show
-            </div>
-            <IoIosArrowForward className="my-auto" />
-          </button>
-          <button
-            onClick={() => navigate("/selectseats")} //Navigate to Select Seats Page
-            className="flex gap-2 "
-          >
-            <h3 className="text-white text-xs my-auto bg-gray-800 rounded-2xl px-3 py-2">
-              2
-            </h3>
-            <h3 className="font-semibold text-sm my-auto cursor-pointer">Select Seats</h3>
-            <IoIosArrowForward className="my-auto" />
-          </button>
-          <button
-            onClick={() => navigate("/fooddrinks")}
-            className="flex gap-2 "
-          >
-            <h3 className="text-white text-xs my-auto bg-gray-800 rounded-2xl px-3 py-2">
-              3
-            </h3>
-            <h3 className="font-semibold text-sm my-auto cursor-pointer">Food & Drinks</h3>
-            <IoIosArrowForward className="my-auto" />
-          </button>
-          <button
-            onClick={() => navigate("/payments")} //Navigate to Payments Page
-            className="flex gap-2 "
-          >
-            <h3 className="text-white text-xs my-auto bg-gray-500 rounded-2xl px-3 py-2">
-              4
-            </h3>
-            <h3 className="font-semibold text-sm my-auto text-gray-500">
-              Payments
-            </h3>
-          </button>
-         </div>  */}
+          {book.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button className="flex gap-2 ">
+                <h3 className="bg-gray-800 rounded-2xl text-white text-xs my-auto px-3 py-2">
+                  {item.count}
+                </h3>
+                <div
+                  onClick={() => navigate("/fooddrinks")} //Navigate to Food & Drinks Page
+                  className="font-semibold text-sm my-auto  cursor-pointer"
+                >
+                  {item.name}
+                </div>
+                <Icon className="my-auto" />
+              </button>
+            );
+          })}
+        </div>
         <hr className="text-gray-200" />
-      </div>
+      </div>  */}
 
       <div className="w-full bg-gray-50 py-6">
-          <div className="bg-white rounded-xl shadow-xl mx-1 md:mx-16">
-            <div className="flex justify-start">
-              <LuPopcorn className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
-              <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
-                Food & Beverages
-              </h2>
-            </div>
-            <div>
-              {data.map((item) => (
-                <FoodBeverages
-                  key={item.id}
-                  name={item.name}
-                  price={item.price}
-                  items={item.items}
-                />
-              ))}
-            </div>
-            <div className="md:mx-4 mx-2">
-              <button className="border border-gray-200 cursor-pointer hover:bg-gray-100 w-full rounded-xl h-6 mb-4 font-medium text-sm">
-                Skip & Continue
-              </button>
-            </div>
+        <div className="bg-white rounded-xl shadow-xl mx-1 md:mx-16">
+          <div className="flex justify-start">
+            <LuPopcorn className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
+            <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
+              Food & Beverages
+            </h2>
           </div>
-        
+          <div>
+            {data.map((item) => (
+              <FoodBeverages
+                key={item.id}
+                name={item.name}
+                price={item.price}
+                items={item.items}
+                icon={item.icon}
+              />
+            ))}
+          </div>
+          <div className="md:mx-4 mx-2">
+            <button
+              onClick={() => navigate("/payments")}
+              className="border border-gray-200 cursor-pointer hover:bg-gray-100 w-full rounded-xl h-6 mb-4 font-medium text-sm"
+            >
+              Skip & Continue
+            </button>
+          </div>
+        </div>
 
         <div className="flex justify-center items-center mt-4">
           <div className="w-full md:mx-16 mx-1 mb-8 rounded-xl shadow-xl bg-white">
@@ -166,15 +179,21 @@ const FoodDrinksPage = () => {
             </div>
 
             <hr className="text-gray-400 mx-4 my-4" />
+
+
             <div className="felx flex-col ml-4">
               <h2 className="font-semibold text-lg">Food & Beverages</h2>
               <div className="my-2 mr-4">
                 <div className="flex justify-between">
-                  <h2 className="font-semibold text-sm">Popcorn (Large) x</h2>
+                  <h2 className="font-semibold text-sm">
+                    Popcorn (Large) x
+                  </h2>
                   <h2 className="font-semibold text-sm">$25</h2>
                 </div>
                 <div className="flex justify-between">
-                  <h2 className="font-semibold text-sm">Popcorn (Medium) x</h2>
+                  <h2 className="font-semibold text-sm">
+                    Popcorn (Medium) x
+                  </h2>
                   <h2 className="font-semibold text-sm">$15</h2>
                 </div>
                 <div className="flex justify-between">
@@ -185,6 +204,7 @@ const FoodDrinksPage = () => {
               <h2 className="font-semibold text-sm">Food Total:</h2>
               <h2 className="font-semibold text-sm">$520</h2>
             </div>
+
             <hr className="text-gray-400 mx-4 my-4" />
             <div className="flex flex-col ml-4 mr-4">
               <div className="flex justify-between">

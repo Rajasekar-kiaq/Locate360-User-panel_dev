@@ -1,6 +1,7 @@
+import React from 'react'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import {routePath} from "./routePath.js"
 import { lazy,Suspense } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom'
-import { routePath } from './routePath';
 const BillTravel = lazy(() => import('@/pages/app/Billdetails&travelbooking/BillTravel'));
 const Enquirey3 = lazy(() => import('@/components/RestaurantCategory/Enquirey'));
 const BookingConfirmed = lazy(() => import('@/components/Flight_booking/BookingConfirmed'));
@@ -19,8 +20,10 @@ const SearchPage = lazy(()=> import('@/pages/app/Service Management/SearchPage/S
 const DealsDiscountPage2 = lazy(()=> import('@/pages/app/Deals&Discounts/Deals&Discountpage2'));
 const DealsDiscountPage = lazy(()=> import('@/pages/app/Deals&Discounts/Deals&Discountpage'));
 const FoodDrinksPage = lazy(()=> import('@/pages/app/Bookings/Movie/MovieBookingPage/Food&DrinksPage.jsx'));
-const DthCard = lazy(()=> import('@/pages/app/Recharge&Billings/DTHRecharge/DthCard'));
-const DthBillDetails = lazy(()=> import('@/pages/app/Recharge&Billings/DTHRecharge/DthBillDetails'));
+const MoviePaymentMethod = lazy(() => import("@/pages/app/Bookings/Movie/MovieBookingPage/MoviePaymentMethod.jsx"))
+const BillsRecharge = lazy(() => import("@/pages/app/Recharge&Billings/DTHRecharge/BillsRecharge.jsx"))
+const PaymentMethod = lazy(() => import("@/components/Bills&Recharge/PaymentMethod.jsx"))
+const PaymentSuccess = lazy(() => import("@/components/Bills&Recharge/PaymentSuccess.jsx"))
 const FromOurBlog = lazy(()=> import("@/pages/app/Blog/FromOurBlog/FromOurBlog"));
 const PlacesOverviewPage = lazy(()=> import("@/pages/app/Explore Places/Placesoverviewpage/PlacesOverviewPage"));
 const LoginPage = lazy(()=> import("@/pages/auth/Login/LoginPage"));
@@ -55,7 +58,7 @@ const SettingsReview = lazy(()=> import("@/pages/app/Profile/SettingsPage.jsx"))
 const MoveListsComp = lazy(()=> import("@/pages/app/Bookings/Movie/MovieListPage.jsx"));
 const AllServicesCategoryComp = lazy(()=> import("@/pages/app/Service Management/All-Services-Category/AllServicesCategoryPage.jsx"));
 
-import Profile from "@/pages/app/Profile/ProfilePage.jsx";
+const Profile = lazy(() => import("@/pages/app/Profile/ProfilePage.jsx"));
 
 
 const RouteConfig = () => {
@@ -70,8 +73,10 @@ const RouteConfig = () => {
         <Route path={routePath.app.dealsdiscountpage2} element={<DealsDiscountPage2 />} />
         <Route path={routePath.app.dealsdiscountpage1} element={<DealsDiscountPage />} />
         <Route path={routePath.app.fooddrinks} element={<FoodDrinksPage />} />
-        <Route path={routePath.app.dthcard} element={<DthCard />} />
-        <Route path={routePath.app.billdetails} element={<DthBillDetails />} />
+        <Route path={routePath.app.moviepayment} element={<MoviePaymentMethod />} />
+         <Route path={routePath.app.billsrecharge} element={<BillsRecharge />} />
+        <Route path={routePath.app.paymentmethod} element={<PaymentMethod />} />
+        <Route path={routePath.app.paymentsuccess} element={<PaymentSuccess />} />
         <Route path={routePath.app.fromourblog} element={<FromOurBlog />} />
         <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
         <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />

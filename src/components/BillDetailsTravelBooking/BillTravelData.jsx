@@ -15,7 +15,43 @@ export const outdata = [
   {
     id: 1,
     title: "Bills & Recharge",
-    details: "Pay Your bills & Recharge instantly with localFind",
+    details: "Pay Your bills & Recharge instantly with localFind ",
+    data: [
+      {
+        id: 1,
+        name: "Electricity",
+        logo: MdOutlineElectricBolt,
+        bg: "bg-orange-200 text-orange-900",
+      },
+      {
+        id: 2,
+        name: "DTH",
+        logo: TbDeviceTvOld,
+        bg: "bg-violet-200 text-violet-900",
+      },
+      {
+        id: 3,
+        name: "water",
+        logo: IoWaterOutline,
+        bg: "bg-blue-200 text-blue-900",
+      },
+      {
+        id: 4,
+        name: "Gas",
+        logo: BsFire,
+        bg: "bg-red-200 text-red-900",
+      },
+      {
+        id: 5,
+        name: "Insurance",
+        logo: AiOutlineInsurance,
+        bg: "bg-violet-300 text-violet-900",
+      }]
+  },
+  {
+    id: 2,
+    title: "Travel & Booking",
+    details: "Instant ticket booking for your Best Travel Experience ",
     data: [
       {
         name: " flight ",
@@ -51,42 +87,7 @@ export const outdata = [
 
     ]
   },
-  {
-    id: 2,
-    title: "Travel & Booking",
-    details: "Instant ticket booking for your Best Travel Experience ",
-    data: [
-      {
-        id: 1,
-        name: "Electricity",
-        logo: MdOutlineElectricBolt,
-        bg: "bg-orange-200 text-orange-900",
-      },
-      {
-        id: 2,
-        name: "DTH",
-        logo: TbDeviceTvOld,
-        bg: "bg-violet-200 text-violet-900",
-      },
-      {
-        id: 3,
-        name: "water",
-        logo: IoWaterOutline,
-        bg: "bg-blue-200 text-blue-900",
-      },
-      {
-        id: 4,
-        name: "Gas",
-        logo: BsFire,
-        bg: "bg-red-200 text-red-900",
-      },
-      {
-        id: 5,
-        name: "Insurance",
-        logo: AiOutlineInsurance,
-        bg: "bg-violet-300 text-violet-900",
-      }]
-  },
+  
 ];
 
 

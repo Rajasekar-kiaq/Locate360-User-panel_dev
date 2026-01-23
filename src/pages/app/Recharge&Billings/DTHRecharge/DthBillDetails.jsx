@@ -5,13 +5,12 @@ import { FaArrowRight } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 
 const DthBillDetails = () => {
-
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const { state } = useLocation();
 
   if (!state) {
-    return <p>No bill data available.</p>;
+    return <p className="text-lg text-center font-medium text-gray-600">No bill data available.</p>;
   }
 
   return (
@@ -25,7 +24,7 @@ const DthBillDetails = () => {
             <h2 className="font-bold text-lg my-auto">Bill Details</h2>
           </div>
           <div className="mx-6 my-6 bg-gray-100 rounded-xl">
-            <div className="flex flex-col gap-3 py-4">
+            <div className="flex flex-col gap-3 py-4 px-4">
               <div className="flex justify-between px-4">
                 <h3 className="font-medium text-xs md:text-sm text-gray-700">
                   Account Number
@@ -71,10 +70,11 @@ const DthBillDetails = () => {
           </div>
           <div className="mx-6">
             <button
-              className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1"
-            >
-              <h2 onClick={() => navigate("/paymentpage")} //Navigate to Payment Page
-               className="font-semibold text-white text-xs md:text-sm">
+            onClick={() => navigate("paymentmethod")}
+            className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1">
+              <h2
+                className="font-semibold text-white text-xs md:text-sm"
+              >
                 Pay Now
               </h2>
               <FaArrowRight className="my-auto text-white" />

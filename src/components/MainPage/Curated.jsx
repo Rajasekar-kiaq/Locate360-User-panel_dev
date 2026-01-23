@@ -1,44 +1,49 @@
 import React from "react";
 import { BsStars } from "react-icons/bs";
 import { FaArrowRight } from "react-icons/fa6";
-import image from "@/assets/HotelImages/hotel-bg.jpg";
+import cimage1 from "@/assets/Curated/cimage1.jpg";
+import cimage2 from "@/assets/Curated/cimage2.jpg";
+import cimage3 from "@/assets/Curated/cimage3.jpg";
+import cimage4 from "@/assets/Curated/cimage4.jpg";
+import cimage5 from "@/assets/Curated/cimage5.jpg";
+import cimage6 from "@/assets/Curated/cimage6.jpg";
 
 
 const Curated = () =>{
 
     const data = [
         {
-           img : image,
+           img : cimage1,
            name : "Top rated Restaurants",
            details : "Best dinin Restaurants in your city",
            places : "127 places"
         },
         {
-           img : image,
+           img : cimage2,
            name : "Top rated Restaurants",
            details : "Best dinin Restaurants in your city",
            places : "127 places"
         },
         {
-           img : image,
+           img : cimage3,
            name : "Top rated Restaurants",
            details : "Best dinin Restaurants in your city",
            places : "127 places"
         },
         {
-           img : image,
+           img : cimage4,
            name : "Top rated Restaurants",
            details : "Best dinin Restaurants in your city",
            places : "127 places"
         },
         {
-           img : image,
+           img : cimage5,
            name : "Top rated Restaurants",
            details : "Best dinin Restaurants in your city",
            places : "127 places"
         },
         {
-           img : image,
+           img : cimage6,
            name : "Top rated Restaurants",
            details : "Best dinin Restaurants in your city",
            places : "127 places"
@@ -61,11 +66,11 @@ const Curated = () =>{
                     {
                         data.map((items)=>(
                     <div
-                            className="bg-cover h-50 w-104 rounded-xl cursor-pointer px-3 mt-6"
+                            className="bg-cover h-50 w-104 rounded-xl cursor-pointer relative px-3 mt-6"
                             style={{ backgroundImage: `url(${items.img})` }}
                             
                           >
-                            <div className=" flex flex-col items-start justify-end text-white ">
+                            <div className=" flex flex-col justify-end absolute bottom-4 text-white ">
                               <div>
                                 <p className="font-bold text-2xl"> {items.name}</p>
                                 <p> {items.details} </p>

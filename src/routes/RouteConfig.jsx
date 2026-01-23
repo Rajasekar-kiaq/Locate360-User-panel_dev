@@ -1,16 +1,10 @@
 import { lazy,Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { routePath } from './routePath';
-import BookingConfirmed from '@/components/Flight_booking/BookingConfirmed';
-import HotelInfo from '@/components/HotelBooking/HotelInfo';
-import HotelAvailable from '@/components/HotelBooking/HotelAvailable';
-import BookingDetails from '@/components/HotelBooking/BookingDetails';
-import BookingConfirm from '@/components/HotelBooking/BookingConfirm';
-import BusBookingInfo from '@/components/BusBooking/BusBookingInfo';
-import BusAvailable from '@/components/BusBooking/BusAvailable';
-import BusPassengerDetails from '@/components/BusBooking/BusPassengerDetails';
-import BusBookingConfirm from '@/components/BusBooking/BusBookingConfirm';
-import TravelTicketBooking from '@/components/TravelTicketBooking/TravelTicketBooking';
+import BookingPage from '@/components/Booking/BookingPage';
+import AvailableBooking from '@/components/Booking/AvailableBooking';
+import ConfirmBooking from '@/components/Booking/ConfirmBooking';
+const PassengerDetails = lazy(()=> import("@/components/Booking/PassengerDetails"));
 const BillDetailsTravelBooking = lazy(()=> import('@/pages/app/Billdetails&travelbooking/BillDetailsTravelBooking'));
 const Error = lazy(()=> import('@/pages/app/Error/Error'));
 const SelectShowPage = lazy(()=> import('@/pages/app/Bookings/Movie/SelectShowPage/SelectShowPage'));
@@ -40,9 +34,6 @@ const MyEnquiries = lazy(()=> import('../components/RestaurantCategory/MyEnquiri
 const RestaurantDetailingView = lazy(()=> import('../pages/app/Service Management/Restuarant Category/RestaurantDetailingView'));
 const Overview = lazy(()=> import("../components/RestaurantCategory/OverView.jsx"));
 const RestaurantDetailingPage = lazy(()=> import("@/pages/app/Service Management/Restaurant/RestaurantDetailingPage"));
-const FlightTicketInfo = lazy(()=> import("@/components/Flight_booking/FlightTicketInfo"));
-const FlightAvailable = lazy(()=> import("@/components/Flight_booking/FlightAvailable"));
-const PassengerDetails = lazy(()=> import("@/components/Flight_booking/PassengerDetails"));
 const ElectricityCard = lazy(()=> import("@/components/ElectricityBilling/ElectricityCard"));
 const  ElectricityBillDetails  = lazy(()=> import("@/components/ElectricityBilling/ElectricityBillDetails"));
 const Flight = lazy(()=> import("@/pages/app/Bookings/FlightTicketsBooking/Mydeen-FlightTicketBookingCard"));
@@ -73,7 +64,6 @@ const RouteConfig = () => {
         <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />
         <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard/>} />
         <Route path={routePath.app.error} element={<Error/>} />
-
         <Route path={routePath.app.restaurant} element={<Restuarant />} />
         <Route path={routePath.app.SeeAvailability} element={<SeeAvailability />} />
         <Route path={routePath.app.call} element={<Call />} />
@@ -89,10 +79,6 @@ const RouteConfig = () => {
         <Route path={routePath.app.Restaurantdetailingpage} element={<RestaurantDetailingPage />} />
         <Route path={routePath.app.ElectricityCard} element={<ElectricityCard/>}/>
         <Route path={routePath.app.ElectricityBillDetails} element={<ElectricityBillDetails/>}/>
-        <Route path={routePath.app.FlightTicketInfo} element={<FlightTicketInfo/>}/>
-        <Route path={routePath.app.FlightAvailable} element={<FlightAvailable/>}/>
-        <Route path={routePath.app.PassengerDetails} element={<PassengerDetails/>}/>
-        <Route path={routePath.app.BookingConfirmed} element={<BookingConfirmed/>}/>
         <Route path={routePath.app.flightBookingCard} element={<Flight />} />
         <Route path={routePath.app.serviceCategories} element={<ServiceCategories />} />
         <Route path={routePath.app.selectedseats} element={<SelectedSeatsComp />}/>
@@ -102,15 +88,10 @@ const RouteConfig = () => {
         <Route path={routePath.app.movieslists} element={<MoveListsComp />} />
         <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />}/>
         <Route path={routePath.app.billdetailstravelbooking} element={<BillDetailsTravelBooking/>}/>
-        <Route path={routePath.app.HotelInfo} element={<HotelInfo/>}/>
-        <Route path={routePath.app.HotelAvailable} element={<HotelAvailable/>}/>
-        <Route path={routePath.app.BookingDetails} element={<BookingDetails/>}/>
-        <Route path={routePath.app.BookingConfirm} element={<BookingConfirm/>}/>
-        <Route path={routePath.app.BusBookingInfo} element={<BusBookingInfo/>}/>
-        <Route path={routePath.app.BusAvailable} element={<BusAvailable/>}/>
-        <Route path={routePath.app.BusPassengerDetails} element={<BusPassengerDetails/>}/>
-        <Route path={routePath.app.BusBookingConfirm} element={<BusBookingConfirm/>}/>
-        <Route path={routePath.app.TravelTicketBooking} element={<TravelTicketBooking/>}/>
+        <Route path={routePath.app.BookingPage} element={<BookingPage/>}/>
+        <Route path={routePath.app.AvailableBooking} element={<AvailableBooking/>}/>
+        <Route path={routePath.app.PassengerDetails} element={<PassengerDetails/>}/>
+        <Route path={routePath.app.ConfirmBooking} element={<ConfirmBooking/>}/>
         
       </Route>
       <Route path={routePath.auth.authlayout} element={<AuthLayout/>}>

@@ -25,6 +25,11 @@ const TravelTicketBooking = () => {
               <i class="ri-bus-line"></i> Bus
             </button>
           </div>
+
+          <div>
+            flight
+          </div>
+
       </div>
     </div>
     </>

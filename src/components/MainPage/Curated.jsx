@@ -1,0 +1,83 @@
+import React from "react";
+import { BsStars } from "react-icons/bs";
+import { FaArrowRight } from "react-icons/fa6";
+import image from "@/assets/HotelImages/hotel-bg.jpg";
+
+
+const Curated = () =>{
+
+    const data = [
+        {
+           img : image,
+           name : "Top rated Restaurants",
+           details : "Best dinin Restaurants in your city",
+           places : "127 places"
+        },
+        {
+           img : image,
+           name : "Top rated Restaurants",
+           details : "Best dinin Restaurants in your city",
+           places : "127 places"
+        },
+        {
+           img : image,
+           name : "Top rated Restaurants",
+           details : "Best dinin Restaurants in your city",
+           places : "127 places"
+        },
+        {
+           img : image,
+           name : "Top rated Restaurants",
+           details : "Best dinin Restaurants in your city",
+           places : "127 places"
+        },
+        {
+           img : image,
+           name : "Top rated Restaurants",
+           details : "Best dinin Restaurants in your city",
+           places : "127 places"
+        },
+        {
+           img : image,
+           name : "Top rated Restaurants",
+           details : "Best dinin Restaurants in your city",
+           places : "127 places"
+        },
+
+    ];
+
+    
+
+        return(
+            <div> 
+                <div className="bg-orange-500 rounded-md text-white w-50 px-4"><BsStars className="display : inline-block"/> Featured Collections</div>
+                <div className="flex flex-row justify-between"> 
+                   <div> <p className="text-3xl mt-4 font-bold"> Curated Just for you </p>
+                    <p className="text-gray-700"> Explore handpicked collections of top rated bussiness</p></div>
+                    <div className="border-1 border-gray-3x00 p-1 px-2 rounded-lg h-10"> View All <FaArrowRight className="display : inline-block"/></div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-5">
+                    {
+                        data.map((items)=>(
+                    <div
+                            className="bg-cover h-50 w-110  rounded-xl cursor-pointer px-3 mt-6"
+                            style={{ backgroundImage: `url(${items.img})` }}
+                            
+                          >
+                            <div className=" flex flex-col items-start justify-end text-white ">
+                              <div>
+                                <p className="font-bold text-2xl"> {items.name}</p>
+                                <p> {items.details} </p>
+                                <p> {items.details} </p>
+                              </div>
+                            </div>
+                          </div>))}
+                </div>
+
+            </div>
+        )
+
+    }
+
+    export default Curated;

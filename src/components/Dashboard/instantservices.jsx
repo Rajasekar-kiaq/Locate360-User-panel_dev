@@ -11,7 +11,7 @@ const InstantServices =()=>{
   const navigate = useNavigate()
     const instantdetails=[
         {id:1,img:Img,bgcolor:"from-orange-500/80 ", bg1:"bg-orange-100",txtcolor:"text-orange-600",navi:"/billdetailstravelbooking", icon:  <LuZap className="text-orange-500" size={32} />, name:"Bills & Recharge",msg:"Pay mobile, electricity, DTH, water, gas bills & insurance instantly",no:"6 Services"},
-        {id:2,img:Img,bgcolor:"from-blue-500/80",bg1:"bg-blue-100",txtcolor:"text-blue-600",navi:"/billdetailstravelbooking",icon:  <MdOutlineTravelExplore className="text-blue-500" size={32} />, name:"Travel Bookings ",msg:"Book flights,buses & trains instantly with best prices",no:"3 modes"},
+        {id:2,img:Img,bgcolor:"from-blue-500/80",bg1:"bg-blue-100",txtcolor:"text-blue-600",navi:"/bookingpage",icon:  <MdOutlineTravelExplore className="text-blue-500" size={32} />, name:"Travel Bookings ",msg:"Book flights,buses & trains instantly with best prices",no:"3 modes"},
         {id:3,img:Img,bgcolor:"from-green-500/80",bg1:"bg-green-100",txtcolor:"text-green-600",navi:"/placesoverview",icon:  <IoLocationOutline  className="text-green-500" size={32} />, name:"Explore Places",msg:"Discover top tourist destinations & plan your perfect trip",no:"6+ places"},
 
     

@@ -42,6 +42,10 @@ export const routePath = {
         FlightAvailable: base + "FlightTicketInfo/FlightAvailable",
         PassengerDetails: base + "FlightTicketInfo/FlightAvailable/PassengerDetails",
         BookingConfirmed: base + "FlightTicketInfo/FlightAvailable/PassengerDetails/BookingConfirmed",
+        overView : base + "Overview" ,
+        Restaurantdetailingpage : base + "Restaurantdetailingpage",
+        ElectricityCard : base + "ElectricityCard",
+        ElectricityBillDetails : base + "ElectricityCard/ElectricityBillDetails",
         flightBookingCard: base + "flightBookingcard",
         serviceCategories: base + "serviceCategories",
         selectedseats: base + 'selectSeatPage',
@@ -69,7 +73,14 @@ export const routePath = {
         herosection:base+"hero",
         billsrecharge: base + "billdetailstravelbooking" + base + ':id',
         profile:base+'profile',
+        
+        TravelTicketBooking : base + "TravelTicketBooking",
+        BookingPage : base + "BookingPage",
+        AvailableBooking : base + "BookingPage/AvailableBooking",
+        PassengerDetails : base + "BookingPage/AvailableBooking/PassengerDetails",
+        ConfirmBooking : base + "BookingPage/AvailableBooking/PassengerDetails/ConfirmBooking",
 
     },
+    
 }
 

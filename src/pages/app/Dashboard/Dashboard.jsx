@@ -10,12 +10,14 @@ import TrendingNow from '@/components/Dashboard/Trending'
 import PopularCities from '@/components/Dashboard/popularCities'
 import Download from '@/components/Dashboard/download'
 import Card from '@/components/MainPage/Card'
+import Icons from '@/components/Dashboard/Icons'
 
 const Dashboard = () => {
   return (
     <div className='flex flex-col gap-8' >
 
       <HeroSection/>
+      <Icons />
       <InstantServices />
       <Card />
       <Curated />

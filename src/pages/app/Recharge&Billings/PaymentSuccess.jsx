@@ -1,11 +1,40 @@
 import React from "react";
-import { PiTelevisionSimpleBold } from "react-icons/pi";
 import { FaCheck } from "react-icons/fa6";
 import { FiDownload } from "react-icons/fi";
 import { IoShareSocialOutline } from "react-icons/io5";
 import { BsArrowRepeat } from "react-icons/bs";
+import { useLocation, useNavigate } from "react-router-dom";
+import { TbDeviceTvOld } from "react-icons/tb";
+import { MdOutlineElectricBolt } from "react-icons/md";
+import { IoWaterOutline } from "react-icons/io5";
+import { BsFire } from "react-icons/bs";
+import { AiOutlineInsurance } from "react-icons/ai";
+import { FaMobileAlt } from "react-icons/fa";
 
 const PaymentSuccess = () => {
+
+  const icons = {
+    mobile: FaMobileAlt,
+    electricity: MdOutlineElectricBolt,
+    dth: TbDeviceTvOld,
+    gas: BsFire,
+    water: IoWaterOutline,
+    insurance: AiOutlineInsurance,
+  }
+
+  const navigate = useNavigate()
+  const {state} = useLocation()
+
+  const billType = state?.type?.toLowerCase()
+  const Icon = icons[billType]
+
+  const {
+    transactionId,
+    type,
+    amount,
+    payment,
+    date,
+  } = state
   return (
     <>
       <div className="flex justify-center items-center">
@@ -24,9 +53,12 @@ const PaymentSuccess = () => {
           <div className="bg-white">
             <div className="bg-gray-200 rounded-xl mx-4 my-4">
               <div className="flex justify-start gap-2 pt-4 px-4">
-                <div className="bg-purple-300 rounded-3xl my-auto p-3">
-                  <PiTelevisionSimpleBold className="my-auto text-purple-700" />
+               {Icon && (
+<div className="rounded-3xl my-auto p-3">
+                <Icon />      
                 </div>
+               )}
+                
                 <h2 className="font-bold text-lg my-auto">
                   Transaction Summary
                 </h2>
@@ -37,27 +69,27 @@ const PaymentSuccess = () => {
                     Transaction ID
                   </h3>
                   <h3 className="font-semibold text-xs md:text-sm ">
-                    TXN12683983992921
+                    {transactionId}
                   </h3>
                 </div>
                 <div className="flex justify-between">
                   <h3 className="font-medium text-xs md:text-sm text-gray-700">
                     Service
                   </h3>
-                  <h3 className="font-semibold text-xs md:text-sm ">DTH</h3>
+                  <h3 className="font-semibold text-xs md:text-sm ">{type}</h3>
                 </div>
                 <div className="flex justify-between">
                   <h3 className="font-medium text-xs md:text-sm text-gray-700">
                     Amount Paid
                   </h3>
-                  <h3 className="font-semibold text-xs md:text-sm ">$146</h3>
+                  <h3 className="font-semibold text-xs md:text-sm ">{amount}</h3>
                 </div>
                 <div className="flex justify-between">
                   <h3 className="font-medium text-xs md:text-sm text-gray-700">
                     Payment Method
                   </h3>
                   <h3 className="font-semibold text-xs md:text-sm ">
-                    Net banking
+                    {payment}
                   </h3>
                 </div>
                 <div className="flex justify-between">
@@ -65,7 +97,7 @@ const PaymentSuccess = () => {
                     Date & Time
                   </h3>
                   <h3 className="font-semibold text-xs md:text-sm ">
-                    25/11/2025, 18:34:07
+                    {date}
                   </h3>
                 </div>
               </div>
@@ -87,7 +119,9 @@ const PaymentSuccess = () => {
               </div>
             </div>
             <div className="mx-4 my-4">
-              <button className="bg-gray-800 hover:bg-black w-full rounded-xl text-white text-sm p-2 font-medium">Done</button>
+              <button
+              onClick={() => navigate("/")} 
+              className="bg-gray-800 hover:bg-black w-full rounded-xl text-white text-sm p-2 font-medium">Done</button>
             </div>
           </div>
         </div>

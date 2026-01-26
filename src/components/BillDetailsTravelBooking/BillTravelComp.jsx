@@ -29,7 +29,7 @@ const BillTravelComp = ({ items }) => {
 
                     <div onClick={() => HandleClick(item.name)} className=" flex flex-col gap-2 mb-4 items-center" >
                         <div className={`${item.bg} w-12 rounded-full display : inline-block p-4 font-bold `}> < item.logo /> </div>
-                        <div> {item.name} </div>
+                        <div> {item.title} </div>
                         <div> {item.billdetails} </div>
                         <div> {item.logo}</div>
                     </div>

@@ -10,6 +10,8 @@ import { LuBus } from "react-icons/lu";
 import { LuHotel } from "react-icons/lu";
 import { FaCarSide } from "react-icons/fa";
 import { IoMdTrain } from "react-icons/io";
+import { FaMobileAlt } from "react-icons/fa";
+
 
 export const outdata = [
   {
@@ -56,33 +58,45 @@ export const outdata = [
     title: "Bills & Recharge",
     details: "Pay Your bills & Recharge instantly with localFind ",
     data: [
-      {
+       {
         id: 1,
-        name: "Electricity",
+        name: "mobile",
+        title: "Mobile",
+        logo: FaMobileAlt,
+        bg: "bg-green-200 text-green-900",
+      },
+      {
+        id: 2,
+        name: "electricity",
+        title: "Electricity",
         logo: MdOutlineElectricBolt,
         bg: "bg-orange-200 text-orange-900",
       },
       {
-        id: 2,
-        name: "DTH",
+        id: 3,
+        name: "dth",
+        title: "DTH",
         logo: TbDeviceTvOld,
         bg: "bg-violet-200 text-violet-900",
       },
       {
-        id: 3,
+        id: 4,
         name: "water",
+        title: "Water",
         logo: IoWaterOutline,
         bg: "bg-blue-200 text-blue-900",
       },
       {
-        id: 4,
-        name: "Gas",
+        id: 5,
+        name: "gas",
+        title: "Gas",
         logo: BsFire,
         bg: "bg-red-200 text-red-900",
       },
       {
-        id: 5,
-        name: "Insurance",
+        id: 6,
+        name: "insurance",
+        title: "Insurance",
         logo: AiOutlineInsurance,
         bg: "bg-violet-300 text-violet-900",
       }]

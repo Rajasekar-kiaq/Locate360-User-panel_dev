@@ -61,7 +61,7 @@ const RestaurantDetailingView = () => {
 
   const data = [{
 
-    id: 1,
+    id: 0,
     title: "The Grand Palace Restaurant",
     location: "123 Main Street,Downtown",
     image: pizza,
@@ -156,10 +156,7 @@ const RestaurantDetailingView = () => {
   },
 
   ]
-
-  const {id} = useParams();
-  console.log(id);
-  const [selectedTitle, setSelectedTitle] = useState(data[0])
+  const [selectedTitle, setSelectedTitle] = useState(data[0]);
 
   const similarCards = data.filter(items => items.title !== selectedTitle.title)
 
@@ -201,19 +198,10 @@ const RestaurantDetailingView = () => {
       </div >
       <div className='w-[95%] mx-auto -mt-2 relative'
       >
-        {
-
-          // data.map((items) => (
-
-          //   items.id === id &&
-
-            <HeroBannerSection
-              selectedTitle={selectedTitle}
-              // item = {items}
-              category={category}
-              setCategory={setCategory} />
-            // ) )
-            }
+        <HeroBannerSection
+          selectedTitle={selectedTitle}
+          category={category}
+          setCategory={setCategory} />
 
         <div className={`absolute top-0 left-[30%]  md:w-[50%] `}
         >

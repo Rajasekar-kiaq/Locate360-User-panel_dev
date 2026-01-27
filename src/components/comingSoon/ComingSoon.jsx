@@ -37,7 +37,7 @@ const ComingSoon = () => {
 
 
             </div>
-            <div className=' flex items-center justify-center '>
+            <div className=' flex items-center justify-center text-center'>
                 <p className='font-bold '>
                     @ Fill Up "Coming Soon" Kindly Intersted With Values
                 </p>

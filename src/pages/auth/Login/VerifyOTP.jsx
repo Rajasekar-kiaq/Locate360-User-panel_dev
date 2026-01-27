@@ -5,16 +5,19 @@ import { useForm } from "react-hook-form";
 
 const VerifyOTP = () => {
   const navigate = useNavigate();
-
+ const savedEmailOTP = localStorage.getItem("emailOTP");
+  const savedMobileOTP = localStorage.getItem("mobileOTP");
   const {
     register,
-    handleSubmit,
+    handleSubmit,setValue,
     formState: { errors },
-  } = useForm();
+  } = useForm({defaultValues:{
+    emailOTP:savedEmailOTP,
+    mobileOTP:savedMobileOTP
+  }});
 
   const onSubmit = (data) => {
-    const savedEmailOTP = localStorage.getItem("emailOTP");
-    const savedMobileOTP = localStorage.getItem("mobileOTP");
+   
 
     if (data.emailOTP !== savedEmailOTP) {
       alert("Invalid Email OTP");

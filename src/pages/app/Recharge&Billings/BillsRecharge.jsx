@@ -10,6 +10,7 @@ import { BsFire } from "react-icons/bs";
 import { AiOutlineInsurance } from "react-icons/ai";
 import { FaMobileAlt } from "react-icons/fa";
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 const BillsRecharge = () => {
   const navigate = useNavigate();
@@ -217,7 +218,7 @@ const BillsRecharge = () => {
     {
       type: "dth",
       Customerid: "768978998",
-      Provider: "Airtel Digital TV",
+      Provider: "",
       accnumber: "21123456",
       name: "Jhon Doe",
       period: "Nov 2025",
@@ -256,8 +257,6 @@ const BillsRecharge = () => {
   const [selectBill, setSelectBill] = useState(null);
 
   const onSubmit = (data) => {
-    console.log(data);
-
     let customerData = "";
     if (data.Customerid) customerData = data.Customerid;
     if (data.Consumernumber) customerData = data.Consumernumber;
@@ -272,10 +271,10 @@ const BillsRecharge = () => {
         item.Customerid === customerData &&
         item.Provider.toLowerCase().includes(providerData),
     );
-    console.log(billDetail);
+    
 
     if (!billDetail) {
-      alert("bill not found");
+      toast.info("Bill not found")
       return;
     }
 

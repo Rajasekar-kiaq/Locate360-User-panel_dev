@@ -1,0 +1,130 @@
+import React, { useState } from "react";
+import { TfiTicket } from "react-icons/tfi";
+import { FaLessThan } from "react-icons/fa6";
+import { PiBuildingApartmentFill } from "react-icons/pi";
+import { PiGreaterThan } from "react-icons/pi";
+import SelectTheater from "@/components/SelectShowPage/SelectTheater";
+import { useLocation, useParams } from "react-router-dom";
+import SelectedSeatsComp from "../SelectSeatPage";
+import FoodDrinksPage from "../MovieBookingPage/Food&DrinksPage";
+import MoviePaymentMethod from "../MovieBookingPage/MoviePaymentMethod";
+
+const SelectShowPage = () => {
+
+  const { state } = useLocation();
+  const [button,setbutton] = useState("Select Show");
+
+  console.log(state);
+
+  const selectpageindex = [
+    {
+      id: 1,
+      name: "Select Show"
+    },
+    {
+      id: 2,
+      name: "Select Seats"
+    },
+    {
+      id: 3,
+      name: "Food & Drinks"
+    },
+    {
+      id: 4,
+      name: "Payment"
+    },
+  ]
+
+  return (
+    <div>
+
+      {/* Navbar */}
+      <div className=" flex flex-row justify-between">
+        <div className="flex flex-row justify-between " >
+          <div className=" px-2 hover:bg-blue-100 rounded-lg"> <FaLessThan className=" display : inline-block" />
+            <div onClick={() => navigate("/")} className=" px-2 display : inline-block ">  Back </div>
+          </div>
+          <div>
+            <PiBuildingApartmentFill className="display : inline-block w-8 h-8 bg-gray-600 shadow p-2 text-white rounded-lg" />
+            <div className=" display : inline-block px-2 font-semibold text-lg ">locate360</div></div>
+        </div>
+        <div className=" bg-red-500 px-1 rounded-xl  text-white">
+          <TfiTicket className="display : inline-block " />
+          <div className=" display: inline-block p-1 ">{state.name}</div>
+        </div>
+      </div>
+
+      <div>
+
+        {/* Home compo added */}
+
+        <div className=" w-full ">
+          {/* <Home />  */}
+
+          <div className='px-3 w-full text-white bg-gradient-to-r from-violet-900 to-red-200 mt-2'>
+            <img src={state.image} alt="" className='rounded-2xl p-2 w-32' />
+            <button className='bg-violet-300 rounded-md text-sm flex'>
+              Now Booking
+            </button>
+            <p className='md:text-5xl font-bold text-3xl m-2'>{state.name}</p>
+            <div className='flex gap-4 m-2'>
+              <div>
+                <button className='bg-violet-300 rounded-md px-2 text-sm'>{state.genre}</button>
+              </div>
+              <div>2h 30min</div>
+              <div>UA</div>
+              <div>2025</div>
+            </div>
+            <div className='p-2'>Experience the ultimate cinematic adventure with state-of-the-art sound</div>
+          </div>
+
+        </div>
+
+        <div className=" flex flex-row justify-center gap-12 mt-6 mb-4">
+
+          {selectpageindex.map((items) => (
+            <div >
+              <div className=" display : inline-block px-2  bg-gray-500 rounded-xl mr-2 text-white"> {items.id} </div>
+              <button onClick={()=>setbutton(items.name)} className=" display : inline-block mr-3 font:black hover:scale-105"> {items.name}</button>
+              <PiGreaterThan className=" display : inline-block text-gray-500 " />
+            </div>
+          ))}
+
+        </div>
+
+      </div>
+      
+          < div >
+
+            {  button === "Select Show" &&
+              <div className=" ml-12 mr-12">
+                <SelectTheater />
+              </div>}
+
+              {
+                button === "Select Seats" &&
+                <div>
+                  <SelectedSeatsComp />
+                </div>
+              }
+
+              {
+                button === "Food & Drinks" &&
+                <div>
+                  <FoodDrinksPage />
+                </div>
+              }
+
+              {
+                button === "Payment" &&
+                <div>
+                  <MoviePaymentMethod/>
+                  </div>
+              }
+
+          </div>
+    </div >
+  )
+}
+
+export default SelectShowPage;

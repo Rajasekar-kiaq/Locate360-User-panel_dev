@@ -1,0 +1,17 @@
+import React, { useState } from "react";
+import Times from "./TimeData.jsx";
+const Time = ({settime}) =>{
+     const [times] = useState(Times);
+    return (
+
+        <div className="flex flex-row justify-around "> 
+            {
+                times.map((items) => (
+            <div className="flex flex-row justify-around ">
+                        <button onClick={()=> settime(items.time) } className="hover:bg-white "> {items.time}  </button >
+            </div>  )) } 
+        </div>
+    )
+}
+
+export default Time;

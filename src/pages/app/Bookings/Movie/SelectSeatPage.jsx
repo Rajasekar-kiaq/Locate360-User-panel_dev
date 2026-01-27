@@ -102,7 +102,7 @@ const SelectedSeatsComp = () => {
   ]
   return (
     <>
-      <div className="mt-5">
+      <div className="mt-5 px-18">
          {/* <div className=""> 
           <MovieDetails value={DetailsMovie} />
         </div>
@@ -139,17 +139,16 @@ const SelectedSeatsComp = () => {
                  )) }
              </div>*/}
 
-        <div className=" px-10 mt-10 w-full rounded-2xl shadow-2xl">
-          <div className="flex mt-3 gap-4">
-            <RiSofaLine className="w-5 h-5 mt-1 ml-3" />
-            <h1 className=" font-bold mb-1">Select Seats</h1>
-            <h1 className="font-bold absolute right-10">
+        <div className=" px-10 mt-10 w-full rounded-2xl shadow-lg">
+          <div className="flex justify-between text-lg py-4 gap-4">
+           <div className="font-bold"> <RiSofaLine className="w-5 h-5  ml-3  mb-1 display : inline-block" /> Select Seats </div>
+            <h1 className="font-bold ">
               {selectedSeats.length} selected
             </h1>
           </div>
         </div>
 
-        <div className="flex mt-5 gap-3 text-center">
+        <div className="flex mt-5 mb-4 gap-3 text-center">
           {ticdetails.map((items) => (
             <div key={items.id} className="rounded-2xl shadow-2xl  p-6 w-full ">
               <div className="font-bold">
@@ -162,7 +161,7 @@ const SelectedSeatsComp = () => {
           ))}
         </div>
 
-        <div className="w-full mt-5 h-1 rounded-3xl bg-gray-600"></div>
+        {/* <div className="w-full px-14 mt-5 h-1 rounded-3xl bg-gray-600"></div> */}
 
         <h1 className="text-sm  text-center mt-2 text-gray-700">
           Screen this way

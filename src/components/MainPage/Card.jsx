@@ -31,9 +31,9 @@ const Card = () => {
 
     return (
         <div>
-            <div className=" flex flex-row px-4  bg-gray-50 py-6 gap-6" >
+            <div className=" flex flex-row px-6  bg-gray-50 py-6 gap-6" >
                 {data.map((items) => (
-                    <div className="flex flex-col text-center px-14 py-10 rounded-lg bg-white hover:shadow-lg">
+                    <div className="flex flex-col text-center px-14 py-10 border-1 border-gray-100 rounded-lg bg-white hover:shadow-lg">
                         <div>
                           {items.icon} 
                             

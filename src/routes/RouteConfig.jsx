@@ -58,7 +58,7 @@ const RouteConfig = () => {
     <Suspense fallback = {<div> Loading....</div>}>
     <Routes>
       <Route path={routePath.app.applayout} element={<AppLayout />}>
-        <Route index element={<Navigate to="/loginpage" />} />
+        <Route index element={<Navigate to="/dashboard" />} />
         <Route path={routePath.app.dashboard} element={<Dashboard />} />
         <Route path={routePath.app.selectshowpage} element={<SelectShowPage />} />
         <Route path={routePath.app.searchpage} element={<SearchPage />} />

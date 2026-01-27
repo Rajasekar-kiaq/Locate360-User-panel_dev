@@ -39,9 +39,9 @@ const SelectShowPage = () => {
     <div>
 
       {/* Navbar */}
-      <div className=" flex flex-row justify-between">
+      <div className=" flex flex-row justify-between px-14">
         <div className="flex flex-row justify-between " >
-          <div className=" px-2 hover:bg-blue-100 rounded-lg"> <FaLessThan className=" display : inline-block" />
+          <div className=" hover:bg-blue-100 rounded-lg"> <FaLessThan className=" display : inline-block" />
             <div onClick={() => navigate("/")} className=" px-2 display : inline-block ">  Back </div>
           </div>
           <div>
@@ -61,7 +61,7 @@ const SelectShowPage = () => {
         <div className=" w-full ">
           {/* <Home />  */}
 
-          <div className='px-3 w-full text-white bg-gradient-to-r from-violet-900 to-red-200 mt-2'>
+          <div className='px-4 w-full text-white bg-gradient-to-r from-violet-900 to-red-200 mt-2'>
             <img src={state.image} alt="" className='rounded-2xl p-2 w-32' />
             <button className='bg-violet-300 rounded-md text-sm flex'>
               Now Booking

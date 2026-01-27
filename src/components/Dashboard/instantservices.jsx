@@ -17,21 +17,21 @@ const InstantServices =()=>{
     
     ]
     return(
-        <>
+        <div className="px-6">
         <div className="flex flex-col gap-3 justify-center items-center mt-10">
             <div className="w-fit rounded-xl bg-orange-500 flex gap-2 text-white p-1"><BsStars className="mt-1"/>New Services</div>
             <div className="text-2xl font-bold">Instant Services at Your Fingertips</div>
             <div className=" text-gray-500">Pay bills, book tickets, and explore amazing places- all in one place</div>
 
         </div>
-        <div className="flex justify-center gap-4 mt-10 ">
+        <div className="grid grid-cols-1 items-center md:grid-cols-2 lg:grid-cols-3 gap-4 mt-10 ">
 
         {instantdetails.map((items)=>(
           
           <div key={items.id}>
-            <div className=" rounded-2xl shadow-lg bg-white overflow-hidden hover:shadow-sm" onClick={()=>navigate(items.navi)}>
+            <div className=" w-100 h-86 rounded-2xl shadow-lg bg-white overflow-hidden hover:shadow-sm" onClick={()=>navigate(items.navi)}>
             
-            <div className="relative h-40 w-full">
+            <div className="relative h-46 w-full">
         <img
           src={items.img}
           alt="Windmills"
@@ -69,7 +69,7 @@ const InstantServices =()=>{
       </div>
     ))}
       </div>
-        </>
+        </div>
 
     )
 }

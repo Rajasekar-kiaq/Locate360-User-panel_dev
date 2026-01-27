@@ -14,13 +14,12 @@ import { PiBuildingOfficeBold } from "react-icons/pi";
 import { TbMovie } from "react-icons/tb";
 import FoodBeverages from "@/components/MovieBookingPage/FoodBeverages";
 import { LuCoffee } from "react-icons/lu";
+import { FaRegStar } from "react-icons/fa6";
 
 const FoodDrinksPage = () => {
   const navigate = useNavigate();
 
-  
-
-   const [data, setData] = useState([
+  const [data, setData] = useState([
     { id: 1, name: "Popcorn(Large)", icon: LuPopcorn, price: "$25", items: 0 },
     { id: 2, name: "Popcorn(Medium)", icon: LuPopcorn, price: "$15", items: 0 },
     { id: 3, name: "Coke(Large)", icon: LuCoffee, price: "$12", items: 0 },
@@ -60,7 +59,6 @@ const FoodDrinksPage = () => {
       icon: IoIosArrowForward,
     },
   ]);
-  
 
   return (
     <>
@@ -109,27 +107,27 @@ const FoodDrinksPage = () => {
       </div>
 
       <div className="w-full bg-gray-50 py-6">
-        <div className="bg-white rounded-xl shadow-xl mx-1 md:mx-16">
+        <div className="bg-white rounded-xl shadow-xl mx-2 md:mx-16">
           <div className="flex justify-start">
             <LuPopcorn className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
             <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
               Food & Beverages
             </h2>
           </div>
-           <div>
-              {data.map((item) => (
-                <FoodBeverages
-                  key={item.id}
-                  name={item.name}
-                  price={item.price}
-                  items={item.items}
-                  icon={item.icon}
-                />
-              ))}
-            </div>
+          <div>
+            {data.map((item) => (
+              <FoodBeverages
+                key={item.id}
+                name={item.name}
+                price={item.price}
+                items={item.items}
+                icon={item.icon}
+              />
+            ))}
+          </div>
           <div className="md:mx-4 mx-2">
             <button
-              onClick={() => navigate("/payments")}
+              onClick={() => navigate("/moviepayment")}
               className="border border-gray-200 cursor-pointer hover:bg-gray-100 w-full rounded-xl h-6 mb-4 font-medium text-sm"
             >
               Skip & Continue
@@ -138,7 +136,7 @@ const FoodDrinksPage = () => {
         </div>
 
         <div className="flex justify-center items-center mt-4">
-          <div className="w-full md:mx-16 mx-1 mb-8 rounded-xl shadow-xl bg-white">
+          <div className="w-full md:mx-16 mx-2 mb-8 rounded-xl shadow-xl bg-white">
             <div className="flex justify-start">
               <LuTicket className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
               <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
@@ -150,6 +148,11 @@ const FoodDrinksPage = () => {
               <h3 className="font-medium text-sm text-gray-600">
                 Sci-Fi, Thriller
               </h3>
+
+              <div className="bg-orange-200 flex justify-start gap-1 text-orange-800 px-1 w-max mt-1 rounded-sm">
+                <FaRegStar className="my-auto" />
+                <h2 className="text-sm font-medium">4.5</h2>
+              </div>
             </div>
             <hr className="text-gray-400 mx-4 my-4" />
             <div className="felx flex-col">
@@ -179,31 +182,26 @@ const FoodDrinksPage = () => {
             </div>
 
             <hr className="text-gray-400 mx-4 my-4" />
-           
-              
-                <div className="felx flex-col ml-4">
-                  <h2 className="font-semibold text-lg">Food & Beverages</h2>
-                  <div className="my-2 mr-4">
-                    <div className="flex justify-between">
-                      <h2 className="font-semibold text-sm">
-                        Popcorn (Large) x
-                      </h2>
-                      <h2 className="font-semibold text-sm">$25</h2>
-                    </div>
-                    <div className="flex justify-between">
-                      <h2 className="font-semibold text-sm">
-                        Popcorn (Medium) x
-                      </h2>
-                      <h2 className="font-semibold text-sm">$15</h2>
-                    </div>
-                    <div className="flex justify-between">
-                      <h2 className="font-semibold text-sm">Coke (Large) x</h2>
-                      <h2 className="font-semibold text-sm">$12</h2>
-                    </div>
-                  </div>
-                  <h2 className="font-semibold text-sm">Food Total:</h2>
-                  <h2 className="font-semibold text-sm">$520</h2>
+
+            <div className="felx flex-col ml-4">
+              <h2 className="font-semibold text-lg">Food & Beverages</h2>
+              <div className="my-2 mr-4">
+                <div className="flex justify-between">
+                  <h2 className="font-semibold text-sm">Popcorn (Large) x</h2>
+                  <h2 className="font-semibold text-sm">$25</h2>
                 </div>
+                <div className="flex justify-between">
+                  <h2 className="font-semibold text-sm">Popcorn (Medium) x</h2>
+                  <h2 className="font-semibold text-sm">$15</h2>
+                </div>
+                <div className="flex justify-between">
+                  <h2 className="font-semibold text-sm">Coke (Large) x</h2>
+                  <h2 className="font-semibold text-sm">$12</h2>
+                </div>
+              </div>
+              <h2 className="font-semibold text-sm">Food Total:</h2>
+              <h2 className="font-semibold text-sm">$520</h2>
+            </div>
 
             <hr className="text-gray-400 mx-4 my-4" />
             <div className="flex flex-col ml-4 mr-4">
@@ -223,7 +221,7 @@ const FoodDrinksPage = () => {
             </div>
             <div className="mx-4">
               <button
-                onClick={() => navigate("/payments")}
+                onClick={() => navigate("/moviepayment")}
                 className="flex justify-center font-medium cursor-pointer w-full gap-3 bg-gray-800 hover:bg-black rounded-xl text-white text-sm p-2 my-4"
               >
                 <div>Proceed to Payment</div>

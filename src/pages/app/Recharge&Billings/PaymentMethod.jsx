@@ -10,14 +10,14 @@ import PaymentComp from "@/components/Bills&Recharge/PaymentComp";
 
 const PaymentMethod = () => {
   const navigate = useNavigate();
-  const {state} = useLocation()
+  const { state } = useLocation();
 
-  const [payment, setPayment] = useState("")
+  const [payment, setPayment] = useState("");
 
-  const {amount, type, Provider, accnumber, id} = state
+  const { amount, type, Provider, accnumber, id } = state;
 
-  const handlePayment = (id) => {
-    const transactionId = "TXN" + Date.now()
+  const handlePayment = () => {
+    const transactionId = "TXN" + Date.now();
 
     navigate("/paymentsuccess", {
       state: {
@@ -27,58 +27,53 @@ const PaymentMethod = () => {
         payment,
         date: new Date().toLocaleString(),
       },
-    })
-  }
+    });
+  };
   return (
     <>
-      <div className="flex justify-center items-center">
+      <div className="flex justify-center items-center mx-2">
         <div className="w-full max-w-6xl mx-auto my-6 rounded-xl shadow-xl">
           <h2 className="font-bold text-lg md:text-xl p-5">
             Choose Payment Method
           </h2>
           <div className="flex flex-col mx-6 gap-3">
-
-            <PaymentComp 
-            icon={<HiOutlineDeviceMobile />}
-            label= "UPI"
-            detail="Pay using any UPI app"
-            value= "upi"
-            selected={payment}
-            onSelect={setPayment}
-            bgText="bg-purple-200 text-purple-800"
-
+            <PaymentComp
+              icon={<HiOutlineDeviceMobile />}
+              label="UPI"
+              detail="Pay using any UPI app"
+              value="upi"
+              selected={payment}
+              onSelect={setPayment}
+              bgText="bg-purple-200 text-purple-800"
             />
-             <PaymentComp 
-            icon={<LuCreditCard />}
-            label= "Credit / Debit Card"
-            detail=" Visa, Mastercard, Amex"
-            value= "credit"
-            selected={payment}
-            onSelect={setPayment}
-            bgText="bg-blue-200 text-blue-800"
-
+            <PaymentComp
+              icon={<LuCreditCard />}
+              label="Credit / Debit Card"
+              detail=" Visa, Mastercard, Amex"
+              value="credit"
+              selected={payment}
+              onSelect={setPayment}
+              bgText="bg-blue-200 text-blue-800"
             />
-             <PaymentComp 
-            icon={<AiTwotoneBank />}
-            label= "Net Banking"
-            detail=" All major banks supported"
-            value= "net banking"
-            selected={payment}
-            onSelect={setPayment}
-            bgText="bg-green-200 text-green-800"
-
+            <PaymentComp
+              icon={<AiTwotoneBank />}
+              label="Net Banking"
+              detail=" All major banks supported"
+              value="net banking"
+              selected={payment}
+              onSelect={setPayment}
+              bgText="bg-green-200 text-green-800"
             />
-             <PaymentComp 
-            icon={<LuWallet />}
-            label= "Wallet"
-            detail="Paytm, Phonepe, Google Pay"
-            value= "wallet"
-            selected={payment}
-            onSelect={setPayment}
-            bgText="bg-orange-200 text-orange-800"
-
+            <PaymentComp
+              icon={<LuWallet />}
+              label="Wallet"
+              detail="Paytm, Phonepe, Google Pay"
+              value="wallet"
+              selected={payment}
+              onSelect={setPayment}
+              bgText="bg-orange-200 text-orange-800"
             />
-           
+
             <div className="border border-gray-400 rounded-xl mt-4 bg-gray-100 ">
               <div className="flex flex-col my-4">
                 <div className="flex justify-between">
@@ -106,7 +101,7 @@ const PaymentMethod = () => {
             </div>
             <button
               onClick={handlePayment}
-              className="flex justify-center gap-3 w-full bg-gray-800 hover:bg-black rounded-xl text-white text-sm p-2 my-6 font-medium"
+              className="flex justify-center gap-3 w-full bg-gray-800 cursor-pointer hover:bg-black rounded-xl text-white text-sm p-2 my-6 font-medium"
             >
               <div>Complete Payment</div>
               <FaArrowRight className="my-auto" />

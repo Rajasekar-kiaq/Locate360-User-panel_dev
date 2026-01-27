@@ -1,4 +1,4 @@
-import React from 'react'
+import React from "react";
 import { useParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
@@ -37,7 +37,7 @@ const BillsRecharge = () => {
           id: 1,
           label: "Mobile Number",
           name: "Mobilenumber",
-          type: "text",
+          type: "number",
           placeholder: "1234567",
           validation: { required: "This field is required" },
         },
@@ -65,7 +65,7 @@ const BillsRecharge = () => {
           id: 1,
           label: "Consumer Number",
           name: "Consumernumber",
-          type: "text",
+          type: "number",
           placeholder: "1234567",
           validation: { required: "This field is required" },
         },
@@ -93,7 +93,7 @@ const BillsRecharge = () => {
           id: 1,
           label: "Customer Id / RMN",
           name: "Customerid",
-          type: "text",
+          type: "number",
           placeholder: "1234567",
           validation: { required: "This field is required" },
         },
@@ -121,7 +121,7 @@ const BillsRecharge = () => {
           id: 1,
           label: "Consumer Number/ID",
           name: "Consumernumber",
-          type: "text",
+          type: "number",
           placeholder: "1234567",
           validation: { required: "This field is required" },
         },
@@ -149,7 +149,7 @@ const BillsRecharge = () => {
           id: 1,
           label: "Consumer Number",
           name: "Consumernumber",
-          type: "text",
+          type: "number",
           placeholder: "1234567",
           validation: { required: "This field is required" },
         },
@@ -177,7 +177,7 @@ const BillsRecharge = () => {
           id: 1,
           label: "Policy Number",
           name: "Policynumber",
-          type: "text",
+          type: "number",
           placeholder: "1234567",
           validation: { required: "This field is required" },
         },
@@ -216,7 +216,7 @@ const BillsRecharge = () => {
     },
     {
       type: "dth",
-      Customerid: "767979832",
+      Customerid: "768978998",
       Provider: "Airtel Digital TV",
       accnumber: "21123456",
       name: "Jhon Doe",
@@ -243,7 +243,7 @@ const BillsRecharge = () => {
     },
     {
       type: "insurance",
-      Customerid: "7088776555",
+      Customerid: "823792839",
       Provider: "LIC",
       accnumber: "990934596",
       name: "Robert Williams",
@@ -257,12 +257,12 @@ const BillsRecharge = () => {
 
   const onSubmit = (data) => {
     console.log(data);
-    
-    let customerData = ""
-    if(data.Customerid) customerData =data.Customerid
-    if(data.Consumernumber) customerData =data.Consumernumber
-    if(data.Mobilenumber) customerData =data.Mobilenumber
-    if(data.Policynumber) customerData =data.Policynumber
+
+    let customerData = "";
+    if (data.Customerid) customerData = data.Customerid;
+    if (data.Consumernumber) customerData = data.Consumernumber;
+    if (data.Mobilenumber) customerData = data.Mobilenumber;
+    if (data.Policynumber) customerData = data.Policynumber;
 
     const providerData = data.Provider?.toLowerCase().trim();
 
@@ -270,21 +270,17 @@ const BillsRecharge = () => {
       (item) =>
         item.type === id &&
         item.Customerid === customerData &&
-        item.Provider.toLowerCase().includes(providerData)
+        item.Provider.toLowerCase().includes(providerData),
     );
-    console.log(billDetail); 
-    
+    console.log(billDetail);
 
     if (!billDetail) {
       alert("bill not found");
-      return
+      return;
     }
-
 
     setSelectBill(billDetail);
     setBill(true);
-
-
   };
 
   return (
@@ -292,7 +288,7 @@ const BillsRecharge = () => {
       {!bill && (
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex justify-center items-center">
-            <div className="w-full max-w-6xl mx-auto my-8 rounded-xl shadow-xl bg-white ">
+            <div className="w-full max-w-6xl mx-2 my-8 rounded-xl shadow-xl bg-white ">
               <div className={`${filterBill.bg1} rounded-t-xl`}>
                 <div className="flex justify-start gap-2 p-4">
                   <div className={`${filterBill.bg2} rounded-3xl my-auto p-3`}>
@@ -331,7 +327,7 @@ const BillsRecharge = () => {
               <div className="mx-6">
                 <button
                   type="submit"
-                  className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1"
+                  className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1 cursor-pointer"
                 >
                   <h2 className="font-semibold text-white text-xs md:text-sm">
                     {filterBill.button}
@@ -346,10 +342,10 @@ const BillsRecharge = () => {
 
       {bill && selectBill && (
         <div className="flex justify-center items-center">
-          <div className=" w-full max-w-6xl mx-auto my-8 rounded-xl shadow-xl bg-white">
+          <div className=" w-full max-w-6xl mx-2 my-8 rounded-xl shadow-xl bg-white">
             <div className="flex justify-start gap-2 m-4">
               <div className={`${filterBill.bg2}  rounded-3xl my-auto p-3`}>
-                <filterBill.logo1 className="my-auto"/>
+                <filterBill.logo1 className="my-auto" />
               </div>
               <h2 className="font-bold text-lg my-auto">Bill Details</h2>
             </div>
@@ -400,8 +396,8 @@ const BillsRecharge = () => {
             </div>
             <div className="mx-6">
               <button
-                onClick={() => navigate("/paymentmethod",
-                  {
+                onClick={() =>
+                  navigate("/paymentmethod", {
                     state: {
                       amount: selectBill.amtpay,
                       type: id,
@@ -410,11 +406,10 @@ const BillsRecharge = () => {
                       logo1: billData.logo1,
                       bg1: billData.bg1,
                       bg2: billData.bg2,
-
                     },
-                  }
-                )}
-                className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1"
+                  })
+                }
+                className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1 cursor-pointer"
               >
                 <h2 className="font-semibold text-white text-xs md:text-sm">
                   Pay Now

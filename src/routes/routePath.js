@@ -78,6 +78,7 @@ export const routePath = {
         ConfirmBooking : base + "BookingPage/AvailableBooking/PassengerDetails/ConfirmBooking",
         paymentmethod: base + "paymentmethod",
         paymentsuccess: base + "paymentsuccess",
+        comingsoon:base + "comingsoon",
 
     },
     

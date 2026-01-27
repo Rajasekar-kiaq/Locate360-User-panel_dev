@@ -20,33 +20,33 @@ const Curated = () =>{
         },
         {
            img : cimage2,
-           name : "Top rated Restaurants",
-           details : "Best dinin Restaurants in your city",
-           places : "127 places"
+           name : "uxury SPA & Saloons",
+           details : "Pamper yourself with premium services",
+           places : "89 places"
         },
         {
            img : cimage3,
-           name : "Top rated Restaurants",
-           details : "Best dinin Restaurants in your city",
-           places : "127 places"
+           name : "Weekend Gateways",
+           details : "Perfect hotel ",
+           places : "158 places"
         },
         {
            img : cimage4,
-           name : "Top rated Restaurants",
-           details : "Best dinin Restaurants in your city",
-           places : "127 places"
+           name : "Emergency Services",
+           details : "24/7 available services",
+           places : "171 places"
         },
         {
            img : cimage5,
-           name : "Top rated Restaurants",
-           details : "Best dinin Restaurants in your city",
-           places : "127 places"
+           name : "Home Improvements",
+           details : "Transform your Living Space",
+           places : "71 places"
         },
         {
            img : cimage6,
-           name : "Top rated Restaurants",
-           details : "Best dinin Restaurants in your city",
-           places : "127 places"
+           name : "Fitness Centers",
+           details : "Stav Fit and Health",
+           places : "27 places"
         },
 
     ];
@@ -54,7 +54,7 @@ const Curated = () =>{
     
 
         return(
-            <div className="px-3"> 
+            <div className="px-6"> 
                 <div className="bg-orange-500 rounded-md text-white w-50"><BsStars className="display : inline-block"/> Featured Collections</div>
                 <div className="flex flex-row justify-between"> 
                    <div> <p className="text-3xl mt-4 font-bold"> Curated Just for you </p>
@@ -74,7 +74,7 @@ const Curated = () =>{
                               <div>
                                 <p className="font-bold text-2xl"> {items.name}</p>
                                 <p> {items.details} </p>
-                                <p> {items.details} </p>
+                                <p> {items.places} </p>
                               </div>
                             </div>
                           </div>))}

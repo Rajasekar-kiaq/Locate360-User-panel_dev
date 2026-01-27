@@ -20,10 +20,10 @@ const HeroSection = () => {
         return ()=>clearInterval(timer)
     },[Images])
   return (
-    <div>
+    <div className='px-6'>
         
            <div 
-            className="w-full max-sm:w-[95%] max-sm:mx-auto min-h-screen shadow-2xl text-white relative bg-cover bg-center rounded-xl"
+            className="w-full h-3/4 max-sm:w-[95%] max-sm:mx-auto min-h-screen shadow-xl text-white relative bg-cover bg-center rounded-xl"
             style={{ backgroundImage: `url(${Images[current]})` }}
               >
                 <div className=' absolute top-50 max-md:top-30  left-15 text-white/85  space-y-5'>

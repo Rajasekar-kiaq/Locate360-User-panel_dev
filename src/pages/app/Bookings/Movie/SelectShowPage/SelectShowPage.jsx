@@ -39,9 +39,9 @@ const SelectShowPage = () => {
     <div>
 
       {/* Navbar */}
-      <div className=" flex flex-row justify-between">
+      <div className=" flex flex-row justify-between px-14">
         <div className="flex flex-row justify-between " >
-          <div className=" px-2 hover:bg-blue-100 rounded-lg"> <FaLessThan className=" display : inline-block" />
+          <div className=" hover:bg-blue-100 rounded-lg"> <FaLessThan className=" display : inline-block" />
             <div onClick={() => navigate("/")} className=" px-2 display : inline-block ">  Back </div>
           </div>
           <div>
@@ -61,21 +61,21 @@ const SelectShowPage = () => {
         <div className=" w-full ">
           {/* <Home />  */}
 
-          <div className='px-3 w-full text-white bg-gradient-to-r from-violet-900 to-red-200 mt-2'>
-            <img src={state.image} alt="" className='rounded-2xl p-2 w-32' />
+          <div className='px-4 w-full text-white bg-gradient-to-r from-violet-900 to-red-200 py-3 mt-2'>
+            <img src={state.image} alt="" className='rounded-2xl py-2 w-32 h-40' />
             <button className='bg-violet-300 rounded-md text-sm flex'>
               Now Booking
             </button>
-            <p className='md:text-5xl font-bold text-3xl m-2'>{state.name}</p>
-            <div className='flex gap-4 m-2'>
+            <p className='md:text-5xl font-bold text-3xl mt-2'>{state.name}</p>
+            <div className='flex gap-4 mt-3'>
               <div>
-                <button className='bg-violet-300 rounded-md px-2 text-sm'>{state.genre}</button>
+                <button className='bg-violet-300 rounded-md text-sm'>{state.genre}</button>
               </div>
               <div>2h 30min</div>
               <div>UA</div>
               <div>2025</div>
             </div>
-            <div className='p-2'>Experience the ultimate cinematic adventure with state-of-the-art sound</div>
+            <div className='py-2'>Experience the ultimate cinematic adventure with state-of-the-art sound</div>
           </div>
 
         </div>

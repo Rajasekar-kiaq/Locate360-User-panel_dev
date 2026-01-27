@@ -20,8 +20,6 @@ export const routePath = {
         dealsdiscountpage2: base + "dealsdiscountpage2",
         fooddrinks: base + "fooddrinks",
         moviepayment: base + "moviepayment",
-        paymentmethod: base + "paymentmethod",
-        paymentsuccess: base + "paymentsuccess",
         fromourblog: base + "fromourblog",
         blog: base + "blog/:id",
         placesoverview: base + "placesoverview",
@@ -69,18 +67,22 @@ export const routePath = {
         settings:base+'settings',
         allservices:base+'allservices',
         movieslists:base+'movieslists',
-        billdetailstravelbooking : base + "billdetailstravelbooking",
+        billdetailstravelbooking : base + "billtravelbooking",
         herosection:base+"hero",
-        billsrecharge: base + "billdetailstravelbooking" + base + ':id',
-        profile:base+'profile',
-        
+        billsrecharge: base + "billtravelbooking" + base + ':id',
+        profile:base+'profile',      
         TravelTicketBooking : base + "TravelTicketBooking",
-        BookingPage : base + "BookingPage",
+        BookingPage : "billtravelbooking" + base + "BookingPage",
         AvailableBooking : base + "BookingPage/AvailableBooking",
         PassengerDetails : base + "BookingPage/AvailableBooking/PassengerDetails",
         ConfirmBooking : base + "BookingPage/AvailableBooking/PassengerDetails/ConfirmBooking",
+        paymentmethod: base + "paymentmethod",
+        paymentsuccess: base + "paymentsuccess",
+        comingsoon:base + "comingsoon",
 
     },
     
+        
+
 }
 

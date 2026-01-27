@@ -14,18 +14,18 @@ const Card = () => {
         },
         {
             icon: <FaRegStar className=" bg-orange-100 display : inline-block text-orange-900 p-2 rounded-lg" size={40} />,
-            name: "Verified Bussines",
-            details: "All Listings Thoroughly Verified"
+            name: "Trusted Reviews",
+            details: "Real Feedback from Real Customer"
         },
         {
             icon: <FaRegClock className=" bg-blue-100 display : inline-block text-blue-900 p-2 rounded-lg" size={40} />,
-            name: "Verified Bussines",
-            details: "All Listings Thoroughly Verified"
+            name: "24/7 Support",
+            details: "Allways here when you need us"
         },
         {
            icon: <FaBoltLightning className=" bg-violet-100 display : inline-block text-violet-900 p-2 rounded-lg" size={40} />,
-            name: "Verified Bussines",
-            details: "All Listings Thoroughly Verified"
+            name: "Instant Booking",
+            details: "Book Service with one click"
         },
     ]
 
@@ -38,7 +38,7 @@ const Card = () => {
                           {items.icon} 
                             
                         </div>
-                        <div className="font-semibold text-xl "> {items.name}</div>
+                        <div className="font-bold text-xl "> {items.name}</div>
                         <div className="text-gray-500 text-sm">{items.details}</div>
                     </div>
                 ))}

@@ -16,9 +16,9 @@ const DealsDiscountPage2 = lazy(()=> import('@/pages/app/Deals&Discounts/Deals&D
 const DealsDiscountPage = lazy(()=> import('@/pages/app/Deals&Discounts/Deals&Discountpage'));
 const FoodDrinksPage = lazy(()=> import('@/pages/app/Bookings/Movie/MovieBookingPage/Food&DrinksPage.jsx'));
 const MoviePaymentMethod = lazy(() => import("@/pages/app/Bookings/Movie/MovieBookingPage/MoviePaymentMethod.jsx"))
-const BillsRecharge = lazy(() => import("@/pages/app/Recharge&Billings/DTHRecharge/BillsRecharge.jsx"))
-const PaymentMethod = lazy(() => import("@/components/Bills&Recharge/PaymentMethod.jsx"))
-const PaymentSuccess = lazy(() => import("@/components/Bills&Recharge/PaymentSuccess.jsx"))
+const BillsRecharge = lazy(() => import("@/pages/app/Recharge&Billings/BillsRecharge.jsx"))
+const PaymentMethod = lazy(() => import('@/pages/app/Recharge&Billings/PaymentMethod.jsx'))
+const PaymentSuccess = lazy(() => import('@/pages/app/Recharge&Billings/PaymentSuccess.jsx'))
 const FromOurBlog = lazy(()=> import("@/pages/app/Blog/FromOurBlog/FromOurBlog"));
 const PlacesOverviewPage = lazy(()=> import("@/pages/app/Explore Places/Placesoverviewpage/PlacesOverviewPage"));
 const LoginPage = lazy(()=> import("@/pages/auth/Login/LoginPage"));
@@ -67,8 +67,8 @@ const RouteConfig = () => {
         <Route path={routePath.app.fooddrinks} element={<FoodDrinksPage />} />
         <Route path={routePath.app.moviepayment} element={<MoviePaymentMethod />} />
          <Route path={routePath.app.billsrecharge} element={<BillsRecharge />} />
-        <Route path={routePath.app.paymentmethod} element={<PaymentMethod />} />
-        <Route path={routePath.app.paymentsuccess} element={<PaymentSuccess />} />
+         <Route path={routePath.app.paymentmethod} element={<PaymentMethod />} />
+         <Route path={routePath.app.paymentsuccess} element={<PaymentSuccess />} />
         <Route path={routePath.app.fromourblog} element={<FromOurBlog />} />
         <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
         <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />

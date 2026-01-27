@@ -47,7 +47,8 @@ export const routePath = {
         allservices:base+'allservices',
         movieslists:base+'movieslists',
         billdetailstravelbooking : base + "billdetailstravelbooking",
-        enquirey:base + "enquirey"
+        enquirey:base + "enquirey",
+        comingsoon:base + "comingsoon",
     }
 }
 

@@ -1,6 +1,8 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const Navbar = () => {
+  const navigate = useNavigate();
   return (
     <nav className="bg-white shadow-md py-3 w-full">
       {/* Centered container */}
@@ -20,7 +22,7 @@ const Navbar = () => {
         <div className="flex items-center gap-10">
 
           <ul className="hidden md:flex gap-10 text-gray-800 font-medium">
-            <li className="cursor-pointer hover:text-black transition">Home</li>
+            <li onClick = {()=> navigate('/')} className="cursor-pointer hover:text-black transition">Home</li>
             <li className="cursor-pointer hover:text-black transition">My Account</li>
             <li className="cursor-pointer hover:text-black transition">For Business</li>
           </ul>

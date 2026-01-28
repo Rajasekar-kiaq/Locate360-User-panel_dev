@@ -3,7 +3,9 @@ import { FaFacebook } from "react-icons/fa";
 import { FaTwitter } from "react-icons/fa";
 import { FaYoutube } from "react-icons/fa";
 import pizza from "@/assets/coming/coming.png"
+import { useNavigate } from 'react-router-dom';
 const ComingSoon = () => {
+    const navigate = useNavigate();
     return (
         <div style={{ background: `url(${pizza})` }}>
 
@@ -23,8 +25,8 @@ const ComingSoon = () => {
                     </p>
 
                     <button>
-                        <div className='mt-5 bg-green-600 text-white px-4 py-2 rounded shadow-lg hover:bg-green-950'>
-                            Click Me
+                        <div onClick ={() => navigate("/")} className='mt-5 bg-green-600 text-white px-6 py-2 rounded shadow-lg hover:bg-green-950'>
+                            Back
                         </div>
                     </button>
                 </div>

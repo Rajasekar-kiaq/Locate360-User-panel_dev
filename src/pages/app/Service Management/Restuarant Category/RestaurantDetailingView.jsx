@@ -12,7 +12,7 @@ import { LuMessageCircle } from "react-icons/lu";
 import { FaRegThumbsUp } from "react-icons/fa";
 import { CiFlag1 } from "react-icons/ci";
 import { FaArrowTrendUp } from "react-icons/fa6";
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import pizza from "@/assets/RestaurantOverviewPage/AllBuisnessCard/pizza.jpeg"
 import { AiOutlineThunderbolt } from "react-icons/ai";
 import { FaUserGroup } from "react-icons/fa6";
@@ -78,6 +78,7 @@ const RestaurantDetailingView = () => {
     cprice: "$",
   },
   {
+    id: 4,
     title: "Cafe Mocha",
     location: "22 Park Lane, Arts Distr",
     featured: false,
@@ -94,6 +95,7 @@ const RestaurantDetailingView = () => {
 
   },
   {
+    id: 2,
     title: "Pizza Paradise",
     location: "45 College Street,University Dist",
     featured: true,
@@ -111,6 +113,7 @@ const RestaurantDetailingView = () => {
 
   },
   {
+    id: 3,
     title: "Sushi Master",
     location: "789 Harbor View,Waterfro",
     featured: false,
@@ -152,13 +155,10 @@ const RestaurantDetailingView = () => {
 
   },
 
-
-
   ]
-  const [selectedTitle, setSelectedTitle] = useState(data[0])
+  const [selectedTitle, setSelectedTitle] = useState(data[0]);
 
   const similarCards = data.filter(items => items.title !== selectedTitle.title)
-
 
   return (
     <div className=' rounded-2xl shadow-lg bg-gray-white pb-2  '>
@@ -168,7 +168,7 @@ const RestaurantDetailingView = () => {
         <div className='flex items-center justify-between p-2 lg:w-[95%] md:w-[95%] mx-auto bg-white m-2   lg:ml-6 xl:ml-8 '>
           <div className='ml-15'>
             <div className='flex gap-3 items-center font-bold'>
-              <span onClick={() => navigate("/Restaurant")}
+              <span onClick={() => navigate("/allservices/restaurentservicecategory/")}
                 className=''><IoIosArrowBack /></span>
               <p className=''>Back to Results</p>
               <span className='w-10 h-10 text-2xl flex items-center justify-center bg-gray-300 border border-gray-500 text-gray-500 rounded-full'><CiFileOn /></span>
@@ -201,10 +201,8 @@ const RestaurantDetailingView = () => {
         <HeroBannerSection
           selectedTitle={selectedTitle}
           category={category}
-          setCategory={setCategory}
+          setCategory={setCategory} />
 
-
-        />
         <div className={`absolute top-0 left-[30%]  md:w-[50%] `}
         >
           {category === "My Enquiries" && (
@@ -376,8 +374,6 @@ const RestaurantDetailingView = () => {
 
 
                     )}
-
-
 
                   </div>
                   <div className='absolute right-5'><CiFlag1 /></div>

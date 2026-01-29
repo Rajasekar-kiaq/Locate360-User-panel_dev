@@ -23,7 +23,7 @@ const SelectTheater = () => {
       const HandleContinue = () =>{
 
     if(date && time && theater ){
-        navigate(`/selectseats/${theater}`);
+        navigate(`/selectseats`);
     }
 
     else{

@@ -124,7 +124,7 @@ const Icons = () => {
         <div className="grid grid-cols-3 lg:grid-cols-9 md:grid-cols-5 ">
             {
                 data.map((items)=>(
-                    <div onClick ={ () => navigate(items.navi)}className="flex flex-col p-6  text-center gap-2">
+                    <div onClick ={ () => navigate(items.navi)}className="flex flex-col p-6 cursor-pointer text-center gap-2">
                         <div> {items.icon }</div>
                         <div>{items.name}</div>
                     </div>

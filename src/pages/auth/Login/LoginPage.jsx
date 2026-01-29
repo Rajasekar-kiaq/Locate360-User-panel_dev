@@ -15,18 +15,26 @@ const LoginPage = () => {
     const[verification,setVerification]=useState(true)
       const [login,setLogin]=useState('login')
     const [loading,setLoading]=useState(false)
-   
+   const { register,
+    handleSubmit,setValue,
+    formState: { errors },}=useForm({
+      defaultValues:{
+    emailOTP:savedEmailOTP,
+    mobileOTP:savedMobileOTP
+ } })
   const {
-    register,
-    handleSubmit,setValue,watch,
-    formState: { errors },
+    register:registerReg,
+    handleSubmit:handleRegisterSubmit,watch:watchReg,
+    formState: { errors:regerrors },
   } = useForm({defaultValues:{
       emailId: "",
       phonenumber: "", 
-    emailOTP:savedEmailOTP,
-    mobileOTP:savedMobileOTP
+      // email:"",
+      // mobile:"",
+    // emailOTP:savedEmailOTP,
+    // mobileOTP:savedMobileOTP
   }});
-  const PhoneNumberValue=watch("phonenumber") || ""
+  const PhoneNumberValue=watchReg("phonenumber") || ""
     const IndiaCode = PhoneNumberValue.startsWith("+91") || PhoneNumberValue.startsWith("91");
     const phone=PhoneNumberValue.startsWith("0")
   const onSubmit = (datas) => {
@@ -86,18 +94,27 @@ console.log("Rajjjjjjjjjjjj")
 console.log(values) 
     setLoading(true)
     setLogin('login')
-    // setTimeout(()=>{
-    // // const token=localStorage.getItem('token')
-    // // const user=localStorage.getItem('UserList')
-    // setLoading(false)
-    // reset({
-    //      emailId: "",
-    //    phonenumber: "", 
-    // })
-    // },100)
-   
-  };
+    setTimeout(()=>{
+    // const token=localStorage.getItem('token')
+    // const user=localStorage.getItem('UserList')
+    setLoading(false)
+    reset({
+         emailId: "",
+       phonenumber: "", 
+    })
+    },1000)
+  }
+//   };
+// const onRegister = (values) => {
+//   console.log("REGISTER SUBMITTED ");
+//   console.log(values);
 
+//   localStorage.setItem("registerUser", JSON.stringify(values));
+
+//   toast.success("Registered Successfully");
+
+//   setLogin("login");
+// };
   return (
     <div className="flex justify-center w-full   bg-gray-400 min-h-screen">
          <ToastContainer 
@@ -239,7 +256,7 @@ console.log(values)
                   Create <span className="text-gray-500">Account</span> 
                 </h2>
         
-                <form onSubmit={handleSubmit(onRegister)} className="space-y-5">
+                <form onSubmit={handleRegisterSubmit(onRegister)} className="space-y-5">
                   
                   <div className="relative ">
                     <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -249,17 +266,17 @@ console.log(values)
                     <input 
                       type="email"
                       name="emailId"
-                      {...register("emailId",{required:" Enter a valid email address ",pattern:{
+                      {...registerReg("emailId",{required:" Enter a valid email address ",pattern:{
                             value:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,message:"Invalid Email Address"} })}
                       
                       className={`w-full rounded-2xl border px-9 py-2 outline-0 focus:ring-2
-                         ${ errors.emailId ? "border-red-700 focus:ring-red-700/70"
+                         ${ regerrors.emailId ? "border-red-700 focus:ring-red-700/70"
                             : "border-slate-900/10 focus:ring-amber-900"}`}
                       placeholder=" Enter the Email Address"
                     />
-                    {errors.emailId && (
+                    {regerrors.emailId && (
                       <p className="text-red-500 text-xs mt-1">
-                       {errors.emailId.message}
+                       {regerrors.emailId.message}
                       </p>
                     )}
                   </div>
@@ -273,21 +290,21 @@ console.log(values)
                     <input
                       type="text"
                       name="phonenumber"
-                       {...register("phonenumber",{required:"enter the phone number",pattern:{
+                       {...registerReg("phonenumber",{required:"enter the phone number",pattern:{
                             value:/^(?:\+91|91|0|)?\d{10}$/,
                             message:"enter the valid phone number"
                         }})}
                 
                       maxLength={IndiaCode ?"13": phone ?"11":"10"}
                       className={`w-full rounded-2xl border px-10 py-2 focus:outline-none focus:ring-2 
-                        ${errors.phonenumber ? "border-red-700 focus:ring-red-700/70"
+                        ${regerrors.phonenumber ? "border-red-700 focus:ring-red-700/70"
                             : "border-slate-900/10 focus:ring-amber-900"} `}
                       placeholder="Enter the  Phone Number"
                     />
                     { 
-                    (errors.phonenumber && (
+                    (regerrors.phonenumber && (
                       <p className="text-red-500 text-xs mt-1">
-                        {errors.phonenumber.message}
+                        {regerrors.phonenumber.message}
                       </p>))
                     }  
                   </div>
@@ -299,7 +316,7 @@ console.log(values)
                       
                       className={`w-full  rounded-2xl py-2 text-white 
                         ${
-                          !errors.emailId && !errors.phonenumber
+                          !regerrors.emailId && !regerrors.phonenumber
                             ? "bg-yellow-700/70 hover:bg-gray-800 cursor-pointer transition-all duration-500"
                             : "bg-gray-900 cursor-not-allowed"
                         }`}

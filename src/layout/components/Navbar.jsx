@@ -8,12 +8,12 @@ const Navbar = () => {
  
   const handleLinkClick = (link) => {
     setActiveLink(link)
-   
+   navigate(`/${link}`)
   }
 
   const inactive = "text-gray-900 hover:text-black"
   const active = "bg-gray-900 text-white"
- navigate(activeLink)
+ 
   return (
     <nav className="bg-white shadow-md py-3 w-full">
       {/* Centered container */}

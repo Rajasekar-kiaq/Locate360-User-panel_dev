@@ -251,7 +251,7 @@ const SelectedSeatsComp = () => {
 
             <button
               className="flex flex-row justify-center cursor-pointer hover:shadow-2xl bg-green-400 p-2 font-bold rounded-xl  "
-              onClick={() => navigate("Food&DrinksPage")}
+              onClick={() => navigate("/Food&DrinksPage")}
             >
               <div className="text-center">
                 Continue{" "}

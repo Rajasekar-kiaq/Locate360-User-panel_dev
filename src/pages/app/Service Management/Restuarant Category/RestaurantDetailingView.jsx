@@ -411,7 +411,7 @@ const RestaurantDetailingView = () => {
                   return (
                     <div key={index}>
                       <div className='  '>
-                        <div className='lg:w-full  md:w-[98%] mx-auto  rounded-2xl  gap-5 m-4 mt-4 shadow-lg xl:h-[760px] lg:h-[790px] md:h-[760px]  overflow-hidden'>
+                        <div className='lg:w-full  md:w-[98%] mx-auto  rounded-2xl  gap-5 m-4 mt-4 shadow-lg xl:h-[740px] lg:h-[780px] md:h-[760px]  overflow-hidden'>
                           <div className=' rounded-xl shadow-md bg-white   mt-2  '>
 
                             <div className="" >
@@ -478,7 +478,7 @@ const RestaurantDetailingView = () => {
                                 </div>
 
                                 <div className='text-gray-400 lg:text-sm md:text-xs '>
-                                  <p className='mb-4 md:h-[40px] '>
+                                  <p className='mb-4 md:h-[40px] lg:h-[30px] xl:h-[20px] '>
                                     {items.desc}</p>
                                   <div>
                                     <div className='flex  items-center gap-1'>

@@ -104,17 +104,7 @@ console.log(values)
     })
     },1000)
   }
-//   };
-// const onRegister = (values) => {
-//   console.log("REGISTER SUBMITTED ");
-//   console.log(values);
 
-//   localStorage.setItem("registerUser", JSON.stringify(values));
-
-//   toast.success("Registered Successfully");
-
-//   setLogin("login");
-// };
   return (
     <div className="flex justify-center w-full   bg-gray-400 min-h-screen">
          <ToastContainer 
@@ -126,7 +116,7 @@ console.log(values)
         pauseOnHover
         className="mt-4"/>
       <div className="flex h-130 p-5 relative sm:w-[80%] mx-auto md:w-[80%] lg:w-4xl xl:w-5xl  justify-between  sm:mb-10 mt-15 max-sm:m-5  px-2 rounded-3xl bg-gray-200 shadow-xl ">
-        <div className={` flex-2 ${login==='login'?"block":"hidden"} relative px-10`}>
+        <div className={` flex-2 py-2 ${login==='login'?"block":"hidden"} relative px-10`}>
          <form onSubmit={handleSubmit(onSubmit)} className={`${verification ? "block":"hidden"}  `} >
           <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-400 border-gray-400   absolute top-2 left-8 text-center ">
             Locate360
@@ -134,12 +124,12 @@ console.log(values)
           <p className="text-3xl font-bold text-black/70 text-center mb-3 mt-15">
            User Log In
           </p>
-          <div className="px-5 max-md:px-2 ">
-            <label className="block my-2 text-gray-400 font-bold" htmlFor="">
+          <div className=" px-5 md:px-2 ">
+            <label className="block my-2 text-gray-700 font-semibold" htmlFor="">
               Email
             </label>
             <input
-              className=" w-full p-2  bg-gray-50  rounded-4xl outline-0"
+              className=" w-full p-2 px-5  bg-gray-50  rounded-4xl outline-0"
               type="email"
               placeholder="Enter your email"
               {...register("email", { required: "email is required" })}
@@ -148,12 +138,12 @@ console.log(values)
               <p className="text-red-500">{errors.email.message}</p>
             )}
           </div>
-          <div className="px-5 max-md:px-2 ">
-            <label className="block my-2 text-gray-400 font-bold" htmlFor="">
+          <div className="px-5 md:px-2 ">
+            <label className="block my-2 text-gray-700 font-semibold" htmlFor="">
               Phone number
             </label>
             <input
-              className=" w-full p-2 bg-gray-50 rounded-4xl outline-0"
+              className=" w-full py-2 px-5 bg-gray-50 rounded-4xl outline-0"
               type="text"
               placeholder="Enter your phone number"
               {...register("mobile", {
@@ -168,8 +158,8 @@ console.log(values)
               <p className="text-red-500">{errors.mobile.message}</p>
             )}
           </div>
-          <div className="flex justify-center px-5 max-md:px-2 ">
-            <button className="mt-5  w-full bg-amber-400/70 p-2 px-2 rounded-4xl  opacity-80 hover:bg-amber-700 cursor-pointer">
+          <div className="flex justify-center px-2 text-white max-md:px-2 ">
+            <button className="mt-5   w-full bg-yellow-700/90 p-2 px-8 rounded-4xl  opacity-80 hover:bg-amber-700 cursor-pointer">
               Submit
             </button>
           </div>
@@ -183,12 +173,12 @@ console.log(values)
           <p className="text-3xl font-bold text-black/70 text-center mb-3 mt-15">
            OTP Verification
           </p>
-          <div className="px-5 max-md:px-2 ">
-            <label className="block my-2 text-gray-400 font-bold" htmlFor="">
+          <div className="px-5 md:px-2 ">
+            <label className="block my-2 text-gray-700 font-semibold" htmlFor="">
                Enter email OTP
             </label>
             <input
-              className=" w-full p-2  bg-gray-50  rounded-4xl outline-0"
+              className=" w-full py-2 px-5  bg-gray-50  rounded-4xl outline-0"
               type="text"
               placeholder="Enter your email"
               {...register("emailOTP", { required: "Email OTP required" })}
@@ -197,12 +187,12 @@ console.log(values)
               <p className="text-red-500">{errors.emailOTP.message}</p>
             )}
           </div>
-          <div className="px-5 max-md:px-2">
-            <label className="block my-2 text-gray-400 font-bold" htmlFor="">
+          <div className="px-5 md:p-2">
+            <label className="block my-2 text-gray-700  font-semibold" htmlFor="">
              Enter mobile OTP
             </label>
             <input
-              className=" w-full p-2 bg-gray-50 rounded-4xl outline-0"
+              className=" w-full py-2 px-5 bg-gray-50 rounded-4xl outline-0"
               type="text"
               placeholder="Enter your phone number"
             {...register("mobileOTP", { required: "Mobile OTP required" })}
@@ -212,8 +202,8 @@ console.log(values)
               <p className="text-red-500">{errors.mobileOTP.message}</p>
             )}
           </div>
-          <div className="flex justify-center px-5 max-md:px-2">
-            <button className="mt-5  w-full bg-amber-400/70 p-2 px-2 rounded-4xl  opacity-80 hover:bg-amber-700 cursor-pointer">
+          <div className="flex justify-center px-2 max-md:px-2">
+            <button className="mt-5  w-full bg-amber-700/90 text-white p-2 px-2 rounded-4xl  opacity-80 hover:bg-amber-700 cursor-pointer">
                 Verify
             </button>
           </div>
@@ -230,7 +220,7 @@ console.log(values)
               <span>Google</span>
             </button>
           </div>
-         <div className=" mt-5   text-gray-500 absolute top-100 max-[900px]:top-100  left-8 gap-13  ">
+         <div className=" mt-5   text-gray-500  gap-13  ">
           <div className="flex  mt-4 sm:flex-row gap-1 sm:gap-2  text-base items-center justify-center">
 
               <p className="opacity-50"> have not Registered?</p>
@@ -250,7 +240,10 @@ console.log(values)
           </div>
         </div>
         {/* Register */}
-          <div className={`p-4 sm:p-2 max-[680px]-p-6 md:p-1 lg:p-8 ${login==='register'?"visible":"hidden"}   flex items-center justify-center    `}>
+          <div className={`flex-2 p-4 sm:p-2 max-[680px]-p-6 relative md:p-1 lg:p-8 ${login==='register'?"visible":"hidden"}   flex items-center justify-center    `}>
+             <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-400 border-gray-400   absolute top-2 left-8 text-center ">
+            Locate360
+          </p>
               <div className="w-full mx-auto sm:p-4 md:p-6  lg:p-8 rounded-2xl  ">
                 <h2 className="text-xl font-serif font-bold text-center text-gray-950 mb-6 sm:text-2xl md:text-3xl lg:text-4xl">
                   Create <span className="text-gray-500">Account</span> 
@@ -269,7 +262,7 @@ console.log(values)
                       {...registerReg("emailId",{required:" Enter a valid email address ",pattern:{
                             value:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,message:"Invalid Email Address"} })}
                       
-                      className={`w-full rounded-2xl border px-9 py-2 outline-0 focus:ring-2
+                      className={`w-full rounded-3xl bg-gray-50 border px-9 py-2 outline-0 focus:ring-2
                          ${ regerrors.emailId ? "border-red-700 focus:ring-red-700/70"
                             : "border-slate-900/10 focus:ring-amber-900"}`}
                       placeholder=" Enter the Email Address"
@@ -296,7 +289,7 @@ console.log(values)
                         }})}
                 
                       maxLength={IndiaCode ?"13": phone ?"11":"10"}
-                      className={`w-full rounded-2xl border px-10 py-2 focus:outline-none focus:ring-2 
+                      className={`w-full rounded-3xl bg-gray-50 border px-10 py-2 focus:outline-none focus:ring-2 
                         ${regerrors.phonenumber ? "border-red-700 focus:ring-red-700/70"
                             : "border-slate-900/10 focus:ring-amber-900"} `}
                       placeholder="Enter the  Phone Number"

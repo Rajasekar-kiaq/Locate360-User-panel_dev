@@ -8,7 +8,7 @@ const BookingPage = () => {
     const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState("flight");
 
-    /*flight state*/
+    // flight state
     const [departure, setDeparture] = useState("");
     const [arrival, setArrival] = useState("");
     const [flightDate, setFlightDate] = useState("");
@@ -16,14 +16,14 @@ const BookingPage = () => {
     const [child, setChild] = useState(0); //also hotel children
     const [infant, setInfant] = useState(0);
 
-    /*hotel state*/
+    // hotel state
     const [destination, setDestination] = useState("");
     const [checkin, setCheckin] = useState("");
     const [checkout, setCheckout] = useState("");
     const [rooms, setRooms] = useState(1);
     const [nights, setNights] = useState(1);
 
-    /*bus state*/
+    //bus state
     const [from, setFrom] = useState("");
     const [to, setTo] = useState("");
     const [busDate, setBusDate] = useState("");
@@ -58,14 +58,7 @@ const BookingPage = () => {
       }
 
       navigate("AvailableBooking", {
-        state: { type: "hotel", destination ,
-          checkin,
-          checkout,
-          nights,
-          rooms,
-          adult,
-          child,
-        }
+        state: { type: "hotel", destination , checkin, checkout, nights, rooms, adult, child }
       });
     };
 
@@ -85,13 +78,13 @@ const BookingPage = () => {
       });
     };
 
-    /* counters and date */
+    // counters and date
       const Counter = ({ label, value, setValue }) => (
-        <div>
+        <div className="">
           <label>{label}</label>
           <div className="flex justify-between bg-white text-black h-10 rounded px-3">
             <button onClick={() => setValue(value - 1)}>-</button>
-            <span>{value}</span>
+            <p className="mt-2">{value}</p>
             <button onClick={() => setValue(value + 1)}>+</button>
           </div>
         </div>
@@ -111,7 +104,7 @@ const BookingPage = () => {
           <button key={tab} onClick={() => {setActiveTab(tab);
               setErr({});
             }}
-            className={`px-5 py-2 rounded-md capitalize ${activeTab === tab ? "bg-black text-white" : "hover:bg-gray-200"}`}>
+            className={`px-5 py-2 rounded-md cursor-pointer capitalize ${activeTab === tab ? "bg-black text-white" : "hover:bg-gray-200"}`}>
             {tab}
           </button>
         ))}
@@ -120,14 +113,14 @@ const BookingPage = () => {
       {/* FLIGHT UI */}
       {activeTab === "flight" && (
         <div
-          className="lg:h-110 md:h-160 mx-5 bg-center relative"
+          className="lg:h-115 md:h-160 mx-5 bg-center relative"
           style={{ backgroundImage: `url(${flightbg})` }}
         >
           <div className="absolute top-16 w-full px-10">
             <div className="bg-blue-950 p-6 rounded-xl text-white grid gap-4">
                 <div className="flex text-white gap-5 items-center">
-                    <h1>One Way</h1>
-                    <p>Return Journy </p>
+                    <h1 className="cursor-pointer">One Way</h1>
+                    <p className="cursor-pointer">Return Journy </p>
                     <span className="text-sm text-gray-400">
                         * denotes mandatory fields
                     </span>
@@ -135,33 +128,30 @@ const BookingPage = () => {
               <div className="lg:flex justify-between md:grid-cols-2 gap-5">
                 <div className="w-full">
                   <label>* Leaving From - Type Departure City</label>
-                  <input className="w-full bg-white h-10 rounded px-2 text-black"
+                  <input className="w-full bg-white h-10 rounded px-2 mt-2 text-black"
                     value={departure} placeholder="Type Depature City"
                     onChange={e => setDeparture(e.target.value)}
                   />
-                  {err.departure && <p className="text-red-400">{err.departure}</p>}
+                  {err.departure && <p className="text-red-400 text-sm">{err.departure}</p>}
                 </div>
 
                 <div className="w-full">
                   <label>* Going To - Type Destination City</label>
-                  <input className="w-full bg-white h-10 rounded px-2 text-black"
+                  <input className="w-full bg-white h-10 rounded px-2 mt-2 text-black"
                     value={arrival} placeholder="Type Destination City"
                     onChange={e => setArrival(e.target.value)}
                   />
-                  {err.arrival && <p className="text-red-400">{err.arrival}</p>}
+                  {err.arrival && <p className="text-red-400 text-sm">{err.arrival}</p>}
                 </div>
               </div>
 
-              <div className="lg:flex justify-between md:grid grid-cols-2 gap-5 mt-5">
-                <div className="w-full">
-                    <label>Departure Date</label>
-                    <input type="date" className="bg-white w-full h-10 rounded px-2 text-black" value={flightDate}
-                    onChange={e => setFlightDate(e.target.value)} />
-                    {err.flightDate && <p className="text-red-400">{err.flightDate}</p>}
+              <div className="lg:flex justify-between md:grid grid-cols-2 gap-5 mt-2">
+                <div className="w-full"> <DateBox label="*Departure Date" value={flightDate} setValue={setFlightDate}/>
+                    {err.flightDate && <p className="text-red-400 text-sm">{err.flightDate}</p>}
                 </div>
-                <div className="w-full"> <Counter label="Adult" value={adult} setValue={setAdult} /> </div>
-                <div className="w-full"> <Counter label="Children" value={child} setValue={setChild} /> </div>
-                <div className="w-full"> <Counter label="Infants" value={infant} setValue={setInfant} /> </div>
+                <div className="w-full"> <Counter label="*Adult" value={adult} setValue={setAdult} /> </div>
+                <div className="w-full"> <Counter label="*Children" value={child} setValue={setChild} /> </div>
+                <div className="w-full"> <Counter label="*Infants" value={infant} setValue={setInfant} /> </div>
               </div>
               <span className="text-gray-400 text-sm">
                   Deaclaimer: Booking can be made for the upto 9 travellers
@@ -170,10 +160,10 @@ const BookingPage = () => {
 
               <div className="w-full justify-between flex mt-1">
                 <div className="items-start">
-                  <button className="text-blue-600 text-sm font-semibold"onClick={() => navigate()}>+ Class of travel</button>
+                  <button className="text-blue-600 text-sm font-semibold cursor-pointer"onClick={() => navigate()}>+ Class of travel</button>
                 </div>
                 <div className="items-end">
-                  <button className="bg-blue-600 px-10   py-2 rounded-md text-white text-sm"onClick={handleFlightSearch}> SEARCH </button>
+                  <button className="bg-blue-600 px-10 cursor-pointer py-2 rounded-md text-white text-sm"onClick={handleFlightSearch}> SEARCH </button>
                 </div>
               </div>
             </div>
@@ -183,24 +173,19 @@ const BookingPage = () => {
 
       {/* HOTEL UI */}
       {activeTab === "hotel" && (
-        <div
-          className="lg:h-130 md:h-160 mx-5 bg-center relative"
-          style={{ backgroundImage: `url(${hotelbg})` }}
-        >
+        <div className="lg:h-120 md:h-140 mx-5 bg-center relative" style={{ backgroundImage: `url(${hotelbg})` }}>
           <div className="absolute top-16 w-full px-10">
             <div className="bg-blue-950 p-6 rounded-xl text-white grid gap-4">
-
               <div>
                 <label>Destination</label>
-                <input className="bg-white w-full h-10 rounded px-2 text-black"
-                  value={destination}
-                  onChange={e => setDestination(e.target.value)}
-                />
+                <input className="bg-white w-full h-10 rounded px-2 text-black" value={destination} onChange={e => setDestination(e.target.value)}/>
+                {err.destination && <p className="text-red-400 text-sm">{err.destination}</p>}
               </div>
-
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-                <DateBox label="Check-In" value={checkin} setValue={setCheckin} />
-                <DateBox label="Check-Out" value={checkout} setValue={setCheckout} />
+                <div className="grid"> <DateBox label="Check-In" value={checkin} setValue={setCheckin} />
+                {err.checkin && <p className="text-red-400 text-sm">{err.checkin}</p>} </div>
+                <div className="grid"> <DateBox label="Check-Out" value={checkout} setValue={setCheckout} />
+                {err.checkout && <p className="text-red-400 text-sm">{err.checkout}</p>} </div>
                 <Counter label="Nights" value={nights} setValue={setNights} />
                 <Counter label="Rooms" value={rooms} setValue={setRooms} />
               </div>
@@ -208,8 +193,7 @@ const BookingPage = () => {
                 <div className="w-full bg-gray-600 rounded-xl p-2"><Counter label="Rooms 1 - Adult 12*" value={adult} setValue={setAdult}/></div>
                 <div className="w-full bg-gray-600 rounded-xl p-2"><Counter label="Children 0-12" value={child} setValue={setChild}/></div>
               </div>
-
-              <button onClick={handleHotelSearch} className="bg-blue-600 py-2 rounded">
+              <button onClick={handleHotelSearch} className="bg-blue-600 py-2 rounded cursor-pointer">
                 SEARCH
               </button>
             </div>
@@ -219,37 +203,30 @@ const BookingPage = () => {
 
       {/* BUS UI */}
       {activeTab === "bus" && (
-        <div
-          className="lg:h-100 md:h-115 mx-5 bg-center relative"
-          style={{ backgroundImage: `url(${busbg})` }}
-        >
+        <div className="lg:h-100 md:h-115 mx-5 bg-center relative" style={{ backgroundImage: `url(${busbg})` }}>
           <div className="absolute top-16 w-full px-10">
             <div className="bg-blue-950 p-6 rounded-xl text-white grid gap-4">
                 <div className="lg:flex justify-between gap-5 mt-5">
                     <div className="grid w-full">
                         <label>from</label>
                         <input placeholder="From City" className="bg-white h-10 rounded px-2 text-black"
-                        value={from}
-                        onChange={e => setFrom(e.target.value)}
-                        />
-                        {err.from && <p className="text-red-400">{err.from}</p>}
+                        value={from}onChange={e => setFrom(e.target.value)}/>
+                        {err.from && <p className="text-red-400 text-sm">{err.from}</p>}
                     </div>
                     <div className="grid w-full">
                         <label>to</label>
                         <input placeholder="To City" className="bg-white h-10 rounded px-2 text-black"
-                        value={to}
-                        onChange={e => setTo(e.target.value)}
-                        /> 
-                        {err.to && <p className="text-red-400">{err.to}</p>}
+                        value={to}onChange={e => setTo(e.target.value)}/> 
+                        {err.to && <p className="text-red-400 text-sm">{err.to}</p>}
                     </div>
                 </div>
                 <div className="flex gap-5">
                     <div className="w-full"><DateBox label="Travel Date" value={busDate} setValue={setBusDate} />{err.busDate && <p className="text-red-400">{err.busDate}</p>}</div>
                     <div className="w-full"><Counter label="Passengers" value={passengers} setValue={setPassengers} /></div>
                 </div>                         
-              <button onClick={handleBusSearch} className="bg-blue-600 py-2 rounded">
-                SEARCH
-              </button>
+                <button onClick={handleBusSearch} className="bg-blue-600 py-2 rounded cursor-pointer">
+                  SEARCH
+                </button>
             </div>
           </div>
         </div>

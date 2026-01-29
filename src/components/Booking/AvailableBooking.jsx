@@ -55,8 +55,7 @@ const AvailableBooking = () => {
         <div className="flex gap-5">
           <div className="basis-2/3">
             {/* flight */}
-            {state?.type === "flight" &&
-              flightDetails.map((item, index) => (
+            {state?.type === "flight" && flightDetails.map((item) => (
                 <div className="bg-white rounded-md m-5 p-4">
                   <div className="flex gap-2 items-center">
                     <div className="bg-blue-100 rounded-lg p-2">
@@ -70,7 +69,6 @@ const AvailableBooking = () => {
                       </span>
                     </div>
                   </div>
-
                   <table className="w-full my-2">
                     <tbody className="">
                       <tr className="text-sm">
@@ -106,8 +104,7 @@ const AvailableBooking = () => {
 
             {/* hotel */}
 
-            {state?.type === "hotel" &&
-              (!isCityAvailable ? (
+            {state?.type === "hotel" && (!isCityAvailable ? (
                 <div>
                   <p className="text-2xl font-bold"> 0 Hotels Available in this destination </p>
                 </div>
@@ -129,7 +126,6 @@ const AvailableBooking = () => {
                           </span>
                         </div>
                       </div>
-
                       <table className="w-full my-2">
                         <tbody className="">
                           <tr className="text-sm">
@@ -140,7 +136,6 @@ const AvailableBooking = () => {
                             <td className="text-gray-700 text-end">Child</td>
                             <td className="text-gray-700 text-end">CheckOut</td>
                           </tr>
-
                           <tr className="font-bold">
                             <td className="text-start">{item.checkin}</td>
                             <td className="text-center">{item.nights}</td>
@@ -151,9 +146,7 @@ const AvailableBooking = () => {
                           </tr>
                         </tbody>
                       </table>
-
                       <hr className="text-gray-200" />
-
                       <div className="flex justify-between my-4">
                         <div><p className="text-sm">Price per Room</p> <p className="font-bold text-2xl">&#8377; {item.price}</p>
                         </div>
@@ -168,8 +161,7 @@ const AvailableBooking = () => {
 
             {/* bus */}
 
-            {state?.type === "bus" &&
-              busDetails.map((item) => (
+            {state?.type === "bus" && busDetails.map((item) => (
                 <div className="bg-white rounded-md m-5 p-4">
                   <div className="flex gap-2 items-center">
                     <div className="bg-blue-100 rounded-lg p-2">
@@ -183,7 +175,6 @@ const AvailableBooking = () => {
                       </span>
                     </div>
                   </div>
-
                   <table className="w-full my-2">
                     <tbody className="">
                       <tr className="text-sm">
@@ -191,13 +182,11 @@ const AvailableBooking = () => {
                         <td className="text-gray-700 text-center">Duration</td>
                         <td className="text-gray-700 text-end">Arrival</td>
                       </tr>
-
                       <tr className="font-bold">
                         <td className="text-start">{item.busdepartureTime}</td>
                         <td className="text-center">{item.busduration}</td>
                         <td className="text-end">{item.busarrivalTime}</td>
                       </tr>
-
                       <tr className="text-sm">
                         <td className="text-gray-700 text-start">{item.busdepartureCity}</td>
                         <td className="text-gray-700 text-center">{item.busstops}</td>
@@ -205,9 +194,7 @@ const AvailableBooking = () => {
                       </tr>
                     </tbody>
                   </table>
-
                   <hr className="text-gray-200" />
-
                   <div className="flex justify-between my-4">
                     <div><p className="text-sm">Price per Person</p>
                          <p className="font-bold text-2xl">&#8377; {item.busprice}</p>

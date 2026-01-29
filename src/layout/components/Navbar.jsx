@@ -10,6 +10,7 @@ const Navbar = () => {
     setActiveLink(link)
   }
 
+
   const inactive = "text-gray-900 hover:text-black"
   const active = "bg-gray-900 text-white"
 

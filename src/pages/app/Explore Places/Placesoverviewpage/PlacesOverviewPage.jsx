@@ -5,8 +5,14 @@ import Img3 from "@/assets/PlacesOverviewImage/mountain.jpg";
 import { CiMap } from "react-icons/ci";
 import { useState } from "react";
 import Navbar from "@/components/Placesoverviewpage/Navbar"
+import React from "react";
+import { IoLocationOutline } from "react-icons/io5";
+import { LuBuilding2 } from "react-icons/lu";
+import { PiLessThanBold } from "react-icons/pi";
+import { useNavigate } from "react-router-dom";
 
 const PlacesOverviewPage = () => {
+  const navigate = useNavigate()
 
   const [activeCategory, setActiveCategory] = useState("All");
 
@@ -98,10 +104,23 @@ const PlacesOverviewPage = () => {
   return (
     <div>
       
-      <Navbar/>
+          <div>
+    <div className='flex justify-between p-3'>
+    <div className='flex gap-4'>
+      <div className='p-1 flex mt-1 cursor-pointer hover:bg-black hover:text-white rounded-xl' onClick={()=>navigate('/')}>
+
+        <PiLessThanBold className='mt-3 w-3 h-3' /><span className='m-1'>Back</span> 
+      </div>
+        <LuBuilding2 className='mt-3 bg-black text-white w-7 h-7 rounded-md p-1 ' /><p className='mt-3 text-xl font-bold'>Locate 360</p>
+    </div>
+    <div className='flex'>
+      <IoLocationOutline className='m-2 w-5 h-5'/><p className='m-1 md:mr-10'>Mumbai, Maharashtra Edit</p>      
+    </div>
+    </div>
+    </div>
       <Hero />
 
-      <div className="md:mx-10">
+      <div className="md:mx-9 mt-5">
   {["All", "Historical", "Monument", "Palace", "Religious", "Nature"].map(
     (category) => (
       <button
@@ -119,19 +138,22 @@ const PlacesOverviewPage = () => {
 </div>
 
 
-      <hr className="md:m-10 m-4" />
+      {/* <hr className="md:m-10 " /> */}
 
-      <div className="flex justify-between md:mx-12 mx-2">
+      <div className="flex justify-between md:mx-12 mx-2 relative py-4">
         <h2 className="text-2xl font-bold">
           {filteredPlaces.length} Places Found
         </h2>
-        <button className="text-sm rounded-xl border p-2 font-semibold hover:bg-sky-200">
+        <div className="absolute right-0">
+
+        <button className="text-sm rounded-xl border p-2 font-semibold hover:bg-sky-200 ">
           <CiMap className="inline mx-1" />
           Map View
         </button>
+        </div>
       </div>
 
-      <div className="md:grid grid-cols-3">
+      <div className="md:grid grid-cols-3 px-8">
         {filteredPlaces.map((place) => (
           <Card key={place.id} data={place} />
         ))}

@@ -26,7 +26,7 @@ const Dashboard = () => {
           <RestaurantBuisnessCard  view = {"grid"}/>
       </div>
       <MoveListsComp/>
-      <div className='px-4'>
+      <div className='px-8'>
       <FromOurBlog/> </div>
       <TrendingNow />
       <PopularCities />

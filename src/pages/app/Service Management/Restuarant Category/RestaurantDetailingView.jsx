@@ -12,7 +12,7 @@ import { LuMessageCircle } from "react-icons/lu";
 import { FaRegThumbsUp } from "react-icons/fa";
 import { CiFlag1 } from "react-icons/ci";
 import { FaArrowTrendUp } from "react-icons/fa6";
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import pizza from "@/assets/RestaurantOverviewPage/AllBuisnessCard/pizza.jpeg"
 import { AiOutlineThunderbolt } from "react-icons/ai";
 import { FaUserGroup } from "react-icons/fa6";
@@ -40,6 +40,7 @@ const RestaurantDetailingView = () => {
   const [comment, setComment] = useState("")
   const [value, setValue] = useState("")
   const [count, setCount] = useState(0)
+
   console.log("Comment", comment)
   const handleSavedClick = () => {
     setIsSaved(!isSaved)
@@ -59,6 +60,25 @@ const RestaurantDetailingView = () => {
 
 
   const data = [{
+
+    id: 0,
+    title: "The Grand Palace Restaurant",
+    location: "123 Main Street,Downtown",
+    image: pizza,
+    featured: true,
+    rating: 4.5,
+    percentage: "28%",
+    views: "234",
+    content: "Popular choice",
+    desc: "Fine dining experience with authentic indian cuisine and modern ambiance",
+    km: "1.2km",
+    discount: true,
+    icon: <FaArrowTrendUp />,
+    price: "$$$$$$",
+    cprice: "$",
+  },
+  {
+    id: 4,
     title: "Cafe Mocha",
     location: "22 Park Lane, Arts Distr",
     featured: false,
@@ -75,6 +95,7 @@ const RestaurantDetailingView = () => {
 
   },
   {
+    id: 2,
     title: "Pizza Paradise",
     location: "45 College Street,University Dist",
     featured: true,
@@ -92,6 +113,7 @@ const RestaurantDetailingView = () => {
 
   },
   {
+    id: 3,
     title: "Sushi Master",
     location: "789 Harbor View,Waterfro",
     featured: false,
@@ -108,6 +130,7 @@ const RestaurantDetailingView = () => {
 
   },
   ]
+
 
   const commentData = [{
     title: "John Doe",
@@ -132,9 +155,11 @@ const RestaurantDetailingView = () => {
 
   },
 
-
-
   ]
+  const [selectedTitle, setSelectedTitle] = useState(data[0]);
+
+  const similarCards = data.filter(items => items.title !== selectedTitle.title)
+
   return (
     <div className=' rounded-2xl shadow-lg bg-gray-white pb-2  '>
 
@@ -143,7 +168,7 @@ const RestaurantDetailingView = () => {
         <div className='flex items-center justify-between p-2 lg:w-[95%] md:w-[95%] mx-auto bg-white m-2   lg:ml-6 xl:ml-8 '>
           <div className='ml-15'>
             <div className='flex gap-3 items-center font-bold'>
-              <span onClick={() => navigate("/Restaurant")}
+              <span onClick={() => navigate("/allservices/restaurentservicecategory/")}
                 className=''><IoIosArrowBack /></span>
               <p className=''>Back to Results</p>
               <span className='w-10 h-10 text-2xl flex items-center justify-center bg-gray-300 border border-gray-500 text-gray-500 rounded-full'><CiFileOn /></span>
@@ -174,11 +199,10 @@ const RestaurantDetailingView = () => {
       <div className='w-[95%] mx-auto -mt-2 relative'
       >
         <HeroBannerSection
+          selectedTitle={selectedTitle}
           category={category}
-          setCategory={setCategory}
+          setCategory={setCategory} />
 
-
-        />
         <div className={`absolute top-0 left-[30%]  md:w-[50%] `}
         >
           {category === "My Enquiries" && (
@@ -351,8 +375,6 @@ const RestaurantDetailingView = () => {
 
                     )}
 
-
-
                   </div>
                   <div className='absolute right-5'><CiFlag1 /></div>
                 </div>
@@ -384,7 +406,7 @@ const RestaurantDetailingView = () => {
               <p className='font-bold text-2xl'>Similar Buisness</p>
             </div>
             <div className='grid grid-cols-3 gap-3 mx-auto -mt-3'>
-              {data
+              {similarCards
                 .map((items, index) => {
                   return (
                     <div key={index}>
@@ -398,7 +420,7 @@ const RestaurantDetailingView = () => {
                                 src={items.image}
                                 alt={items.title}
                                 className='bg-cover  h-75  '
-                                onClick={() => navigate(`/OverViewPages/${index}`)} />
+                                onClick={() => setSelectedTitle(items)} />
                               <div className='   flex justify-between items-center text-xs'>
                                 <div className='m-3 -mt-130' >
                                   <p className={` ${items.featured ? "visible" : "hidden"} mb-2  bg-gradient-to-r from-amber-300  to-amber-500/50 rounded-lg  text-center px-2 py-0.5 flex items-center`}>

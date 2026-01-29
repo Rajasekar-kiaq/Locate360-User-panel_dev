@@ -1,0 +1,119 @@
+import React from "react";
+import { IoRestaurantOutline } from "react-icons/io5";
+import { FaBuilding } from "react-icons/fa6";
+import { WiStars } from "react-icons/wi";
+import { IoHome } from "react-icons/io5";
+import { CgCap } from "react-icons/cg";
+import { FaCarSide } from "react-icons/fa6";
+import { FaShoppingBag } from "react-icons/fa";
+import { GiHealthPotion } from "react-icons/gi";
+import { GiGraduateCap } from "react-icons/gi";
+import { IoIosFitness } from "react-icons/io";
+import { MdPets } from "react-icons/md";
+import { MdEventNote } from "react-icons/md";
+import { MdOutlineFlight } from "react-icons/md";
+import { FaMusic } from "react-icons/fa6";
+import { GoLaw } from "react-icons/go";
+import { CiBank } from "react-icons/ci";
+import { MdOutlineRealEstateAgent } from "react-icons/md";
+import { MdMoreHoriz } from "react-icons/md";
+import { useNavigate } from "react-router-dom";
+
+const Icons = () => {
+
+    const navigate = useNavigate();
+
+    const data = [
+        {
+            icon: <IoRestaurantOutline className=" bg-orange-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Restaurants",
+        },
+        {
+            icon: <FaBuilding className=" bg-blue-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Hotels",
+        },
+        {
+            icon: <WiStars className=" bg-pink-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Beauty & SPA",
+        },
+        {
+            icon: <IoHome  className=" bg-green-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Home Services",
+        },
+        {
+            icon: <CgCap className=" bg-yellow-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Contractors",
+        },
+        {
+            icon: <FaCarSide className=" bg-red-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Auto Services",
+        },
+        {
+            icon: <FaShoppingBag className=" bg-violet-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Shopping",
+        },
+        {
+            icon: <GiHealthPotion className=" bg-pink-700 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Health",
+        },
+        {
+            icon: <GiGraduateCap className=" bg-violet-700 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Education",
+        },
+        {
+            icon: <IoIosFitness className=" bg-teal-400 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Fitness",
+        },
+        {
+            icon: <MdPets className=" bg-yellow-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Pets",
+        },
+        {
+            icon: <MdEventNote className=" bg-cyan-400 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Events",
+        },
+        {
+            icon: <MdOutlineFlight className=" bg-blue-600 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Travel",
+        },
+        {
+            icon: <FaMusic className=" bg-purple-400 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Entertainment",
+        },
+        {
+            icon: <GoLaw className=" bg-gray-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Legal",
+        },
+        {
+            icon: <CiBank className=" bg-green-700 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Financial",
+        },
+        {
+            icon: <MdOutlineRealEstateAgent className=" bg-amber-700 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "Real Estate",
+        },
+        {
+            icon: <MdMoreHoriz className=" bg-gray-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
+            name : "more",
+            navi : "/allservices",
+        },
+
+    ]
+    return(
+      <div>
+
+        <div className="grid grid-cols-3 lg:grid-cols-9 md:grid-cols-5 ">
+            {
+                data.map((items)=>(
+                    <div onClick ={ () => navigate(items.navi)}className="flex flex-col p-6  text-center gap-2">
+                        <div> {items.icon }</div>
+                        <div>{items.name}</div>
+                    </div>
+                ))
+            }
+        </div>
+      </div>  
+    );
+}
+
+export default Icons;

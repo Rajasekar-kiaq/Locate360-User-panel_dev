@@ -20,6 +20,7 @@ const RestaurantBuisnessCard=({search,filterRating,filterPrice,view})=> {
 const { params } = useParams(); 
   const Navigate=useNavigate()
     const datas=[{
+      id:1,
     title:"The Grand",
    location:"123 Main Street,Downtown",
    image:pizza,
@@ -38,6 +39,7 @@ const { params } = useParams();
 
 },
 {  
+  id:2,
     title:"Pizza Paradise",
    location:"45 College Street,University Dist",
    featured:true,
@@ -56,6 +58,7 @@ const { params } = useParams();
 
 },
 {  
+  id:3,
     title:"Sushi Master",
    location:"789 Harbor View,Waterfro",
    featured:false,
@@ -73,6 +76,7 @@ const { params } = useParams();
 
 },
 {  
+    id:4,
     title:"Cafe Mocha",
    location:"22 Park Lane, Arts Distr",
    featured:false,
@@ -129,16 +133,16 @@ if(filterPrice){
   return (
 
     <div className='w-full flex '>
-       <div className={`grid ${view==="grid"?"lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 max-sm:w-[95%] max-sm:mx-auto max-sm:grid-cols-1 ":"lg:grid-cols-1 w-full md:m-4 sm:m-4 "}   gap-5`}>
+       <div className={`grid ${view==="grid"?" min-[1100px]:grid-cols-3  max-[1100px]:grid-cols-2 max-sm:grid-cols-1 max-sm:w-[95%] max-sm:mx-auto max-sm:grid-cols-1 ":"lg:grid-cols-1 w-full md:m-4 sm:m-4 "}   gap-5`}>
     
       { 
       filteredData.length >0 ?(
         filteredData.map((items,index)=>{
         return(
           <div key={index} className=''>
-          <div className='  rounded-xl shadow-md bg-white overflow-hidden flex-1' >
+          <div className='  rounded-xl shadow-md bg-white overflow-hidden flex-1 w-full  ' >
             <div className='bg-cover  h-55  hover:shadow-2xl "
- ' style={{backgroundImage:`url(${items.image})`}} onClick={()=>Navigate(`${routePath.app.restaurentservicecategory}/${index}`)}>
+ ' style={{backgroundImage:`url(${items.image})`}} onClick={()=>Navigate(`${routePath.app.restaurentservicecategory}/${items.id}`)}>
                <div className='w-[95%] mx-auto flex justify-between items-center text-xs'>
                  <div className='m-3' >
                     <p className={`${items.featured?"visible":"hidden"} mb-2  bg-linear-to-r from-amber-300  to-amber-500/50 rounded-lg  text-center px-2 py-0.5 flex items-center`}>
@@ -196,7 +200,7 @@ if(filterPrice){
              </p>
             </div>
     
-         <div className='text-gray-400 text-sm'>
+         <div className='text-gray-400 text-sm h-35 '>
             <p className='mb-4'>{items.desc}</p>
             <div> 
               <div className='flex  items-center gap-1'>

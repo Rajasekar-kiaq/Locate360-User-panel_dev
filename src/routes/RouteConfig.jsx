@@ -14,7 +14,6 @@ const DthBillDetails = lazy(()=> import('@/pages/app/Recharge&Billings/DTHRechar
 const FromOurBlog = lazy(()=> import("@/pages/app/Blog/FromOurBlog/FromOurBlog"));
 const PlacesOverviewPage = lazy(()=> import("@/pages/app/Explore Places/Placesoverviewpage/PlacesOverviewPage"));
 const LoginPage = lazy(()=> import("@/pages/auth/Login/LoginPage"));
-const VerifyOTP = lazy(()=> import("@/pages/auth/Login/VerifyOTP"));
 const FromOurBlogDetails = lazy(()=> import('@/pages/app/Blog/FromOurBlog/FromOurBlogDetails'));                               
 const FlightTicketBookingCard = lazy(()=> import('@/pages/app/Bookings/FlightTicketsBooking/FlightTicketBookingCard'));
 const AppLayout = lazy(()=> import('../layout/AppLayout'));
@@ -98,9 +97,7 @@ const RouteConfig = () => {
         <Route path={routePath.auth.register} element={<SignupPage/>}/>
         <Route path={routePath.auth.passwordupdate} element={<PasswordSetting/>}/>
         <Route path={routePath.auth.loginpage} element={<LoginPage />} />
-        <Route path={routePath.auth.verifyotp} element={<VerifyOTP />} />
         <Route path={routePath.app.herosection} element={<HeroSection/>} />
-        
       </Route>
       <Route path="*" element={<Navigate to="/error" />} />
     </Routes>

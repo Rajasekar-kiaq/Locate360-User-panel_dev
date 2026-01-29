@@ -4,7 +4,7 @@ export const routePath = {
     auth: {
         authlayout: base,
         register: base + "register",
-        loginpage: base + "loginpage",
+        loginpage: base + "loginpage", 
         verifyotp: base + "verifyotp",
         passwordupdate: base + "passwordupdate",
         

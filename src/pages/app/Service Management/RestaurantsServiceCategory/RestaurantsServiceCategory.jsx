@@ -43,7 +43,7 @@ const RestaurantsServiceCategory=()=> {
                <span>Filter</span>
               <span><FaFilter /></span>
             </button>
-            <div className={`basis-[30%] max-sm:${filterVisible? "visible":"hidden"}`}>
+            <div className={`basis-[20%] max-sm:${filterVisible? "visible":"hidden"}`}>
                <Filters 
                clicked={clicked}
                setClicked={setClicked}
@@ -54,7 +54,7 @@ const RestaurantsServiceCategory=()=> {
 
                />
             </div>
-            <div className='basis-[70%] relative'>
+            <div className='basis-[80%] relative'>
                 <div className='flex gap-5 justify-end'>
                     <div className='bg-white px-3 py-0.5 w-50  flex items-center justify-between gap-5 shadow-md rounded-xl border border-gray-300' onClick={()=>setDropDown(!dropDown)}>
                         <span className='text-sm'><TbArrowsUpDown/></span>

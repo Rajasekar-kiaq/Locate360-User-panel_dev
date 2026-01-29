@@ -20,7 +20,7 @@ const TrendingNow = ()=>{
         <div className="flex justify-center mt-5 font-bold text-2xl gap-2"><FaArrowTrendUp className="mt-1"/>Trending Right Now</div>
         <div className="flex justify-center">
 
-        <div className="grid grid-cols-4 gap-2 ">
+        <div className="grid grid-cols-3 lg:grid-cols-4 gap-2">
             {itemnames.map((items)=>(
                 
                 <div key={items.id} className="rounded-3xl shadow-md p-2 bg-stone-200 hover:shadow-2xl text-center">🔥{items.name}</div>

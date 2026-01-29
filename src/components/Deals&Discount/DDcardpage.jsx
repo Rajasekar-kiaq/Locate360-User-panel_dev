@@ -12,7 +12,7 @@ const DDCardPage = ({items}) =>{
     return(
         <div>
 
-            <div onClick={()=>HandleCard(items.id)} className="w-full border-1 border-orange-300 rounded-xl min-h-90 hover:scale-101">
+            <div onClick={()=>HandleCard(items.id)} className="w-full border-1 border-orange-300 rounded-xl min-h-50 lg:min-h-90 hover:scale-101">
             
                         <div className="w-full h-40 bg-cover bg-center flex flex-col rounded-t-xl justify-center px-6 text-white"
                                         style={{ backgroundImage: `url(${items.img})` }}>
@@ -25,13 +25,13 @@ const DDCardPage = ({items}) =>{
                             <div className=" font-bold text-xl mb-3 "> {items.mname}</div>
                             <div> 
                                 
-                                <div className=" flex flex-row justify-between"> 
-                                    <div className=" text-gray-700 pb-6">
+                                <div className="  flex-row justify-between"> 
+                                    <div className=" text-gray-700 pb-3">
                                         <div> {items.details}</div>
                                         <div className="pr-18">  <IoTimeOutline className=" display : inline-block "/> {items.date}</div>
                                     </div>
             
-                                    <div className=" mt-2 pb-10 text-gray-800 font-semibold"> {items.coupon}</div>
+                                    <div className=" mt-2 pb-5 text-gray-800 font-semibold"> {items.coupon}</div>
                                 </div>
                             </div> 
                          </div>

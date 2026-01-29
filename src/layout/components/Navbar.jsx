@@ -41,7 +41,7 @@ const Navbar = () => {
           </ul>
 
           <button onClick = {()=> 
-              handleLinkClick('sign')} className={`cursor-pointer transition rounded-full px-2 py-1  ${activeLink === 'sign' ? active : inactive}`}>
+              handleLinkClick('sign')} className={`cursor-pointer font-medium transition rounded-full px-2 py-1  ${activeLink === 'sign' ? active : inactive}`}>
             Sign In
           </button>
 

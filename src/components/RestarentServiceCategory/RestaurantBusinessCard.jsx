@@ -48,7 +48,7 @@ const { params } = useParams();
    percentage:"20%",
    views:"567",
    content:"Quick response time",
-   desc:"Authentic wood-fired pizzas and italian delicacies.",
+   desc:"Authentic wood-fired pizzas and italian delicacies with pleasant ambiance",
    km:"2.3 km",
    discount:true,
    textcolor:"text-orange-500",
@@ -168,7 +168,7 @@ if(filterPrice){
                 </div>
                 
             </div>
-            <div className='w-[90%] mx-auto min-h-110'>
+            <div className='w-[90%] mx-auto min-h-95'>
             <div className='flex justify-between items-center mt-6 '>
                 <h2 className='font-bold text-xl'>{items.title}</h2>
                 <p className='bg-gray-200 text-center px-2 py-0.5 rounded-2xl text-xs'>Restaurants</p>

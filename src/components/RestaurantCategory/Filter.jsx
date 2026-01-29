@@ -1,11 +1,15 @@
+import { RestaurantContextProvider } from "@/pages/app/Service Management/Restuarant Category/RestaurantContext";
 import { CiFilter } from "react-icons/ci";
 import { FaRegClock } from "react-icons/fa";
 import { GoVerified } from "react-icons/go";
 import { } from "react-router-dom";
+import { RestaurantContext } from "@/pages/app/Service Management/Restuarant Category/RestaurantContext";
+import { useContext } from "react";
 
 
+const Filters = () => {
 
-const Filters = ({ category, setCategory, setMinRating, setMinPrice }) => {
+    const {category,setCategory,setMinRating,setMinPrice} =useContext(RestaurantContext)
     const handleClick = (title) => {
         if (category === title) {
             setCategory('')

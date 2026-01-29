@@ -5,12 +5,14 @@ import { useForm } from "react-hook-form";
 import { FaApple } from "react-icons/fa6";
 import { FcGoogle } from "react-icons/fc";
 import { RxCross2 } from "react-icons/rx";
- import { ToastContainer, toast } from 'react-toastify';
+
 const LoginPage = () => {
   const navigate = useNavigate();
-   const savedEmailOTP = localStorage.getItem("emailOTP");
-  const savedMobileOTP = localStorage.getItem("mobileOTP");
-    const[verification,setVerification]=useState(true)
+      const savedEmailOTP = localStorage.getItem("emailOTP");
+      console.log(savedEmailOTP)
+    const savedMobileOTP = localStorage.getItem("mobileOTP");
+    console.log(savedMobileOTP)
+  const[verification,setVerification]=useState(true)
   const {
     register,
     handleSubmit,setValue,
@@ -21,73 +23,62 @@ const LoginPage = () => {
   }});
 
   const onSubmit = (datas) => {
+    console.log("clicked")
     const emailOTP = Math.floor(100000 + Math.random() * 900000);
     const mobileOTP = Math.floor(100000 + Math.random() * 900000);
   console.log(emailOTP)
-
     localStorage.setItem("email", datas.email);
     localStorage.setItem("mobile", datas.mobile);
     localStorage.setItem("emailOTP", emailOTP);
     localStorage.setItem("mobileOTP", mobileOTP);
-    toast.success("OTP Successfully Generated")
+
     setVerification(!verification)
    setValue("emailOTP",emailOTP)
    setValue("mobileOTP",mobileOTP)
-    // setTimeout(()=>{
-    //    navigate("/verifyotp");
-    // },800)
+    // alert(`Email OTP: ${emailOTP}\nMobile OTP: ${mobileOTP}`);
+
   };
-    const Submit = (data) => {
+  
+
+  const Submit = (data) => {
    console.log("submitted")
- 
+
     if (String(data.emailOTP )!== String(savedEmailOTP)) {
       console.log(data.emailOTP)
       return;
     }
- 
+
     if (String(data.mobileOTP )!== String(savedMobileOTP)) {
       console.log(data.mobileOTP)
       alert("Invalid Mobile OTP");
       return;
     }
- 
+
     const fakeJWT = btoa(
       JSON.stringify({
         email: localStorage.getItem("email"),
         mobile: localStorage.getItem("mobile"),
       })
     );
- 
+
     localStorage.setItem("token", fakeJWT);
- 
-    toast.success("Login Successful");
- 
-setTimeout(()=>{
+
+    alert("Login Successful");
+
     navigate("/dashboard");
-},800)
-      
-    };
-
-
+  };
   return (
-    <div className="flex justify-center w-full   bg-gray-400 min-h-screen">
-         <ToastContainer 
-        ariaLabel="Custom notification"
-        position="top-right"
-        autoClose={5000}
-        newestOnTop
-        closeOnClick={false}
-        pauseOnHover
-        className="mt-4"/>
-      <div className="flex h-130 p-5 relative sm:w-[80%] mx-auto md:w-[80%] lg:w-4xl xl:w-5xl  justify-between  sm:mb-10 mt-15 max-sm:m-5  px-2 rounded-3xl bg-gray-200 shadow-xl ">
-         <form onSubmit={handleSubmit(onSubmit)} className={`${verification ? "block":"hidden"}  flex-2 relative  px-10`} >
+    <div className="flex justify-center  bg-gray-400 min-h-screen">
+      <div className="flex h-130 p-5 relative  justify-between w-5xl md:mt-10 pl-2 rounded-3xl bg-gray-200 shadow-xl ">
+        
+         <form onSubmit={handleSubmit(onSubmit)} className={` ${verification ? "visible":"hidden"} flex-2 relative  px-10`} >
           <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-400 border-gray-400   absolute left-8 text-center ">
             Locate360
           </p>
           <p className="text-3xl font-bold text-black/70 text-center mb-3 mt-15">
            User Log In
           </p>
-          <div className="px-5 max-md:px-2 ">
+          <div className="px-5  ">
             <label className="block my-2 text-gray-400 font-bold" htmlFor="">
               Email
             </label>
@@ -101,7 +92,7 @@ setTimeout(()=>{
               <p className="text-red-500">{errors.email.message}</p>
             )}
           </div>
-          <div className="px-5 max-md:px-2 ">
+          <div className="px-5">
             <label className="block my-2 text-gray-400 font-bold" htmlFor="">
               Phone number
             </label>
@@ -121,12 +112,12 @@ setTimeout(()=>{
               <p className="text-red-500">{errors.mobile.message}</p>
             )}
           </div>
-          <div className="flex justify-center px-5 max-md:px-2 ">
+          <div className="flex justify-center px-5">
             <button className="mt-5  w-full bg-amber-400/70 p-2 px-2 rounded-4xl  opacity-80 hover:bg-amber-700 cursor-pointer">
               Submit
             </button>
           </div>
-          <div className="flex items-center  px-5 max-md:px-2  gap-2 mt-4">
+          <div className="flex items-center px-5 gap-2 mt-4">
             <button className="bg-white/90 rounded-2xl cursor-pointer py-2.5 w-full justify-center flex items-center gap-2">
               <span><FaApple /></span>
               <span>Apple</span>
@@ -136,8 +127,8 @@ setTimeout(()=>{
               <span>Google</span>
             </button>
           </div>
-         <div className=" mt-5   text-gray-500 absolute top-100 max-[900px]:top-100  left-8 gap-13  ">
-          <div className="flex  mt-4 sm:flex-row gap-1 sm:gap-2  text-base items-center justify-center">
+         <div className="flex items-center justify-between  text-gray-500 absolute top-110 left-8 gap-13  ">
+          <div className="flex  mt-4 sm:flex-row gap-1 sm:gap-2 text-xs sm:text-base items-center justify-center">
 
               <p className="opacity-50"> have not Registered?</p>
             <button
@@ -148,19 +139,23 @@ setTimeout(()=>{
                <span className="border-b-2 border-white/80 hover:text-gray-800">Register</span>
             </button>
           </div>
-          
+          <div className=" text-sm mt-3">
+            <p className="border-b-2 text-gray-400 hover:text-gray-700 cursor-pointer">Terms && Conditions</p>
+          </div>
             
 
           </div>
         </form>
+          
+
          <form onSubmit={handleSubmit(Submit)} className={` ${verification ? "hidden":"visible"} flex-2 relative  px-10`}  >
-          <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-400 border-gray-400   absolute left-8 text-center  ">
+          <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-400 border-gray-400   absolute left-8 text-center ">
             Locate360
           </p>
           <p className="text-3xl font-bold text-black/70 text-center mb-3 mt-15">
            OTP Verification
           </p>
-          <div className="px-5 max-md:px-2 ">
+          <div className="px-5  ">
             <label className="block my-2 text-gray-400 font-bold" htmlFor="">
                Enter email OTP
             </label>
@@ -174,7 +169,7 @@ setTimeout(()=>{
               <p className="text-red-500">{errors.emailOTP.message}</p>
             )}
           </div>
-          <div className="px-5 max-md:px-2">
+          <div className="px-5">
             <label className="block my-2 text-gray-400 font-bold" htmlFor="">
              Enter mobile OTP
             </label>
@@ -189,8 +184,9 @@ setTimeout(()=>{
               <p className="text-red-500">{errors.mobileOTP.message}</p>
             )}
           </div>
-          <div className="flex justify-center px-5 max-md:px-2">
-            <button className="mt-5  w-full bg-amber-400/70 p-2 px-2 rounded-4xl  opacity-80 hover:bg-amber-700 cursor-pointer">
+          <div className="flex justify-center px-5">
+            <button className="mt-5  w-full bg-amber-400/70 p-2 px-2 rounded-4xl  opacity-80 hover:bg-amber-700 cursor-pointer"
+            type="submit">
                 Verify
             </button>
           </div>
@@ -204,8 +200,8 @@ setTimeout(()=>{
               <span>Google</span>
             </button>
           </div>
-         <div className="  mt-5 items-center  text-gray-500 absolute top-100 max-[900px]:top-100  left-8  ">
-          <div className="flex   sm:flex-row gap-1 sm:gap-2  text-base items-center justify-center">
+         <div className="flex items-center justify-between  text-gray-500 absolute top-110 left-8 gap-13  ">
+          <div className="flex  mt-4 sm:flex-row gap-1 sm:gap-2 text-xs sm:text-base items-center justify-center">
 
               <p className="opacity-50"> have not Registered?</p>
             <button
@@ -216,11 +212,13 @@ setTimeout(()=>{
                <span className="border-b-2 border-white/80 hover:text-gray-800">Register</span>
             </button>
           </div>
+          <div className=" text-sm mt-3">
+            <p className="border-b-2 text-gray-400 hover:text-gray-700 cursor-pointer">Terms && Conditions</p>
           </div>
+            
 
+          </div>
         </form>
-        
-        
         
         <div className="w-full text-center flex-3 ">
           {/* <p className="text-3xl text-blue-500 font-bold">Locate 360</p> */}

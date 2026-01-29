@@ -97,7 +97,7 @@ const RestaurantDetailingView = () => {
   {
     id: 2,
     title: "Pizza Paradise",
-    location: "45 College Street,University Dist",
+    location: "45 College St,University Dt",
     featured: true,
     image: pizza,
     rating: 4.7,
@@ -265,7 +265,7 @@ const RestaurantDetailingView = () => {
 
       </div>
 
-      <div className='mt-7 bg-gray-white rounded-2xl w-[90%] mx-auto p-3 m-5 shadow-lg pb-3'>
+      <div className='mt-7 bg-gray-white rounded-2xl w-[90%] mx-auto p-3 m-5 shadow pb-3'>
 
         <div className='mt-5 ml-5 flex items-center justify-between'>
           <p className='text-2xl font-bold'> ⭐ Customer Reviews</p>
@@ -401,7 +401,7 @@ const RestaurantDetailingView = () => {
 
         <div>
           <div className='ml-'>
-            <div className='flex items-center gap-3 ml-20'>
+            <div className='flex items-center gap-3 ml-5'>
               <span><FaArrowTrendUp /></span>
               <p className='font-bold text-2xl'>Similar Buisness</p>
             </div>
@@ -411,7 +411,7 @@ const RestaurantDetailingView = () => {
                   return (
                     <div key={index}>
                       <div className='  '>
-                        <div className='lg:w-full  md:w-[98%] mx-auto  rounded-2xl  gap-5 m-4 mt-4 shadow-lg lg:h-[700px] md:h-[750px]  overflow-hidden'>
+                        <div className='lg:w-full  md:w-[98%] mx-auto  rounded-2xl  gap-5 m-4 mt-4 shadow-lg xl:h-[740px] lg:h-[780px] md:h-[760px]  overflow-hidden'>
                           <div className=' rounded-xl shadow-md bg-white   mt-2  '>
 
                             <div className="" >
@@ -445,7 +445,7 @@ const RestaurantDetailingView = () => {
                             </div>
                             <div className='w-[90%] mx-auto'>
                               <div className='flex justify-between items-center mt-6 '>
-                                <h2 className='font-bold text-xl md:text-sm lg:text-xl '> {items.title}</h2>
+                                <h2 className='font-bold  md:text-xs lg:text-xl lg:h-[60px] md:h-[50px] xl:text-xl'> {items.title}</h2>
                                 <p className='bg-gray-200  text-center px-2 py-0.5 rounded-2xl text-xs'>Restaurants</p>
                               </div>
                               <div className='flex justify-between bg-gray-300/50 py-1 px-2 rounded-lg items-center '>
@@ -477,13 +477,13 @@ const RestaurantDetailingView = () => {
                                   </p>
                                 </div>
 
-                                <div className='text-gray-400 text-sm'>
-                                  <p className='mb-4'>
+                                <div className='text-gray-400 lg:text-sm md:text-xs '>
+                                  <p className='mb-4 md:h-[40px] lg:h-[30px] xl:h-[20px] '>
                                     {items.desc}</p>
                                   <div>
                                     <div className='flex  items-center gap-1'>
                                       <span className='text-orange-600'><GrLocation /></span>
-                                      <span>{items.location}</span>
+                                      <span className='md:text-sm'>{items.location}</span>
                                     </div>
                                     <div className='flex justify-between  items-center'>
                                       <div className='flex  items-center gap-1'><GrLocationPin /><span>{items.km}</span></div>
@@ -541,7 +541,7 @@ const RestaurantDetailingView = () => {
           </div>
 
 
-          <div className='bg-gray-white mt-15 ml-16 pb-3 rounded-2xl shadow-lg w-[90%] p-3 mx-auto'>
+          <div className='bg-gray-white mt-15 ml-16 pb-3 rounded-2xl  w-[90%] p-3 mx-auto'>
             <div className='  ml-5'>
               <div className='flex items-center gap-3'>
                 <span className='text-2xl'>< LuPhone /></span>

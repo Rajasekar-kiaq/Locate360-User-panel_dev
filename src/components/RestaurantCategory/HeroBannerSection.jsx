@@ -127,10 +127,10 @@ const HeroBannerSection = ({ category, setCategory, selectedTitle }) => {
             </div>
           </div>
 
-          <div className="absolute left-10 top-67 text-white flex items-center gap-8 ">
+          <div className="absolute lg:left-3 md:left-10 top-67 text-white flex items-center gap-5 ">
 
 
-            <div className=" flex items-center gap-5 mb-5 lg:w-full lg:text-xl md:text-sm"
+            <div className=" flex items-center gap-3 mb-5 lg:w-[90%] xl:w-full md:w-[80%]  lg:text-xl md:text-sm"
             >
               {categories.map((items) => {
                 return (

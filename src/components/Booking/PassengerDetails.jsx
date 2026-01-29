@@ -1,15 +1,30 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { data, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const PassengerDetails = () => {
-  const {register, handleSubmit, formState:{errors},}= useForm();
-
-  const onSubmit = (data) =>{
-    console.log(data);
-    
-  }
+  const { state } = useLocation();
   const navigate = useNavigate();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+  const generateBookingId = () => {
+    return "BK" + Date.now() + Math.floor(Math.random() * 1000);
+  };
+
+  const onSubmit = (data) => {
+    const bookingId = generateBookingId();
+    navigate("ConfirmBooking", {
+      state: {
+        passenger: data.name,
+        flightName: state?.flightName,
+        bookingId,
+      },
+    });
+  };
+
   return (
     <>
       <div className="m-10 ">
@@ -21,10 +36,12 @@ const PassengerDetails = () => {
               <input
                 type="text"
                 placeholder=""
-                {...register("name",{required:"Name must required"})}
+                {...register("name", { required: "Name must required" })}
                 className="border p-1.5 rounded-md border-gray-300 outline-0"
               />
-              {errors.name && <p className="text-red-500">{errors.name.message}</p>}
+              {errors.name && (
+                <p className="text-red-500">{errors.name.message}</p>
+              )}
             </div>
             <div className=" flex gap-3 justify-between my-2">
               <div className="grid w-full">
@@ -61,12 +78,12 @@ const PassengerDetails = () => {
               <input
                 type="email"
                 placeholder=""
-                {...register("email",{
-                      required:"email is required",
-                      pattern:{
-                        value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                        message:"Invalid email address",
-                      }
+                {...register("email", {
+                  required: "email is required",
+                  pattern: {
+                    value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                    message: "Invalid email address",
+                  },
                 })}
                 className="border p-1.5 rounded-md border-gray-300 outline-0"
               />
@@ -78,25 +95,24 @@ const PassengerDetails = () => {
               <span className="font-semibold">Phone</span>
               <input
                 type="number"
-                {...register("number",{
-                  required:"Phone number must be 10 char",
-                  pattern:{
-                    value:/^[0-9]/,
-                    message:"invalid phone number",
-                  }
+                {...register("number", {
+                  required: "Phone number must be 10 char",
+                  pattern: {
+                    value: /^[0-9]/,
+                    message: "invalid phone number",
+                  },
                 })}
                 maxLength={10}
                 className="border p-1.5 rounded-md border-gray-300 outline-0"
               />
               {errors.number && (
                 <p className="text-red-500">{errors.number.message}</p>
-                )}
+              )}
             </div>
 
             <button
-            type="submit"
+              type="submit"
               className="bg-black text-white p-2 my-4 w-full rounded-lg cursor-pointer"
-              
             >
               Proceed to Payment <i class="ri-arrow-right-line"></i>
             </button>

@@ -12,9 +12,9 @@ const DDCardPage = ({items}) =>{
     return(
         <div>
 
-            <div onClick={()=>HandleCard(items.id)} className=" w-74 border-1 ml-2 mr-2 border-orange-300 rounded-xl mt-8 hover:scale-101">
+            <div onClick={()=>HandleCard(items.id)} className="w-full border-1 border-orange-300 rounded-xl min-h-90 hover:scale-101">
             
-                        <div className="h-40 w-74 bg-cover bg-center flex flex-col rounded-t-xl justify-center px-6 text-white"
+                        <div className="w-full h-40 bg-cover bg-center flex flex-col rounded-t-xl justify-center px-6 text-white"
                                         style={{ backgroundImage: `url(${items.img})` }}>
                                         <div className=" flex flex-col items-end pb-26">
                                             <div className="bg-red-500 px-3 py-1 rounded-md text-white font-bold text-lg "> {items.offer} </div>

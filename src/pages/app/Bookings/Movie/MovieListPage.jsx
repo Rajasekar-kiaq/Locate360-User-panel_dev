@@ -8,7 +8,6 @@ import { movielistdata } from "@/components/MovieListPage/MovieListData";
 const MoveListsComp = () => {
   const [data] = useState(movielistdata);
   const navigate = useNavigate();
-    const HandleClick = (value) => navigate(`/movie/${value}`)
 
   return (
     <>
@@ -31,14 +30,14 @@ const MoveListsComp = () => {
         Book tickets for the latest blockbusters
       </div>
 
-      <div className="mt-12 grid lg:grid-cols-6 md:grid-cols-3 sm:grid-cols-2 gap-6">
+      <div className="mt-12 grid lg:grid-cols-6 md:grid-cols-3 grid-cols-1 gap-6">
         {data.map((value) => (
-          <div onClick={() => HandleClick(value.id)}>
-                      <div className="rounded-2xl shadow-sm w-full  ">
-                          <div className="h-50 w-full bg-no-repeat bg-cover bg-center rounded-t-2xl" style={{backgroundImage:`url(${value.image})`}}>
+          <div onClick={() => navigate(`/movie/${value.id}`,{state:value})}>
+                      <div className="rounded-2xl shadow-sm w-full min-h-85 ">
+                          <div className="h-56 w-full bg-no-repeat bg-cover bg-center rounded-t-2xl" style={{backgroundImage:`url(${value.image})`}}>
                               <div className="w-fit flex gap-1 bg-yellow-400 rounded-xl p-1 relative top-2 left-3 "><FaRegStar className="mt-1 w-4 h-3"/><div className="text-sm">{value.star}</div></div>
                           </div>
-                          <div className="mt-6 px-3 font-bold text-sm">{value.name}</div>
+                          <div className="mt-6 px-3 font-bold text-md">{value.name}</div>
                           <div className="text-sm px-3 text-gray-500 pb-6">{value.genre}</div>
                       </div>
                   </div>

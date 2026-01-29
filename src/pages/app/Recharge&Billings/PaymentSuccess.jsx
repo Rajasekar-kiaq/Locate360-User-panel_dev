@@ -117,7 +117,7 @@ const PaymentSuccess = () => {
             </div>
             <div className="mx-4 my-4">
               <button
-                onClick={() => navigate("/paymentcomplete")}
+                onClick={() => navigate("/")}
                 className="bg-gray-800 cursor-pointer hover:bg-black w-full rounded-xl text-white text-sm p-2 font-medium"
               >
                 Done

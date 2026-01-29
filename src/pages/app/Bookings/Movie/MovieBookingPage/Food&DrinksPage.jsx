@@ -1,7 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import MovieBooking from "@/components/MovieBookingPage/MovieBooking";
 import { IoIosArrowForward } from "react-icons/io";
 import { IoIosArrowBack } from "react-icons/io";
 import { LuTicket } from "react-icons/lu";
@@ -9,12 +8,9 @@ import { CiLocationOn } from "react-icons/ci";
 import { SlCalender } from "react-icons/sl";
 import { LuClock4 } from "react-icons/lu";
 import { LuPopcorn } from "react-icons/lu";
-import { MdArrowBackIosNew } from "react-icons/md";
-import { PiBuildingOfficeBold } from "react-icons/pi";
-import { TbMovie } from "react-icons/tb";
 import FoodBeverages from "@/components/MovieBookingPage/FoodBeverages";
 import { LuCoffee } from "react-icons/lu";
-import { FaRegStar } from "react-icons/fa6";
+import { FaRegStar } from "react-icons/fa6"; 
 
 const FoodDrinksPage = () => {
   const navigate = useNavigate();
@@ -62,49 +58,7 @@ const FoodDrinksPage = () => {
 
   return (
     <>
-      <div className="md:flex justify-between md:px-5 px-2 py-4 bg-white">
-        <div className="flex justify-start md:gap-5 gap-3">
-          <button className="flex md:gap-2 gap-1 cursor-pointer">
-            <MdArrowBackIosNew className="my-auto text-sm" />
-            <h3 className="font-medium my-auto text-sm">Back</h3>
-          </button>
-          <button className="flex md:gap-2 gap-1  cursor-pointer">
-            <div className="bg-gray-500 rounded-2xl p-2">
-              <PiBuildingOfficeBold className="my-auto text-white text-xl " />
-            </div>
-            <h2 className="font-bold text-lg my-auto">LocalFind</h2>
-          </button>
-        </div>
-        <button className="flex justify-center gap-2 mt-3 md:mt-0 px-4 py-1  cursor-pointer bg-orange-400 rounded-md">
-          <TbMovie className="my-auto text-white text-sm" />
-          <h3 className="my-auto text-sm font-medium">The Quantum Paradox</h3>
-        </button>
-      </div>
-      <div className="bg-white">
-        <div className="w-full">
-          <MovieBooking />
-        </div>
-        <div className="flex flex-col md:flex-row mx-4 md:justify-center my-4 gap-5">
-          {book.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button className="flex gap-2 ">
-                <h3 className="bg-gray-800 rounded-2xl text-white text-xs my-auto px-3 py-2">
-                  {item.count}
-                </h3>
-                <div
-                  onClick={() => navigate("/fooddrinks")} //Navigate to Food & Drinks Page
-                  className="font-semibold text-sm my-auto  cursor-pointer"
-                >
-                  {item.name}
-                </div>
-                <Icon className="my-auto" />
-              </button>
-            );
-          })}
-        </div>
-        <hr className="text-gray-200" />
-      </div>
+   
 
       <div className="w-full bg-gray-50 py-6">
         <div className="bg-white rounded-xl shadow-xl mx-2 md:mx-16">

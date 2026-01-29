@@ -217,7 +217,7 @@ const BillsRecharge = () => {
     {
       type: "dth",
       Customerid: "768978998",
-      Provider: "Airtel Digital TV",
+      Provider: "",
       accnumber: "21123456",
       name: "Jhon Doe",
       period: "Nov 2025",

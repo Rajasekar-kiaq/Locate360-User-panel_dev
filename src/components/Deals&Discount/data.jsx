@@ -43,7 +43,7 @@ const Data = [
                     details : "First Month Membership",
                     coupon : "FIT12350",
                     mname :  "FitLife GYM",
-                   date : " Untill January 31, 2025"    },
+                   date : " Untill Jan 31, 2025"    },
     ];
 
 

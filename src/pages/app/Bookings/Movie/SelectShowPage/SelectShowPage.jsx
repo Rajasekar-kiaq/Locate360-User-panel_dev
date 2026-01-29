@@ -4,12 +4,13 @@ import { FaLessThan } from "react-icons/fa6";
 import { PiBuildingApartmentFill } from "react-icons/pi";
 import { PiGreaterThan } from "react-icons/pi";
 import SelectTheater from "@/components/SelectShowPage/SelectTheater";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import SelectedSeatsComp from "../SelectSeatPage";
 import FoodDrinksPage from "../MovieBookingPage/Food&DrinksPage";
 import MoviePaymentMethod from "../MovieBookingPage/MoviePaymentMethod";
 
 const SelectShowPage = () => {
+  const navigate=useNavigate()
 
   const { state } = useLocation();
   const [button,setbutton] = useState("Select Show");
@@ -39,10 +40,10 @@ const SelectShowPage = () => {
     <div>
 
       {/* Navbar */}
-      <div className=" flex flex-row justify-between px-14">
-        <div className="flex flex-row justify-between " >
-          <div className=" hover:bg-blue-100 rounded-lg"> <FaLessThan className=" display : inline-block" />
-            <div onClick={() => navigate("/")} className=" px-2 display : inline-block ">  Back </div>
+      <div className=" flex flex-row justify-between px-14 mt-3">
+        <div className="flex items-center flex-row justify-between " >
+          <div className=" hover:bg-blue-100 rounded-lg cursor-pointer" onClick={() => navigate("/dashboard")}> <FaLessThan className=" display : inline-block" />
+            <div  className=" px-2 display : inline-block ">  Back </div>
           </div>
           <div>
             <PiBuildingApartmentFill className="display : inline-block w-8 h-8 bg-gray-600 shadow p-2 text-white rounded-lg" />
@@ -61,7 +62,7 @@ const SelectShowPage = () => {
         <div className=" w-full ">
           {/* <Home />  */}
 
-          <div className='px-4 w-full text-white bg-gradient-to-r from-violet-900 to-red-200 py-3 mt-2'>
+          <div className='px-15 w-full text-white bg-gradient-to-r from-violet-900 to-red-200 py-3 mt-2'>
             <img src={state.image} alt="" className='rounded-2xl py-2 w-32 h-40' />
             <button className='bg-violet-300 rounded-md text-sm flex'>
               Now Booking
@@ -97,7 +98,7 @@ const SelectShowPage = () => {
           < div >
 
             {  button === "Select Show" &&
-              <div className=" ml-12 mr-12">
+              <div className=" ml-12 mr-12 ">
                 <SelectTheater />
               </div>}
 

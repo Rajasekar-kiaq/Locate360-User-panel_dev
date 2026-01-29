@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { FaApple } from "react-icons/fa6";
 import { FcGoogle } from "react-icons/fc";
 import { RxCross2 } from "react-icons/rx";
+import { ToastContainer } from "react-toastify";
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -68,11 +69,19 @@ const LoginPage = () => {
     navigate("/dashboard");
   };
   return (
-    <div className="flex justify-center  bg-gray-400 min-h-screen">
-      <div className="flex h-130 p-5 relative  justify-between w-5xl md:mt-10 pl-2 rounded-3xl bg-gray-200 shadow-xl ">
-        
-         <form onSubmit={handleSubmit(onSubmit)} className={` ${verification ? "visible":"hidden"} flex-2 relative  px-10`} >
-          <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-400 border-gray-400   absolute left-8 text-center ">
+    <div className="flex justify-center w-full   bg-gray-400 min-h-screen">
+         <ToastContainer 
+        ariaLabel="Custom notification"
+        position="top-right"
+        autoClose={5000}
+        newestOnTop
+        closeOnClick={false}
+        pauseOnHover
+        className="mt-4"/>
+      <div className="flex h-130 p-5 relative sm:w-[80%] mx-auto md:w-[80%] lg:w-4xl xl:w-5xl  justify-between  sm:mb-10 mt-15 max-sm:m-5  px-2 rounded-3xl bg-gray-200 shadow-xl ">
+        <div className=" flex-2 relative px-10">
+         <form onSubmit={handleSubmit(onSubmit)} className={`${verification ? "block":"hidden"}  `} >
+          <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-400 border-gray-400   absolute top-2 left-8 text-center ">
             Locate360
           </p>
           <p className="text-3xl font-bold text-black/70 text-center mb-3 mt-15">
@@ -117,39 +126,11 @@ const LoginPage = () => {
               Submit
             </button>
           </div>
-          <div className="flex items-center px-5 gap-2 mt-4">
-            <button className="bg-white/90 rounded-2xl cursor-pointer py-2.5 w-full justify-center flex items-center gap-2">
-              <span><FaApple /></span>
-              <span>Apple</span>
-            </button>
-             <button className="bg-white/90 cursor-pointer rounded-2xl py-2.5 w-full justify-center flex items-center gap-2">
-              <span><FcGoogle /></span>
-              <span>Google</span>
-            </button>
-          </div>
-         <div className="flex items-center justify-between  text-gray-500 absolute top-110 left-8 gap-13  ">
-          <div className="flex  mt-4 sm:flex-row gap-1 sm:gap-2 text-xs sm:text-base items-center justify-center">
-
-              <p className="opacity-50"> have not Registered?</p>
-            <button
-              type="button"
-              onClick={() => navigate("/register")}
-              className="cursor-pointer  opcity-90  rounded-2xl   "
-            >
-               <span className="border-b-2 border-white/80 hover:text-gray-800">Register</span>
-            </button>
-          </div>
-          <div className=" text-sm mt-3">
-            <p className="border-b-2 text-gray-400 hover:text-gray-700 cursor-pointer">Terms && Conditions</p>
-          </div>
-            
-
-          </div>
+        
         </form>
-          
 
-         <form onSubmit={handleSubmit(Submit)} className={` ${verification ? "hidden":"visible"} flex-2 relative  px-10`}  >
-          <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-400 border-gray-400   absolute left-8 text-center ">
+         <form onSubmit={handleSubmit(Submit)} className={` ${verification ? "hidden":"visible"} `}  >
+          <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-400 border-gray-400   absolute top-2 left-8 text-center  ">
             Locate360
           </p>
           <p className="text-3xl font-bold text-black/70 text-center mb-3 mt-15">
@@ -190,7 +171,10 @@ const LoginPage = () => {
                 Verify
             </button>
           </div>
-          <div className="flex items-center px-5 gap-2 mt-4">
+          
+
+        </form>
+          <div className="flex items-center  px-5 max-md:px-2  gap-2 mt-4">
             <button className="bg-white/90 rounded-2xl cursor-pointer py-2.5 w-full justify-center flex items-center gap-2">
               <span><FaApple /></span>
               <span>Apple</span>
@@ -200,8 +184,8 @@ const LoginPage = () => {
               <span>Google</span>
             </button>
           </div>
-         <div className="flex items-center justify-between  text-gray-500 absolute top-110 left-8 gap-13  ">
-          <div className="flex  mt-4 sm:flex-row gap-1 sm:gap-2 text-xs sm:text-base items-center justify-center">
+         <div className=" mt-5   text-gray-500 absolute top-100 max-[900px]:top-100  left-8 gap-13  ">
+          <div className="flex  mt-4 sm:flex-row gap-1 sm:gap-2  text-base items-center justify-center">
 
               <p className="opacity-50"> have not Registered?</p>
             <button
@@ -212,20 +196,19 @@ const LoginPage = () => {
                <span className="border-b-2 border-white/80 hover:text-gray-800">Register</span>
             </button>
           </div>
-          <div className=" text-sm mt-3">
-            <p className="border-b-2 text-gray-400 hover:text-gray-700 cursor-pointer">Terms && Conditions</p>
-          </div>
+          
             
 
           </div>
-        </form>
+        </div>
+        
         
         <div className="w-full text-center flex-3 ">
           {/* <p className="text-3xl text-blue-500 font-bold">Locate 360</p> */}
           <img src={Img1} alt="" className="w-full h-full rounded-2xl  " />
         </div>
 
-           <div className="ab absolute top-0 right-5 bg-gray-200  rounded-bl-2xl rounded-tl-lg">
+           <div className="ab absolute top-0 right-2 bg-gray-200  rounded-2xl ">
             <div>
               <p className="m-4 bg-white/80 p-3  rounded-full" ><RxCross2/></p>
             </div>

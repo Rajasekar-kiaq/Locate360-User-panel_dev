@@ -96,12 +96,12 @@ const PlacesOverviewPage = () => {
   }
 
   return (
-    <div>
+    <div className="min-h-screen">
       
       <Navbar/>
       <Hero />
 
-      <div className="md:mx-10">
+      <div className="md:mx-10 ">
   {["All", "Historical", "Monument", "Palace", "Religious", "Nature"].map(
     (category) => (
       <button
@@ -109,7 +109,7 @@ const PlacesOverviewPage = () => {
         onClick={() => {
           setActiveCategory(category);
         }}
-        className={`m-2 p-2 rounded-2xl border border-gray-300
+        className={`m-2 p-2 rounded-2xl border border-gray-300 cursor-pointer
         ${activeCategory === category ? "bg-black text-white" : ""}`}
       >
         {category === "All" ? "All Places" : category}
@@ -125,7 +125,7 @@ const PlacesOverviewPage = () => {
         <h2 className="text-2xl font-bold">
           {filteredPlaces.length} Places Found
         </h2>
-        <button className="text-sm rounded-xl border p-2 font-semibold hover:bg-sky-200">
+        <button className="text-sm rounded-xl border p-2 font-semibold hover:bg-sky-200 cursor-pointer">
           <CiMap className="inline mx-1" />
           Map View
         </button>

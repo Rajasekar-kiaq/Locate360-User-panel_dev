@@ -33,7 +33,7 @@ const Card = () => {
         <div>
             <div className="grid grid-cols-4 grid-cols-1 px-6 bg-gray-50 py-6 gap-6" >
                 {data.map((items) => (
-                    <div className="flex flex-col text-center border-1 py-5 border-gray-100 rounded-lg bg-white hover:shadow-lg">
+                    <div className="flex flex-col text-center md:px-0 lg:px-5 xl:px-13 py-10 border-1 border-gray-100 rounded-lg bg-white hover:shadow-lg">
                         <div>
                           {items.icon} 
                             

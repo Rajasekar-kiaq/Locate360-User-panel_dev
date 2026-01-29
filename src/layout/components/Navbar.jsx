@@ -30,19 +30,15 @@ const Navbar = () => {
         </div>
 
         {/* Navigation Links + Button */}
-        <div className="flex items-center gap-10">
+        <div className="flex items-center gap-10 ">
 
-          <ul className="hidden md:flex gap-10 text-gray-800 font-medium">
-            <li onClick = {()=> 
-              handleLinkClick('home')} className={`cursor-pointer transition rounded-full px-2 py-1 ${activeLink === 'home' ? active : inactive}`}>Home</li>
-            <li onClick = {()=> 
-              handleLinkClick('account')} className={`cursor-pointer transition rounded-full px-2 py-1   ${activeLink === 'account' ? active : inactive}`} >My Account</li>
-            <li onClick = {()=> 
-              handleLinkClick('bussiness')} className={`cursor-pointer transition rounded-full px-2 py-1  ${activeLink === 'bussiness' ? active : inactive}`} >For Business</li>
+          <ul className="hidden md:flex gap-10 text-gray-800 font-medium ">
+            <li onClick = {()=> navigate('/')} className="cursor-pointer hover:text-black transition">Home</li>
+            <li className="cursor-pointer hover:text-black transition">My Account</li>
+            <li className="cursor-pointer hover:text-black transition">For Business</li>
           </ul>
 
-          <button onClick = {()=> 
-              handleLinkClick('sign')} className={`cursor-pointer font-medium transition rounded-full px-2 py-1  ${activeLink === 'sign' ? active : inactive}`}>
+          <button onClick={()=>navigate("/register")} className="bg-gray-800 cursor-pointer hover:bg-black text-white px-6 py-2 rounded-full transition">
             Sign In
           </button>
 

@@ -133,15 +133,15 @@ if(filterPrice){
   return (
 
     <div className='w-full flex '>
-       <div className={`grid ${view==="grid"?" min-[1100px]:grid-cols-3  max-[1100px]:grid-cols-2 mx-auto max-sm:grid-cols-1 max-sm:w-[95%] max-sm:mx-auto  ":"lg:grid-cols-1 w-full md:m-4 sm:m-4 "}   gap-5`}>
+       <div className={`grid ${view==="grid"?" min-[1100px]:grid-cols-3 mb-5  max-[1100px]:grid-cols-2 mx-auto max-sm:grid-cols-1 max-sm:w-[95%] max-sm:mx-auto  ":"lg:grid-cols-1 w-full md:m-4 sm:m-4 "}   gap-5`}>
     
       { 
       filteredData.length >0 ?(
         filteredData.map((items,index)=>{
         return(
           <div key={index} className=''>
-          <div className='  rounded-xl shadow-md bg-white overflow-hidden flex-1 w-full  ' >
-            <div className='bg-cover  h-55  hover:shadow-2xl "
+          <div className='  rounded-xl cursor-pointer transition duration-300 ease-in-out transform hover:-translate-y-1 shadow-md bg-white overflow-hidden flex-1 w-full ' >
+            <div className='bg-cover h-55 "
  ' style={{backgroundImage:`url(${items.image})`}} onClick={()=>Navigate(`${routePath.app.restaurentservicecategory}/${items.id}`)}>
                <div className='w-[95%] mx-auto flex justify-between items-center text-xs'>
                  <div className='m-3' >

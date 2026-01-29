@@ -27,7 +27,7 @@ const FromOurBlog = () => {
       id: 3,
       image: Img1,
       title: "Best Spa Treatments for Stress Relief",
-      description:"Unwind and rejuvenate with these top spa treatments recommended by wellness experts.",
+      description:"Unwind and rejuvenate with these top spa treatments recommended by wellness experts and many more.",
       author: "Emily Chen",
       date: "Dec 10, 2024",
       views: 1876,
@@ -44,13 +44,13 @@ const FromOurBlog = () => {
             Latest Articles
           </button>
 
-          <p className="text-3xl font-bold">From Our Blog</p>
-          <p className="text-gray-500">
+          <p className="text-3xl font-bold mt-1">From Our Blog</p>
+          <p className="text-gray-500 mt-1">
             Tips, guides, and insights for better living
           </p>
         </div>
 
-        <button className="border border-gray-500 hover:bg-blue-300 rounded-xl px-4 py-2 font-semibold">
+        <button className="border border-gray-500 hover:bg-gray-200 rounded-xl px-4 py-2 font-semibold" >
           Read more
           <FaArrowRight className="inline-block ml-2" />
         </button>

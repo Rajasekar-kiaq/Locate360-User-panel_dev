@@ -79,10 +79,10 @@ const FoodDrinksPage = () => {
               />
             ))}
           </div>
-          <div className="md:mx-4 mx-2">
+          <div className="md:mx-4 mx-2 ">
             <button
               onClick={() => navigate("/moviepayment")}
-              className="border border-gray-200 cursor-pointer hover:bg-gray-100 w-full rounded-xl h-6 mb-4 font-medium text-sm"
+              className="border border-gray-200 cursor-pointer  hover:bg-gray-100 w-full rounded-xl p-2 mb-4 font-medium text-sm"
             >
               Skip & Continue
             </button>

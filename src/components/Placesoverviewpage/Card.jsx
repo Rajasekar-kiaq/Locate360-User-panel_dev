@@ -15,13 +15,13 @@ const Card = ({ data }) => {
       >
         <div className="w-[95%] mx-auto flex justify-between items-center text-xs">
           <div className="m-3">
-            <p className="mb-2 bg-white opacity-50 rounded-lg px-2 py-0.5">
+            <p className="mb-2 bg-white opacity-90 rounded-lg px-2 py-0.5">
               {data.category}
             </p>
           </div>
 
-          <div className="bg-white opacity-50 px-2 py-0.5 rounded-lg">
-            <CiHeart />
+          <div className="bg-white opacity-70 p-2 rounded-lg">
+            <CiHeart className="w-5 h-5"/>
           </div>
         </div>
 
@@ -33,10 +33,10 @@ const Card = ({ data }) => {
 
       <div className="flex justify-between mt-5 mb-2 px-3">
         <div>
-          <FaStar className="inline text-amber-300 mr-1" />
-          <span className="font-bold">{data.rating}</span>
+          <FaStar className="inline text-amber-300 mr-1 " />
+          <span className="font-bold ">{data.rating}</span>
           <span> ({data.reviews})</span>
-          <p>₹{data.price}</p>
+          <p className="ml-1 font-bold text-md">₹{data.price}</p>
         </div>
 
         <div>

@@ -50,6 +50,7 @@ const FromOurBlogDetails = () => {
   return (
     <div>
       <div className="flex justify-between p-3">
+<<<<<<< HEAD
         <div className="flex items-center">
           <button
             className="cursor-pointer bg-white hover:bg-blue-300  rounded-3xl w-10 h-10"
@@ -58,8 +59,14 @@ const FromOurBlogDetails = () => {
             <PiLessThanBold className="ml-2.5 text-xl" />
           </button>
           <p className="m-1">Back</p>
+=======
+        <div className="flex">
+         <div className=" cursor-pointer rounded-lg py-2 hover:bg-black hover:text-white"> <PiLessThanBold className=" display : inline-block" />
+            <div onClick={() => navigate("/")} className=" px-2 display : inline-block ">  Back </div>
+          </div>
+>>>>>>> e56586234bf12aac6cf104602c127a5f306c9f5c
           <LuBuilding2 className="m-2 bg-black text-white w-6 h-6 rounded-md p-1 " />
-          <p className="m-1 text-xl font-semibold">User Panel</p>
+          <p className="m-1 text-xl font-semibold">Locate360</p>
         </div>
         <div className="flex gap-1">
           <IoShareSocialOutline className="w-8 h-8 border border-gray-200 rounded-2xl p-1 m-2" />

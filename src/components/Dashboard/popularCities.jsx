@@ -18,7 +18,7 @@ const PopularCities = () => {
     ];
     const navigate = useNavigate();
     return (
-        <div className="bg-gray-50 p-8 shadow-sm" onClick={()=>navigate("/placesoverview")}>
+        <div className=" p-8" onClick={()=>navigate("/placesoverview")}>
 
             <div className="text-2xl text-center font-bold ">Explore Popular Cities</div>
             <div className="text-sm text-gray-500 text-center mt-2">Find local businesses in major cities</div>
@@ -27,7 +27,7 @@ const PopularCities = () => {
 
                 <div className="grid grid-cols-6 gap-3 mt-10 justify-center items-center ">
                     {itemdetails.map((items) => (
-                        <div key={items.id} className="p-1 md:p-2 rounded-2xl cursor-pointer hover:shadow-lg border border-gray-200 flex flex-col justify-center items-center">
+                        <div key={items.id} className="p-3 md:p-4 cursor-pointer hover:shadow-lg rounded-2xl border border-gray-200 flex flex-col justify-center items-center">
                             <IoLocationOutline />
                             <div>{items.name}</div>
                         </div>

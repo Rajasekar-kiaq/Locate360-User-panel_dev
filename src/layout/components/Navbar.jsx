@@ -1,13 +1,24 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-
+ 
 const Navbar = () => {
   const navigate = useNavigate();
+ 
+  const [activeLink, setActiveLink] = useState('')
+ 
+  const handleLinkClick = (link) => {
+    setActiveLink(link)
+   
+  }
+
+  const inactive = "text-gray-900 hover:text-black"
+  const active = "bg-gray-900 text-white"
+ navigate(activeLink)
   return (
     <nav className="bg-white shadow-md py-3 w-full">
       {/* Centered container */}
       <div className="max-w-7xl mx-auto flex justify-between items-center px-6">
-
+ 
         {/* Logo Section */}
         <div className="flex items-center gap-2">
           <img
@@ -17,25 +28,26 @@ const Navbar = () => {
           />
           <h1 className="font-semibold text-xl text-gray-800">Locate360</h1>
         </div>
-
+ 
         {/* Navigation Links + Button */}
         <div className="flex items-center gap-10">
-
           <ul className="hidden md:flex gap-10 text-gray-800 font-medium">
-            <li onClick = {()=> navigate('/')} className="cursor-pointer hover:text-black transition">Home</li>
-            <li className="cursor-pointer hover:text-black transition">My Account</li>
-            <li className="cursor-pointer hover:text-black transition">For Business</li>
-          </ul>
-
-          <button onClick={()=>navigate("/register")} className="bg-gray-800 hover:bg-black text-white px-6 py-2 rounded-full transition">
+            <li onClick={()=>handleLinkClick('dashboard')} 
+            className={`cursor-pointer transition rounded-full px-2 py-1 ${activeLink === 'dashboard' ? active : inactive}`}>Home</li>
+            <li onClick = {()=>handleLinkClick('account')}
+             className={`cursor-pointer transition rounded-full px-2 py-1   ${activeLink === 'account' ? active : inactive}`} >My Account</li>
+            <li onClick = {()=>handleLinkClick('bussiness')} 
+            className={`cursor-pointer transition rounded-full px-2 py-1  ${activeLink === 'bussiness' ? active : inactive}`} >For Business</li>
+         </ul>
+         <button onClick = {()=>handleLinkClick('register')} 
+          className={`cursor-pointer font-medium transition rounded-full px-2 py-1  ${activeLink === 'register' ? active : inactive}`}>
             Sign In
           </button>
-
-        </div>
-
+          </div>
+ 
       </div>
     </nav>
   )
 }
-
+ 
 export default Navbar

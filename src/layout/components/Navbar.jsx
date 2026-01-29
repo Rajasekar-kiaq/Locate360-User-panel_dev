@@ -1,19 +1,9 @@
+
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
  
 const Navbar = () => {
   const navigate = useNavigate();
- 
-  const [activeLink, setActiveLink] = useState('')
- 
-  const handleLinkClick = (link) => {
-    setActiveLink(link)
-   navigate(`/${link}`)
-  }
- 
-  const inactive = "text-gray-900 hover:text-black"
-  const active = "bg-gray-900 text-white"
- 
   return (
     <>
      <nav className="bg-white shadow-md py-3 w-full">
@@ -33,15 +23,12 @@ const Navbar = () => {
         {/* Navigation Links + Button */}
         <div className="flex items-center gap-10">
           <ul className="hidden md:flex gap-10 text-gray-800 font-medium">
-            <li onClick={()=>handleLinkClick('dashboard')}
-            className={`cursor-pointer transition rounded-full px-2 py-1 ${activeLink === 'dashboard' ? active : inactive}`}>Home</li>
-            <li onClick = {()=>handleLinkClick('account')}
-             className={`cursor-pointer transition rounded-full px-2 py-1   ${activeLink === 'account' ? active : inactive}`} >My Account</li>
-            <li onClick = {()=>handleLinkClick('bussiness')}
-            className={`cursor-pointer transition rounded-full px-2 py-1  ${activeLink === 'bussiness' ? active : inactive}`} >For Business</li>
-         </ul>
-         <button onClick = {()=>handleLinkClick('register')}
-          className={`cursor-pointer font-medium transition rounded-full px-2 py-1  ${activeLink === 'register' ? active : inactive}`}>
+            <li onClick = {()=> navigate('/')} className="cursor-pointer hover:text-black transition">Home</li>
+            <li className="cursor-pointer hover:text-black transition">My Account</li>
+            <li className="cursor-pointer hover:text-black transition">For Business</li>
+          </ul>
+
+          <button onClick={()=>navigate("/loginpage")} className="bg-gray-800 hover:bg-black text-white px-6 py-2 rounded-full transition">
             Sign In
           </button>
           </div>

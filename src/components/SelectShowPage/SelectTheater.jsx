@@ -1,4 +1,4 @@
-import react, { useState } from "react";
+import { useState } from "react";
 import Data from "./TheaterData";
 import Time from "./Time";
 import { IoLocationOutline } from "react-icons/io5";
@@ -39,10 +39,10 @@ const SelectTheater = () => {
                  <div className=" text-center ml-15 mr-15 "> 
                    <div className='border-gray-100 border rounded-xl px-4'>
                            <p className='font-bold text-xl text-start px-2 py-4 '> <MdOutlineDateRange  className=' display : inline-block '/>Select Date</p>
-                       <div className='flex flex-col lg:flex-row  '>
+                       <div className=' flex-row   '>
                            {  timeseting.map((items) => (
                            <button  onClick = { ()=> setdate(items.day) }
-                               className='m-3 text-md font-bold px-10 py-1 border hover:bg-black hover:text-white border-gray-300 rounded-xl  lg:w-44 text-md'>
+                               className='m-3 text-sm font-bold py-1 border hover:bg-black hover:text-white border-gray-300 rounded-xl w-fit p-6 text-md'>
                                <p>{items.day}</p>
                                <p> {items.month}</p>
                                <p> {items.date} </p>

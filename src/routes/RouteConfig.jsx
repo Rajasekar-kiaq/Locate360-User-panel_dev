@@ -51,11 +51,13 @@ const MoveListsComp = lazy(() => import("@/pages/app/Bookings/Movie/MovieListPag
 const AllServicesCategoryComp = lazy(() => import("@/pages/app/Service Management/All-Services-Category/AllServicesCategoryPage.jsx"));
 
 const Profile = lazy(() => import("@/pages/app/Profile/ProfilePage.jsx"));
-
+import ScrollTop from '@/components/scrolltop/ScrollTop.jsx';
 
 const RouteConfig = () => {
   return (
+
     <Suspense fallback={<div> Loading....</div>}>
+      <ScrollTop/>
       <Routes>
         <Route path={routePath.app.applayout} element={<AppLayout />}>
           <Route index element={<Navigate to="/dashboard" />} />

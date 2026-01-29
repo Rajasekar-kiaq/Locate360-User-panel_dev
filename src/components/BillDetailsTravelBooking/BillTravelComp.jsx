@@ -19,7 +19,7 @@ const BillTravelComp = ({ items }) => {
                     <p className=" mb-6">{items.details}</p>
                 </div>
                 <div >
-                    <div> <p className=" display : inline-block text-blue-700 "> Explore More  </p> <FaArrowRight className=" display : inline-block text-blue-700 " /></div>
+                    <div> <p className=" display : inline-block text-blue-700 cursor-pointer"> Explore More  </p> <FaArrowRight className=" display : inline-block text-blue-700 " /></div>
                 </div>
             </div>
 
@@ -27,7 +27,7 @@ const BillTravelComp = ({ items }) => {
 
                 {items.data.map((item) => (
 
-                    <div onClick={() => HandleClick(item.route)} className=" hover:scale-105  w-60 flex flex-col gap-2 mb-4  items-center" >
+                    <div onClick={() => HandleClick(item.route)} className=" hover:scale-105  cursor-pointer w-60 flex flex-col gap-2 mb-4  items-center" >
                         <div className={`${item.bg} w-12 rounded-full display : inline-block p-4 font-bold `}> < item.logo /> </div>
                         <div> {item.title} </div>
                         <div className="text-lg font-semibold"> {item.name}</div>

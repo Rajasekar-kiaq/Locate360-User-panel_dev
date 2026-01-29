@@ -27,7 +27,7 @@ const Navbar = () => {
             <li className="cursor-pointer hover:text-black transition">For Business</li>
           </ul>
 
-          <button className="bg-gray-800 hover:bg-black text-white px-6 py-2 rounded-full transition">
+          <button onClick={()=>navigate("/register")} className="bg-gray-800 hover:bg-black text-white px-6 py-2 rounded-full transition">
             Sign In
           </button>
 

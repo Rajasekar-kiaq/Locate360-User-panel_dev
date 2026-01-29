@@ -133,7 +133,7 @@ if(filterPrice){
   return (
 
     <div className='w-full flex '>
-       <div className={`grid ${view==="grid"?" min-[1100px]:grid-cols-3  max-[1100px]:grid-cols-2 max-sm:grid-cols-1 max-sm:w-[95%] max-sm:mx-auto max-sm:grid-cols-1 ":"lg:grid-cols-1 w-full md:m-4 sm:m-4 "}   gap-5`}>
+       <div className={`grid ${view==="grid"?" min-[1100px]:grid-cols-3  max-[1100px]:grid-cols-2 max-sm:grid-cols-1 max-sm:w-[95%] max-sm:mx-auto  ":"lg:grid-cols-1 w-full md:m-4 sm:m-4 "}   gap-5`}>
     
       { 
       filteredData.length >0 ?(
@@ -200,8 +200,8 @@ if(filterPrice){
              </p>
             </div>
     
-         <div className='text-gray-400 text-sm h-35 '>
-            <p className='mb-4'>{items.desc}</p>
+         <div className='text-gray-400 text-sm  '>
+            <p className='mb-4 h-10'>{items.desc}</p>
             <div> 
               <div className='flex  items-center gap-1'>
                    <span className='text-orange-600'><GrLocation  /></span>

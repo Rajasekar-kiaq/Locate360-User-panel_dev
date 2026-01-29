@@ -215,7 +215,7 @@ setTimeout(()=>{
             </div>
 
       </div>
-  \
+  
     </div>
   );
 };

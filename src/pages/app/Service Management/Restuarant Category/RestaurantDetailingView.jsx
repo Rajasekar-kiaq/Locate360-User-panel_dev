@@ -165,7 +165,7 @@ const RestaurantDetailingView = () => {
 
       <div>
 
-        <div className='flex items-center justify-between p-2 lg:w-[95%] md:w-[95%] mx-auto bg-white m-2   lg:ml-6 xl:ml-8 '>
+        <div className='flex items-center justify-between p-2 lg:w-[95%] md:w-[95%] mx-auto bg-white m-2 md:ml-2  lg:ml-6 xl:ml-8 '>
           <div className='ml-15'>
             <div className='flex gap-3 items-center font-bold cursor-pointer'
              onClick={() => navigate("/allservices/restaurentservicecategory/")}>
@@ -204,7 +204,7 @@ const RestaurantDetailingView = () => {
           category={category}
           setCategory={setCategory} />
 
-        <div className={`absolute top-0 left-[30%]  md:w-[50%] `}
+        <div className={`absolute top-0 left-[30%] md:w-[50%] `}
         >
           {category === "My Enquiries" && (
             <MyEnquiries
@@ -500,7 +500,7 @@ const RestaurantDetailingView = () => {
                               <div className="flex mb-4 gap-x-1 w-full ">
 
                                 <div className="flex items-center justify-center gap-x-1 flex-1 bg-white text-sm 
-                           font-semibold px-3 py-2 border-2 border-gray-200 rounded-xl cursor-pointer"
+                           font-semibold px-3 lg:py-2 md:py-1 border-2 border-gray-200 rounded-xl cursor-pointer"
                                   onClick={() => navigate("/call")}>
                                   <LuPhone
                                   />
@@ -508,7 +508,7 @@ const RestaurantDetailingView = () => {
                                   >Call</button>
                                 </div>
 
-                                <div className=" flex-1 text-white bg-orange-500  px-2 lg:w-50 md:w-20  lg:text-xl md:text-xs py-2 border-2 border-gray-200 rounded-xl"
+                                <div className=" flex-1 flex items-center justify-center text-white bg-orange-500  px-2 lg:w-50 md:w-20  lg:text-sm md:text-xs lg:py-2 md:py-1 border-2 border-gray-200 rounded-xl"
                                   onClick={() => navigate("/seeAvailability")}
                                 >
                                   <button className='cursor-pointer'>See Availability</button>

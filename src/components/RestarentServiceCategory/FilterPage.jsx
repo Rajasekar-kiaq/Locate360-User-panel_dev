@@ -36,7 +36,7 @@ const [clickPrice,setPriceClick]=useState("")
 
         <button
           onClick={handleCancel}
-          className="rounded-lg border px-3 max-md:px-1 py-1 text-sm font-semibold hover:bg-gray-100"
+          className="rounded-lg border px-3 md:px-1 py-1 text-sm font-semibold hover:bg-gray-100"
         >
           Clear All
         </button>

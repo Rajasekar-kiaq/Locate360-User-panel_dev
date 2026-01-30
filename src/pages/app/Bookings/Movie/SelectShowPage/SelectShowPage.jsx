@@ -44,7 +44,7 @@ const SelectShowPage = () => {
       <div className=" flex flex-row justify-between px-14 mt-5">
         <div className="flex flex-row gap-2 justify-between " >
           <div className=" cursor-pointer rounded-lg p-1 hover:bg-black hover:text-white"> <FaLessThan className=" display : inline-block" />
-            <div onClick={() => navigate("/")} className=" px-2 display : inline-block ">  Back </div>
+            <div onClick={() => navigate("/dashboard")} className=" px-2 display : inline-block ">  Back </div>
           </div>
           <div>
             <PiBuildingApartmentFill className="display : inline-block w-8 h-8 bg-gray-600 shadow p-2 text-white rounded-lg" />
@@ -87,7 +87,7 @@ const SelectShowPage = () => {
           {selectpageindex.map((items) => (
             <div >
               <div className=" display : inline-block px-2  bg-gray-500 rounded-xl mr-2 text-white"> {items.id} </div>
-              <button onClick={()=>setbutton(items.name)} className=" display : inline-block mr-3 font:black hover:scale-105"> {items.name}</button>
+              <button onClick={()=>setbutton(items.name)} className=" display : inline-block mr-3 cursor-pointer font:black hover:scale-105"> {items.name}</button>
               <PiGreaterThan className=" display : inline-block text-gray-500 " />
             </div>
           ))}

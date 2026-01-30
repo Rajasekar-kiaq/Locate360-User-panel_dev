@@ -8,8 +8,10 @@ import { useNavigate } from "react-router-dom";
 import { PiGreaterThan } from "react-icons/pi";
 import { MdOutlineDateRange } from "react-icons/md";
 import DateData from "./DateData";
+import BookingSummary from "./BookingSummary1";
+import SelectedSeatsComp from "@/pages/app/Bookings/Movie/SelectSeatPage";
 
-const SelectTheater = () => {
+const SelectTheater = ({value}) => {
     const [theater,settheater] = useState();
     const [timeseting] = useState(DateData);
     const [time, settime] = useState();
@@ -23,7 +25,7 @@ const SelectTheater = () => {
       const HandleContinue = () =>{
 
     if(date && time && theater ){
-        navigate(`/selectseats`);
+        <SelectedSeatsComp/> 
     }
 
     else{
@@ -87,16 +89,17 @@ const SelectTheater = () => {
                         </div>
                      <hr className=" text-gray-400" />
                      </div> */}
-
-
                      
+                      
+                      <BookingSummary time ={time} date ={date} value={value} theater={theater}/>
+
+{/*                      
                      <div className=" flex flex-row rounded-xl justify-between font-bold text-xl m-4 shadow-xl p-8  ml-15 mr-15" > 
                         <div>Total Amount</div>
                         <div> {amount} </div>
-                     </div>
+                     </div> */}
 
-                     <div onClick={HandleContinue} className="flex flex-row justify-center bg-blue-900  text-white py-2 m-4 shadow-xl p-8  ml-15 mr-15 ">
-                        <div  > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div> </div>
+                     
 
             </div>
           )

@@ -4,9 +4,12 @@ import { CiLocationOn } from "react-icons/ci";
 import { SlCalender } from "react-icons/sl";
 import { LuClock4 } from "react-icons/lu";
 import { FaCheck } from "react-icons/fa6";
-import { IoIosArrowBack } from "react-icons/io";
+import { FaRegStar } from "react-icons/fa6";
 
-const BookingSummary = () => {
+const BookingSummary = ({value,date,time,theater}) => {
+     
+  // console.log(props.age);
+  // console.log(value.name);
 
     return(
     <div>
@@ -17,44 +20,37 @@ const BookingSummary = () => {
                         Booking Summary
                       </h2>
                     </div>
-                    <div className="flex flex-col mb-10 pl-20">
-                      <h2 className="font-bold text-lg">The Quantum Paradox</h2>
+                  <div className="flex flex-row gap-5"> 
+                    <div> <img src={value.image} alt="" className='rounded-2xl ml-4 w-32 h-36' /></div>
+                     <div className="flex flex-col mb-10 ">
+                      <h2 className="font-bold text-lg"> {value.name}</h2>
                       <h3 className="font-medium text-sm text-gray-600">
-                        Sci-Fi, Thriller
+                        {value.genre}
                       </h3>
                       <div className="bg-orange-200 flex justify-start gap-1 text-orange-800 px-1 w-max mt-1 rounded-sm">
                         <FaRegStar className="my-auto" />
                         <h2 className="text-sm font-medium">4.5</h2>
                       </div>
-                    </div>
+                    </div> </div>
                     <hr className="text-gray-400 mx-4 my-4" />
                     <div className="felx flex-col">
                       <div className="flex justify-start gap-2">
                         <CiLocationOn className="ml-4 my-auto" />
-                        <h2 className="font-semibold text-sm">PVR Cinemas Downown</h2>
+                       <h2 className="font-semibold text-sm">{theater}</h2>
+                        
                       </div>
                       <div className="flex justify-start gap-2">
                         <SlCalender className="ml-4 my-auto text-sm" />
-                        <h2 className="font-semibold text-sm">Tomorrow, Nov</h2>
+                        <h2 className="font-semibold text-sm">{date}</h2>
                       </div>
                       <div className="flex justify-start gap-2">
                         <LuClock4 className="ml-4 my-auto text-sm" />
-                        <h2 className="font-semibold text-sm">10:00 AM</h2>
+                        <h2 className="font-semibold text-sm">{time}</h2>
                       </div>
                     </div>
         
-                    <hr className="text-gray-400 mx-4 my-4" />
-                    <div className="felx flex-col ml-4">
-                      <h2 className="font-semibold text-sm">Selected Seats</h2>
-                      <h2 className="font-semibold text-sm">(5)</h2>
-                      <h2 className="text-gray-600 text-sm font-normal">
-                        A10,A11,B11,A12,B12
-                      </h2>
-                      <h2 className="font-semibold text-sm">Tickets:</h2>
-                      <h2 className="font-semibold text-sm">$1000</h2>
-                    </div>
         
-                    <hr className="text-gray-400 mx-4 my-4" />
+                    {/* <hr className="text-gray-400 mx-4 my-4" />
         
                     <div className="felx flex-col ml-4">
                       <h2 className="font-semibold text-lg">Food & Beverages</h2>
@@ -92,25 +88,21 @@ const BookingSummary = () => {
                       <h3 className="text-lg font-semibold">Total Amount</h3>
                       <h3 className="text-lg font-semibold">$1596</h3>
                     </div>
-                    <div className="mx-4 pb-4">
-                      <button
+                    <div className="mx-4 pb-4"> */}
+                      {/* <button
                         onClick={handlePayment}
                         className="flex justify-center font-medium cursor-pointer w-full gap-3 bg-green-600 hover:bg-black rounded-xl text-white text-sm p-2 my-4"
                       >
                         <FaCheck className="my-auto" />
                         <div>Continue Booking</div>
-                      </button>
-                      <button
-                        onClick={() => }
-                        className="flex justify-center hover:bg-gray-100 cursor-pointer w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-medium"
-                      >
-                        <div>Back</div>
-                        <IoIosArrowBack className="my-auto" />
-                      </button>
+                      </button> */}
+                      
                     </div>
                   </div>
 
-    </div>
+    // </div>
 
     )
 }
+
+export default BookingSummary;

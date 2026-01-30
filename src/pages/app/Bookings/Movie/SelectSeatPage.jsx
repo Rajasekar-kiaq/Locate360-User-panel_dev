@@ -9,6 +9,8 @@ import { useNavigate } from "react-router-dom";
 import MovieDetails from "@/components/SelectSeatPage/moviedetails";
 import TheaterDetailsComp from "@/components/SelectSeatPage/theaterdetails";
 import { TiTick } from "react-icons/ti";
+import BookingSummary from "@/components/SelectShowPage/BookingSummary1";
+import BookingSummary2 from "@/components/SelectShowPage/BookingSummary2";
 
 const SelectedSeatsComp = () => {
   const navigate = useNavigate();
@@ -94,16 +96,16 @@ const SelectedSeatsComp = () => {
     { id: 2, amount: "₹200 Delux", name: "G-E (45 available)" },
     { id: 3, amount: "₹160 Delux", name: "D-A (60 available)" },
   ];
-  const availabledetails=[
-    {id:1, bgcolor:"bg-gray-200", name:"Available"},
-    {id:2, bgcolor:"bg-green-500", name:"Selected"},
-    {id:3, bgcolor:"bg-gray-700", name:"Booked"},
+  const availabledetails = [
+    { id: 1, bgcolor: "bg-gray-200", name: "Available" },
+    { id: 2, bgcolor: "bg-green-500", name: "Selected" },
+    { id: 3, bgcolor: "bg-gray-700", name: "Booked" },
 
   ]
   return (
     <>
       <div className="mt-5 px-18">
-         {/* <div className=""> 
+        {/* <div className=""> 
           <MovieDetails value={DetailsMovie} />
         </div>
 
@@ -141,7 +143,7 @@ const SelectedSeatsComp = () => {
 
         <div className=" px-10 mt-10 w-full rounded-2xl shadow-lg">
           <div className="flex justify-between text-lg py-4 gap-4">
-           <div className="font-bold"> <RiSofaLine className="w-5 h-5  ml-3  mb-1 display : inline-block" /> Select Seats </div>
+            <div className="font-bold"> <RiSofaLine className="w-5 h-5  ml-3  mb-1 display : inline-block" /> Select Seats </div>
             <h1 className="font-bold ">
               {selectedSeats.length} selected
             </h1>
@@ -152,10 +154,10 @@ const SelectedSeatsComp = () => {
           {ticdetails.map((items) => (
             <div key={items.id} className="rounded-2xl shadow-2xl  p-6 w-full ">
               <div className="font-bold">
-        
-                  <h1>{items.amount}</h1>
-                  <h1 className="text-gray-600">{items.name}</h1>
-              
+
+                <h1>{items.amount}</h1>
+                <h1 className="text-gray-600">{items.name}</h1>
+
               </div>
             </div>
           ))}
@@ -197,79 +199,23 @@ const SelectedSeatsComp = () => {
             </div>
           </div>
 
-       
+
           <div className="flex  gap-3 justify-center mb-2">
-            {availabledetails.map((items)=>(
-                <div key={items.id} className="flex justify-center gap-3">
+            {availabledetails.map((items) => (
+              <div key={items.id} className="flex justify-center gap-3">
 
-              
-              <div className={`border rounded-full  w-8 h-8 mt-4 ${items.bgcolor}`}></div>
-              <h1 className="mt-5 text-sm">{items.name}</h1>
-                </div>
 
-))}
-</div>
-            </div>
-
-        <div className=" m-1 shadow-2xl rounded-2xl p-8 ">
-          <div className=" flex flex-col gap-4 ">
-            <p className=" font-bold text-xl">
-              {" "}
-              <HiOutlineTicket className=" display : inline-block" /> Booking
-              Summary{" "}
-            </p>
-
-            <TheaterDetailsComp value={DetailsTheater} />
-
-            <div className="font-bold text-2xl">
-              Selected Seats ({selectedSeats.length})
-            </div>
-            <div className="text-gray-600">
-              Selected Seats: {selectedSeats.join(", ")}
-            </div>
-            <div className="flex gap-2">
-              Tickets :<div> {selectedSeats.length}</div>
-            </div>
-
-            <hr className=" text-gray-400" />
-
-            <div className=" flex flex-col gap-2 mt-2">
-              <div className=" flex flex-row justify-between">
-                <div> Subtotal</div>
-                <div> ₹ {totalSeatPrice}</div>
+                <div className={`border rounded-full  w-8 h-8 mt-4 ${items.bgcolor}`}></div>
+                <h1 className="mt-5 text-sm">{items.name}</h1>
               </div>
-              <div className=" flex flex-row justify-between">
-                <div> Convinience Fee</div>
-                <div> ₹ {ConvinenceFees}</div>
-              </div>
-              <hr className=" text-gray-400" />
-            </div>
-            <div className=" flex flex-row justify-between font-bold text-xl">
-              <div>Total Amount</div>
-              <div> ₹ {totalSeatPrice + ConvinenceFees}</div>
-            </div>
 
-            <button
-              className="flex flex-row justify-center cursor-pointer hover:shadow-2xl bg-green-400 p-2 font-bold rounded-xl  "
-              onClick={() => navigate("/Food&DrinksPage")}
-            >
-              <div className="text-center">
-                Continue{" "}
-                <PiGreaterThan className=" display : inline-block ml-2 " />
-              </div>
-            </button>
-
-            {/* <button
-              className="flex flex-row justify-center border cursor-pointer hover:shadow-2xl rounded-3xl p-4 py-2 font-bold "
-              // onClick={() => navigate("SelectShowPage")}
-            >
-              <div>
-                <PiLessThan className=" display : inline-block mr-3 mb-0.5 " />{" "}
-                Back
-              </div>
-            </button> */}
+            ))}
           </div>
         </div>
+
+        {/* <BookingSummary /> */}
+        <BookingSummary2 selectedseats={selectedSeats} />
+
       </div>
     </>
   );

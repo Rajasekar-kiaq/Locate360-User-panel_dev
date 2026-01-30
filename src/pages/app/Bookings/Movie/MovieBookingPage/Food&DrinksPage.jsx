@@ -2,7 +2,6 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { IoIosArrowForward } from "react-icons/io";
-import { IoIosArrowBack } from "react-icons/io";
 import { LuTicket } from "react-icons/lu";
 import { CiLocationOn } from "react-icons/ci";
 import { SlCalender } from "react-icons/sl";
@@ -173,7 +172,7 @@ const FoodDrinksPage = () => {
               <h3 className="text-lg font-semibold">Total Amount</h3>
               <h3 className="text-lg font-semibold">$1596</h3>
             </div>
-            <div className="mx-4">
+            {/* <div className="mx-4">
               <button
                 onClick={() => navigate("/moviepayment")}
                 className="flex justify-center font-medium cursor-pointer w-full gap-3 bg-gray-800 hover:bg-black rounded-xl text-white text-sm p-2 my-4"
@@ -181,14 +180,8 @@ const FoodDrinksPage = () => {
                 <div>Proceed to Payment</div>
                 <IoIosArrowForward className="my-auto" />
               </button>
-              <button
-                onClick={() => navigate(`/movie${id}`)}
-                className="flex justify-center hover:bg-gray-100 cursor-pointer w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-medium"
-              >
-                <div>Back</div>
-                <IoIosArrowBack className="my-auto" />
-              </button>
-            </div>
+             
+            </div> */}
           </div>
         </div>
       </div>

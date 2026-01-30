@@ -316,7 +316,7 @@ const BillsRecharge = () => {
                     <input
                       type={field.type}
                       {...register(field.name, field.validation)}
-                      className="border border-gray-300 w-full text-sm rounded p-1 my-1"
+                      className="border border-gray-300 w-full text-sm rounded p-1 my-1 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                       placeholder={field.placeholder}
                     />
                     {errors[field.name] && (

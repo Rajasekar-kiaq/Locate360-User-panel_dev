@@ -215,7 +215,7 @@ const SelectedSeatsComp = () => {
 
         {/* <BookingSummary /> */}
         <BookingSummary2 selectedseats={selectedSeats} />
-
+        
       </div>
     </>
   );

@@ -32,6 +32,8 @@ const BookingSummary = ({value,date,time,theater}) => {
                         <h2 className="text-sm font-medium">4.5</h2>
                       </div>
                     </div> </div>
+
+                   {  <div>
                     <hr className="text-gray-400 mx-4 my-4" />
                     <div className="felx flex-col">
                       <div className="flex justify-start gap-2">
@@ -48,6 +50,7 @@ const BookingSummary = ({value,date,time,theater}) => {
                         <h2 className="font-semibold text-sm">{time}</h2>
                       </div>
                     </div>
+                    </div> }
         
         
                     {/* <hr className="text-gray-400 mx-4 my-4" />

@@ -69,14 +69,14 @@ const [clickPrice,setPriceClick]=useState("")
 
       <h2 className="mt-8 font-bold">Minimum Rating</h2>
 
-      <div className="mt-3 grid grid-cols-1 gap-3 max-md:grid-cols-2 max-sm:grid-cols-4">
+      <div className="mt-3 grid grid-cols-1 gap-3 max-md:grid-cols-2 max-sm:grid-cols-4 ">
         {Ratings.map((rating) => (
           <button
             key={rating}
             onClick={() =>{ setFilterRating(rating)
               setClick(rating)
             }}
-            className={`flex items-center justify-center gap-1 rounded-xl py-3 font-bold shadow  ${click===rating ? "bg-gray-300":"bg-gray-50"}
+            className={`flex items-center cursor-pointer justify-center gap-1 rounded-xl py-3 font-bold shadow  ${click===rating ? "bg-gray-300":"bg-gray-50"}
             `}>
             ⭐ {rating}+
           </button>
@@ -91,7 +91,7 @@ const [clickPrice,setPriceClick]=useState("")
             onClick={() => {setFilterPrice(price)
               setPriceClick(price)
             }}
-            className={`rounded-xl border py-2 font-bold  ${clickPrice===price?"bg-gray-300":"bg-gray-50"}
+            className={`rounded-xl border cursor-pointer py-2 font-bold  ${clickPrice===price?"bg-gray-300":"bg-gray-50"}
             `}>
             {price}
           </button>

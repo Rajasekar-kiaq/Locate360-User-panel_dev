@@ -11,7 +11,11 @@ const AppLayout = () => {
         <Navbar />
       </div>
 
+<<<<<<< HEAD
       <div className="flex-1 w-full mt-[90px] py-4 overflow-hidden">
+=======
+      <div className="flex-1 w-full mt-[90px] mb-[]   overflow-hidden">
+>>>>>>> 6416be0b91972dfed16f51784803b6545d2e7457
         <Outlet />
       </div>
 

@@ -48,8 +48,8 @@ const PassengerDetails = () => {
               <div className="grid w-full">
                 <span className="font-semibold">Age</span>
                 <input
-                  type="number"
-                  maxLength={2}
+                  type="text"
+                  maxLength={"2"}
                   className="border p-1.5 rounded-md border-gray-300 outline-0"
                   {...register("age",{required:"Age is required",})}
                 />{errors.age && (<p className="text-red-500">{errors.age.message}</p>)}
@@ -94,15 +94,15 @@ const PassengerDetails = () => {
             <div className="grid my-2">
               <span className="font-semibold">Phone</span>
               <input
-                type="number"
+                type="text"
+                maxLength={"10"}
                 {...register("number", {
                   required: "Phone number must be 10 char",
                   pattern: {
-                    value: /^[0-9]/,
+                    value: /^(?:\+91|91|0|)?\d{10}$/,
                     message: "invalid phone number",
                   },
                 })}
-                maxLength={10}
                 className="border p-1.5 rounded-md border-gray-300 outline-0"
               />
               {errors.number && (

@@ -31,12 +31,12 @@ const AvailableBooking = () => {
   //   bus
   const busDetails = [
     {
-      busName: "BRL Travels", busrating: "4.2",busdepartureTime: "08:00 pm",busdepartureCity: state?.from,
+      busName: "BRL Travels", busrating: "4.2",busdepartureTime: "08:00 PM",busdepartureCity: state?.from,
       busduration: "12h", busarrivalTime: "08:00 AM",busarrivalCity: state?.to, busstops: "2 Stops",
       busprice: "1200",
     },
     {
-      busName: "Volvo AC Sleeper",busrating: "4.6",busdepartureTime: "10:00 pM", busdepartureCity: state?.from,
+      busName: "Volvo AC Sleeper",busrating: "4.6",busdepartureTime: "10:00 PM", busdepartureCity: state?.from,
       busduration: "12h", busarrivalTime: "10:00 AM",busarrivalCity: state?.to,busstops: "1 stop",
       busprice: "1500",
     },
@@ -51,8 +51,15 @@ const AvailableBooking = () => {
   };
   return (
     <>
-      <div className="bg-gray-100 p-5 rounded-lg">
-        <div className="flex gap-5">
+
+      <div className="bg-gray-200 min-h-screen pb-2 ">
+          <p className={`ml-8 font-bold text-xl p-2 -mb-4 ${state.type==="flight"? "visible":"hidden"}`}> {flightDetails.length} Flights Available</p>
+          <p className={`ml-8 font-bold text-xl p-2 -mb-4 ${state.type==="bus"? "visible":"hidden"}`}> {busDetails.length} Bus Available</p>
+
+        <div className="flex lg:gap-5 px-5">
+          
+            
+          
           <div className="basis-2/3">
           <p className="ml-5 font-bold text-xl">{state?.type === "flight" && "2 Flights Available"}</p>
           <p className="ml-5 font-bold text-xl">{state?.type === "bus" && "2 Bus Available"}</p>
@@ -235,6 +242,7 @@ const AvailableBooking = () => {
           </div>
         </div>
       </div>
+
     </>
   );
 };

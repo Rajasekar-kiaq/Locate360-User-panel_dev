@@ -9,7 +9,7 @@ const ConfirmBooking = () => {
 
   return (
     <>
-      <div className="min-h-screen bg-gray-100 p-6">
+      <div className="bg-gray-100 p-6">
         <div className="bg-white w-full shadow-lg p-5 rounded-2xl">
           <div className="flex flex-col items-center text-center">
             <p>

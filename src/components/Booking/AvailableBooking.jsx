@@ -54,6 +54,8 @@ const AvailableBooking = () => {
       <div className="bg-gray-100 p-5 rounded-lg">
         <div className="flex gap-5">
           <div className="basis-2/3">
+          <p className="ml-5 font-bold text-xl">{state?.type === "flight" && "2 Flights Available"}</p>
+          <p className="ml-5 font-bold text-xl">{state?.type === "bus" && "2 Bus Available"}</p>
             {/* flight */}
             {state?.type === "flight" && flightDetails.map((item) => (
                 <div className="bg-white rounded-md m-5 p-4">
@@ -95,7 +97,7 @@ const AvailableBooking = () => {
                   <hr className="text-gray-200" />
                   <div className="flex justify-between my-4">
                     <div> <p className="text-sm">Price per Person</p> <p className="font-bold text-2xl">&#8377; {item.price}</p> </div>
-                    <button className="bg-black p-2 text-white rounded-lg" onClick={() => handleSearch(item.flightName)}>
+                    <button className="bg-black p-2 text-white rounded-lg cursor-pointer" onClick={() => handleSearch(item.flightName)}>
                       Book Now <i class="ri-arrow-right-line"></i>
                     </button>
                   </div>
@@ -150,7 +152,7 @@ const AvailableBooking = () => {
                       <div className="flex justify-between my-4">
                         <div><p className="text-sm">Price per Room</p> <p className="font-bold text-2xl">&#8377; {item.price}</p>
                         </div>
-                        <button className="bg-black p-2 text-white rounded-lg"onClick={() => handleSearch(item.hotelName)}>
+                        <button className="bg-black p-2 text-white rounded-lg cursor-pointer"onClick={() => handleSearch(item.hotelName)}>
                           Book Now <i class="ri-arrow-right-line"></i>
                         </button>
                       </div>
@@ -199,7 +201,7 @@ const AvailableBooking = () => {
                     <div><p className="text-sm">Price per Person</p>
                          <p className="font-bold text-2xl">&#8377; {item.busprice}</p>
                     </div>
-                    <button className="bg-black p-2 text-white rounded-lg" onClick={() => handleSearch(item.busName)}>
+                    <button className="bg-black p-2 text-white rounded-lg cursor-pointer" onClick={() => handleSearch(item.busName)}>
                       Book Now <i class="ri-arrow-right-line"></i>
                     </button>
                   </div>

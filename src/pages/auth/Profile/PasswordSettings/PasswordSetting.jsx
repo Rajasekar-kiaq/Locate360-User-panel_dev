@@ -44,7 +44,7 @@ const  PasswordSetting=()=> {
     <div className=' border-gray-100 bg-gray-100' >
       
         <div className='bg-white shadow-lg py-3 px-20 max-sm:px-3'>
-            <button className='flex items-center gap-1' onClick={()=>Navigate("/dashboard")}>
+            <button className='flex items-center gap-1 cursor-pointer' onClick={()=>Navigate("/dashboard")}>
                 <span><IoIosArrowBack /></span>
                 <span>Back to Dashboard</span>
             </button>
@@ -66,7 +66,7 @@ const  PasswordSetting=()=> {
                     <input type={showCurrentPassword ? "text":"password"} name="currentnewpassword" placeholder='Enter current Password'
                     {...register("currentPassword",{required:"Enter the Current Password"})}
                      className='w-full outline-0 border border-gray-200 rounded-xl p-1' />
-                        <span className=' absolute right-5 top-10' onClick={()=>setShowCurrentPassword(!showCurrentPassword)}> {showCurrentPassword ? <FaRegEyeSlash/>:<FaRegEye/>}</span>
+                        <span className=' absolute right-5 top-10 cursor-pointer' onClick={()=>setShowCurrentPassword(!showCurrentPassword)}> {showCurrentPassword ? <FaRegEyeSlash/>:<FaRegEye/>}</span>
                     <p className='text-xs font-normal'>Forget your password ?</p>
                     </div>
                     <div className='p-2 relative '>
@@ -75,7 +75,7 @@ const  PasswordSetting=()=> {
                      className='w-full outline-0 border border-gray-200 rounded-xl p-1'
                   {...register("newPassword",{required:"Enter the New Password"})}
                      />
-                     <span className=' absolute right-5 top-10' onClick={()=>setShowNewPassword(!showNewPassword)}> {showNewPassword ? <FaRegEyeSlash/>:<FaRegEye/>}</span>
+                     <span className=' absolute right-5 top-10 cursor-pointer' onClick={()=>setShowNewPassword(!showNewPassword)}> {showNewPassword ? <FaRegEyeSlash/>:<FaRegEye/>}</span>
                     </div>
                     <div className={`${password.length >= 1?"visible":"hidden"}  mx-auto bg-gray-200 rounded-lg py-3 px-4 mt-5`}>
                             <h4 className='font-medium m-1'>Password Requirements:</h4>
@@ -87,8 +87,8 @@ const  PasswordSetting=()=> {
                             ["Contains special character",Validations.spcharacter]].map(([text,valid])=>{
                                 return(
                                     <>
-                                <p className={`flex items-center gap-2  ${valid ? "text-green-500":"text-gray-400 opacity-70" }`}>
-                                <span>{valid ?<FaCheck/>:<RxCross2/>}</span>
+                                <p className={`flex items-center gap-2   ${valid ? "text-green-500":"text-gray-400 opacity-70" }`}>
+                                <span className='cursor-pointer'>{valid ?<FaCheck/>:<RxCross2/>}</span>
                                 <span>{text}</span>
                             </p>
                                     </>
@@ -100,7 +100,7 @@ const  PasswordSetting=()=> {
                     <input type={showConfirmPassword ? "text":"password"} name="showConfirmpassword" placeholder='Confirm New Password '
                      className='w-full outline-0 border border-gray-200 rounded-xl p-1'
                     {...register("confirmNewPassword",{required:"Enter the Confirm Password"})} />
-                      <span className=' absolute right-5 top-10' onClick={()=>setShowConfirmPassword(!showConfirmPassword)}> {showConfirmPassword ? <FaRegEyeSlash/>:<FaRegEye/>}</span>
+                      <span className=' absolute right-5 top-10 cursor-pointer' onClick={()=>setShowConfirmPassword(!showConfirmPassword)}> {showConfirmPassword ? <FaRegEyeSlash/>:<FaRegEye/>}</span>
                       {confirmPassword &&(confirmPassword !== password)&&(
                         <p className={`text-red-600 text-xs `}>Password do not match</p>)
                       }
@@ -132,13 +132,13 @@ const  PasswordSetting=()=> {
             </div>
             <div className='flex items-center gap-2 mb-2 rounded-xl  overflow-hidden bg-white mt-4'>
                 <button  type='submit'
-                className='  flex-1 flex items-center justify-center shadow-lg  gap-2 p-1 text-sm rounded-xl  border border-gray-50 bg-gray-300'>
+                className='  flex-1 flex items-center cursor-pointer justify-center shadow-lg  gap-2 p-1 text-sm rounded-xl  border border-gray-50 bg-gray-300'>
                     <span> <LuLock /></span>
                     <span>Change Password</span>
                 </button>
 
                 <button onClick={()=>reset()}
-                 className='flex-1 shadow-lg  p-1 text-sm rounded-xl border bg-gray-300  border-gray-100'>Cancel</button>
+                 className='flex-1 shadow-lg  p-1 text-sm rounded-xl cursor-pointer border bg-gray-300  border-gray-100'>Cancel</button>
             </div>
         </form>
         
@@ -149,3 +149,4 @@ const  PasswordSetting=()=> {
 }
 
 export default PasswordSetting
+

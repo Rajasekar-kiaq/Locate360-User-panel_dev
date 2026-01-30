@@ -23,7 +23,7 @@ const SelectTheater = () => {
       const HandleContinue = () =>{
 
     if(date && time && theater ){
-        navigate(`/selectseats/${theater}`);
+        navigate(`/selectseats`);
     }
 
     else{
@@ -36,13 +36,13 @@ const SelectTheater = () => {
 
             <div>
                  
-                 <div className=" text-center ml-15 mr-15 shadow-xl"> 
-                   <div className='border-gray-100 border-1 rounded-xl px-4'>
-                           <p className='font-bold text-xl text-start px-1 py-4 '> <MdOutlineDateRange  className=' display : inline-block'/>Select Date</p>
+                 <div className=" text-center ml-15 mr-15 "> 
+                   <div className='border-gray-100 border rounded-xl px-4'>
+                           <p className='font-bold text-xl text-start px-2 py-4 '> <MdOutlineDateRange  className=' display : inline-block '/>Select Date</p>
                        <div className='flex flex-col lg:flex-row  '>
                            {  timeseting.map((items) => (
                            <button  onClick = { ()=> setdate(items.day) }
-                               className='m-3 text-md font-bold px-10 py-1 border hover:bg-black hover:text-white border-gray-300 rounded-xl  lg:w-44 text-md'>
+                               className='m-3 text-md font-bold px-10 py-1 border cursor-pointer hover:bg-black hover:text-white border-gray-300 rounded-xl  lg:w-44 text-md'>
                                <p>{items.day}</p>
                                <p> {items.month}</p>
                                <p> {items.date} </p>
@@ -52,27 +52,31 @@ const SelectTheater = () => {
 
                    </div>
 
-                {  data.map((items) => (
 
-                <div key={items.id} className=" flex flex-col gap-2 m-3 shadow-xl p-6  ml-14 mr-14">
+                <div  className=" flex flex-col gap-2 m-3 shadow-md rounded-xl p-6  ml-14 mr-14">
                                 <p className=" text-gray-800 font-bold text-xl mb-2 "> <IoLocationOutline className=" display : inline-block"/>  Select Theater</p>
-                                <div onClick = { () => HandleTheater(items.name,items.prices)}
-                                className=" border-2 rounded-md border-gray-400 p-3 hover:bg-blue-200 text-left "> 
+                                {  data.map((items) => (
+                                  <>
+                                <div key={items.id} onClick = { () => HandleTheater(items.name,items.prices)}
+                                className="mt-4 border-2 rounded-md border-gray-200 p-3 hover:bg-gray-200 text-left "> 
                                     <p className=" font-bold text-xl"> {items.name} </p>
                                     <p> <IoLocationOutline className=" display : inline-block font-semibold "/> {items.address} </p>
                                       {
-                                        theater === `${items.name}` && <Time settime = {settime } />
+                                        theater === `${items.name}` && <Time  settime = {settime } />
                                       }
                                 </div>
-                             </div>  ))}
+                                      </>
+                             
+                            ))}
+                            </div> 
 
-                <div className="m-4 shadow-xl p-8 ml-14 mr-14 ">
+                <div className="m-4 shadow-xl  rounded-xl p-8 ml-14 mr-14 ">
                 <p className=" font-bold text-xl"> <HiOutlineTicket className=" display : inline-block"/> Booking Summary </p>
                 <div className=" flex flex-col gap-4 mt-3 ">
                     <div className=" ml-12 mb-2 ">  
                          <div className=" font-bold text-xl" > The Quantum Paradox </div>
                          <div> {theater} </div>
-                         <div className=" text-sm"> {time} , {date}  </div> 
+                         <div className=" text-sm "> {time}  {date}  </div> 
                         
                          <div className=" text-orange-900 bg-yellow-300 px-1 mt-1 display : inline-block  "> <FaRegStar className=" display : inline-block " /> <p className=" display : inline-block"> 4.5  </p></div>
                     </div>
@@ -83,12 +87,12 @@ const SelectTheater = () => {
                         </div>
                      <hr className=" text-gray-400" />
                      </div>
-                     <div className=" flex flex-row justify-between font-bold text-xl m-4 shadow-xl p-8  ml-15 mr-15" > 
-                        <div>Total Ammount</div>
+                     <div className=" flex flex-row rounded-xl justify-between font-bold text-xl m-4 shadow-xl p-8  ml-15 mr-15" > 
+                        <div>Total Amount</div>
                         <div> {amount} </div>
                      </div>
 
-                     <div onClick={HandleContinue} className="flex flex-row justify-center bg-blue-900 p-4 text-white py-2 m-4 shadow-xl p-8  ml-15 mr-15 ">
+                     <div onClick={HandleContinue} className="flex flex-row justify-center bg-blue-900  text-white py-2 m-4 shadow-xl p-8  ml-15 mr-15 ">
                         <div  > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div> </div>
 
             </div>

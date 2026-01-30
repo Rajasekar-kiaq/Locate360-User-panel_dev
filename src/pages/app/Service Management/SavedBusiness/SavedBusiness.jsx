@@ -26,7 +26,7 @@ const SavedBusiness=()=> {
   })
   return (
     <div>
-    <div className='bg-linear-to-tr min-h-screen from-pink-100 to-green-100'>
+    <div className='bg-linear-to-tr min-h-screen -mt-5 from-pink-100 to-green-100'>
       <div className='w-[80%] mx-auto pt-5'>
         <div className='flex items-center gap-2'>
             <span className='bg-orange-500 text-white p-2 font-bold rounded-full'><CiBookmark /></span>
@@ -39,11 +39,11 @@ const SavedBusiness=()=> {
            
         </div>
         <div className='flex items-center gap-5 mt-3'>
-            <button onClick={()=>setButtonClicked("GridView")} className={` ${buttonClicked==="GridView"?"bg-orange-600 text-white":"bg-white"} flex items-center p-3 gap-1 shadow-lg rounded-r-xl`}>
+            <button onClick={()=>setButtonClicked("GridView")} className={` ${buttonClicked==="GridView"?"bg-orange-600 text-white":"bg-white"} cursor-pointer flex items-center p-3 gap-1 shadow-lg rounded-r-xl`}>
                 <span><MdGridOn /></span>
                 <span>Grid View</span>
             </button>
-            <button onClick={()=>setButtonClicked("ListView")} className={` ${buttonClicked==="ListView"?"bg-orange-600 text-white":"bg-white"}  p-3 shadow-lg  flex items-center rounded-lg `}>
+            <button onClick={()=>setButtonClicked("ListView")} className={` ${buttonClicked==="ListView"?"bg-orange-600 text-white":"bg-white"} cursor-pointer  p-3 shadow-lg  flex items-center rounded-lg `}>
                 <span><IoIosList /></span>
                 <span>List View</span>
             </button>

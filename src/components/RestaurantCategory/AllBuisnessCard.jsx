@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import { LuPhone } from 'react-icons/lu'
 import pizza from "@/assets/RestaurantOverviewPage/AllBuisnessCard/pizza.jpeg"
 import { TfiMedallAlt } from "react-icons/tfi";
@@ -15,11 +15,12 @@ import { GrLocation } from "react-icons/gr";
 import { FaUserGroup } from "react-icons/fa6";
 import { RxCross2 } from "react-icons/rx";
 import { useNavigate, } from "react-router-dom";
+import { RestaurantContext } from "@/pages/app/Service Management/Restuarant Category/RestaurantContext";
 
 
-const AllBuisnessCard = ({ minRating, search, icon, minPrice, grid }) => {
+const AllBuisnessCard = ({ icon,   grid }) => {
   const navigate = useNavigate()
-
+const {minRating,minPrice ,search,} =useContext(RestaurantContext)
   console.log("minprice", minPrice)
   console.log(search, "search")
   const data = [{
@@ -95,11 +96,11 @@ const AllBuisnessCard = ({ minRating, search, icon, minPrice, grid }) => {
   return (
 
     <>
-      <div className={`w-full  rounded-2xl  gap-5 m-4 mt-4 grid grid-cols-1 shadow-lg   overflow-hidden`}>
+      <div className={`max-xl:w-[140%] w-full  rounded-2xl  gap-5 m-4 mt-4  shadow-lg   overflow-hidden`}>
 
 
 
-        <div className={`grid gap-4  ${grid === "grid" ? " grid grid-cols-3 w-[73%]  " : "grid grid-cols-1"}`}>
+        <div className={`grid  gap-4  ${grid === "grid" ? " grid grid-cols-3 lg:w-[70%] max-lg:w-[70%]   max-[810px]:grid-cols-2  " : "grid grid-cols-1"}`}>
           {data
             .filter((items) =>
 

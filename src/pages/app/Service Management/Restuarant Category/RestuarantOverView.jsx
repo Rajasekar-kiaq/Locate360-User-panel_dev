@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { CiSearch } from "react-icons/ci"
 import { CiLocationOn } from "react-icons/ci";
 import { FaRegFile } from "react-icons/fa";
@@ -16,15 +16,17 @@ import Contractors from '../../../../components/RestaurantCategory/Contractors';
 import Beauty from '../../../../components/RestaurantCategory/Beauty&spa';
 import AutoServices from '../../../../components/RestaurantCategory/AutoServices';
 import { RxCross2 } from "react-icons/rx";
-
+import {  RestaurantContext} from './RestaurantContext';
 
 
 
 const Restuarant = () => {
-    const [category, setCategory] = useState("Restaurants")
-    const [minRating, setMinRating] = useState("")
-    const [minPrice, setMinPrice] = useState("")
-    const [search, setSearch] = useState("")
+    const{category,setCategory,search,setSearch}=useContext(RestaurantContext)
+    console.log(RestaurantContext)
+       // const [category, setCategory] = useState("Restaurants")
+    //const [minRating, setMinRating] = useState("")
+    //const [minPrice, setMinPrice] = useState("")
+    //const [search, setSearch] = useState("")
     const [icon, setIcon] = useState("")
     const [grid, setGrid] = useState("")
 
@@ -90,42 +92,45 @@ const Restuarant = () => {
                 </p>
             </div>
 
-            <div className={` cursor-pointer xl:ml-105 lg:ml-75 md:ml-56 mb-3 flex  items-center gap-1 xl:w-[10%] lg:w-[14%] md:w-[19%]
-                    bg-gray-400  p-2 rounded-2xl text-white ${category === "Restaurants" ? "visible" : "hidden"}`}>
+            <div className={` cursor-pointer xl:ml-97 lg:ml-77 ml-55 mb-3   
+                      ${category === "Restaurants" ? "visible" : "hidden"}`}>
                 <p
-                    className='font-bold '>Restaurant</p>
-                <span onClick={() => setCategory("")}
-                    className='text-2xl font-bold'><RxCross2 /></span>
+                    className='font-bold flex  xl:w-[22%] lg:w-[22%] md:w-[25%] max-md:w-[40%] items-center justify-around gap-1 bg-gray-400 rounded-2xl text-white  px-2 py-1 text-center '>Restaurant
+                     <span onClick={() => setCategory("")}
+                    className='text-2xl font-bold'><RxCross2 /></span></p>
+               
             </div>
 
+            <div className='flex -mt-5  gap-3  '>
+                <div className='md:w-[30%] lg:w-[30%] mt-3 '>
+                   
 
-            <div className='flex   gap-3 -mt-5 '>
-                <div className='md:w-[30%] lg:w-[30%] mt-20'>
+                   
                     <Filters
-                        category={category}
-                        setCategory={setCategory}
-                        minRating={minRating}
-                        setMinRating={setMinRating}
-                        setMinPrice={setMinPrice}
+                        // category={category}
+                        // setCategory={setCategory}
+                        // minRating={minRating}
+                        // setMinRating={setMinRating}
+                        // setMinPrice={setMinPrice}
                     />
                 </div >
                 <div>
 
 
-                    <div className="mt-5 w-full  md:w-full xl:w-[145%] mx-auto">
+                    <div className="mt-5 w-full  md:w-full  xl:w-[145%] mx-auto">
 
                         {category === "Restaurants" && (
                             <AllBuisnessCard
-                                minRating={minRating}
-                                search={search}
+                               // minRating={minRating}
+                               // search={search}
                                 icon={icon}
-                                minPrice={minPrice}
+                                //minPrice={minPrice}
                                 grid={grid}
                             />
                         )}
                     </div>
 
-                    <div className=' mt-5 '>
+                    {/* <div className=' mt-5 '>
                         {category === "Hotels" && <Hotels />}
                     </div>
 
@@ -144,7 +149,7 @@ const Restuarant = () => {
 
                     <div>
                         {category === "Beauty & Spa" && <Beauty />}
-                    </div>
+                    </div> */}
 
                 </div>
             </div>

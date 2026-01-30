@@ -77,14 +77,37 @@ const SelectedSeatsComp = () => {
     0,
   );
 
+  const stepperdetails = [
+    { id: 1, name: "Select Show", no: 1, navi: "/Selectshow" },
+    {
+      id: 2,
+      name: "Select Seat",
+      no: <TiTick className="w-6 h-6" />,
+      navi: "/Selectseat",
+    },
+    { id: 3, name: "Food & Drinks", no: 3, navi: "/Food&drinks" },
+    { id: 4, name: "Payment", no: 4, navi: "/payment" },
+  ];
+
+  const ticdetails = [
+    { id: 1, amount: "₹300 Delux", name: "J-H (45 available)" },
+    { id: 2, amount: "₹200 Delux", name: "G-E (45 available)" },
+    { id: 3, amount: "₹160 Delux", name: "D-A (60 available)" },
+  ];
+  const availabledetails=[
+    {id:1, bgcolor:"bg-gray-200", name:"Available"},
+    {id:2, bgcolor:"bg-green-500", name:"Selected"},
+    {id:3, bgcolor:"bg-gray-700", name:"Booked"},
+
+  ]
   return (
     <>
-      <div className="mt-5">
-        <div className="">
+      <div className="mt-5 px-18">
+         {/* <div className=""> 
           <MovieDetails value={DetailsMovie} />
         </div>
 
-        <div className="shadow-2xl bg-gray-200 p-3">
+       <div className="shadow-2xl bg-gray-200 p-3">
           <div className="flex gap-4 ">
             <button className="flex gap-2 ml-4 text-sm mt-1">
               {" "}
@@ -100,81 +123,45 @@ const SelectedSeatsComp = () => {
           </div>
         </div>
 
-        <div className="flex justify-center shadow-2xl bg-gray-100 p-3 gap-3 ">
-          <button
-            className=" p-2 w-10 rounded-3xl bg-linear-to-r from-gray-900 to-gray-800 cursor-pointer"
-            onClick={() => navigate("/SelectShow")}
-          >
-            <div className="text-center text-white">1</div>
-          </button>
-          <h1 className="mt-2 text-sm">Select Show</h1>
-          <PiGreaterThan className=" mt-3 text-sm" />
+  
+         <div className=" flex flex-row justify-center gap-12 md:gap-4 mt-6 mb-4  rounded-md"> 
+                 { stepperdetails.map((item) => (
+                 <div key={item.id} className="flex justify-center gap-1 ">
+                   <div
+                  className=" p-2 w-10 rounded-3xl bg-linear-to-r from-gray-900 to-gray-800 cursor-pointer"
+                  onClick={() => navigate(item.navi)}>
+                  <div className="text-center text-white">{item.no}</div>
 
-          <button
-            className=" p-2 w-10 rounded-3xl bg-linear-to-r from-gray-900 to-gray-800 cursor-pointer"
-            onClick={() => navigate("/SelectedSeats")}
-          >
-            <div className="text-center text-white">
-              <TiTick className=" w-6 h-6" />
-            </div>
-          </button>
-          <h1 className="mt-2 text-sm">Select Seat</h1>
+                  </div>
+                   <button className=" display : inline-block mr-3 font:black hover:scale-105 font-bold" onClick={()=>navigate(item.navi)}> {item.name}</button>
+                   <PiGreaterThan className=" display : inline-block text-gray-500 mt-3" />
+                 </div>
+                 )) }
+             </div>*/}
 
-          <PiGreaterThan className=" mt-3 text-sm" />
-
-          <button
-            className=" p-2 w-10 rounded-3xl bg-linear-to-r from-gray-900 to-gray-800 cursor-pointer"
-            onClick={() => navigate("/FoodandDrinks")}
-          >
-            <div className="text-center text-white">3</div>
-          </button>
-          <h1 className="mt-2 text-sm">Food & Drinks</h1>
-
-          <PiGreaterThan className=" mt-3 text-sm" />
-
-          <button
-            className=" p-2 w-10 rounded-3xl bg-linear-to-r from-gray-900 to-gray-800 cursor-pointer"
-            onClick={() => navigate("/Payments")}
-          >
-            <div className="text-center text-white">4</div>
-          </button>
-          <h1 className="mt-2 text-sm">Payment</h1>
-        </div>
-
-        <div className=" mt-10 w-full rounded-2xl shadow-2xl">
-          <div className="flex mt-3 gap-4">
-            <RiSofaLine className="w-5 h-5 mt-1 ml-3" />
-            <h1 className=" font-bold mb-1">Select Seats</h1>
-            <h1 className="font-bold absolute right-10">
+        <div className=" px-10 mt-10 w-full rounded-2xl shadow-lg">
+          <div className="flex justify-between text-lg py-4 gap-4">
+           <div className="font-bold"> <RiSofaLine className="w-5 h-5  ml-3  mb-1 display : inline-block" /> Select Seats </div>
+            <h1 className="font-bold ">
               {selectedSeats.length} selected
             </h1>
           </div>
         </div>
 
-        <div className="flex mt-5 gap-3 text-center">
-          <div className="rounded-2xl shadow-2xl  p-6 w-100 ">
-            <div className="font-bold">
-              <h1>₹300 Delux</h1>
-              <h1 className="text-gray-600">J-H (45 available)</h1>
+        <div className="flex mt-5 mb-4 gap-3 text-center">
+          {ticdetails.map((items) => (
+            <div key={items.id} className="rounded-2xl shadow-2xl  p-6 w-full ">
+              <div className="font-bold">
+        
+                  <h1>{items.amount}</h1>
+                  <h1 className="text-gray-600">{items.name}</h1>
+              
+              </div>
             </div>
-          </div>
-
-          <div className="rounded-2xl shadow-2xl  p-6 w-100">
-            <div className="font-bold">
-              <h1>₹200 Regular</h1>
-              <h1 className="text-gray-600">G-E (45 available)</h1>
-            </div>
-          </div>
-
-          <div className="rounded-2xl shadow-2xl p-6 w-100">
-            <div className="font-bold">
-              <h1>₹160 Economy</h1>
-              <h1 className="text-gray-600"> D-A (60 available)</h1>
-            </div>
-          </div>
+          ))}
         </div>
 
-        <div className="w-full mt-5 h-1 rounded-3xl bg-gray-600"></div>
+        {/* <div className="w-full px-14 mt-5 h-1 rounded-3xl bg-gray-600"></div> */}
 
         <h1 className="text-sm  text-center mt-2 text-gray-700">
           Screen this way
@@ -210,15 +197,19 @@ const SelectedSeatsComp = () => {
             </div>
           </div>
 
-          <div className="flex gap-2 justify-center mb-2">
-            <div className="  border rounded-xl p-3 mt-4 bg-white"></div>
-            <h1 className="mt-4.5 text-sm">Available</h1>
-            <div className=" ml-3 rounded-xl p-3 w-4  mt-4 bg-green-500"></div>
-            <h1 className="mt-4.5 text-sm">Selected</h1>
-            <div className=" bg-gray-700 ml-3 rounded-xl p-3 w-4  mt-4"></div>
-            <h1 className="mt-4.5 text-sm">Booked</h1>
-          </div>
-        </div>
+       
+          <div className="flex  gap-3 justify-center mb-2">
+            {availabledetails.map((items)=>(
+                <div key={items.id} className="flex justify-center gap-3">
+
+              
+              <div className={`border rounded-full  w-8 h-8 mt-4 ${items.bgcolor}`}></div>
+              <h1 className="mt-5 text-sm">{items.name}</h1>
+                </div>
+
+))}
+</div>
+            </div>
 
         <div className=" m-1 shadow-2xl rounded-2xl p-8 ">
           <div className=" flex flex-col gap-4 ">
@@ -260,7 +251,7 @@ const SelectedSeatsComp = () => {
 
             <button
               className="flex flex-row justify-center cursor-pointer hover:shadow-2xl bg-green-400 p-2 font-bold rounded-xl  "
-              onClick={() => navigate("Food&DrinksPage")}
+              onClick={() => navigate("/Food&DrinksPage")}
             >
               <div className="text-center">
                 Continue{" "}

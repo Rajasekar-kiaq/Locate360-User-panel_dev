@@ -148,7 +148,7 @@ const phone=PhoneNumberValue.startsWith("0")
             <p className="opacity-50">Already have an Account?</p>
             <button
               type="button"
-              onClick={() => navigate("/login")}
+              onClick={() => navigate("/loginpage")}
               className="cursor-pointer  text-white rounded-lg   "
             >
                <span className="border-b-2 border-white/80">Login</span>

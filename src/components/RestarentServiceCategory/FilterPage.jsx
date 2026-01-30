@@ -60,9 +60,9 @@ const [clickPrice,setPriceClick]=useState("")
                     }}
                 className="h-4 w-4 accent-blue-600"
               />
-              <span className="text-sm sm:text-base">{item.name}</span>
+              <span className="lg:text-sm md:text-xs sm:text-base">{item.name}</span>
             </div>
-            <span className="text-sm text-gray-500 max-md:ml-4">{item.result}</span>
+            <span className="text-sm text-gray-500 min-md:ml-6 max-md:ml-4">{item.result}</span>
           </label>
         ))}
       </div>

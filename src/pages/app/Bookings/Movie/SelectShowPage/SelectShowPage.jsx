@@ -42,8 +42,8 @@ const SelectShowPage = () => {
 
       {/* Navbar */}
       <div className=" flex flex-row justify-between px-14 mt-5">
-        <div className="flex flex-row gap-2 justify-between " >
-          <div className=" cursor-pointer rounded-lg p-1 hover:bg-black hover:text-white"> <FaLessThan className=" display : inline-block" />
+        <div className="flex flex-row gap-2 items-center justify-between mb-2" >
+          <div className=" cursor-pointer rounded-lg p-1 text-lg hover : underline-offset-0 "> <FaLessThan className=" display : inline-block" />
             <div onClick={() => navigate("/")} className=" px-2 display : inline-block ">  Back </div>
           </div>
           <div>

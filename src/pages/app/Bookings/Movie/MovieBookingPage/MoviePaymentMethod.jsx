@@ -83,7 +83,7 @@ const MoviePaymentMethod = () => {
             </div>
           </div>
 
-          <div className="mx-1 mb-8 rounded-xl shadow-xl bg-white">
+          {/* <div className="mx-1 mb-8 rounded-xl shadow-xl bg-white">
             <div className="flex justify-start">
               <LuTicket className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
               <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
@@ -174,14 +174,14 @@ const MoviePaymentMethod = () => {
                 <div>Continue Booking</div>
               </button>
               <button
-                onClick={() => navigate("/fooddrinks")}
+                onClick={() => }
                 className="flex justify-center hover:bg-gray-100 cursor-pointer w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-medium"
               >
                 <div>Back</div>
                 <IoIosArrowBack className="my-auto" />
               </button>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </>

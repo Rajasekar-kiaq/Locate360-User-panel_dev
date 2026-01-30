@@ -70,7 +70,7 @@ const SelectTheater = () => {
                             ))}
                             </div> 
 
-                <div className="m-4 shadow-xl  rounded-xl p-8 ml-14 mr-14 ">
+                {/* <div className="m-4 shadow-xl  rounded-xl p-8 ml-14 mr-14 ">
                 <p className=" font-bold text-xl"> <HiOutlineTicket className=" display : inline-block"/> Booking Summary </p>
                 <div className=" flex flex-col gap-4 mt-3 ">
                     <div className=" ml-12 mb-2 ">  
@@ -86,7 +86,10 @@ const SelectTheater = () => {
                             <div> {amount} </div>
                         </div>
                      <hr className=" text-gray-400" />
-                     </div>
+                     </div> */}
+
+
+                     
                      <div className=" flex flex-row rounded-xl justify-between font-bold text-xl m-4 shadow-xl p-8  ml-15 mr-15" > 
                         <div>Total Amount</div>
                         <div> {amount} </div>

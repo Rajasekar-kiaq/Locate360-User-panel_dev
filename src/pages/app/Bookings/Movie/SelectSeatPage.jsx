@@ -259,15 +259,15 @@ const SelectedSeatsComp = () => {
               </div>
             </button>
 
-            <button
+            {/* <button
               className="flex flex-row justify-center border cursor-pointer hover:shadow-2xl rounded-3xl p-4 py-2 font-bold "
-              onClick={() => navigate("SelectShowPage")}
+              // onClick={() => navigate("SelectShowPage")}
             >
               <div>
                 <PiLessThan className=" display : inline-block mr-3 mb-0.5 " />{" "}
                 Back
               </div>
-            </button>
+            </button> */}
           </div>
         </div>
       </div>

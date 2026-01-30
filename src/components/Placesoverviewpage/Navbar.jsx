@@ -1,23 +1,76 @@
-import React from 'react'
-import { LuBuilding2 } from "react-icons/lu";
-import { PiLessThanBold } from "react-icons/pi";
-import { IoLocationOutline } from "react-icons/io5";
-import { useNavigate } from 'react-router-dom';
+
+
+import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const Navbar = () => {
-  const navigate =useNavigate()
+  const navigate = useNavigate();
+
+  const [active, setactive] = useState("Home");
+
+  const data = [
+    {
+      name: "Home",
+      navi: "/",
+      active: "active"
+
+    },
+    {
+      name: "My Account",
+      navi: "/",
+      active: "inactive"
+    },
+    {
+      name: "For Business",
+      navi: "/",
+      active: "inactive"
+    },
+    {
+      name: "Sign In",
+      navi: "/loginpage",
+      active: "inactive"
+    },
+  ]
+
+  const HandleClick = (item) =>{
+
+    setactive(item.name);
+    navigate(item.navi)
+
+  }
+
   return (
-    <div>
-    <div className='flex justify-between p-3'>
-    <div className='flex' onClick={()=>navigate("/dashboard")}>
-        <PiLessThanBold className='m-2 md:ml-10' /><p className='m-1'>Back</p> 
-        <LuBuilding2 className='m-2 bg-black text-white w-6 h-6 rounded-md p-1 ' /><p className='m-1 text-xl font-semibold'>Locate 360</p>
-    </div>
-    <div className='flex'>
-      <IoLocationOutline className='m-2 w-5 h-5'/><p className='m-1 md:mr-10'>Mumbai, Maharashtra Edit</p>      
-    </div>
-    </div>
-    </div>
+    <>
+      <nav className="bg-white shadow-md py-3 w-full">
+        {/* Centered container */}
+        <div className="max-w-7xl mx-auto flex justify-between items-center px-6">
+
+          {/* Logo Section */}
+          <div className="flex items-center gap-2">
+            <img
+              src="/Images/icon.png"
+              alt="logo"
+              className="w-9 h-9 p-1 rounded-full bg-gray-200"
+            />
+            <h1 className="font-semibold text-xl text-gray-800">Locate360</h1>
+          </div>
+
+          {/* Navigation Links + Button */}
+          <div className="flex items-center gap-10">
+            <ul className="hidden md:flex gap-10 text-gray-800 font-medium">
+              {data.map((item) => (
+                <li onClick={() => HandleClick(item)} className= {`
+                  ${ active == item.name ? "bg-gray-900 p-3 rounded-md text-white" : "hover:bg-gray-800 hover:text-white hover:rounded-md p-3"}
+                  cursor-pointer transition`}>{item.name}</li>
+              ))
+              }
+            </ul>
+          </div>
+
+        </div>
+      </nav>
+    </>
+
   )
 }
 

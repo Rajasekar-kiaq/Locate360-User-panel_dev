@@ -59,7 +59,7 @@ const FromOurBlogDetails = () => {
           </button>
           <p className="m-1">Back</p>
           <LuBuilding2 className="m-2 bg-black text-white w-6 h-6 rounded-md p-1 " />
-          <p className="m-1 text-xl font-semibold">User Panel</p>
+          <p className="m-1 text-xl font-semibold">Locate360</p>
         </div>
         <div className="flex gap-1">
           <IoShareSocialOutline className="w-8 h-8 border border-gray-200 rounded-2xl p-1 m-2" />
@@ -159,7 +159,7 @@ const FromOurBlogDetails = () => {
         </div>
       </div>
 
-      <div className="my-5 p-5 shadow">
+      <div className="my-5 p-5 ">
         <p className="text-2xl font-bold my-2">Categories</p>
 
         {categories.map((category) => (

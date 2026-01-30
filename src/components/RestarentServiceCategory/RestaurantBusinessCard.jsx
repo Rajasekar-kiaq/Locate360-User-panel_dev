@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react'
 import { LuPhone } from 'react-icons/lu'
 import pizza from '@/assets/RestaurantsServiceCategory/pizza.jpeg'
@@ -222,14 +223,14 @@ if(filterPrice){
             <div className="flex mb-4 gap-x-3 w-full">
               
              <div onClick={()=>Navigate(`${routePath.app.restaurentservicecategory}/call/:id`)}
-              className="flex items-center justify-center gap-x-1.5 flex-1 bg-white text-sm font-semibold px-5 md:py-1.5 lg:py-2 border-2 border-gray-200 rounded-xl">
+              className="flex items-center cursor-pointer justify-center gap-x-1.5 flex-1 bg-white text-sm font-semibold px-5 md:py-1.5 lg:py-2 border-2 border-gray-200 rounded-xl">
                 <LuPhone />
-                <button className='max-md:text-xs min-md:text-sm'>Call</button>
+                <button className='max-md:text-xs min-md:text-sm cursor-pointer'>Call</button>
               </div>
             
               <div onClick={()=>Navigate(`${routePath.app.restaurentservicecategory}/availability `)}
-               className=" flex-1 flex  items-center justify-center text-white bg-orange-500 px-5 md:py-1.5 lg:py-2 border-2 border-gray-200 rounded-xl">
-                <button className='max-md:text-xs min-md:text-sm   md:ml-0'>See Availability</button>
+               className=" flex-1 flex  items-center justify-center cursor-pointer  text-white bg-orange-500 px-5 md:py-1.5 lg:py-2 border-2 border-gray-200 rounded-xl">
+                <button className='max-md:text-xs min-md:text-sm cursor-pointer  md:ml-0'>See Availability</button>
                 
                 
         </div>

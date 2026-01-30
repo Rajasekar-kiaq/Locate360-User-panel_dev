@@ -11,7 +11,7 @@ const MoveListsComp = () => {
 
   return (
     <>
-    <div className="px-4">
+    <div className="px-7">
       <div className="p-1 rounded-xl shadow-sm flex gap-2 bg-violet-200 w-fit">
         <TbMovie className="text-violet-600 mt-1 w-4 h-3.5" />
         <div className="text-violet-600 text-sm">Now Showing</div>
@@ -26,14 +26,14 @@ const MoveListsComp = () => {
           <IoIosArrowRoundForward className="mt-0.5 w-6 h-5" />
         </div>
       </div>
-      <div className="text-sm text-gray-500">
+      <div className="text-sm text-gray-500 mt-1">
         Book tickets for the latest blockbusters
       </div>
 
-      <div className="mt-12 grid lg:grid-cols-6 md:grid-cols-3 sm:grid-cols-2 gap-6">
+      <div className="mt-5 grid lg:grid-cols-6 md:grid-cols-3 grid-cols-1 gap-6">
         {data.map((value) => (
           <div onClick={() => navigate(`/movie/${value.id}`,{state:value})}>
-                      <div className="rounded-2xl shadow-sm w-full  ">
+                      <div className="rounded-2xl shadow-sm w-full min-h-30 lg:min-h-85 cursor-pointer hover:scale-105 hover ">
                           <div className="h-56 w-full bg-no-repeat bg-cover bg-center rounded-t-2xl" style={{backgroundImage:`url(${value.image})`}}>
                               <div className="w-fit flex gap-1 bg-yellow-400 rounded-xl p-1 relative top-2 left-3 "><FaRegStar className="mt-1 w-4 h-3"/><div className="text-sm">{value.star}</div></div>
                           </div>

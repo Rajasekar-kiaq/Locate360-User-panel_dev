@@ -19,7 +19,9 @@ const BillTravelComp = ({ items }) => {
                     <p className=" mb-6">{items.details}</p>
                 </div>
                 <div >
-                    <div> <p className=" display : inline-block text-blue-700 cursor-pointer"> Explore More  </p> <FaArrowRight className=" display : inline-block text-blue-700 " /></div>
+                    <div> <p
+                    onClick={() => navigate('/comingsoon')}
+                    className=" display : inline-block text-blue-700 cursor-pointer"> Explore More  </p> <FaArrowRight className=" display : inline-block text-blue-700 " /></div>
                 </div>
             </div>
 

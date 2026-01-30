@@ -8,12 +8,15 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import SelectedSeatsComp from "../SelectSeatPage";
 import FoodDrinksPage from "../MovieBookingPage/Food&DrinksPage";
 import MoviePaymentMethod from "../MovieBookingPage/MoviePaymentMethod";
+import { PiLessThanBold } from "react-icons/pi";
+import { LuBuilding2 } from "react-icons/lu";
 
 const SelectShowPage = () => {
-  const navigate=useNavigate()
+  
 
   const { state } = useLocation();
   const [button,setbutton] = useState("Select Show");
+  const navigate = useNavigate()
 
   console.log(state);
 
@@ -40,16 +43,16 @@ const SelectShowPage = () => {
     <div>
 
       {/* Navbar */}
-      <div className=" flex flex-row justify-between px-14 mt-3">
-        <div className="flex items-center flex-row justify-between " >
-          <div className=" hover:bg-blue-100 rounded-lg cursor-pointer" onClick={() => navigate("/dashboard")}> <FaLessThan className=" display : inline-block" />
-            <div  className=" px-2 display : inline-block ">  Back </div>
-          </div>
+      <div className=" flex flex-row justify-between px-14 mt-5">
+        <div className="flex flex-row gap-2 justify-between " >
+          <div className=" cursor-pointer rounded-lg py-2 hover:bg-black hover:text-white hover:scale-95" onClick={() => navigate("/")}> <PiLessThanBold className=" display : inline-block" />
+                      <div  className=" px-2 display : inline-block ">  Back </div>
+                    </div>
           <div>
             <PiBuildingApartmentFill className="display : inline-block w-8 h-8 bg-gray-600 shadow p-2 text-white rounded-lg" />
-            <div className=" display : inline-block px-2 font-semibold text-lg ">locate360</div></div>
+            <div className=" display : inline-block px-2 py-1 font-bold text-lg  ">locate360</div></div>
         </div>
-        <div className=" bg-red-500 px-1 rounded-xl  text-white">
+        <div className=" bg-orange-500 px-1 rounded-xl  text-white">
           <TfiTicket className="display : inline-block " />
           <div className=" display: inline-block p-1 ">{state.name}</div>
         </div>
@@ -64,13 +67,13 @@ const SelectShowPage = () => {
 
           <div className='px-15 w-full text-white bg-gradient-to-r from-violet-900 to-red-200 py-3 mt-2'>
             <img src={state.image} alt="" className='rounded-2xl py-2 w-32 h-40' />
-            <button className='bg-violet-300 rounded-md text-sm flex'>
+            <button className='bg-violet-300 rounded-md text-sm flex p-1'>
               Now Booking
             </button>
             <p className='md:text-5xl font-bold text-3xl mt-2'>{state.name}</p>
             <div className='flex gap-4 mt-3'>
               <div>
-                <button className='bg-violet-300 rounded-md text-sm'>{state.genre}</button>
+                <button className='bg-violet-300 rounded-md text-sm p-1'>{state.genre}</button>
               </div>
               <div>2h 30min</div>
               <div>UA</div>
@@ -86,7 +89,7 @@ const SelectShowPage = () => {
           {selectpageindex.map((items) => (
             <div >
               <div className=" display : inline-block px-2  bg-gray-500 rounded-xl mr-2 text-white"> {items.id} </div>
-              <button onClick={()=>setbutton(items.name)} className=" display : inline-block mr-3 font:black hover:scale-105"> {items.name}</button>
+              <button onClick={()=>setbutton(items.name)} className=" display : inline-block mr-3 cursor-pointer font:black hover:scale-105"> {items.name}</button>
               <PiGreaterThan className=" display : inline-block text-gray-500 " />
             </div>
           ))}
@@ -98,7 +101,7 @@ const SelectShowPage = () => {
           < div >
 
             {  button === "Select Show" &&
-              <div className=" ml-12 mr-12 ">
+              <div className=" ml-12 mr-12 mt-5">
                 <SelectTheater />
               </div>}
 

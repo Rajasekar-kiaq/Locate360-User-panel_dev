@@ -1,15 +1,22 @@
-import React from 'react'
+import React from "react";
 import { useParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { TbDeviceTvOld } from "react-icons/tb";
 import { FaArrowRight } from "react-icons/fa6";
 import { MdOutlineElectricBolt } from "react-icons/md";
-import { IoWaterOutline } from "react-icons/io5";
+import { IoShareSocialOutline, IoWaterOutline } from "react-icons/io5";
 import { BsFire } from "react-icons/bs";
 import { AiOutlineInsurance } from "react-icons/ai";
 import { FaMobileAlt } from "react-icons/fa";
 import { useState } from "react";
+<<<<<<< HEAD
+ import { ToastContainer, toast } from 'react-toastify';
+=======
+import { CiBookmarkPlus } from "react-icons/ci";
+import { LuBuilding2 } from "react-icons/lu";
+import { PiLessThanBold } from "react-icons/pi";
+>>>>>>> 3b20f1bf301c7aae07e8effd40de8682d70635c9
 
 const BillsRecharge = () => {
   const navigate = useNavigate();
@@ -19,6 +26,7 @@ const BillsRecharge = () => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm();
 
@@ -37,7 +45,7 @@ const BillsRecharge = () => {
           id: 1,
           label: "Mobile Number",
           name: "Mobilenumber",
-          type: "text",
+          type: "number",
           placeholder: "1234567",
           validation: { required: "This field is required" },
         },
@@ -65,7 +73,7 @@ const BillsRecharge = () => {
           id: 1,
           label: "Consumer Number",
           name: "Consumernumber",
-          type: "text",
+          type: "number",
           placeholder: "1234567",
           validation: { required: "This field is required" },
         },
@@ -93,7 +101,7 @@ const BillsRecharge = () => {
           id: 1,
           label: "Customer Id / RMN",
           name: "Customerid",
-          type: "text",
+          type: "number",
           placeholder: "1234567",
           validation: { required: "This field is required" },
         },
@@ -121,7 +129,7 @@ const BillsRecharge = () => {
           id: 1,
           label: "Consumer Number/ID",
           name: "Consumernumber",
-          type: "text",
+          type: "number",
           placeholder: "1234567",
           validation: { required: "This field is required" },
         },
@@ -149,7 +157,7 @@ const BillsRecharge = () => {
           id: 1,
           label: "Consumer Number",
           name: "Consumernumber",
-          type: "text",
+          type: "number",
           placeholder: "1234567",
           validation: { required: "This field is required" },
         },
@@ -177,7 +185,7 @@ const BillsRecharge = () => {
           id: 1,
           label: "Policy Number",
           name: "Policynumber",
-          type: "text",
+          type: "number",
           placeholder: "1234567",
           validation: { required: "This field is required" },
         },
@@ -216,8 +224,8 @@ const BillsRecharge = () => {
     },
     {
       type: "dth",
-      Customerid: "767979832",
-      Provider: "Airtel Digital TV",
+      Customerid: "768978998",
+      Provider: "",
       accnumber: "21123456",
       name: "Jhon Doe",
       period: "Nov 2025",
@@ -243,7 +251,7 @@ const BillsRecharge = () => {
     },
     {
       type: "insurance",
-      Customerid: "7088776555",
+      Customerid: "823792839",
       Provider: "LIC",
       accnumber: "990934596",
       name: "Robert Williams",
@@ -256,13 +264,11 @@ const BillsRecharge = () => {
   const [selectBill, setSelectBill] = useState(null);
 
   const onSubmit = (data) => {
-    console.log(data);
-    
-    let customerData = ""
-    if(data.Customerid) customerData =data.Customerid
-    if(data.Consumernumber) customerData =data.Consumernumber
-    if(data.Mobilenumber) customerData =data.Mobilenumber
-    if(data.Policynumber) customerData =data.Policynumber
+    let customerData = "";
+    if (data.Customerid) customerData = data.Customerid;
+    if (data.Consumernumber) customerData = data.Consumernumber;
+    if (data.Mobilenumber) customerData = data.Mobilenumber;
+    if (data.Policynumber) customerData = data.Policynumber;
 
     const providerData = data.Provider?.toLowerCase().trim();
 
@@ -270,26 +276,25 @@ const BillsRecharge = () => {
       (item) =>
         item.type === id &&
         item.Customerid === customerData &&
-        item.Provider.toLowerCase().includes(providerData)
+        item.Provider.toLowerCase().includes(providerData),
     );
-    console.log(billDetail); 
-    
-
-    if (!billDetail) {
-      alert("bill not found");
-      return
+    if(!billDetail){
+      toast.error('Bill not found')
     }
-
-
-    setSelectBill(billDetail);
+    else{
+      setSelectBill(billDetail);
     setBill(true);
-
-
+    navigate(`/billtravelbooking/${id}`)
+    }
+    reset()
   };
 
   return (
     <>
+     
+     <ToastContainer />
       {!bill && (
+        
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex justify-center items-center">
             <div className="w-full md:max-w-2xl lg:max-w-4xl xl:max-w-6xl mx-auto my-8 rounded-xl shadow-xl bg-white ">
@@ -317,7 +322,7 @@ const BillsRecharge = () => {
                     <input
                       type={field.type}
                       {...register(field.name, field.validation)}
-                      className="border border-gray-300 w-full text-sm rounded p-1 my-1"
+                      className="border border-gray-300 w-full text-sm rounded p-1 my-1 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                       placeholder={field.placeholder}
                     />
                     {errors[field.name] && (
@@ -330,8 +335,9 @@ const BillsRecharge = () => {
               </div>
               <div className="mx-6">
                 <button
+
                   type="submit"
-                  className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1 cursor-pointer"
+                  className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-2 cursor-pointer"
                 >
                   <h2 className="font-semibold text-white text-xs md:text-sm">
                     {filterBill.button}
@@ -346,10 +352,10 @@ const BillsRecharge = () => {
 
       {bill && selectBill && (
         <div className="flex justify-center items-center">
-          <div className=" w-full max-w-6xl mx-auto my-8 rounded-xl shadow-xl bg-white">
+          <div className=" w-full max-w-6xl mx-2 my-8 rounded-xl shadow-xl bg-white">
             <div className="flex justify-start gap-2 m-4">
               <div className={`${filterBill.bg2}  rounded-3xl my-auto p-3`}>
-                <filterBill.logo1 className="my-auto"/>
+                <filterBill.logo1 className="my-auto" />
               </div>
               <h2 className="font-bold text-lg my-auto">Bill Details</h2>
             </div>
@@ -400,8 +406,8 @@ const BillsRecharge = () => {
             </div>
             <div className="mx-6">
               <button
-                onClick={() => navigate("/paymentmethod",
-                  {
+                onClick={() =>
+                  navigate("/paymentmethod", {
                     state: {
                       amount: selectBill.amtpay,
                       type: id,
@@ -410,11 +416,10 @@ const BillsRecharge = () => {
                       logo1: billData.logo1,
                       bg1: billData.bg1,
                       bg2: billData.bg2,
-
                     },
-                  }
-                )}
-                className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1"
+                  })
+                }
+                className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1 cursor-pointer"
               >
                 <h2 className="font-semibold text-white text-xs md:text-sm">
                   Pay Now

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { CiSearch } from "react-icons/ci"
 import { CiLocationOn } from "react-icons/ci";
 import { FaRegFile } from "react-icons/fa";
@@ -16,15 +16,17 @@ import Contractors from '../../../../components/RestaurantCategory/Contractors';
 import Beauty from '../../../../components/RestaurantCategory/Beauty&spa';
 import AutoServices from '../../../../components/RestaurantCategory/AutoServices';
 import { RxCross2 } from "react-icons/rx";
-
+import {  RestaurantContext} from './RestaurantContext';
 
 
 
 const Restuarant = () => {
-    const [category, setCategory] = useState("Restaurants")
-    const [minRating, setMinRating] = useState("")
-    const [minPrice, setMinPrice] = useState("")
-    const [search, setSearch] = useState("")
+    const{category,setCategory,search,setSearch}=useContext(RestaurantContext)
+    console.log(RestaurantContext)
+       // const [category, setCategory] = useState("Restaurants")
+    //const [minRating, setMinRating] = useState("")
+    //const [minPrice, setMinPrice] = useState("")
+    //const [search, setSearch] = useState("")
     const [icon, setIcon] = useState("")
     const [grid, setGrid] = useState("")
 
@@ -99,15 +101,17 @@ const Restuarant = () => {
                
             </div>
 
-
             <div className='flex -mt-5  gap-3  '>
                 <div className='md:w-[30%] lg:w-[30%] mt-3 '>
+                   
+
+                   
                     <Filters
-                        category={category}
-                        setCategory={setCategory}
-                        minRating={minRating}
-                        setMinRating={setMinRating}
-                        setMinPrice={setMinPrice}
+                        // category={category}
+                        // setCategory={setCategory}
+                        // minRating={minRating}
+                        // setMinRating={setMinRating}
+                        // setMinPrice={setMinPrice}
                     />
                 </div >
                 <div>
@@ -117,16 +121,16 @@ const Restuarant = () => {
 
                         {category === "Restaurants" && (
                             <AllBuisnessCard
-                                minRating={minRating}
-                                search={search}
+                               // minRating={minRating}
+                               // search={search}
                                 icon={icon}
-                                minPrice={minPrice}
+                                //minPrice={minPrice}
                                 grid={grid}
                             />
                         )}
                     </div>
 
-                    <div className=' mt-5 '>
+                    {/* <div className=' mt-5 '>
                         {category === "Hotels" && <Hotels />}
                     </div>
 
@@ -145,7 +149,7 @@ const Restuarant = () => {
 
                     <div>
                         {category === "Beauty & Spa" && <Beauty />}
-                    </div>
+                    </div> */}
 
                 </div>
             </div>

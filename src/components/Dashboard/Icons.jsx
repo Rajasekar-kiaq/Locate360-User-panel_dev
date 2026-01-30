@@ -27,70 +27,89 @@ const Icons = () => {
         {
             icon: <IoRestaurantOutline className=" bg-orange-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Restaurants",
+            navi: "/allservices/restaurentservicecategory"
         },
         {
             icon: <FaBuilding className=" bg-blue-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Hotels",
+            navi: "/comingsoon",
+
+
         },
         {
             icon: <WiStars className=" bg-pink-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Beauty & SPA",
+            navi: "/comingsoon",
         },
         {
             icon: <IoHome  className=" bg-green-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Home Services",
+            navi: "/comingsoon",
         },
         {
             icon: <CgCap className=" bg-yellow-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Contractors",
+            navi: "/comingsoon",
         },
         {
             icon: <FaCarSide className=" bg-red-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Auto Services",
+            navi: "/comingsoon",
         },
         {
             icon: <FaShoppingBag className=" bg-violet-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Shopping",
+            navi: "/comingsoon",
         },
         {
             icon: <GiHealthPotion className=" bg-pink-700 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Health",
+            navi: "/comingsoon",
         },
         {
             icon: <GiGraduateCap className=" bg-violet-700 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Education",
+            navi: "/comingsoon",
         },
         {
             icon: <IoIosFitness className=" bg-teal-400 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Fitness",
+            navi: "/comingsoon",
         },
         {
             icon: <MdPets className=" bg-yellow-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Pets",
+            navi: "/comingsoon",
         },
         {
             icon: <MdEventNote className=" bg-cyan-400 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Events",
+            navi: "/comingsoon",
         },
         {
             icon: <MdOutlineFlight className=" bg-blue-600 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Travel",
+            navi: "/billtravelbooking"
         },
         {
             icon: <FaMusic className=" bg-purple-400 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Entertainment",
+            navi: "/comingsoon",
         },
         {
             icon: <GoLaw className=" bg-gray-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Legal",
+            navi: "/comingsoon",
         },
         {
             icon: <CiBank className=" bg-green-700 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Financial",
+            navi: "/comingsoon",
         },
         {
             icon: <MdOutlineRealEstateAgent className=" bg-amber-700 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
             name : "Real Estate",
+            navi: "/comingsoon",
         },
         {
             icon: <MdMoreHoriz className=" bg-gray-500 text-white rounded-full w-12 h-12 p-3 display : inline-block "/>,
@@ -105,7 +124,7 @@ const Icons = () => {
         <div className="grid grid-cols-3 lg:grid-cols-9 md:grid-cols-5 ">
             {
                 data.map((items)=>(
-                    <div onClick ={ () => navigate(items.navi)}className="flex flex-col p-6  text-center gap-2">
+                    <div onClick ={ () => navigate(items.navi)}className="flex flex-col p-6 cursor-pointer text-center gap-2">
                         <div> {items.icon }</div>
                         <div>{items.name}</div>
                     </div>

@@ -27,7 +27,7 @@ const PopularCities = () => {
 
                 <div className="grid grid-cols-6 gap-3 mt-10 justify-center items-center ">
                     {itemdetails.map((items) => (
-                        <div key={items.id} className="p-3 md:p-4 rounded-2xl border border-gray-200 flex flex-col justify-center items-center">
+                        <div key={items.id} className="p-3 md:p-4 cursor-pointer hover:shadow-lg rounded-2xl border border-gray-200 flex flex-col justify-center items-center">
                             <IoLocationOutline />
                             <div>{items.name}</div>
                         </div>

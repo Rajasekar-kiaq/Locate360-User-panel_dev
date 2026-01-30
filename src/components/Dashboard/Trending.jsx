@@ -26,6 +26,8 @@ const TrendingNow = ()=>{
                 <div key={items.id} className={`rounded-3xl shadow-md p-2 bg-stone-200 hover:shadow-2xl text-center ${items.wid}`}>🔥{items.name}</div>
             ))}
             </div>
+        
+        
         </div>
         </>
 

@@ -51,11 +51,11 @@ const FromOurBlogDetails = () => {
     <div>
       <div className="flex justify-between p-3">
         <div className="flex">
-         <div className=" cursor-pointer rounded-lg py-2 hover:bg-black hover:text-white"> <PiLessThanBold className=" display : inline-block" />
-            <div onClick={() => navigate("/")} className=" px-2 display : inline-block ">  Back </div>
+         <div className=" cursor-pointer rounded-lg py-2 hover:bg-black hover:text-white hover:scale-95" onClick={() => navigate("/")}> <PiLessThanBold className=" display : inline-block" />
+            <div  className="py-1 px-2 display : inline-block ">  Back </div>
           </div>
-          <LuBuilding2 className="m-2 bg-black text-white w-6 h-6 rounded-md p-1 " />
-          <p className="m-1 text-xl font-semibold">Locate360</p>
+          <LuBuilding2 className="mt-3 ml-3 bg-black text-white w-6 h-6 rounded-md p-1 " />
+          <p className="mt-2 ml-2 text-xl font-semibold">Locate360</p>
         </div>
         <div className="flex gap-1">
           <IoShareSocialOutline className="w-8 h-8 border border-gray-200 rounded-2xl p-1 m-2" />
@@ -75,8 +75,8 @@ const FromOurBlogDetails = () => {
           placeholder="Write a comment"
         />
 
-        <button className="my-3 bg-black text-white p-2 rounded-xl">
-          <FaRegCommentAlt className="inline-block mx-1" />
+        <button className="my-3 bg-black text-white p-2 rounded-xl cursor-pointer">
+          <FaRegCommentAlt className="inline-block mx-1 " />
           Post comment
         </button>
 
@@ -93,7 +93,7 @@ const FromOurBlogDetails = () => {
             <p className="mb-3">
               <FaRegThumbsUp className="inline-block mx-2" />
               {comment.likes}
-              <button className="mx-2">reply</button>
+              <button className="mx-2 font-bold cursor-pointer">Reply</button>
             </p>
           </div>
         ))}
@@ -108,7 +108,7 @@ const FromOurBlogDetails = () => {
           Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nostrum,
           natus?
         </p>
-        <button className="bg-black w-full text-white rounded-3xl p-1 my-2">
+        <button className="bg-black w-full text-white rounded-3xl p-1 my-2 cursor-pointer">
           Follow
         </button>
       </div>
@@ -162,7 +162,7 @@ const FromOurBlogDetails = () => {
           <button
             key={category}
             onClick={() => setActiveCategory(category)}
-            className={`border border-gray-300 rounded-xl px-2 m-2 ${
+            className={`border border-gray-300 rounded-xl px-2 m-2 cursor-pointer ${
               activeCategory === category
                 ? "bg-green-200 border-green-600"
                 : "hover:bg-green-100"

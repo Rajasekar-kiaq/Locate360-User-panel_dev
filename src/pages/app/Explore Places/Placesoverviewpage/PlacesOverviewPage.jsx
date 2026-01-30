@@ -102,7 +102,7 @@ const PlacesOverviewPage = () => {
   }
 
   return (
-    <div>
+    <div className="min-h-screen">
       
           <div>
     <div className='flex justify-between p-3'>
@@ -128,7 +128,7 @@ const PlacesOverviewPage = () => {
         onClick={() => {
           setActiveCategory(category);
         }}
-        className={`m-2 p-2 rounded-2xl border border-gray-300
+        className={`m-2 p-2 rounded-2xl border border-gray-300 cursor-pointer
         ${activeCategory === category ? "bg-black text-white" : ""}`}
       >
         {category === "All" ? "All Places" : category}
@@ -153,7 +153,7 @@ const PlacesOverviewPage = () => {
         </div>
       </div>
 
-      <div className="md:grid grid-cols-3 px-8">
+      <div className="md:grid grid-cols-3 px-8 pb-6">
         {filteredPlaces.map((place) => (
           <Card key={place.id} data={place} />
         ))}

@@ -5,11 +5,14 @@ import { useNavigate } from "react-router-dom";
 import { TbDeviceTvOld } from "react-icons/tb";
 import { FaArrowRight } from "react-icons/fa6";
 import { MdOutlineElectricBolt } from "react-icons/md";
-import { IoWaterOutline } from "react-icons/io5";
+import { IoShareSocialOutline, IoWaterOutline } from "react-icons/io5";
 import { BsFire } from "react-icons/bs";
 import { AiOutlineInsurance } from "react-icons/ai";
 import { FaMobileAlt } from "react-icons/fa";
 import { useState } from "react";
+import { CiBookmarkPlus } from "react-icons/ci";
+import { LuBuilding2 } from "react-icons/lu";
+import { PiLessThanBold } from "react-icons/pi";
 
 const BillsRecharge = () => {
   const navigate = useNavigate();
@@ -281,7 +284,7 @@ const BillsRecharge = () => {
       {!bill && (
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex justify-center items-center">
-            <div className="w-full max-w-6xl mx-2 my-8 rounded-xl shadow-xl bg-white ">
+            <div className="w-full md:max-w-2xl lg:max-w-4xl xl:max-w-6xl mx-auto my-8 rounded-xl shadow-xl bg-white ">
               <div className={`${filterBill.bg1} rounded-t-xl`}>
                 <div className="flex justify-start gap-2 p-4">
                   <div className={`${filterBill.bg2} rounded-3xl my-auto p-3`}>
@@ -306,7 +309,7 @@ const BillsRecharge = () => {
                     <input
                       type={field.type}
                       {...register(field.name, field.validation)}
-                      className="border border-gray-300 w-full text-sm rounded p-1 my-1"
+                      className="border border-gray-300 w-full text-sm rounded p-2 my-1"
                       placeholder={field.placeholder}
                     />
                     {errors[field.name] && (
@@ -320,12 +323,12 @@ const BillsRecharge = () => {
               <div className="mx-6">
                 <button
                   type="submit"
-                  className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1 cursor-pointer"
+                  className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-2 cursor-pointer"
                 >
                   <h2 className="font-semibold text-white text-xs md:text-sm">
                     {filterBill.button}
                   </h2>
-                  <filterBill.logo2 className="my-auto text-xs md:text-sm text-white" />
+                  <filterBill.logo2 className="my-auto text-xs md:text-sm text-white " />
                 </button>
               </div>
             </div>

@@ -20,7 +20,7 @@ const HeroSection = () => {
         return ()=>clearInterval(timer)
     },[Images])
   return (
-    <div className='px-6'>
+    <div className=''>
         
            <div 
             className="w-full max-sm:w-[95%] max-sm:mx-auto min-h-screen shadow-2xl text-white relative bg-cover bg-center "

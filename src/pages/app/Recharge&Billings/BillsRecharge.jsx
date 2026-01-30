@@ -5,12 +5,18 @@ import { useNavigate } from "react-router-dom";
 import { TbDeviceTvOld } from "react-icons/tb";
 import { FaArrowRight } from "react-icons/fa6";
 import { MdOutlineElectricBolt } from "react-icons/md";
-import { IoWaterOutline } from "react-icons/io5";
+import { IoShareSocialOutline, IoWaterOutline } from "react-icons/io5";
 import { BsFire } from "react-icons/bs";
 import { AiOutlineInsurance } from "react-icons/ai";
 import { FaMobileAlt } from "react-icons/fa";
 import { useState } from "react";
+<<<<<<< HEAD
  import { ToastContainer, toast } from 'react-toastify';
+=======
+import { CiBookmarkPlus } from "react-icons/ci";
+import { LuBuilding2 } from "react-icons/lu";
+import { PiLessThanBold } from "react-icons/pi";
+>>>>>>> 3b20f1bf301c7aae07e8effd40de8682d70635c9
 
 const BillsRecharge = () => {
   const navigate = useNavigate();
@@ -331,7 +337,7 @@ const BillsRecharge = () => {
                 <button
 
                   type="submit"
-                  className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-1 cursor-pointer"
+                  className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-2 cursor-pointer"
                 >
                   <h2 className="font-semibold text-white text-xs md:text-sm">
                     {filterBill.button}

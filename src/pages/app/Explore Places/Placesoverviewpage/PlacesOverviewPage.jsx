@@ -153,7 +153,7 @@ const PlacesOverviewPage = () => {
         </div>
       </div>
 
-      <div className="md:grid grid-cols-3 px-8">
+      <div className="md:grid grid-cols-3 px-8 pb-6">
         {filteredPlaces.map((place) => (
           <Card key={place.id} data={place} />
         ))}

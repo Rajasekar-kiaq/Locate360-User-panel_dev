@@ -17,7 +17,7 @@ export const outdata = [
   {
     id: 1,
     title: "Bills & Recharge",
-    details: "Pay Your bills & Recharge instantly with localFind " ,
+    details: "Pay Your bills & Recharge instantly with locate360 " ,
     data: [
       {
         id: 1,
@@ -79,7 +79,7 @@ export const outdata = [
         billdetails: "Book Train Tickets",
         logo: IoMdTrain,
         bg: "bg-green-200 text-green-900",
-        route :"/bookingpage",
+        route :"/comingsoon",
       },
       {
         name: "Hotel",
@@ -93,7 +93,7 @@ export const outdata = [
         billdetails: "Drive Easy AnyWhere",
         logo: FaCarSide,
         bg: "bg-violet-200 text-violet-900",
-        route :"/bookingpage",
+        route :"/comingsoon",
       }
 
     ]

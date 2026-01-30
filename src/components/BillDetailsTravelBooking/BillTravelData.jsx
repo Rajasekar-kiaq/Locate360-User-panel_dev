@@ -17,7 +17,7 @@ export const outdata = [
   {
     id: 1,
     title: "Bills & Recharge",
-    details: "Pay Your bills & Recharge instantly with localFind " ,
+    details: "Pay Your bills & Recharge instantly with locate360 " ,
     data: [
       {
         id: 1,

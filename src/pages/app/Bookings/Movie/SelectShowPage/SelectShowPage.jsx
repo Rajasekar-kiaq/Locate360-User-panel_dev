@@ -8,6 +8,8 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import SelectedSeatsComp from "../SelectSeatPage";
 import FoodDrinksPage from "../MovieBookingPage/Food&DrinksPage";
 import MoviePaymentMethod from "../MovieBookingPage/MoviePaymentMethod";
+import { PiLessThanBold } from "react-icons/pi";
+import { LuBuilding2 } from "react-icons/lu";
 
 const SelectShowPage = () => {
   
@@ -43,12 +45,12 @@ const SelectShowPage = () => {
       {/* Navbar */}
       <div className=" flex flex-row justify-between px-14 mt-5">
         <div className="flex flex-row gap-2 justify-between " >
-          <div className=" cursor-pointer rounded-lg p-1 hover:bg-black hover:text-white"> <FaLessThan className=" display : inline-block" />
-            <div onClick={() => navigate("/dashboard")} className=" px-2 display : inline-block ">  Back </div>
-          </div>
+          <div className=" cursor-pointer rounded-lg py-2 hover:bg-black hover:text-white hover:scale-95" onClick={() => navigate("/")}> <PiLessThanBold className=" display : inline-block" />
+                      <div  className=" px-2 display : inline-block ">  Back </div>
+                    </div>
           <div>
             <PiBuildingApartmentFill className="display : inline-block w-8 h-8 bg-gray-600 shadow p-2 text-white rounded-lg" />
-            <div className=" display : inline-block px-2 font-semibold text-lg ">locate360</div></div>
+            <div className=" display : inline-block px-2 py-1 font-bold text-lg  ">locate360</div></div>
         </div>
         <div className=" bg-orange-500 px-1 rounded-xl  text-white">
           <TfiTicket className="display : inline-block " />

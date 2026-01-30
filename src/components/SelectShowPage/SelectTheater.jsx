@@ -1,4 +1,4 @@
-import react, { useState } from "react";
+import { useState } from "react";
 import Data from "./TheaterData";
 import Time from "./Time";
 import { IoLocationOutline } from "react-icons/io5";
@@ -8,6 +8,8 @@ import { useNavigate } from "react-router-dom";
 import { PiGreaterThan } from "react-icons/pi";
 import { MdOutlineDateRange } from "react-icons/md";
 import DateData from "./DateData";
+import React from "react";
+import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
 
 const SelectTheater = () => {
     const [theater,settheater] = useState();
@@ -36,13 +38,13 @@ const SelectTheater = () => {
 
             <div>
                  
-                 <div className=" text-center ml-15 mr-15 "> 
+                 <div className=" text-center ml-10 mr-10 "> 
                    <div className='border-gray-100 border rounded-xl px-4'>
-                           <p className='font-bold text-xl text-start px-2 py-4 '> <MdOutlineDateRange  className=' display : inline-block '/>Select Date</p>
-                       <div className='flex flex-col lg:flex-row  '>
+                           <p className='font-bold text-xl text-start px-2 py-4 '> <MdOutlineDateRange  className=' display : inline-block '/><span className="pt-1 ml-2">Select Date</span></p>
+                       <div className='grid grid-cols-7 gap-2 pb-4 '>
                            {  timeseting.map((items) => (
                            <button  onClick = { ()=> setdate(items.day) }
-                               className='m-3 text-md font-bold px-10 py-1 border cursor-pointer hover:bg-black hover:text-white border-gray-300 rounded-xl  lg:w-44 text-md'>
+                               className={`text-md font-bold ${date === items.day? "bg-black text-white":"bg-white hover:bg-gray-500 hover:text-white"} p-2 border cursor-pointer  border-gray-300 rounded-xl text-md`}>
                                <p>{items.day}</p>
                                <p> {items.month}</p>
                                <p> {items.date} </p>
@@ -53,7 +55,7 @@ const SelectTheater = () => {
                    </div>
 
 
-                <div  className=" flex flex-col gap-2 m-3 shadow-md rounded-xl p-6  ml-14 mr-14">
+                <div  className=" flex flex-col gap-2 m-3 shadow-md rounded-xl p-6  ml-10 mr-10">
                                 <p className=" text-gray-800 font-bold text-xl mb-2 "> <IoLocationOutline className=" display : inline-block"/>  Select Theater</p>
                                 {  data.map((items) => (
                                   <>
@@ -70,32 +72,44 @@ const SelectTheater = () => {
                             ))}
                             </div> 
 
-                <div className="m-4 shadow-xl  rounded-xl p-8 ml-14 mr-14 ">
+                <div className="m-4 shadow-xl  rounded-xl p-8 ml-10 mr-10 ">
                 <p className=" font-bold text-xl"> <HiOutlineTicket className=" display : inline-block"/> Booking Summary </p>
                 <div className=" flex flex-col gap-4 mt-3 ">
                     <div className=" ml-12 mb-2 ">  
                          <div className=" font-bold text-xl" > The Quantum Paradox </div>
                          <div> {theater} </div>
-                         <div className=" text-sm "> {time}  {date}  </div> 
+                         <div className=" text-sm font-bold pt-3 pb-3"> {time}  {date}  </div> 
                         
                          <div className=" text-orange-900 bg-yellow-300 px-1 mt-1 display : inline-block  "> <FaRegStar className=" display : inline-block " /> <p className=" display : inline-block"> 4.5  </p></div>
                     </div>
                         </div>
-                        <div className=" flex flex-row justify-between"> 
+                        <div className=" mt-1 flex flex-row justify-between"> 
                             <div> Convinience Fee</div>
                             <div> {amount} </div>
                         </div>
                      <hr className=" text-gray-400" />
                      </div>
-                     <div className=" flex flex-row rounded-xl justify-between font-bold text-xl m-4 shadow-xl p-8  ml-15 mr-15" > 
+                     <div className=" flex flex-row rounded-xl relative font-bold text-xl m-4 shadow-xl p-8  ml-10 mr-10" > 
                         <div>Total Amount</div>
-                        <div> {amount} </div>
-                     </div>
+                        <div className="absolute right-4"> {amount} </div>
+                      <div className="flex flex-col">
 
-                     <div onClick={HandleContinue} className="flex flex-row justify-center bg-blue-900  text-white py-2 m-4 shadow-xl p-8  ml-15 mr-15 ">
-                        <div  > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div> </div>
+                        </div>
+                        </div>
+                        <div className="mr-17 pb-8">
+              <button
+                onClick={HandleContinue}
+                className="flex justify-center ml-10 font-medium cursor-pointer w-full gap-3 bg-gray-800 hover:bg-black rounded-xl text-white text-sm p-2 "
+                >
+                <div>Continue</div>
+                <IoIosArrowForward className="my-auto" />
+              </button>
 
-            </div>
+                  </div>
+             
+                </div>
+
+
           )
 
 }

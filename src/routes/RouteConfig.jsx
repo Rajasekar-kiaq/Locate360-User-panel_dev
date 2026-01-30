@@ -2,6 +2,8 @@ import React from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { routePath } from "./routePath.js"
 import { lazy, Suspense } from 'react';
+import { RiLoader5Line } from "react-icons/ri";
+
 const BillTravel = lazy(() => import('@/pages/app/Billdetails&travelbooking/BillTravel'));
 const Enquirey3 = lazy(() => import('@/components/RestaurantCategory/Enquirey'));
 const ComingSoon = lazy(() => import('@/components/comingSoon/ComingSoon'));
@@ -56,7 +58,7 @@ import ScrollTop from '@/components/scrolltop/ScrollTop.jsx';
 const RouteConfig = () => {
   return (
 
-    <Suspense fallback={<div> Loading....</div>}>
+    <Suspense fallback={<div className=' min-h-screen flex justify-center items-center text-3xl gap-2'> <RiLoader5Line className="mt-1 animate-spin"/>  Loading....</div>}>
       <ScrollTop/>
       <Routes>
         <Route path={routePath.app.applayout} element={<AppLayout />}>

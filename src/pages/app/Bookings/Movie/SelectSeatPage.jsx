@@ -9,6 +9,8 @@ import { useNavigate } from "react-router-dom";
 import MovieDetails from "@/components/SelectSeatPage/moviedetails";
 import TheaterDetailsComp from "@/components/SelectSeatPage/theaterdetails";
 import { TiTick } from "react-icons/ti";
+import React from "react";
+import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
 
 const SelectedSeatsComp = () => {
   const navigate = useNavigate();
@@ -211,7 +213,7 @@ const SelectedSeatsComp = () => {
 </div>
             </div>
 
-        <div className=" m-1 shadow-2xl rounded-2xl p-8 ">
+        <div className=" m-1 shadow-2xl rounded-2xl p-8 mt-6 mb-10">
           <div className=" flex flex-col gap-4 ">
             <p className=" font-bold text-xl">
               {" "}
@@ -249,25 +251,22 @@ const SelectedSeatsComp = () => {
               <div> ₹ {totalSeatPrice + ConvinenceFees}</div>
             </div>
 
-            <button
-              className="flex flex-row justify-center cursor-pointer hover:shadow-2xl bg-green-400 p-2 font-bold rounded-xl  "
-              onClick={() => navigate("/Food&DrinksPage")}
-            >
-              <div className="text-center">
-                Continue{" "}
-                <PiGreaterThan className=" display : inline-block ml-2 " />
-              </div>
-            </button>
-
-            <button
-              className="flex flex-row justify-center border cursor-pointer hover:shadow-2xl rounded-3xl p-4 py-2 font-bold "
-              onClick={() => navigate("SelectShowPage")}
-            >
-              <div>
-                <PiLessThan className=" display : inline-block mr-3 mb-0.5 " />{" "}
-                Back
-              </div>
-            </button>
+             <div className="mx-4">
+              <button
+                onClick={() => navigate("/food&drinks")}
+                className="flex justify-center font-medium cursor-pointer w-full gap-3 bg-gray-800 hover:bg-black rounded-xl text-white text-sm p-2 my-4"
+              >
+                <div>Continue</div>
+                <IoIosArrowForward className="my-1" />
+              </button>
+              <button
+                onClick={() => navigate("/selectseats")}
+                className="flex justify-center hover:bg-gray-100 cursor-pointer w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-medium"
+              >
+                <div>Back</div>
+                <IoIosArrowBack className="my-auto" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

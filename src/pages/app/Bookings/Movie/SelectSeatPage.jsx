@@ -3,7 +3,7 @@ import { PiGreaterThan } from "react-icons/pi";
 import { HiOutlineTicket } from "react-icons/hi";
 import { PiLessThan } from "react-icons/pi";
 import { LuBuilding2 } from "react-icons/lu";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { RiSofaLine } from "react-icons/ri";
 import { useNavigate } from "react-router-dom";
 import MovieDetails from "@/components/SelectSeatPage/moviedetails";
@@ -11,8 +11,9 @@ import TheaterDetailsComp from "@/components/SelectSeatPage/theaterdetails";
 import { TiTick } from "react-icons/ti";
 import BookingSummary from "@/components/SelectShowPage/BookingSummary1";
 import BookingSummary2 from "@/components/SelectShowPage/BookingSummary2";
+import { Update } from "vite";
 
-const SelectedSeatsComp = () => {
+const SelectedSeatsComp = ({updateBooking}) => {
   const navigate = useNavigate();
 
   const [DetailsMovie, setDetailsMovie] = useState({
@@ -102,44 +103,17 @@ const SelectedSeatsComp = () => {
     { id: 3, bgcolor: "bg-gray-700", name: "Booked" },
 
   ]
+
+  useEffect(()=>{
+    updateBooking(prev => ({
+      ...prev,
+      selectedSeats,
+  }))
+  }
+  ,[])
   return (
     <>
       <div className="mt-5 px-18">
-        {/* <div className=""> 
-          <MovieDetails value={DetailsMovie} />
-        </div>
-
-       <div className="shadow-2xl bg-gray-200 p-3">
-          <div className="flex gap-4 ">
-            <button className="flex gap-2 ml-4 text-sm mt-1">
-              {" "}
-              <PiLessThan className="w-3 h-3 mt-2" />
-              <h1 className="mt-0.5" onClick={() => navigate("/")}>
-                Back
-              </h1>
-            </button>
-            <div className=" p-3 w-10 rounded-2xl bg-linear-to-r from-gray-900 to-gray-800">
-              <LuBuilding2 className="text-white" />
-            </div>
-            <div className="font-bold text-2xl mt-0.5">Locate360</div>
-          </div>
-        </div>
-
-  
-         <div className=" flex flex-row justify-center gap-12 md:gap-4 mt-6 mb-4  rounded-md"> 
-                 { stepperdetails.map((item) => (
-                 <div key={item.id} className="flex justify-center gap-1 ">
-                   <div
-                  className=" p-2 w-10 rounded-3xl bg-linear-to-r from-gray-900 to-gray-800 cursor-pointer"
-                  onClick={() => navigate(item.navi)}>
-                  <div className="text-center text-white">{item.no}</div>
-
-                  </div>
-                   <button className=" display : inline-block mr-3 font:black hover:scale-105 font-bold" onClick={()=>navigate(item.navi)}> {item.name}</button>
-                   <PiGreaterThan className=" display : inline-block text-gray-500 mt-3" />
-                 </div>
-                 )) }
-             </div>*/}
 
         <div className=" px-10 mt-10 w-full rounded-2xl shadow-lg">
           <div className="flex justify-between text-lg py-4 gap-4">
@@ -212,9 +186,6 @@ const SelectedSeatsComp = () => {
             ))}
           </div>
         </div>
-
-        {/* <BookingSummary /> */}
-        <BookingSummary2 selectedseats={selectedSeats} />
         
       </div>
     </>

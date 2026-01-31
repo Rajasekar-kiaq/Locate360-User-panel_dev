@@ -6,7 +6,7 @@ import { LuClock4 } from "react-icons/lu";
 import { FaCheck } from "react-icons/fa6";
 import { FaRegStar } from "react-icons/fa6";
 
-const BookingSummary = ({value,date,time,theater}) => {
+const BookingSummary = ({booking,step}) => {
      
   // console.log(props.age);
   // console.log(value.name);
@@ -21,11 +21,18 @@ const BookingSummary = ({value,date,time,theater}) => {
                       </h2>
                     </div>
                   <div className="flex flex-row gap-5"> 
-                    <div> <img src={value.image} alt="" className='rounded-2xl ml-4 w-32 h-36' /></div>
+                
+            {  
+            
+            step === 1 && 
+
+            <div>
+
+                <div>    <div> <img src={booking.movie?.image} alt="" className='rounded-2xl ml-4 w-32 h-36' /></div>
                      <div className="flex flex-col mb-10 ">
-                      <h2 className="font-bold text-lg"> {value.name}</h2>
+                      <h2 className="font-bold text-lg"> {booking.movie?.name}</h2>
                       <h3 className="font-medium text-sm text-gray-600">
-                        {value.genre}
+                        {booking.movie?.genre}
                       </h3>
                       <div className="bg-orange-200 flex justify-start gap-1 text-orange-800 px-1 w-max mt-1 rounded-sm">
                         <FaRegStar className="my-auto" />
@@ -33,77 +40,51 @@ const BookingSummary = ({value,date,time,theater}) => {
                       </div>
                     </div> </div>
 
-                   {  <div>
+                 
                     <hr className="text-gray-400 mx-4 my-4" />
                     <div className="felx flex-col">
                       <div className="flex justify-start gap-2">
                         <CiLocationOn className="ml-4 my-auto" />
-                       <h2 className="font-semibold text-sm">{theater}</h2>
+                       <h2 className="font-semibold text-sm">{booking.theater}</h2>
                         
                       </div>
                       <div className="flex justify-start gap-2">
                         <SlCalender className="ml-4 my-auto text-sm" />
-                        <h2 className="font-semibold text-sm">{date}</h2>
+                        <h2 className="font-semibold text-sm">{booking.date}</h2>
                       </div>
                       <div className="flex justify-start gap-2">
                         <LuClock4 className="ml-4 my-auto text-sm" />
-                        <h2 className="font-semibold text-sm">{time}</h2>
+                        <h2 className="font-semibold text-sm">{booking.time}</h2>
                       </div>
                     </div>
-                    </div> }
-        
-        
-                    {/* <hr className="text-gray-400 mx-4 my-4" />
-        
-                    <div className="felx flex-col ml-4">
-                      <h2 className="font-semibold text-lg">Food & Beverages</h2>
-                      <div className="my-2 mr-4">
-                        <div className="flex justify-between">
-                          <h2 className="font-semibold text-sm">Popcorn (Large) x</h2>
-                          <h2 className="font-semibold text-sm">$25</h2>
-                        </div>
-                        <div className="flex justify-between">
-                          <h2 className="font-semibold text-sm">Popcorn (Medium) x</h2>
-                          <h2 className="font-semibold text-sm">$15</h2>
-                        </div>
-                        <div className="flex justify-between">
-                          <h2 className="font-semibold text-sm">Coke (Large) x</h2>
-                          <h2 className="font-semibold text-sm">$12</h2>
-                        </div>
-                      </div>
-                      <h2 className="font-semibold text-sm">Food Total:</h2>
-                      <h2 className="font-semibold text-sm">$520</h2>
-                    </div>
-        
-                    <hr className="text-gray-400 mx-4 my-4" />
-                    <div className="flex flex-col ml-4 mr-4">
-                      <div className="flex justify-between">
-                        <h3 className="text-sm font-semibold">Subtotal</h3>
-                        <h3 className="font-semibold text-sm">$152</h3>
-                      </div>
-                      <div className="flex justify-between">
-                        <h3 className="text-sm font-semibold">Convenience Fee</h3>
-                        <h3 className="text-sm font-semibold">$76</h3>
-                      </div>
-                    </div>
-                    <hr className="text-gray-400 mx-4 my-4" />
-                    <div className="flex justify-between mx-4">
-                      <h3 className="text-lg font-semibold">Total Amount</h3>
-                      <h3 className="text-lg font-semibold">$1596</h3>
-                    </div>
-                    <div className="mx-4 pb-4"> */}
-                      {/* <button
-                        onClick={handlePayment}
-                        className="flex justify-center font-medium cursor-pointer w-full gap-3 bg-green-600 hover:bg-black rounded-xl text-white text-sm p-2 my-4"
-                      >
-                        <FaCheck className="my-auto" />
-                        <div>Continue Booking</div>
-                      </button> */}
-                      
-                    </div>
-                  </div>
 
-    // </div>
+                    </div> }
+
+{ step >=2 &&
+                    <div>
+      <hr className="text-gray-400 mx-4 my-4" />
+      <div className="font-bold text-2xl">
+        Selected Seats ({selectedseats.length})
+      </div>
+      <div className="text-gray-600">
+        Selected Seats: {selectedseats.join(", ")}
+      </div>
+      <div className="flex gap-2">
+        Tickets :<div> {selectedseats.length}</div>
+      </div>
+      <hr className=" text-gray-400" />
+
+    </div> }
+
+
+                    </div>
+
+                    </div>
+
+                    </div>
+              
+        
+      
 
     )
 }

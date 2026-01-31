@@ -9,46 +9,81 @@ import SelectedSeatsComp from "../SelectSeatPage";
 import FoodDrinksPage from "../MovieBookingPage/Food&DrinksPage";
 import MoviePaymentMethod from "../MovieBookingPage/MoviePaymentMethod";
 import { IoIosArrowBack } from "react-icons/io";
+import BookingSummary from "@/components/SelectShowPage/BookingSummary1";
 
 const SelectShowPage = () => {
 
 
   const { state } = useLocation();
-  const [button, setbutton] = useState("Select Show");
+  const [activeId, setactiveId] = useState(1);
   const navigate = useNavigate()
 
   console.log(state.value.name);
+
+  const [booking, setBooking] = useState({
+    movie: state.value,
+    theater: "",
+    date: "",
+    time: "",
+    amount: 0,
+    seats: [],
+    food: [],
+  });
 
   const selectpageindex = [
     {
       id: 1,
       name: "Select Show",
-      comp : <SelectTheater  value={state.value}  />
+      comp: (
+        <SelectTheater
+          value={state.value}
+          booking={booking}
+          updateBooking={setBooking}
+          onContinue={() => setactiveId(2)}
+        />
+      ),
     },
     {
       id: 2,
       name: "Select Seats",
-      comp : <SelectedSeatsComp/>,
+      comp: (
+        <SelectedSeatsComp
+          booking={booking}
+          updateBooking={setBooking}
+          onBack={() => setactiveId(1)}
+          onContinue={() => setactiveId(3)}
+        />
+      ),
     },
     {
       id: 3,
       name: "Food & Drinks",
-      comp : <FoodDrinksPage/>,
+      comp: (
+        <FoodDrinksPage
+          booking={booking}
+          updateBooking={setBooking}
+          onBack={() => setactiveId(2)}
+          onContinue={() => setactiveId(4)}
+        />
+      ),
     },
     {
       id: 4,
       name: "Payment",
-      comp : <MoviePaymentMethod/>,
+      comp: (
+        <MoviePaymentMethod
+          booking={booking}
+          updateBooking={setBooking}
+          onBack={() => setactiveId(3)}
+        />
+      ),
     },
   ];
 
 
-  const HandleClick = ()=> {
-    if(button === "Select Show")
-      <SelectedSeatsComp />
-      // setbutton === "select"
 
-  }
+  const activestep = selectpageindex.find(item => item.id === activeId)
+
 
   return (
     <div>
@@ -106,39 +141,47 @@ const SelectShowPage = () => {
 
         </div>
 
+
+
         < div >
 
-        {
-        
-        selectpageindex.map((item) => (
-        button === item.name &&
-         <div> <div className=" ml-12 mr-12 mt-5">
-            {item.comp}
-          </div>
+          {
 
-        <div onClick={ ()=>  setbutton(selectpageindex[(item.id)].name)} className="flex flex-row justify-center bg-blue-900  text-white py-2 m-4 shadow-xl p-8  ml-15 mr-15 ">
-          <div  > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div> </div> 
-              
+            activestep && (
 
-             {item.id >= 2 &&
-           <button
+              <div> <div className=" ml-12 mr-12 mt-5">
+                {activestep.comp}
+              </div>
 
-           onClick={()=> setbutton(selectpageindex[(item.id-2)].name)}    
-                className="flex justify-center hover:bg-gray-100 cursor-pointer w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-medium"
-              >
-                <div>Back</div>
-                <IoIosArrowBack className="my-auto" />
-              </button> }
-          </div>
-          ))} 
+                
+                  <div className="w-1/3">
+                    <BookingSummary booking={booking} step ={activeId} />
+                  </div>
+                
+                {activeId <= 3 &&
+                  <div onClick={() => setactiveId(activeId + 1)} className="flex flex-row justify-center bg-blue-900  text-white py-2 m-4 shadow-xl p-8  ml-15 mr-15 ">
+                    <div  > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div> </div>}
+
+
+                {activeId >= 2 &&
+                  <button
+
+                    onClick={() => setactiveId(activeId - 1)}
+                    className="flex justify-center hover:bg-gray-100 cursor-pointer w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-medium"
+                  >
+                    <div>Back</div>
+                    <IoIosArrowBack className="my-auto" />
+                  </button>}
+              </div>
+            )}
+
+        </div>
+
+
 
       </div>
 
 
-
-      </div>
-
-      
     </div >
   )
 }

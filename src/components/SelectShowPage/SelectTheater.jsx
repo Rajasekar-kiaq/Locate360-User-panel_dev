@@ -1,4 +1,4 @@
-import react, { useState } from "react";
+import react, { useEffect, useState } from "react";
 import Data from "./TheaterData";
 import Time from "./Time";
 import { IoLocationOutline } from "react-icons/io5";
@@ -11,28 +11,28 @@ import DateData from "./DateData";
 import BookingSummary from "./BookingSummary1";
 import SelectedSeatsComp from "@/pages/app/Bookings/Movie/SelectSeatPage";
 
-const SelectTheater = ({value}) => {
+const SelectTheater = ({updateBooking }) => {
     const [theater,settheater] = useState();
     const [timeseting] = useState(DateData);
     const [time, settime] = useState();
     const [amount,setamount] = useState();
     const [date,setdate] = useState();
+
     const HandleTheater = (theatername,prices) =>{
          settheater(theatername);
          setamount(prices);
     }
-    const navigate = useNavigate();
-      const HandleContinue = () =>{
+  
+     useEffect(() => {
+  updateBooking(prev => ({
+    ...prev,
+    theater,
+    date,
+    time,
+    amount
+  }));
+}, [theater, date, time, amount]);
 
-    if(date && time && theater ){
-        <SelectedSeatsComp/> 
-    }
-
-    else{
-      alert( " click all the three date time and theater ");
-    }
-     
-  }
      const [data] = useState(Data);
           return (
 
@@ -43,7 +43,7 @@ const SelectTheater = ({value}) => {
                            <p className='font-bold text-xl text-start px-2 py-4 '> <MdOutlineDateRange  className=' display : inline-block '/>Select Date</p>
                        <div className='flex flex-col lg:flex-row  '>
                            {  timeseting.map((items) => (
-                           <button  onClick = { ()=> setdate(items.day) }
+                           <button key = {items.day}  onClick = { ()=> setdate(items.day) }
                                className='m-3 text-md font-bold px-10 py-1 border cursor-pointer hover:bg-black hover:text-white border-gray-300 rounded-xl  lg:w-44 text-md'>
                                <p>{items.day}</p>
                                <p> {items.month}</p>
@@ -70,36 +70,7 @@ const SelectTheater = ({value}) => {
                                       </>
                              
                             ))}
-                            </div> 
-
-                {/* <div className="m-4 shadow-xl  rounded-xl p-8 ml-14 mr-14 ">
-                <p className=" font-bold text-xl"> <HiOutlineTicket className=" display : inline-block"/> Booking Summary </p>
-                <div className=" flex flex-col gap-4 mt-3 ">
-                    <div className=" ml-12 mb-2 ">  
-                         <div className=" font-bold text-xl" > The Quantum Paradox </div>
-                         <div> {theater} </div>
-                         <div className=" text-sm "> {time}  {date}  </div> 
-                        
-                         <div className=" text-orange-900 bg-yellow-300 px-1 mt-1 display : inline-block  "> <FaRegStar className=" display : inline-block " /> <p className=" display : inline-block"> 4.5  </p></div>
-                    </div>
-                        </div>
-                        <div className=" flex flex-row justify-between"> 
-                            <div> Convinience Fee</div>
-                            <div> {amount} </div>
-                        </div>
-                     <hr className=" text-gray-400" />
-                     </div> */}
-                     
-                      
-                      <BookingSummary time ={time} date ={date} value={value} theater={theater}/>
-
-{/*                      
-                     <div className=" flex flex-row rounded-xl justify-between font-bold text-xl m-4 shadow-xl p-8  ml-15 mr-15" > 
-                        <div>Total Amount</div>
-                        <div> {amount} </div>
-                     </div> */}
-
-                     
+                            </div>  
 
             </div>
           )

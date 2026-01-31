@@ -9,7 +9,7 @@ import SelectedSeatsComp from "../SelectSeatPage";
 import FoodDrinksPage from "../MovieBookingPage/Food&DrinksPage";
 import MoviePaymentMethod from "../MovieBookingPage/MoviePaymentMethod";
 import { IoIosArrowBack } from "react-icons/io";
-import BookingSummary from "@/components/SelectShowPage/BookingSummary";
+import BookingSummary from "@/components/SelectShowPage/BookingSummary1";
 
 const SelectShowPage = () => {
 
@@ -18,15 +18,15 @@ const SelectShowPage = () => {
   const [activeId, setactiveId] = useState(1);
   const navigate = useNavigate()
 
-  // console.log(state.name);
+  console.log(state.value.name);
 
   const [booking, setBooking] = useState({
-    movie: state,
+    movie: state.value,
     theater: "",
     date: "",
     time: "",
     amount: 0,
-    selectedSeats: [],
+    seats: [],
     food: [],
   });
 
@@ -36,7 +36,7 @@ const SelectShowPage = () => {
       name: "Select Show",
       comp: (
         <SelectTheater
-          value={state}
+          value={state.value}
           booking={booking}
           updateBooking={setBooking}
           onContinue={() => setactiveId(2)}
@@ -98,8 +98,8 @@ const SelectShowPage = () => {
             <div className=" display : inline-block px-2 py-1 font-bold text-lg  ">locate360</div></div>
         </div>
         <div className=" bg-orange-500 px-1 rounded-xl  text-white">
-          {/* <TfiTicket className="display : inline-block " /> */}
-          <div className=" display: inline-block p-1 ">{state.name}</div>
+          <TfiTicket className="display : inline-block " />
+          <div className=" display: inline-block p-1 ">{state.value.name}</div>
         </div>
       </div>
 
@@ -110,15 +110,15 @@ const SelectShowPage = () => {
         <div className=" w-full ">
           {/* <Home />  */}
 
-          <div className='px-15 w-full text-white bg-gradient-to-r from-violet-900 to-red-200 py-3 mt-2'>
-            <img src={state.image} alt="" className='rounded-2xl py-2 w-32 h-40' />
+          <div className='px-15 w-full text-white bg-linear-to-r from-violet-900 to-red-200 py-3 mt-2'>
+            <img src={state.value.image} alt="" className='rounded-2xl py-2 w-32 h-40' />
             <button className='bg-violet-300 rounded-md text-sm flex p-1'>
               Now Booking
             </button>
-            <p className='md:text-5xl font-bold text-3xl mt-2'>{state.name}</p>
+            <p className='md:text-5xl font-bold text-3xl mt-2'>{state.value.name}</p>
             <div className='flex gap-4 mt-3'>
               <div>
-                <button className='bg-violet-300 rounded-md text-sm p-1'>{state.genre}</button>
+                <button className='bg-violet-300 rounded-md text-sm p-1'>{state.value.genre}</button>
               </div>
               <div>2h 30min</div>
               <div>UA</div>
@@ -134,12 +134,14 @@ const SelectShowPage = () => {
           {selectpageindex.map((items) => (
             <div >
               <div className=" display : inline-block px-2  bg-gray-500 rounded-xl mr-2 text-white"> {items.id} </div>
-              <button onClick={() => setactiveId(items.id)} className=" display : inline-block mr-3 font:black hover:scale-105"> {items.name}</button>
+              <button onClick={() => setbutton(items.name)} className=" display : inline-block mr-3 font:black hover:scale-105"> {items.name}</button>
               <PiGreaterThan className=" display : inline-block text-gray-500 " />
             </div>
           ))}
 
         </div>
+
+
 
         < div >
 

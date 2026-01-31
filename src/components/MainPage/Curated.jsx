@@ -20,7 +20,7 @@ const Curated = () =>{
         },
         {
            img : cimage2,
-           name : "uxury SPA & Saloons",
+           name : "Luxury SPA & Saloons",
            details : "Pamper yourself with premium services",
            places : "89 places"
         },
@@ -59,14 +59,14 @@ const Curated = () =>{
                 <div className="flex flex-row justify-between"> 
                    <div> <p className="text-3xl mt-4 font-bold"> Curated Just for you </p>
                     <p className="text-gray-700"> Explore handpicked collections of top rated bussiness</p></div>
-                    <div className="border-1 border-gray-3x00 p-1 px-2 rounded-lg h-10 mr-4"> View All <FaArrowRight className="display : inline-block"/></div>
+                    <div className="border-1 border-gray-3x00 p-1 px-2 rounded-lg cursor-pointer hover:bg-gray-200 transition transform duration-300 font-medium h-10 mr-4"> View All <FaArrowRight className="display : inline-block"/></div>
                 </div>
 
-                <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-2 hover:shadow-lg">
-                    {
+                <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-2 ">
+                    { 
                         data.map((items)=>(
                     <div
-                            className="bg-cover h-50 w-full rounded-xl cursor-pointer relative px-3 mt-6"
+                            className="bg-cover h-50 w-full rounded-xl cursor-pointer relative px-3 mt-6 relative transition-all duration-300 cursor-pointer filter grayscale hover:grayscale-0"
                             style={{ backgroundImage: `url(${items.img})` }}
                             
                           >
@@ -75,9 +75,9 @@ const Curated = () =>{
                                 <p className="font-bold text-2xl"> {items.name}</p>
                                 <p> {items.details} </p>
                                 <p> {items.places} </p>
-                              </div>
+                              </div> 
                             </div>
-                          </div>))}
+                          </div>))} 
                 </div>
 
             </div>

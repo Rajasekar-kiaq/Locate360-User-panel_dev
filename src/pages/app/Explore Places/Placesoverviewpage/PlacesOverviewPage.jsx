@@ -105,13 +105,13 @@ const PlacesOverviewPage = () => {
     <div className="min-h-screen">
       
           <div>
-    <div className='flex justify-between p-3'>
-    <div className='flex gap-4'>
-      <div className='p-1 flex mt-1 cursor-pointer hover:bg-black hover:text-white rounded-xl' onClick={()=>navigate('/')}>
+    <div className='flex items-center justify-between p-3 ml-10'>
+    <div className='flex items-center gap-4'>
+      <div className='p-1 flex items-center cursor-pointer hover:bg-black hover:text-white rounded-xl' onClick={()=>navigate('/')}>
 
-        <PiLessThanBold className='mt-3 w-3 h-3' /><span className='m-1'>Back</span> 
+        <PiLessThanBold className=' text-2xl' /><span className='m-1 text-xl'>Back</span> 
       </div>
-        <LuBuilding2 className='mt-3 bg-black text-white w-7 h-7 rounded-md p-1 ' /><p className='mt-3 text-xl font-bold'>Locate 360</p>
+        <LuBuilding2 className=' bg-black text-white w-7 h-7 rounded-md p-1 ' /><p className='text-xl font-bold'>Locate 360</p>
     </div>
     <div className='flex'>
       <IoLocationOutline className='m-2 w-5 h-5'/><p className='m-1 md:mr-10'>Mumbai, Maharashtra Edit</p>      
@@ -146,7 +146,7 @@ const PlacesOverviewPage = () => {
         </h2>
         <div className="absolute right-0">
 
-        <button className="text-sm rounded-xl border p-2 font-semibold hover:bg-sky-200 ">
+        <button className="text-sm rounded-xl border p-2 cursor-pointer font-semibold hover:bg-sky-200 ">
           <CiMap className="inline mx-1" />
           Map View
         </button>

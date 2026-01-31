@@ -50,12 +50,16 @@ const FromOurBlogDetails = () => {
   return (
     <div>
       <div className="flex justify-between p-3">
-        <div className="flex">
-         <div className=" cursor-pointer rounded-lg py-2 hover:bg-black hover:text-white hover:scale-95" onClick={() => navigate("/")}> <PiLessThanBold className=" display : inline-block" />
-            <div  className="py-1 px-2 display : inline-block ">  Back </div>
-          </div>
-          <LuBuilding2 className="mt-3 ml-3 bg-black text-white w-6 h-6 rounded-md p-1 " />
-          <p className="mt-2 ml-2 text-xl font-semibold">Locate360</p>
+        <div className="flex items-center">
+          <button
+            className="cursor-pointer bg-white hover:bg-blue-300  rounded-3xl w-10 h-10"
+            onClick={() => navigate("/fromourblog")}
+          >
+            <PiLessThanBold className="ml-2.5 text-xl" />
+          </button>
+          <p className="m-1">Back</p>
+          <LuBuilding2 className="m-2 bg-black text-white w-6 h-6 rounded-md p-1 " />
+          <p className="m-1 text-xl font-semibold">Locate360</p>
         </div>
         <div className="flex gap-1">
           <IoShareSocialOutline className="w-8 h-8 border border-gray-200 rounded-2xl p-1 m-2" />
@@ -155,7 +159,7 @@ const FromOurBlogDetails = () => {
         </div>
       </div>
 
-      <div className="my-5 p-5 shadow">
+      <div className="my-5 p-5 ">
         <p className="text-2xl font-bold my-2">Categories</p>
 
         {categories.map((category) => (

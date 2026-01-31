@@ -61,7 +61,7 @@ const FoodDrinksPage = () => {
    
 
       <div className="w-full bg-gray-50 py-6">
-        <div className="bg-white rounded-xl shadow-xl mx-2 md:mx-16">
+        <div className="bg-white rounded-xl shadow-xl mx-2 md:mx-18">
           <div className="flex justify-start">
             <LuPopcorn className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
             <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
@@ -90,7 +90,7 @@ const FoodDrinksPage = () => {
         </div>
 
         <div className="flex justify-center items-center mt-4">
-          <div className="w-full md:mx-16 mx-2 mb-8 rounded-xl shadow-xl bg-white">
+          <div className="w-full md:mx-18 mx-2 mb-8 rounded-xl shadow-xl bg-white">
             <div className="flex justify-start">
               <LuTicket className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
               <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
@@ -182,7 +182,7 @@ const FoodDrinksPage = () => {
                 <IoIosArrowForward className="my-auto" />
               </button>
               <button
-                onClick={() => navigate("/selectseats")}
+                onClick={() => navigate(`/movie${id}`)}
                 className="flex justify-center hover:bg-gray-100 cursor-pointer w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-medium"
               >
                 <div>Back</div>

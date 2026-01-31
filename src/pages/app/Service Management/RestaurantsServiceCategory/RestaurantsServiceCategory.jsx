@@ -72,11 +72,11 @@ const RestaurantsServiceCategory=()=> {
                        </div>
                         <span className='text-gray-300 pr-4'><FaAngleDown/></span>
                     </div>
-                    <div className=' bg-gray-200 w-20 h-10 px-1 py-3  rounded-lg gap-2 flex items-center  justify-end'>
-                    <button className={`${view==="grid"?" bg-white text-white":"bg-gray-200"} w-12 h-8  flex items-center justify-center  rounded-md`}
+                    <div className=' bg-gray-200 w-20 h-10 px-1 py-3   rounded-lg gap-2 flex items-center  justify-end'>
+                    <button className={`${view==="grid"?" bg-white text-white":"bg-gray-200"} cursor-pointer w-12 h-8  flex items-center justify-center  rounded-md`}
                     onClick={()=>setView("grid")}><MdGridOn /></button>
                     <button 
-                     className={`${view==="List"?"bg-white text-white":"bg-gray-200"} w-12 h-8 p-1  flex items-center justify-center  rounded-md`} onClick={()=>setView("List")}>   <GrMenu /></button>
+                     className={`${view==="List"?"bg-white text-white":"bg-gray-200"} cursor-pointer w-12 h-8 p-1  flex items-center justify-center  rounded-md`} onClick={()=>setView("List")}>   <GrMenu /></button>
                     </div>
                 </div>
                 <div className={`mb-4 flex ${clicked==="Restaurants" ? "visible":"hidden"} cursor-pointer text-xs items-center rounded-xl w-25 p-1 justify-around bg-gray-300 `}

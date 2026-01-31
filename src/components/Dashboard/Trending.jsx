@@ -23,7 +23,7 @@ const TrendingNow = ()=>{
         <div className="grid grid-cols-4 gap-2 px-3">
             {itemnames.map((items)=>(
                 
-                <div key={items.id} className={`rounded-3xl shadow-md p-2 bg-stone-200 hover:shadow-2xl text-center ${items.wid}`}>🔥{items.name}</div>
+                <div key={items.id} className={`rounded-3xl cursor-pointer font-medium shadow-md p-2 bg-stone-200 hover:shadow-2xl text-center ${items.wid}`}>🔥{items.name}</div>
             ))}
             </div>
         

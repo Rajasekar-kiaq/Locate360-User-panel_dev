@@ -38,7 +38,7 @@ const Card = () => {
                           {items.icon} 
                             
                         </div>
-                        <div className="font-bold text-lg lg:text-xl "> {items.name}</div>
+                        <div className="font-bold text-lg lg:text-xl pt-3"> {items.name}</div>
                         <div className="text-gray-500 text-xs lg:text-sm px-3">{items.details}</div>
                     </div>
                 ))}

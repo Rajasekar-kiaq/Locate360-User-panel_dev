@@ -7,7 +7,7 @@ const Download =()=>{
         <>
         <div className="w-full p-4 bg-linear-to-b from-gray-700 to-gray-400">
             <div className="flex flex-col justify-center items-center gap-3 p-2">
-                <div className="p-2 rounded w-fit border text-white border-gray-400 bg-slate-600  flex gap-2">
+                <div className="p-2 cursor-pointer rounded w-fit border text-white border-gray-400 bg-slate-600  flex gap-2">
                     <MdInstallMobile className="mt-1"/>Mobile App
                 </div>
                 <div className="font-bold text-2xl text-white">Take Locate360 Everywhere</div>
@@ -16,8 +16,8 @@ const Download =()=>{
                 <div className="flex gap-4">
 
 
-                <div className="mt-4 rounded-2xl bg-white p-2 w-fit flex gap-2"><AiOutlineApple className="w-5 h-5 mt-0.5"/><div>Download on AppStore</div></div>
-                <div className="mt-4 rounded-2xl bg-white p-2 w-fit flex gap-2"><CiMobile3 className="w-5 h-5 mt-0.5"/><div>Download on AppStore</div></div>
+                <div className="mt-4 rounded-2xl bg-white p-2 w-fit flex gap-2 cursor-pointer font-medium"><AiOutlineApple className="w-5 h-5 mt-0.5"/><div>Download on AppStore</div></div>
+                <div className="mt-4 rounded-2xl bg-white p-2 w-fit flex gap-2 cursor-pointer font-medium"><CiMobile3 className="w-5 h-5 mt-0.5"/><div>Download on AppStore</div></div>
                 </div>
 
             </div>

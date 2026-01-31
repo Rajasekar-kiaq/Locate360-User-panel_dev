@@ -34,14 +34,14 @@ const Card = ({ data }) => {
       <div className="flex justify-between mt-5 mb-2 px-3">
         <div>
           <FaStar className="inline text-amber-300 mr-1 " />
-          <span className="font-bold ">{data.rating}</span>
-          <span> ({data.reviews})</span>
-          <p className="ml-1 font-bold text-md">₹{data.price}</p>
+          <span className="font-bold lg:text-md md:text-sm ">{data.rating}</span>
+          <span className="md:text-sm lg:text-md"> ({data.reviews})</span>
+          <p className="ml-1 font-bold lg:text-md md:text-sm">₹{data.price}</p>
         </div>
 
         <div>
-          <p className="flex justify-end">
-            <IoNavigateOutline className="mr-1 mt-1.5" />
+          <p className="flex justify-end lg:text-md md:text-sm">
+            <IoNavigateOutline className="mr-1 mt-1.5 " />
             {data.distance}
           </p>
           <p>

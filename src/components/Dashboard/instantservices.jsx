@@ -29,7 +29,7 @@ const InstantServices =()=>{
         {instantdetails.map((items)=>(
           
           <div key={items.id}>
-            <div className=" lg:w-80 xl:w-full h-86 rounded-2xl shadow-lg bg-white overflow-hidden hover:shadow-sm" onClick={()=>navigate(items.navi)}>
+            <div className=" lg:w-80 cursor-pointer transition-transform duration-500 ease-out hover:scale-105 xl:w-full h-86 cursor-pointer rounded-2xl shadow-lg bg-white overflow-hidden hover:shadow-sm" onClick={()=>navigate(items.navi)}>
             
             <div className="relative h-46 w-full">
         <img

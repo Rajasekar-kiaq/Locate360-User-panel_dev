@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react'
 import { LuPhone } from 'react-icons/lu'
 import pizza from '@/assets/RestaurantsServiceCategory/pizza.jpeg'
@@ -48,7 +49,7 @@ const { params } = useParams();
    percentage:"20%",
    views:"567",
    content:"Quick response time",
-   desc:"Authentic wood-fired pizzas and italian delicacies with pleasant ambiance",
+   desc:"Authentic wood-fired pizzas and italian delicacies.",
    km:"2.3 km",
    discount:true,
    textcolor:"text-orange-500",
@@ -168,13 +169,13 @@ if(filterPrice){
                 </div>
                 
             </div>
-            <div className='w-[90%] mx-auto min-h-95'>
+            <div className='w-[90%] mx-auto'>
             <div className='flex justify-between items-center mt-6 '>
                 <h2 className='font-bold text-xl'>{items.title}</h2>
-                <p className='bg-gray-200 text-center px-2 py-0.5 rounded-2xl text-xs'>Restaurants</p>
+                <p className='bg-gray-200  text-center px-2 py-0.5 rounded-2xl text-xs'>Restaurants</p>
             </div>
             <div className='flex justify-between bg-gray-300/50 py-1 px-2 rounded-lg items-center'>
-              <div className='flex justify-between items-center gap-1'>
+              <div className='flex justify-between items-center gap-1.5'>
                <p className='bg-blue-950/90  px-3 py-1 text-white  rounded-lg text-sm'>{items.rating}</p>
               
                 <p className="text-xs">
@@ -222,14 +223,14 @@ if(filterPrice){
             <div className="flex mb-4 gap-x-3 w-full">
               
              <div onClick={()=>Navigate(`${routePath.app.restaurentservicecategory}/call/:id`)}
-              className="flex items-center justify-center gap-x-1.5 flex-1 bg-white text-sm font-semibold px-5 md:py-1.5 lg:py-2 border-2 border-gray-200 rounded-xl">
+              className="flex items-center cursor-pointer justify-center gap-x-1.5 flex-1 bg-white text-sm font-semibold px-5 md:py-1.5 lg:py-2 border-2 border-gray-200 rounded-xl">
                 <LuPhone />
-                <button className='max-md:text-xs min-md:text-sm'>Call</button>
+                <button className='max-md:text-xs min-md:text-sm cursor-pointer'>Call</button>
               </div>
             
               <div onClick={()=>Navigate(`${routePath.app.restaurentservicecategory}/availability `)}
-               className=" flex-1 flex  items-center justify-center text-white bg-orange-500 px-5 md:py-1.5 lg:py-2 border-2 border-gray-200 rounded-xl">
-                <button className='max-md:text-xs min-md:text-sm   md:ml-0'>See Availability</button>
+               className=" flex-1 flex  items-center justify-center cursor-pointer  text-white bg-orange-500 px-5 md:py-1.5 lg:py-2 border-2 border-gray-200 rounded-xl">
+                <button className='max-md:text-xs min-md:text-sm cursor-pointer  md:ml-0'>See Availability</button>
                 
                 
         </div>

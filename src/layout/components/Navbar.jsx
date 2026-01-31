@@ -16,12 +16,12 @@ const Navbar = () => {
     },
     {
       name: "My Account",
-      navi: "/",
+      navi: "/comingsoon",
       active: "inactive"
     },
     {
       name: "For Business",
-      navi: "/",
+      navi: "/comingsoon",
       active: "inactive"
     },
     {

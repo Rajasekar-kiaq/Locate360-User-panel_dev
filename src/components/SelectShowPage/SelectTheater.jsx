@@ -30,8 +30,8 @@ const SelectTheater = ({ updateBooking }) => {
   const [data] = useState(Data);
   return (
 
-    <div>
-
+    
+<>
       <div className=" text-center ml-10 mr-10 ">
         <div className='border-gray-100 border rounded-xl px-4'>
           <p className='font-bold text-xl text-start px-2 py-4 '> <MdOutlineDateRange className=' display : inline-block ' /><span className="pt-1 ml-2">Select Date</span></p>
@@ -65,7 +65,7 @@ const SelectTheater = ({ updateBooking }) => {
 
         ))}
       </div>
-    </div>
+    
                 <div  className=" flex flex-col gap-2 m-3 shadow-md rounded-xl p-6  ml-10 mr-10">
                                 <p className=" text-gray-800 font-bold text-xl mb-2 "> <IoLocationOutline className=" display : inline-block"/>  Select Theater</p>
                                 {  data.map((items) => (
@@ -118,10 +118,11 @@ const SelectTheater = ({ updateBooking }) => {
 
                   </div>
              
-                </div>
-
-
-  )
+             
+             
+             
+             </>
+            )
 
 }
 

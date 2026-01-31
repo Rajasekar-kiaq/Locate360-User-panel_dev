@@ -1,173 +1,281 @@
-import React, { useEffect, useState } from "react";
+// 
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Img1 from "@/assets/LoginImage/LoginImage.jpg";
+import { useForm } from "react-hook-form";
+import { FaApple } from "react-icons/fa6";
+import { FcGoogle } from "react-icons/fc";
+import { RxCross2 } from "react-icons/rx";
+ import { ToastContainer, toast } from 'react-toastify';
 import { HiOutlineMail } from "react-icons/hi";
 import { FaPhone } from "react-icons/fa6";
-import booking from "@/assets/SignUp/signuplogo.png"
-import { useForm } from "react-hook-form";
-
-const SignupPage = () => {
+const LoginPage = () => {
   const navigate = useNavigate();
-  const {register,reset,handleSubmit,watch,formState:{errors}}=useForm({
-    defaultValues:{
-        emailId: "",
+  
+      const [login,setLogin]=useState('register')
+    const [loading,setLoading]=useState(false)
+  const {
+    register:registerReg,
+    handleSubmit:handleRegisterSubmit,watch:watchReg,setValue:setRegValue,
+    formState: { errors:regerrors },
+  } = useForm({defaultValues:{
+      emailId: "",
       phonenumber: "", 
-    }
-  })
-   const [loading,setLoading]=useState(false)
- const PhoneNumberValue=watch("phonenumber") || ""
-const IndiaCode = PhoneNumberValue.startsWith("+91") || PhoneNumberValue.startsWith("91");
-const phone=PhoneNumberValue.startsWith("0")
-  const Submit = (data) => {
+      emailOTP:1,
+      mobileOTP:1
+  }});
+  const PhoneNumberValue=watchReg("phonenumber") || ""
+    const IndiaCode = PhoneNumberValue.startsWith("+91") || PhoneNumberValue.startsWith("91");
+    const phone=PhoneNumberValue.startsWith("0")
+   const onRegister = (values) => {
     const UserList=JSON.parse(localStorage.getItem("UserList"))||[]
        const updatedList=Array.isArray(UserList)?
-    [...UserList,data] :[data]
+    [...UserList,values] :[values]
     localStorage.setItem("UserList", JSON.stringify(updatedList));
-
+console.log("Register")
+console.log(values) 
     setLoading(true)
+    setLogin('login')
+    const emailOTP = Math.floor(100000 + Math.random() * 900000);
+    const mobileOTP = Math.floor(100000 + Math.random() * 900000);
+     localStorage.setItem("email", datas.email);
+    localStorage.setItem("mobile", datas.mobile);
+    localStorage.setItem("emailOTP", emailOTP);
+    localStorage.setItem("mobileOTP", mobileOTP);
     setTimeout(()=>{
-    const token=localStorage.getItem('token')
-    const user=localStorage.getItem('UserList')
-    // console.log(user)
-    // console.log(token)
+  setRegValue("emailOTP",emailOTP)
+  setRegValue("mobileOTP",mobileOTP)
+    
+    console.log(emailOTP)
+    console.log(mobileOTP)
     setLoading(false)
     reset({
          emailId: "",
        phonenumber: "", 
     })
-    navigate("/dashboard");
     },1000)
-   
-  };
+     } 
+  const Submit = (data) => {
+      const savedEmailOTP = localStorage.getItem("emailOTP");
+   const savedMobileOTP = localStorage.getItem("mobileOTP");
+   console.log("submitted")
+    if (String(data.emailOTP )!== String(savedEmailOTP)) {
+      console.log(data.emailOTP)
+      toast.error("Invalid Email OTP");
+      return;
+    }
+ console.log("submitted2")
+    if (String(data.mobileOTP )!== String(savedMobileOTP)) {
+      console.log(data.mobileOTP)
+     toast.error("Invalid Mobile OTP");
+      return;
+    }
+ console.log("submitted1")
+    const fakeJWT = btoa(
+      JSON.stringify({
+        email: localStorage.getItem("email"),
+        mobile: localStorage.getItem("mobile"),
+      })
+    );
+ 
+    localStorage.setItem("token", fakeJWT);
+ 
+    toast.success("Register Successful");
+    
+    };
+  
+ 
 
   return (
-    <div>
-
-   
-  <div className="max-h-full     bg-linear-to-br p-12 from-slate-50 via-indigo-50 to-slate-100   ">
-  
-   <div className="lg:w-[85%] md:w-[95%] rounded-xl   relative  mx-auto grid min-[680px]:grid-cols-2   min-[800px]:px-10 bg-white/70 py-11    ">
-    <div className=" flex bg-linear-to-br md:p-8 max-md:p-4 from-indigo-900 via-indigo-800 to-slate-900 shadow-2xl shadow-indigo-900/40 ">
-          <div className="w-full mx-auto sm:p-4 md:p-6  lg:p-8 rounded-2xl">
-           <h1 className="text-center text-white font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl ">
-           Locate<span className="text-amber-300 px-2">360</span>
-          </h1>
-          <img  src={booking} className="pt-4 mx-auto w-40 sm:w-56 md:w-72  sm:flex sm:items-center justify-center transition-transform duration-300 hover:scale-105" alt="" />
-          <p className="lg:text-2xl md:text-xl sm:text-2xl text-white/50 text-center font-serif  pt-2 leading-relaxed">
-          One click. One booking. Endless memories ahead.</p>
-    
-  <p
-    className="grid  place-items-center gap-2
-               border-b border-white/60
-               w-[40%] mx-auto
-               text-lg text-white/40
-               transition-all duration-300
-               hover:text-white hover:border-white"
-    onClick={() => navigate('/')}
-  >
-    See More 
-  </p>
-
+    <div className="flex justify-center w-full   bg-gray-400 min-h-screen">
+         <ToastContainer 
+        ariaLabel="Custom notification"
+        position="top-right"
+        autoClose={5000}
+        newestOnTop
+        closeOnClick={false}
+        pauseOnHover
+        className="mt-4"/>
+      <div className="flex h-130 p-5 relative sm:w-[80%] mx-auto md:w-[80%] lg:w-4xl xl:w-5xl  justify-between  sm:mb-10 mt-15 max-sm:m-5  px-2 rounded-3xl bg-gray-200 shadow-xl ">
+       
+        {/* Register */}
+          <div className={`basis-[50%] p-4 sm:p-2 max-[680px]-p-6 relative md:p-1 lg:p-8 ${login==='register'?"visible":"hidden"}   flex items-center justify-center    `}>
+             <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-400 border-gray-400   absolute top-2 left-8 text-center ">
+            Locate360
+          </p>
+              <div className="w-full mx-auto sm:p-4 md:p-4  lg:p-8 rounded-2xl  ">
+                <h2 className="text-xl font-serif font-bold text-center text-gray-950 mb-6 sm:text-2xl md:text-3xl lg:text-4xl">
+                  Create <span className="text-gray-500">Account</span> 
+                </h2>
+        
+                <form onSubmit={handleRegisterSubmit(onRegister)} className="space-y-5">
+                  
+                  <div className="relative ">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Email Id:
+                    </label>
+                    <span className="absolute top-9 text-xl left-4 text-gray-700  "><HiOutlineMail /></span>
+                    <input 
+                      type="email"
+                      name="emailId"
+                      {...registerReg("emailId",{required:" Enter a valid email address ",pattern:{
+                            value:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,message:"Invalid Email Address"} })}
+                      
+                      className={`w-full rounded-3xl bg-gray-50 border px-9 py-2 outline-0 focus:ring-2
+                         ${ regerrors.emailId ? "border-red-700 focus:ring-red-700/70"
+                            : "border-slate-900/10 focus:ring-amber-900"}`}
+                      placeholder=" Enter the Email Address"
+                    />
+                    {regerrors.emailId && (
+                      <p className="text-red-500 text-xs mt-1">
+                       {regerrors.emailId.message}
+                      </p>
+                    )}
+                  </div>
+        
+                 
+                  <div className="relative">
+                    <label className="block text-sm font-medium text-gray-700 mb-1" name="phonenumber">
+                      Phone Number:
+                    </label>
+                    <span className=" absolute top-9  left-4 text-gray-700 "><FaPhone /></span>
+                    <input
+                      type="text"
+                      name="phonenumber"
+                       {...registerReg("phonenumber",{required:"enter the phone number",pattern:{
+                            value:/^(?:\+91|91|0|)?\d{10}$/,
+                            message:"enter the valid phone number"
+                        }})}
+                
+                      maxLength={IndiaCode ?"13": phone ?"11":"10"}
+                      className={`w-full rounded-3xl bg-gray-50 border px-10 py-2 focus:outline-none focus:ring-2 
+                        ${regerrors.phonenumber ? "border-red-700 focus:ring-red-700/70"
+                            : "border-slate-900/10 focus:ring-amber-900"} `}
+                      placeholder="Enter the  Phone Number"
+                    />
+                    { 
+                    (regerrors.phonenumber && (
+                      <p className="text-red-500 text-xs mt-1">
+                        {regerrors.phonenumber.message}
+                      </p>))
+                    }  
+                  </div>
+        
+                  <div className="flex gap-4 pt-2">
+                  
+                    <button
+                      type="submit" 
+                      
+                      className={`w-full  rounded-2xl py-2 text-white 
+                        ${
+                          !regerrors.emailId && !regerrors.phonenumber
+                            ? "bg-yellow-700/70 hover:bg-gray-800 cursor-pointer transition-all duration-500"
+                            : "bg-gray-900 cursor-not-allowed"
+                        }`}
+                    >
+                     Register
+                    </button>
+                  </div>
+                  <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 text-sm sm:text-base items-center justify-center">
+                    <p className="opacity-50">Already have an Account?</p>
+                    <button
+                      type="button"
+                      onClick={() => navigate('/loginpage')}
+                      className="cursor-pointer  text-white rounded-lg   "
+                    >
+                       <span className="border-b-2 border-white/80">Login</span>
+                    </button>
+                    
+        
+                  </div>
+                </form>
+              </div>
           </div>
-    </div>
-   
-    <div className="bg-slate-300 p-4 sm:p-2 max-[680px]-p-6 md:p-1 lg:p-8   flex items-center justify-center shadow-2xl shadow-amber-800/40  ">
-      <div className="w-full mx-auto sm:p-4 md:p-6  lg:p-8 rounded-2xl  ">
-        <h2 className="text-xl font-serif font-bold text-center text-blue-950 mb-6 sm:text-2xl md:text-3xl lg:text-4xl">
-          Create <span className="text-blue-800">Account</span> 
-        </h2>
-
-        <form onSubmit={handleSubmit(Submit)} className="space-y-5">
-          
-          <div className="relative">
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Email Id:
+           {/* OTP verification */}
+           <div className={` basis-[50%] py-3   ${login==='login'?"block":"hidden"} relative sm:px-2 md:px-5 lg:px-15`}>
+         <form onSubmit={handleRegisterSubmit(Submit)} className={``}  >
+          <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-400 border-gray-400   absolute top-2 left-8 text-center  ">
+            Locate360
+          </p>
+          <p className="text-3xl font-bold text-black/70 text-center mb-3 mt-15">
+           OTP Verification
+          </p>
+          <div className="px-5 md:px-2 ">
+            <label className="block my-2 text-gray-700 font-semibold" htmlFor="">
+               Enter email OTP
             </label>
-            <span className="absolute top-9 text-xl left-4 text-gray-700  "><HiOutlineMail /></span>
-            <input 
-              type="email"
-              name="emailId"
-              {...register("emailId",{required:" Enter a valid email address ",pattern:{
-                    value:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,message:"Invalid Email Address"} })}
-              
-              className={`w-full rounded-lg border px-9 py-2 outline-0 focus:ring-2
-                 ${ errors.emailId ? "border-red-700 focus:ring-red-700/70"
-                    : "border-slate-900/10 focus:ring-blue-900"}`}
-              placeholder=" Enter the Email Address"
-            />
-            {errors.emailId && (
-              <p className="text-red-500 text-xs mt-1">
-               {errors.emailId.message}
-              </p>
+            <input
+              className=" w-full py-2 px-5  bg-gray-50  rounded-4xl outline-0"
+              type="text"
+              placeholder="Enter your email"
+              {...registerReg("emailOTP", { required: "Email OTP required" })}
+                />
+                {regerrors.emailOTP && (
+              <p className="text-red-500">{regerrors.emailOTP.message}</p>
             )}
           </div>
-
-         
-          <div className="relative">
-            <label className="block text-sm font-medium text-gray-700 mb-1" name="phonenumber">
-              Phone Number:
+          <div className="px-5 md:p-2">
+            <label className="block my-2 text-gray-700  font-semibold" htmlFor="">
+             Enter mobile OTP
             </label>
-            <span className=" absolute top-9  left-4 text-gray-700 "><FaPhone /></span>
             <input
+              className=" w-full py-2 px-5 bg-gray-50 rounded-4xl outline-0"
               type="text"
-              name="phonenumber"
-               {...register("phonenumber",{required:"enter the phone number",pattern:{
-                    value:/^(?:\+91|91|0|)?\d{10}$/,
-                    message:"enter the valid phone number"
-                }})}
-        
-              maxLength={IndiaCode ?"13": phone ?"11":"10"}
-              className={`w-full rounded-lg border px-10 py-2 focus:outline-none focus:ring-2 
-                ${errors.phonenumber ? "border-red-700 focus:ring-red-700/70"
-                    : "border-slate-900/10 focus:ring-blue-900"} `}
-              placeholder="Enter the  Phone Number"
-            />
-            { 
-            (errors.phonenumber && (
-              <p className="text-red-500 text-xs mt-1">
-                {errors.phonenumber.message}
-              </p>))
-            }  
-          </div>
+              placeholder="Enter your phone number"
+            {...registerReg("mobileOTP", { required: "Mobile OTP required" })}
 
-          <div className="flex gap-4 pt-2">
-          
-            <button
-              type="submit" 
-              
-              className={`w-full  rounded-lg py-2 text-white 
-                ${
-                  !errors.emailId && !errors.phonenumber
-                    ? "bg-blue-700 hover:bg-gray-800 cursor-pointer transition-all duration-500"
-                    : "bg-gray-900 cursor-not-allowed"
-                }`}
-            >
-             Register
+            />
+            {regerrors.mobileOTP && (
+              <p className="text-red-500">{regerrors.mobileOTP.message}</p>
+            )}
+          </div>
+          <div className="flex justify-center px-2 max-md:px-2">
+            <button className="mt-5  w-full bg-amber-700/90 text-white p-2 px-2 rounded-4xl  opacity-80 hover:bg-amber-700 cursor-pointer">
+                Verify
             </button>
           </div>
-          <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 text-sm sm:text-base items-center justify-center">
-            <p className="opacity-50">Already have an Account?</p>
+          
+
+        </form>
+          
+         <div className=" mt-5   text-gray-500  gap-13  ">
+          <div className="flex  mt-4 sm:flex-row gap-1 sm:gap-2  text-base items-center justify-center">
+
+              <p className="opacity-50"> have not Registered?</p>
             <button
               type="button"
-              onClick={() => navigate("/loginpage")}
-              className="cursor-pointer  text-white rounded-lg   "
+              onClick={() =>{
+                setLogin('register')
+              }}
+              className="cursor-pointer  opcity-90  rounded-2xl   "
             >
-               <span className="border-b-2 border-white/80">Login</span>
+               <span className="border-b-2 border-white/80 hover:text-gray-800">Register</span>
             </button>
+          </div>
+          
             
 
           </div>
-        </form>
-      </div>
-    </div>
-  </div>
-    
+           </div>
+        
+       
+        <div className="w-full text-center flex-3 ">
+          {/* <p className="text-3xl text-blue-500 font-bold">Locate 360</p> */}
+          <img src={Img1} alt="" className="w-full h-full rounded-2xl  " />
+        </div>
 
-  </div>
-     <div className={`${loading?"flex":"hidden"} fixed inset-0 z-50 flex items-center justify-center bg-white/10 backdrop-blur-xs`}>
+           <div className="ab absolute top-0 right-2 bg-gray-200  rounded-2xl ">
+            <div>
+              <p className="m-4 bg-white/80 p-3 cursor-pointer rounded-full"  onClick={()=>navigate("/dashboard")}><RxCross2/></p>
+            </div>
+            </div>
+
+      </div>
+   <div className={`${loading?"flex":"hidden"} fixed inset-0 z-50 flex items-center justify-center bg-white/10 backdrop-blur-xs`}>
       <div className="h-15 w-15 animate-spin rounded-full border-4 border-white/80 border-t-transparent"></div>
     </div>
-      </div>
+    </div>
   );
 };
 
-export default SignupPage;
+export default LoginPage;

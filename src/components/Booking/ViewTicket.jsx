@@ -1,0 +1,104 @@
+import React, { useEffect, useState } from "react";
+import { RiFlightTakeoffFill } from "react-icons/ri";
+import { useNavigate } from "react-router-dom";
+
+const ViewTicket = () => {
+  const navigate = useNavigate();
+  const [ticket, setTicket] = useState(null);
+
+  useEffect(() => {
+  const data = localStorage.getItem("viewTicket");
+
+  if (!data) {
+    alert("no ticket found")
+  } else {
+    setTicket(JSON.parse(data));
+  }
+  }, [navigate]);
+
+  const handleHome =()=>{
+  navigate("/dashboard");
+  }
+  return (
+    <>
+    {ticket && (
+      <div className="bg-white min-h-screen mx-10">
+        
+          <div className="gap-20 flex items-center">
+            <h1 className="text-5xl font-semibold text-indigo-800 flex gap-3">{ticket?.flightName || ticket?.hotelName || ticket?.busName} <RiFlightTakeoffFill className="text-gray-500"/></h1>
+            {/* <p>icon</p> */}
+            <p className="text-gray-600 ">*Date of Booking {ticket.bookingDate}</p>
+          </div>
+
+        <div className="flex gap-40 mt-5">
+          <div>
+            <p className="text-sm text-gray-600 font-semibold">Booking id</p>
+            <p className="font-bold">{ticket.bookingId}</p>
+          </div>
+          <div>
+           <p className="text-sm text-gray-600 font-semibold">Payment Status</p>
+           <p className="font-bold">Completed</p>
+          </div>
+        </div>
+
+        <div className="border p-4 mt-5">
+          <p className="text-sm text-gray-600 flex gap-2 items-center"><RiFlightTakeoffFill className="border rounded-2xl"/>Departure {ticket.departure} . {ticket?.flightName || ticket?.hotelName || ticket?.busName} . {ticket.date} . Check in Closes 07.40 hrs</p>
+            <table className="w-full my-2">
+                <tbody className="">
+                  <tr className="text-md font-semibold">
+                    <td className="text-gray-700 text-start">Departure</td>
+                    <td className="text-gray-700 text-center font-bold">{"------>"}</td>
+                    <td className="text-gray-700 text-end">Arrival</td>
+                  </tr>
+
+                  <tr className="font-bold">
+                    <td className="text-start text-2xl">{ticket.departure}</td>
+                    <td className="text-center">2h 12min</td>
+                    <td className="text-end text-2xl">{ticket.arrival}</td>
+                  </tr>
+                  <tr className="font-semibold">
+                    <td className="text-start">{ticket.date}</td>
+                    <td className="text-center"></td>
+                    <td className="text-end">{ticket.checkout}</td>
+                  </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p className="text-xs text-gray-500">*Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quod consequuntur eos minima vero asperiores totam, mollitia veniam amet distinctio odio.</p>
+
+        <div className="w-full mt-5">
+          <p className="font-bold text-xl">Passenger Details</p>
+          <div className="border mt-2 p-3">
+            <p className="font-semibold text-lg">Mr {ticket.passenger}</p>
+            <div className="gap-5 mt-2">
+              <table className="w-[70%]">
+                <tbody>
+                  <tr className="font-semibold">
+                    <td className="text-start">Sector</td>
+                    <td className="text-center">Seat</td>
+                    <td className="text-end">Service number</td>
+                  </tr>
+                
+                  <tr>
+                    <td className="text-start">{ticket.departure} to {ticket.arrival}</td>
+                    <td className="text-center">10C </td>
+                    <td className="text-end">{ticket?.flightName || ticket?.hotelName || ticket?.busName}</td>
+                  </tr>
+                </tbody>
+              </table>
+              
+            </div>
+          </div>
+        </div>
+
+        <p className="text-xs cursor-pointer text-gray-500 mt-10">Terms and Condition Apply</p>
+
+        <button onClick={handleHome} className="bg-black text-white rounded-md py-2 px-5 hover:bg-gray-600 shadow-2xl my-3">Close</button>
+      </div>
+    )}
+      
+    </>
+  );
+};
+export default ViewTicket;

@@ -96,7 +96,7 @@ const SelectTheater = () => {
 
                         </div>
                         </div>
-                        <div className="mr-17 pb-8">
+                        <div className="mr-17 pb-6">
               <button
                 onClick={HandleContinue}
                 className="flex justify-center ml-10 font-medium cursor-pointer w-full gap-3 bg-gray-800 hover:bg-black rounded-xl text-white text-sm p-2 "

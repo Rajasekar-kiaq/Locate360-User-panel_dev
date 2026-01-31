@@ -29,6 +29,11 @@ const BookingPage = () => {
     return diff;
   };
 
+  const passengerTotal = Number(adult) + Number(child) + Number(infant);
+  const ticketShow =()=>{
+    navigate("/ViewTicket")
+  }
+
   useEffect(()=>{
     const totalNights = sumNights(date, checkout)
     setNights(totalNights)
@@ -40,19 +45,19 @@ const BookingPage = () => {
 
   const handleFlightSearch = () => {
     navigate("AvailableBooking", {
-      state: { type: "flight", departure, arrival , date, adult, child,infant }
+      state: { type: "flight", departure, arrival , date, adult, child,infant,passengerTotal }
     });
   };
   
   const handleHotelSearch = () => {
     navigate("AvailableBooking", {
-      state: { type: "hotel", arrival, date, checkout, nights, rooms, adult, child }
+      state: { type: "hotel", arrival, date, checkout, nights, rooms, adult, child,passengerTotal }
     });
   };
 
   const handleBusSearch = () => {
     navigate("AvailableBooking", {
-      state: { type: "bus", departure, arrival, date,adult }
+      state: { type: "bus", departure, arrival, date,adult,passengerTotal }
     });
   };
 
@@ -79,8 +84,9 @@ const BookingPage = () => {
     <div className="bg-white min-h-screen">
 
       {/* button */}
-      <div className="mx-10 flex gap-5 mt-5">
-        {["flight", "hotel", "bus"].map(tab => (
+      <div className="mx-10 flex justify-between gap-5 mt-5">
+        <div>
+          {["flight", "hotel", "bus"].map(tab => (
           <button key={tab} onClick={() => {
             setActiveTab(tab);
             setErr({});
@@ -89,7 +95,15 @@ const BookingPage = () => {
             {tab}
           </button>
         ))}
+        </div>
+        
+        <div className="text-end">
+          <button className="bg-black py-1 px-3 text-white rounded-md font-semibold cursor-pointer hover:bg-gray-900" onClick={ticketShow}>
+             Show Ticket
+          </button>
       </div>
+      </div>
+      
 
       {/* FLIGHT UI */}
       {activeTab === "flight" && (

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { RiFlightTakeoffFill } from "react-icons/ri";
+import { RiBusFill, RiFlightTakeoffFill, RiHotelFill } from "react-icons/ri";
 import { useNavigate } from "react-router-dom";
 
 const ViewTicket = () => {
@@ -25,8 +25,18 @@ const ViewTicket = () => {
       <div className="bg-white min-h-screen mx-10">
         
           <div className="gap-20 flex items-center">
-            <h1 className="text-5xl font-semibold text-indigo-800 flex gap-3">{ticket?.flightName || ticket?.hotelName || ticket?.busName} <RiFlightTakeoffFill className="text-gray-500"/></h1>
-            {/* <p>icon</p> */}
+            <h1 className="text-5xl font-semibold text-indigo-800 flex gap-3">
+              {ticket?.flightName || ticket?.hotelName || ticket?.busName} 
+            </h1>
+            <p className={`${ticket?.flightName ? "visible" : "hidden"}`}>
+              <RiFlightTakeoffFill className="text-gray-500  text-5xl font-semibold -ml-15"/>
+            </p>
+            <p className={`${ticket?.hotelName ? "visible" : "hidden"}`}>
+              <RiHotelFill className="text-gray-500  text-5xl font-semibold -ml-15"/>
+            </p>
+            <p className={`${ticket?.busName ? "visible" : "hidden"}`}>
+              <RiBusFill className="text-gray-500  text-5xl font-semibold -ml-15"/>
+            </p>
             <p className="text-gray-600 ">*Date of Booking {ticket.bookingDate}</p>
           </div>
 
@@ -37,12 +47,17 @@ const ViewTicket = () => {
           </div>
           <div>
            <p className="text-sm text-gray-600 font-semibold">Payment Status</p>
-           <p className="font-bold">Completed</p>
+           <p className="font-bold bg-green-700 rounded-md px-3 py-0.5 text-white">Completed</p>
+          </div>
+          <div>
+           <p className="text-sm text-gray-600 font-semibold">Total Ticket Price</p>
+           <p className="font-bold">&#8377; {ticket.total}</p>
           </div>
         </div>
 
         <div className="border p-4 mt-5">
-          <p className="text-sm text-gray-600 flex gap-2 items-center"><RiFlightTakeoffFill className="border rounded-2xl"/>Departure {ticket.departure} . {ticket?.flightName || ticket?.hotelName || ticket?.busName} . {ticket.date} . Check in Closes 07.40 hrs</p>
+          <p className="text-sm text-gray-600 flex gap-2 items-center">
+            <RiFlightTakeoffFill className="border rounded-2xl"/>Departure {ticket.departure} . {ticket?.flightName || ticket?.hotelName || ticket?.busName} . {ticket.date} . Check in Closes 07.40 hrs</p>
             <table className="w-full my-2">
                 <tbody className="">
                   <tr className="text-md font-semibold">

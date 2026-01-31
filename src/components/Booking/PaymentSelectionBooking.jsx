@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const PaymentSelectionBooking = () => {
@@ -7,10 +7,20 @@ const PaymentSelectionBooking = () => {
     const navigate = useNavigate();
 
     const price = Number(state?.price || 0);
+    const passTotal =Number(state?.passengerTotal || 0);
     const convenienceFee =130;
-    const total = price + convenienceFee;
+    const total = convenienceFee + price * passTotal;
+
+    const [selectedPayment, setSelectedPayment] = useState(null);
+    const [paymentError, setPaymentError] = useState("");
 
     const handleConfirmPayment = () => {
+       if (!selectedPayment) {
+        setPaymentError("Please select a payment method to continue");
+        return;
+      }
+      setPaymentError("");
+
     const ticketData = {
         type: state?.type,
         serviceName: state?.flightName || state?.hotelName || state?.busName,
@@ -32,6 +42,7 @@ const PaymentSelectionBooking = () => {
         total: total,
         bookingId: "BK" + Date.now(),
         bookingDate: new Date().toLocaleString(),
+        paymentMethod: selectedPayment,
     };
 
 
@@ -96,9 +107,15 @@ const PaymentSelectionBooking = () => {
                       </td>
                     </tr>
                     <tr>
-                      <td className="text-gray-600 text-sm">Price + Convinience Fees:</td>
+                      <td className="text-gray-600 text-sm">Total Passengers:</td>
                       <td className="text-right font-semibold">
-                        &#8377; {price} + {convenienceFee}
+                        {passTotal}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="text-gray-600 text-sm">Convinience Fees + Price * passengers:</td>
+                      <td className="text-right font-semibold">
+                        &#8377; {convenienceFee} + {price} * {passTotal}
                       </td>
                     </tr>
                   </tbody>
@@ -135,14 +152,11 @@ const PaymentSelectionBooking = () => {
                     <p>UPI Payment</p>
                   </div>
                   <div className="flex gap-2 text-sm">
-                    <button className="bg-gray-200 rounded-md py-1 px-3 cursor-pointer hover:bg-gray-300">
+                    <button className="bg-gray-200 rounded-md py-1 px-3 cursor-pointer hover:bg-gray-300" onClick={() =>{setSelectedPayment("gpay"); setPaymentError("")}}>
                       GPay
                     </button>
-                    <button className="bg-gray-200 rounded-md py-1 px-3 cursor-pointer hover:bg-gray-300">
+                    <button className="bg-gray-200 rounded-md py-1 px-3 cursor-pointer hover:bg-gray-300"onClick={() => {setSelectedPayment("phonepe"); setPaymentError("");}}>
                       PhonrPe
-                    </button>
-                    <button className="bg-gray-200 rounded-md py-1 px-3 cursor-pointer hover:bg-gray-300">
-                      Paytm
                     </button>
                   </div>
                 </div>
@@ -155,17 +169,17 @@ const PaymentSelectionBooking = () => {
                     <p>Creadit/Debit Card</p>
                   </div>
                   <div className="flex gap-2 text-sm">
-                    <button className="bg-gray-200 rounded-md py-1 px-3 cursor-pointer hover:bg-gray-300">
+                    <button className="bg-gray-200 rounded-md py-1 px-3 cursor-pointer hover:bg-gray-300"onClick={() => {setSelectedPayment("visa"); setPaymentError("");}}>
                       Visa
                     </button>
-                    <button className="bg-gray-200 rounded-md py-1 px-3 cursor-pointer hover:bg-gray-300">
+                    <button className="bg-gray-200 rounded-md py-1 px-3 cursor-pointer hover:bg-gray-300"onClick={() => {setSelectedPayment("mastercard"); setPaymentError("");}}>
                       MasterCard
                     </button>
                   </div>
                 </div>
 
                 <div className="border border-gray-400 hover:bg-gray-200 rounded-md flex justify-between p-2 my-2 cursor-pointer">
-                  <div className="flex gap-2">
+                  <div className="flex gap-2" onClick={() => {setSelectedPayment("netbanking"); setPaymentError("");}}>
                     <p className="text-xl">
                       <i class="ri-bank-card-line"></i>
                     </p>
@@ -173,6 +187,8 @@ const PaymentSelectionBooking = () => {
                   </div>
                 </div>
               </div>
+                {/* payment error message */}
+                {paymentError && (<p className="text-red-500 text-sm mt-2 text-center font-semibold">{paymentError}</p>)}
             </div>
 
             <div className="px-2 pb-5">

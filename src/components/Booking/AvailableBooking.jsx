@@ -5,6 +5,9 @@ const AvailableBooking = () => {
   const { state } = useLocation();
   const navigate = useNavigate();
 
+  const city = ["chennai",  "coimbatore",  "madurai",  "trichy",  "salem",  "erode",  "tirunelveli",  "thoothukudi",  "vellore",  "thanjavur",
+                  "karur",  "dindigul",  "nagapattinam",  "cuddalore",  "kanyakumari","bangalore",  "hyderabad",  "kochi",  "thiruvananthapuram",
+                  "trivandrum",  "mumbai",  "pune",  "delhi",  "kolkata",  "chandigarh",  "ahmedabad",  "jaipur",  "indore",  "bhopal"];
 
   const flightDetails = [
     {
@@ -16,9 +19,7 @@ const AvailableBooking = () => {
       duration: "2h:20m",arrivalTime: "11:45 AM",arrivalCity: state?.arrival,price: "5200",
     },
   ];
-
-  //   hotel
-  const city = ["chennai", "mumbai", "madurai", "delhi", "kerala"];
+  
   const hotelDetails = [
     {
       destination: state?.arrival, hotelName: "Tahje",rating: "4.5",checkin: state?.date,
@@ -27,7 +28,8 @@ const AvailableBooking = () => {
     },
   ];
   const isCityAvailable =
-    state?.arrival && city.includes(state.arrival.toLowerCase());
+    (state?.departure && city.includes(state.departure.toLowerCase())) &&
+    (state?.arrival && city.includes(state.arrival.toLowerCase())) 
 
   //   bus
   const busDetails = [
@@ -46,36 +48,40 @@ const AvailableBooking = () => {
   const handleFlightSearch = (flightName,price) => {
     navigate("PassengerDetails", {
        state: { type: "flight",flightName, price,
-        departure:state?.departure, arrival:state?.arrival , date:state?.date, adult:state?.adult, child:state?.child, infant:state?.infant }
+        departure:state?.departure, arrival:state?.arrival , date:state?.date, adult:state?.adult, child:state?.child, infant:state?.infant,passengerTotal:state?.passengerTotal }
     });
   };
 
   const handleHotelSearch = (hotelName,price) => {
     navigate("PassengerDetails", {
-      state: { type: "hotel",hotelName,price, arrival:state?.arrival, date:state?.date, checkout:state?.checkout, nights:state?.nights, rooms:state?.rooms, adult:state?.adult, child:state?.child }
+      state: { type: "hotel",hotelName,price, arrival:state?.arrival, date:state?.date, checkout:state?.checkout, nights:state?.nights, rooms:state?.rooms, adult:state?.adult, child:state?.child,passengerTotal:state?.passengerTotal}
     });
   };
 
   const handleBusSearch = (busName, price) => {
     navigate("PassengerDetails", {
-      state: { type: "bus",busName,price, departure:state?.departure, arrival:state?.arrival, date:state?.date, adult:state?.adult }
+      state: { type: "bus",busName,price, departure:state?.departure, arrival:state?.arrival, date:state?.date, adult:state?.adult,passengerTotal:state?.passengerTotal }
     });
   };
   return (
     <>
-
       <div className="bg-gray-200 min-h-screen pb-2 ">
           <p className="font-semibold pt-5 ml-8">
               <button onClick={()=>navigate(-1)} className="border-none py-1 px-2 cursor-pointer hover:underline">
                 <i class="ri-arrow-left-line"></i> Back to Booking Page
               </button>
             </p>
-          <p className={`ml-8 font-bold text-xl p-2 -mb-4 ${state.type==="flight"? "visible":"hidden"}`}> {flightDetails.length} Flights Available</p>
-          <p className={`ml-8 font-bold text-xl p-2 -mb-4 ${state.type==="bus"? "visible":"hidden"}`}> {busDetails.length} Bus Available</p>
         <div className="flex lg:gap-5 px-5">
           <div className="basis-2/3">
             {/* flight */}
-            {state?.type === "flight" && flightDetails.map((item) => (
+            {state?.type === "flight" && (!isCityAvailable ? (
+                <div>
+                  <p className="text-2xl font-bold"> 0 Flight Available in this destination </p>
+                </div>
+              ) : (
+              flightDetails.map((item) => (
+                <>
+                <p className={`ml-8 font-bold text-xl p-2 -mb-4 ${state.type==="flight"? "visible":"hidden"}`}> {flightDetails.length} Flights Available</p>
                 <div className="bg-white rounded-md m-5 p-4">
                   <div className="flex gap-2 items-center">
                     <div className="bg-blue-100 rounded-lg p-2">
@@ -120,7 +126,9 @@ const AvailableBooking = () => {
                     </button>
                   </div>
                 </div>
-              ))}
+                </>
+              ))
+            ))}
 
             {/* hotel */}
 
@@ -181,7 +189,14 @@ const AvailableBooking = () => {
 
             {/* bus */}
 
-            {state?.type === "bus" && busDetails.map((item) => (
+              {state?.type === "bus" && (!isCityAvailable ? (
+                <div>
+                  <p className="text-2xl font-bold"> 0 Bus Available in this destination </p>
+                </div>
+              ) : (
+              busDetails.map((item) => (
+                <>
+                <p className={`ml-8 font-bold text-xl p-2 -mb-4 ${state.type==="bus"? "visible":"hidden"}`}> {busDetails.length} Bus Available</p>
                 <div className="bg-white rounded-md m-5 p-4">
                   <div className="flex gap-2 items-center">
                     <div className="bg-blue-100 rounded-lg p-2">
@@ -224,7 +239,9 @@ const AvailableBooking = () => {
                     </button>
                   </div>
                 </div>
-              ))}
+                </>
+              ))
+            ))}
           </div>
 
           {/* right jurney box */}

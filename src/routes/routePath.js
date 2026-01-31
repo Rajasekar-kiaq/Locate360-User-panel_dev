@@ -79,6 +79,7 @@ export const routePath = {
         PaymentSelectionBooking : base + "billtravelbooking/BookingPage/AvailableBooking/PassengerDetails/PaymentSelectionBooking",
         ConfirmBooking : base + "billtravelbooking/BookingPage/AvailableBooking/PassengerDetails/PaymentSelectionBooking/ConfirmBooking",
         ViewTicket :base + "billtravelbooking/BookingPage/AvailableBooking/PassengerDetails/PaymentSelectionBooking/ConfirmBooking/ViewTicket",
+        ViewTicket :base + "ViewTicket",
         paymentmethod: base + "paymentmethod",
         paymentsuccess: base + "paymentsuccess",
         comingsoon:base + "comingsoon",

@@ -20,7 +20,7 @@ const PassengerDetails = () => {
     const bookingId = generateBookingId();
     navigate("PaymentSelectionBooking", {
        state: {flightName: state?.flightName, hotelName:state?.hotelName, busName:state?.busName,price:state?.price,departure:state?.departure,
-        arrival:state?.arrival , date:state?.date, adult:state?.adult, child:state?.child, infant:state?.infant,bookingId,  passenger:data.passenger}
+        arrival:state?.arrival , date:state?.date, adult:state?.adult, child:state?.child, infant:state?.infant,bookingId,  passenger:data.passenger,passengerTotal:state?.passengerTotal}
     });
   };
 

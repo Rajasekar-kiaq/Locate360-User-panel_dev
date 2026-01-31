@@ -1,9 +1,12 @@
 import { CiHeart } from "react-icons/ci";
+import { FaHeart } from "react-icons/fa6";
 import { FaStar } from "react-icons/fa";
 import { GoClock } from "react-icons/go";
 import { IoNavigateOutline } from "react-icons/io5";
+import { useState } from "react";
 
 const Card = ({ data }) => {
+  const [liked, setLiked] = useState(false)
   
 
   return (
@@ -20,8 +23,14 @@ const Card = ({ data }) => {
             </p>
           </div>
 
-          <div className="bg-white opacity-70 p-2 rounded-lg">
-            <CiHeart className="w-5 h-5"/>
+          <div className="bg-white opacity-70 p-2 rounded-lg cursor-pointer"
+          onClick={() => setLiked(!liked)} >
+            {liked ? (
+              <FaHeart className="w-5 h-5 text-red-500 " />
+            ):(
+              <CiHeart className="w-5 h-5 transition-transform duration-200 scale-110"/>
+            )}
+            
           </div>
         </div>
 

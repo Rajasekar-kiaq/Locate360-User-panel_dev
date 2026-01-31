@@ -3,7 +3,7 @@ import { PiGreaterThan } from "react-icons/pi";
 import { HiOutlineTicket } from "react-icons/hi";
 import { PiLessThan } from "react-icons/pi";
 import { LuBuilding2 } from "react-icons/lu";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { RiSofaLine } from "react-icons/ri";
 import { useNavigate } from "react-router-dom";
 import MovieDetails from "@/components/SelectSeatPage/moviedetails";
@@ -12,8 +12,10 @@ import { TiTick } from "react-icons/ti";
 import React from "react";
 import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
 
-const SelectedSeatsComp = () => {
+const SelectedSeatsComp = ({ updateBooking }) => {
   const navigate = useNavigate();
+
+
 
   const [DetailsMovie, setDetailsMovie] = useState({
     Moviename: "The Quantum Paradox",
@@ -96,16 +98,28 @@ const SelectedSeatsComp = () => {
     { id: 2, amount: "₹200 Delux", name: "G-E (45 available)" },
     { id: 3, amount: "₹160 Delux", name: "D-A (60 available)" },
   ];
-  const availabledetails=[
-    {id:1, bgcolor:"bg-gray-200", name:"Available"},
-    {id:2, bgcolor:"bg-green-500", name:"Selected"},
-    {id:3, bgcolor:"bg-gray-700", name:"Booked"},
+  const availabledetails = [
+    { id: 1, bgcolor: "bg-gray-200", name: "Available" },
+    { id: 2, bgcolor: "bg-green-500", name: "Selected" },
+    { id: 3, bgcolor: "bg-gray-700", name: "Booked" },
 
   ]
+
+
+  useEffect(() => {
+    updateBooking(prev => ({
+      ...prev,
+      selectedSeats,
+
+    }));
+    console.log(selectedSeats);
+
+  }, [selectedSeats]);
+
   return (
     <>
       <div className="mt-5 px-18">
-         {/* <div className=""> 
+        {/* <div className=""> 
           <MovieDetails value={DetailsMovie} />
         </div>
 
@@ -143,7 +157,7 @@ const SelectedSeatsComp = () => {
 
         <div className=" px-10 mt-10 w-full rounded-2xl shadow-lg">
           <div className="flex justify-between text-lg py-4 gap-4">
-           <div className="font-bold"> <RiSofaLine className="w-5 h-5  ml-3  mb-1 display : inline-block" /> Select Seats </div>
+            <div className="font-bold"> <RiSofaLine className="w-5 h-5  ml-3  mb-1 display : inline-block" /> Select Seats </div>
             <h1 className="font-bold ">
               {selectedSeats.length} selected
             </h1>
@@ -154,10 +168,10 @@ const SelectedSeatsComp = () => {
           {ticdetails.map((items) => (
             <div key={items.id} className="rounded-2xl shadow-2xl  p-6 w-full ">
               <div className="font-bold">
-        
-                  <h1>{items.amount}</h1>
-                  <h1 className="text-gray-600">{items.name}</h1>
-              
+
+                <h1>{items.amount}</h1>
+                <h1 className="text-gray-600">{items.name}</h1>
+
               </div>
             </div>
           ))}
@@ -199,76 +213,20 @@ const SelectedSeatsComp = () => {
             </div>
           </div>
 
-       
+
           <div className="flex  gap-3 justify-center mb-2">
-            {availabledetails.map((items)=>(
-                <div key={items.id} className="flex justify-center gap-3">
+            {availabledetails.map((items) => (
+              <div key={items.id} className="flex justify-center gap-3">
 
-              
-              <div className={`border rounded-full  w-8 h-8 mt-4 ${items.bgcolor}`}></div>
-              <h1 className="mt-5 text-sm">{items.name}</h1>
-                </div>
 
-))}
-</div>
-            </div>
-
-        <div className=" m-1 shadow-2xl rounded-2xl p-8 mt-6 mb-10">
-          <div className=" flex flex-col gap-4 ">
-            <p className=" font-bold text-xl">
-              {" "}
-              <HiOutlineTicket className=" display : inline-block" /> Booking
-              Summary{" "}
-            </p>
-
-            <TheaterDetailsComp value={DetailsTheater} />
-
-            <div className="font-bold text-2xl">
-              Selected Seats ({selectedSeats.length})
-            </div>
-            <div className="text-gray-600">
-              Selected Seats: {selectedSeats.join(", ")}
-            </div>
-            <div className="flex gap-2">
-              Tickets :<div> {selectedSeats.length}</div>
-            </div>
-
-            <hr className=" text-gray-400" />
-
-            <div className=" flex flex-col gap-2 mt-2">
-              <div className=" flex flex-row justify-between">
-                <div> Subtotal</div>
-                <div> ₹ {totalSeatPrice}</div>
+                <div className={`border rounded-full  w-8 h-8 mt-4 ${items.bgcolor}`}></div>
+                <h1 className="mt-5 text-sm">{items.name}</h1>
               </div>
-              <div className=" flex flex-row justify-between">
-                <div> Convinience Fee</div>
-                <div> ₹ {ConvinenceFees}</div>
-              </div>
-              <hr className=" text-gray-400" />
-            </div>
-            <div className=" flex flex-row justify-between font-bold text-xl">
-              <div>Total Amount</div>
-              <div> ₹ {totalSeatPrice + ConvinenceFees}</div>
-            </div>
 
-             <div className="mx-4">
-              <button
-                onClick={() => navigate("/food&drinks")}
-                className="flex justify-center font-medium cursor-pointer w-full gap-3 bg-gray-800 hover:bg-black rounded-xl text-white text-sm p-2 my-4"
-              >
-                <div>Continue</div>
-                <IoIosArrowForward className="my-1" />
-              </button>
-              <button
-                onClick={() => navigate("/selectseats")}
-                className="flex justify-center hover:bg-gray-100 cursor-pointer w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-medium"
-              >
-                <div>Back</div>
-                <IoIosArrowBack className="my-auto" />
-              </button>
-            </div>
+            ))}
           </div>
         </div>
+
       </div>
     </>
   );

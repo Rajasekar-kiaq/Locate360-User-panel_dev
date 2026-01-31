@@ -10,13 +10,7 @@ import { BsFire } from "react-icons/bs";
 import { AiOutlineInsurance } from "react-icons/ai";
 import { FaMobileAlt } from "react-icons/fa";
 import { useState } from "react";
-<<<<<<< HEAD
  import { ToastContainer, toast } from 'react-toastify';
-=======
-import { CiBookmarkPlus } from "react-icons/ci";
-import { LuBuilding2 } from "react-icons/lu";
-import { PiLessThanBold } from "react-icons/pi";
->>>>>>> 3b20f1bf301c7aae07e8effd40de8682d70635c9
 
 const BillsRecharge = () => {
   const navigate = useNavigate();

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 // import { TfiTicket } from "react-icons/tfi";
 import { FaLessThan } from "react-icons/fa6";
 import { PiBuildingApartmentFill } from "react-icons/pi";
@@ -81,8 +81,11 @@ const SelectShowPage = () => {
       ),
     },
   ];
+useEffect(() => {
+  localStorage.setItem("booking", JSON.stringify(booking));
+}, [booking]);
 
-
+console.log(localStorage.getItem("booking"));
 
   const activestep = selectpageindex.find(item => item.id === activeId)
 

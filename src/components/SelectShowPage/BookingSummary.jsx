@@ -7,7 +7,8 @@ import { FaCheck } from "react-icons/fa6";
 import { FaRegStar } from "react-icons/fa6";
 
 const BookingSummary = ({ booking, step }) => {
-    console.log(step)
+    console.log(step);
+
 
     return (
         <div>

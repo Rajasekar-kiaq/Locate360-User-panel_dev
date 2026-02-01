@@ -173,7 +173,7 @@ const RestaurantDetailingView = () => {
                 className='text-2xl '><IoIosArrowBack /></span>
               <p className=''>Back to Results</p>
               <span className='w-10 h-10 text-2xl flex items-center justify-center bg-gray-300 border border-gray-500 text-gray-500 rounded-full'><CiFileOn /></span>
-              <p className='lg:text-2xl md:text-sm'>LocalFind</p>
+              <p className='lg:text-2xl md:text-sm'>Locate360</p>
             </div>
           </div>
           <div className='mr-15 flex gap-3 items-center bg-white text-2xl ' 
@@ -412,7 +412,7 @@ const RestaurantDetailingView = () => {
                   return (
                     <div key={index}>
                       <div className='  '>
-                        <div className='lg:w-full  md:w-[98%] mx-auto  rounded-2xl  gap-5 m-4 mt-4 shadow-lg xl:h-[740px] lg:h-[780px] md:h-[760px]  overflow-hidden'>
+                        <div className='lg:w-full  md:w-[98%] mx-auto  rounded-2xl  gap-5 m-4 mt-4 shadow-lg xl:h-[740px] lg:h-[750px] md:h-[760px]  overflow-hidden'>
                           <div className=' rounded-xl bg-white   mt-2  '>
 
                             <div className="" >

@@ -62,6 +62,7 @@ export const outdata = [
     data: [
       {
         name: " Flight ",
+        type:"flight",
         billdetails: "Powered by EaseMyTrip.com",
         logo: MdOutlineFlight,
         bg: "bg-blue-200 text-blue-900",
@@ -69,6 +70,7 @@ export const outdata = [
       },
       {
         name: "Bus",
+        type:"bus",
         billdetails: "Affordable Rides",
         logo: LuBus,
         bg: "bg-orange-200 text-orange-900",
@@ -83,6 +85,7 @@ export const outdata = [
       },
       {
         name: "Hotel",
+        type:"hotel",
         billdetails: "Budget-Friendly Stay",
         logo: LuHotel,
         bg: "bg-pink-200 text-pink-900",

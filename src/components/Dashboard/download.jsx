@@ -17,7 +17,7 @@ const Download =()=>{
 
 
                 <div className="mt-4 rounded-2xl bg-white p-2 w-fit flex gap-2 cursor-pointer font-medium"><AiOutlineApple className="w-5 h-5 mt-0.5"/><div>Download on AppStore</div></div>
-                <div className="mt-4 rounded-2xl bg-white p-2 w-fit flex gap-2 cursor-pointer font-medium"><CiMobile3 className="w-5 h-5 mt-0.5"/><div>Download on AppStore</div></div>
+                <div className="mt-4 rounded-2xl bg-white p-2 w-fit flex gap-2 cursor-pointer font-medium"><CiMobile3 className="w-5 h-5 mt-0.5"/><div>Download on PlayStore</div></div>
                 </div>
 
             </div>

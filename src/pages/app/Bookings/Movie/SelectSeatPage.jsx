@@ -213,7 +213,7 @@ const SelectedSeatsComp = () => {
 </div>
             </div>
 
-        <div className=" m-1 shadow-2xl rounded-2xl p-8 mt-6 mb-10">
+        <div className=" m-1 shadow rounded-2xl p-8 mt-6 mb-10">
           <div className=" flex flex-col gap-4 ">
             <p className=" font-bold text-xl">
               {" "}
@@ -251,7 +251,7 @@ const SelectedSeatsComp = () => {
               <div> ₹ {totalSeatPrice + ConvinenceFees}</div>
             </div>
 
-             <div className="mx-4">
+             {/* <div className="mx-4">
               <button
                 onClick={() => navigate("/food&drinks")}
                 className="flex justify-center font-medium cursor-pointer w-full gap-3 bg-gray-800 hover:bg-black rounded-xl text-white text-sm p-2 my-4"
@@ -266,7 +266,7 @@ const SelectedSeatsComp = () => {
                 <div>Back</div>
                 <IoIosArrowBack className="my-auto" />
               </button>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

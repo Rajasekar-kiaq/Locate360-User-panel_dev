@@ -9,11 +9,13 @@ import { RxCross2 } from "react-icons/rx";
  import { ToastContainer, toast } from 'react-toastify';
 import { HiOutlineMail } from "react-icons/hi";
 import { FaPhone } from "react-icons/fa6";
+import { RegisterApi } from "./RegisterApi";
 const LoginPage = () => {
   const navigate = useNavigate();
    const savedEmailOTP = localStorage.getItem("emailOTP");
   const savedMobileOTP = localStorage.getItem("mobileOTP");
     const[verification,setVerification]=useState(true)
+    const[otp,setOtp]=useState(false)
       const [login,setLogin]=useState('login')
     const [loading,setLoading]=useState(false)
    const { register,
@@ -26,7 +28,9 @@ const LoginPage = () => {
   const {
     register:registerReg,
     handleSubmit:handleRegisterSubmit,watch:watchReg,
+  
     formState: { errors:regerrors },
+    setValue:setValueReg,
   } = useForm({defaultValues:{
       emailId: "",
       phonenumber: "", 
@@ -85,25 +89,65 @@ setTimeout(()=>{
 },800)
       
     };
+    const [inputs,setInputs]=useState({
+      email:"",name:"",phonenumber:""
+    })
   
+    const handleInput=(event)=>{
+      setInputs({...inputs,[event.target.name]:event.target.value})
+    }
+    
   const onRegister = (values) => {
     // const UserList=JSON.parse(localStorage.getItem("UserList"))||[]
     //    const updatedList=Array.isArray(UserList)?
     // [...UserList,values] :[values]
     // localStorage.setItem("UserList", JSON.stringify(updatedList));
-console.log("Rajjjjjjjjjjjj")
+
+    if(!otp){
+      console.log("first lcick")
+  console.log("Rajjjjjjjjjjjj")
 console.log(values) 
     setLoading(true)
-    setLogin('login')
+    const RegOtp = Math.floor(100000 + Math.random() * 900000)
+    console.log(RegOtp)
+     toast.success("Register otp send Successful");
     setTimeout(()=>{
-    // const token=localStorage.getItem('token')
-    // const user=localStorage.getItem('UserList')
-    setLoading(false)
-    reset({
-         emailId: "",
-       phonenumber: "", 
-    })
-    },1000)
+      
+      setOtp(RegOtp)
+     toast.success(RegOtp)
+     setLoading(false)
+
+     },5000)
+      
+    setTimeout(()=>{
+      setValueReg("enterOtp",RegOtp)
+    },10000)
+    return
+    }
+
+    console.log("second clicked")
+      setLoading(true)
+      RegisterApi(values).then((response)=>{
+        console.log(response)
+      }).catch((err)=>{
+        console.log(err)
+      }).finally(()=>{
+        setLoading(false)
+      })
+    
+
+ 
+    // setLogin('login')
+    // setTimeout(()=>{
+    // // const token=localStorage.getItem('token')
+    // // const user=localStorage.getItem('UserList')
+    // //setLoading(false)
+    // reset({
+    //   name:"",
+    //      emailId: "",
+    //    phonenumber: "", 
+    // })
+    // },1000)
   }
 
   return (
@@ -246,6 +290,31 @@ console.log(values)
         
                 <form onSubmit={handleRegisterSubmit(onRegister)} className="space-y-5">
                   
+                     <div className="relative ">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Name:
+                    </label>
+                    <span className="absolute top-9 text-xl left-4 text-gray-700  "><HiOutlineMail /></span>
+                    <input 
+                      type="name"
+                      name="name"
+                      onChange={handleInput}
+                      {...registerReg("name",{required:" Enter a UserName ",pattern:{
+                            value:/^[A-Za-z\s]+$/,message:"Invalid Email Address"} })}
+                      
+                      className={`w-full rounded-3xl bg-gray-50 border px-9 py-2 outline-0 focus:ring-2
+                         ${ regerrors.emailId ? "border-red-700 focus:ring-red-700/70"
+                            : "border-slate-900/10 focus:ring-amber-900"}`}
+                      placeholder=" Enter the Username"
+                    />
+                    {regerrors.name && (
+                      <p className="text-red-500 text-xs mt-1">
+                       {regerrors.name.message}
+                      </p>
+                    )}
+                  </div>
+        
+
                   <div className="relative ">
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       Email Id:
@@ -254,6 +323,7 @@ console.log(values)
                     <input 
                       type="email"
                       name="emailId"
+                      onChange={handleInput}
                       {...registerReg("emailId",{required:" Enter a valid email address ",pattern:{
                             value:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,message:"Invalid Email Address"} })}
                       
@@ -278,6 +348,7 @@ console.log(values)
                     <input
                       type="text"
                       name="phonenumber"
+                      onChange={handleInput}
                        {...registerReg("phonenumber",{required:"enter the phone number",pattern:{
                             value:/^(?:\+91|91|0|)?\d{10}$/,
                             message:"enter the valid phone number"
@@ -296,12 +367,45 @@ console.log(values)
                       </p>))
                     }  
                   </div>
+
+                           {
+                            otp &&( 
+                                    <div>
+                    <div className="relative">
+                    <label className="block text-sm font-medium text-gray-700 mb-1" name="EnterOTP">
+                      Enter OTP
+                    </label>
+                    <span className=" absolute top-9  left-4 text-gray-700 "> </span>
+                    <input
+                      type="text"
+                      name="enterOtp"
+                       {...registerReg("enterOtp",{required:"enter the otp number",pattern:{
+                            value:/^(?:\+91|91|0|)?\d{6}$/,
+                            message:"enter the valid otp number"
+                        }})}
+                
+                      className={`w-full rounded-3xl bg-gray-50 border px-10 py-2 focus:outline-none focus:ring-2 
+                        ${regerrors.enterOtp ? "border-red-700 focus:ring-red-700/70"
+                            : "border-slate-900/10 focus:ring-amber-900"} `}
+                      placeholder="Enter the  Otp Number"
+                    />
+                    { 
+                    (regerrors.enterOtp && (
+                      <p className="text-red-500 text-xs mt-1">
+                        {regerrors.enterOtp.message}
+                      </p>))
+                    }  
+                  </div>
+                  </div>
+                            )
+                           }
+                  
         
                   <div className="flex gap-4 pt-2">
                   
                     <button
                       type="submit" 
-                      
+                      disabled={loading}
                       className={`w-full  rounded-2xl py-2 text-white 
                         ${
                           !regerrors.emailId && !regerrors.phonenumber
@@ -321,10 +425,14 @@ console.log(values)
                     >
                        <span className="border-b-2 border-white/80">Login</span>
                     </button>
-                    
+                    <div className={`${loading?"flex":"hidden"} fixed flex items-center justify-center bg-white/10 backdrop-blur-xs`}>
+      <div className="h-5 w-5 animate-spin rounded-full border-3 border-blue/80 border-t-transparent"></div>
+    </div>
         
                   </div>
+                  
                 </form>
+                 
               </div>
             </div>
         
@@ -341,9 +449,7 @@ console.log(values)
             </div>
 
       </div>
-   <div className={`${loading?"flex":"hidden"} fixed inset-0 z-50 flex items-center justify-center bg-white/10 backdrop-blur-xs`}>
-      <div className="h-15 w-15 animate-spin rounded-full border-4 border-white/80 border-t-transparent"></div>
-    </div>
+  
     </div>
   );
 };

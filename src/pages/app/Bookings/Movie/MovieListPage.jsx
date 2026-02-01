@@ -33,7 +33,7 @@ const MoveListsComp = () => {
         <div className="mt-5 grid lg:grid-cols-6 md:grid-cols-3 grid-cols-1 gap-6">
           {data.map((value) => (
 
-            <div onClick={() => navigate(`/movie/${value.id}`, { state: { value: value } })}>
+            <div onClick={() => navigate(`/movie/${value.id}`, { state:{value:value } })}>
               <div className="rounded-2xl shadow-sm w-full min-h-30 lg:min-h-85 cursor-pointer hover:scale-105 hover ">
                 <div className="h-56 w-full bg-no-repeat bg-cover bg-center rounded-t-2xl" style={{ backgroundImage: `url(${value.image})` }}>
                   <div className="w-fit flex gap-1 bg-yellow-400 rounded-xl p-1 relative top-2 left-3 "><FaRegStar className="mt-1 w-4 h-3" /><div className="text-sm">{value.star}</div></div>
@@ -44,7 +44,6 @@ const MoveListsComp = () => {
             </div>
           ))}
         </div>
-
       </div>
     </>
   );

@@ -27,6 +27,8 @@ const SelectShowPage = () => {
     time: "",
     amount: 0,
     selectedSeats: [],
+    totalSeatPrice: 0,
+    ConvinenceFees: 0,
     food: [],
   });
 
@@ -151,11 +153,11 @@ const SelectShowPage = () => {
                 {activestep.comp}
               </div>
 
-                
-                  <div className="w-1/3">
-                    <BookingSummary booking={booking} step ={activeId} />
-                  </div>
-                
+
+                <div className="w-1/3">
+                  <BookingSummary booking={booking} step={activeId} />
+                </div>
+
                 {activeId <= 3 &&
                   <div onClick={() => setactiveId(activeId + 1)} className="flex flex-row justify-center bg-blue-900  text-white py-2 m-4 shadow-xl p-8  ml-15 mr-15 ">
                     <div  > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div> </div>}

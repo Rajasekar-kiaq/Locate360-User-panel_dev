@@ -82,7 +82,16 @@ const BookingSummary = ({ booking, step }) => {
                             <hr className="text-gray-400 mx-4 my-4" />
                         </div>
                     )}
+                </div>
+                <div className=" flex flex-row justify-between">
+                    <div> Convinience Fee</div>
+                    <div>{booking.ConvinenceFees}</div>
+                </div>
+                <hr className=" text-gray-400" />
 
+                <div className=" flex flex-row justify-between font-bold text-xl m-4 shadow-xl p-8  ml-15 mr-15" >
+                    <div>Total Ammount</div>
+                    <div>{booking.totalSeatPrice}</div>
                 </div>
 
             </div>

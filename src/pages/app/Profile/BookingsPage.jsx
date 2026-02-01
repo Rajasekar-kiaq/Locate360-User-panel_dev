@@ -17,7 +17,7 @@ const BookingProfile =()=>{
     ]
     return(
         <>
-        <div className="pl-4">
+        <div className="pl-4 pb-8">
 
         <div className="flex relative">
 

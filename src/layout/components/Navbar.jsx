@@ -17,7 +17,7 @@ const Navbar = () => {
     },
     {
       name: "My Account",
-      navi: "/",
+      navi: "profile",
       active: "inactive",
       id:2,
     },

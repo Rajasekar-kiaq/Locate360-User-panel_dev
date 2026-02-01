@@ -54,6 +54,7 @@ const AllServicesCategoryComp = lazy(() => import("@/pages/app/Service Managemen
 
 const Profile = lazy(() => import("@/pages/app/Profile/ProfilePage.jsx"));
 import ScrollTop from '@/components/scrolltop/ScrollTop.jsx';
+import EditprofilePage from '@/pages/app/Profile/EditprofilePage.jsx';
 
 const RouteConfig = () => {
   return (
@@ -115,6 +116,8 @@ const RouteConfig = () => {
           <Route path={routePath.auth.passwordupdate} element={<PasswordSetting />} />
           <Route path={routePath.auth.loginpage} element={<LoginPage />} />
           <Route path={routePath.app.herosection} element={<HeroSection />} />
+          <Route path={routePath.auth.editprofile} element={<EditprofilePage />} />
+
 
 
         </Route>

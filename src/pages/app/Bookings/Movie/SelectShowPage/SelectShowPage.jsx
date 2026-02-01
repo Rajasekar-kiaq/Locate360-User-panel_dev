@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-// import { TfiTicket } from "react-icons/tfi";
+import { TfiTicket } from "react-icons/tfi";
 import { FaLessThan } from "react-icons/fa6";
 import { PiBuildingApartmentFill } from "react-icons/pi";
 import { PiGreaterThan } from "react-icons/pi";
@@ -95,7 +95,7 @@ const SelectShowPage = () => {
           </div>
           <div>
             <PiBuildingApartmentFill className="display : inline-block w-8 h-8 bg-gray-600 shadow p-2 text-white rounded-lg" />
-            <div className=" display : inline-block px-2 py-1 font-bold text-lg  ">locate360</div></div>
+            <div className=" display : inline-block px-2 font-semibold text-lg ">locate360</div></div>
         </div>
         <div className=" bg-orange-500 px-1 rounded-xl  text-white">
           <TfiTicket className="display : inline-block " />
@@ -180,6 +180,7 @@ const SelectShowPage = () => {
 
 
       </div>
+
 
     </div >
   )

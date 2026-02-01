@@ -16,8 +16,6 @@ import { Update } from "vite";
 const SelectedSeatsComp = ({updateBooking}) => {
   const navigate = useNavigate();
 
-
-
   const [DetailsMovie, setDetailsMovie] = useState({
     Moviename: "The Quantum Paradox",
     Duration: "2h 30m",

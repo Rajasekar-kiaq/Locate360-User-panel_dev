@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 // import { TfiTicket } from "react-icons/tfi";
 import { FaLessThan } from "react-icons/fa6";
 import { PiBuildingApartmentFill } from "react-icons/pi";
@@ -18,15 +18,17 @@ const SelectShowPage = () => {
   const [activeId, setactiveId] = useState(1);
   const navigate = useNavigate()
 
-  // console.log(state.name);
+  // console.log(state.value);
 
   const [booking, setBooking] = useState({
-    movie: state,
+    movie: state.value,
     theater: "",
     date: "",
     time: "",
     amount: 0,
     selectedSeats: [],
+    totalSeatPrice: 0,
+    ConvinenceFees: 0,
     food: [],
   });
 
@@ -79,8 +81,11 @@ const SelectShowPage = () => {
       ),
     },
   ];
+useEffect(() => {
+  localStorage.setItem("booking", JSON.stringify(booking));
+}, [booking]);
 
-
+console.log(localStorage.getItem("booking"));
 
   const activestep = selectpageindex.find(item => item.id === activeId)
 
@@ -99,7 +104,7 @@ const SelectShowPage = () => {
         </div>
         <div className=" bg-orange-500 px-1 rounded-xl  text-white">
           {/* <TfiTicket className="display : inline-block " /> */}
-          <div className=" display: inline-block p-1 ">{state.name}</div>
+          <div className=" display: inline-block p-1 ">{state.value.name}</div>
         </div>
       </div>
 
@@ -110,15 +115,15 @@ const SelectShowPage = () => {
         <div className=" w-full ">
           {/* <Home />  */}
 
-          <div className='px-15  w-full text-white bg-gradient-to-r from-violet-900 to-red-200 py-3 mt-2'>
-            <img src={state.image} alt="" className='rounded-2xl py-2 w-32 h-40' />
+          <div className='px-15 w-full text-white bg-gradient-to-r from-violet-900 to-red-200 py-3 mt-2'>
+            <img src={state.value.image} alt="" className='rounded-2xl py-2 w-32 h-40' />
             <button className='bg-violet-300 rounded-md text-sm flex p-1'>
               Now Booking
             </button>
-            <p className='md:text-5xl font-bold text-3xl mt-2'>{state.name}</p>
+            <p className='md:text-5xl font-bold text-3xl mt-2'>{state.value.name}</p>
             <div className='flex gap-4 mt-3'>
               <div>
-                <button className='bg-violet-300 rounded-md text-sm p-1'>{state.genre}</button>
+                <button className='bg-violet-300 rounded-md text-sm p-1'>{state.value.genre}</button>
               </div>
               <div>2h 30min</div>
               <div>UA</div>
@@ -152,11 +157,11 @@ const SelectShowPage = () => {
                 {activestep.comp}
               </div>
 
-                
-                  <div className="w-full">
-                    <BookingSummary booking={booking} step ={activeId} />
-                  </div>
-                
+
+                <div className="w-1/3">
+                  <BookingSummary booking={booking} step={activeId} />
+                </div>
+
                 {activeId <= 3 &&
                   <div onClick={() => setactiveId(activeId + 1)} className="flex flex-row justify-center bg-green-500 rounded-xl  text-white py-2 m-4 shadow-xl p-8  ml-15 mr-15 ">
                     <div  > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div> 

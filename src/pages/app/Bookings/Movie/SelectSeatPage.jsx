@@ -14,9 +14,6 @@ import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
 
 const SelectedSeatsComp = ({ updateBooking }) => {
   const navigate = useNavigate();
-
-
-
   const [DetailsMovie, setDetailsMovie] = useState({
     Moviename: "The Quantum Paradox",
     Duration: "2h 30m",
@@ -110,6 +107,8 @@ const SelectedSeatsComp = ({ updateBooking }) => {
     updateBooking(prev => ({
       ...prev,
       selectedSeats,
+      totalSeatPrice,
+      ConvinenceFees,
 
     }));
     console.log(selectedSeats);

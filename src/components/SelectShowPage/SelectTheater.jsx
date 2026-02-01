@@ -35,10 +35,13 @@ const SelectTheater = ({ updateBooking }) => {
       <div className=" text-center ml-10 mr-10 ">
         <div className='border-gray-100 border rounded-xl px-4'>
           <p className='font-bold text-xl text-start px-2 py-4 '> <MdOutlineDateRange className=' display : inline-block ' /><span className="pt-1 ml-2">Select Date</span></p>
-          <div className='grid grid-cols-7 gap-2 pb-4 '>
+          <div className='flex justify-center gap-4 pb-4 px-4'>
             {timeseting.map((items) => (
+
               <button key={items.day} onClick={() => setdate(items.day)}
-                className='m-3 text-md font-bold px-10 py-1 border cursor-pointer hover:bg-black hover:text-white border-gray-300 rounded-xl  lg:w-44 text-md'>
+                className={`font-bold  py-1 border cursor-pointer   border-gray-300 rounded-xl  p-4 lg:p-8
+                  ${date ===items.day?"bg-green-500 text-white":"bg-white"}`}
+                >
                 <p>{items.day}</p>
                 <p> {items.month}</p>
                 <p> {items.date} </p>
@@ -54,7 +57,7 @@ const SelectTheater = ({ updateBooking }) => {
         {data.map((items) => (
           <>
             <div key={items.id} onClick={() => HandleTheater(items.name, items.prices)}
-              className="mt-4 border-2 rounded-md border-gray-200 p-3 hover:bg-gray-200 text-left ">
+              className={`mt-4 border-2 rounded-md border-gray-200 p-3  text-left ${theater===items.name?"bg-green-500 text-white":""}`}>
               <p className=" font-bold text-xl"> {items.name} </p>
               <p> <IoLocationOutline className=" display : inline-block font-semibold " /> {items.address} </p>
               {

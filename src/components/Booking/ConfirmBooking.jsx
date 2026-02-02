@@ -50,7 +50,7 @@ const ConfirmBooking = () => {
             </button>
           </div>
 
-          <button onClick={handleDone} className="w-full bg-black text-white rounded-lg my-4 p-1.5 font-semibold cursor-pointer">
+          <button onClick={()=>navigate("/billtravelbooking/bookingpage")} className="w-full bg-black text-white rounded-lg my-4 p-1.5 font-semibold cursor-pointer">
             Done
           </button>
         </div>

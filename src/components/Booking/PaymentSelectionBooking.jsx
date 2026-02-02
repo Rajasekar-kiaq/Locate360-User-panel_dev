@@ -162,7 +162,7 @@ const PaymentSelectionBooking = () => {
                     </button>
                     <button button onClick={() =>{setSelectedPayment("phonepe"); setPaymentError("")}}
                       className={`rounded-md py-1 px-3 cursor-pointer ${selectedPayment === "phonepe" ? "bg-black text-white" : "bg-gray-200 hover:bg-gray-300"}`}>
-                      PhonrPe
+                      PhonePe
                     </button>
                   </div>
                 </div>

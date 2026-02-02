@@ -206,14 +206,14 @@ const BookingPage = () => {
             <form className="bg-blue-950 p-6 rounded-xl text-white grid gap-4" onSubmit={handleSubmit(handleBusSearch)}>
               <div className="lg:flex justify-between gap-5 mt-5">
                 <div className="grid w-full">
-                  <label>from</label>
+                  <label>From</label>
                   <input placeholder="Type From City" className="bg-white h-10 rounded px-2 text-black capitalize" value={departure} type="text"
                     {...register("departure", { required: "Enter from city", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })}
                     onChange={e => setDeparture(e.target.value)} />
                   {errors.departure && <p className="text-red-400 text-sm">{errors.departure.message}</p>}
                 </div>
                 <div className="grid w-full">
-                  <label>to</label>
+                  <label>To</label>
                   <input placeholder="Type To City" className="bg-white h-10 rounded px-2 text-black capitalize"
                     value={arrival} type="text"
                      {...register("arrival", { required: "Enter to city", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })}

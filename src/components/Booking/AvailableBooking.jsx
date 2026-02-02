@@ -73,8 +73,8 @@ const AvailableBooking = () => {
                 <i class="ri-arrow-left-line"></i> Back to Booking Page
               </button>
             </p>
-          <p className={`ml-8 font-bold text-xl p-2 -mb-4 ${state.type==="flight"? "visible":"hidden"}`}> {flightDetails.length} Flights Available</p>
-          <p className={`ml-8 font-bold text-xl p-2 -mb-4 ${state.type==="bus"? "visible":"hidden"}`}> {busDetails.length} Bus Available</p>
+            {state?.type === "flight" && isCityAvailable && (<p className="ml-8 font-bold text-xl p-2 -mb-4"> {flightDetails.length} Flights Available</p>)}
+            {state?.type === "bus" && isCityAvailable && (<p className="ml-8 font-bold text-xl p-2 -mb-4"> {busDetails.length} Bus Available</p>)}
         <div className="flex lg:gap-5 px-5">
           <div className="basis-2/3">
             {/* flight */}
@@ -247,29 +247,35 @@ const AvailableBooking = () => {
           </div>
 
           {/* right jurney box */}
+          {(
+            (state?.type === "flight" && isCityAvailable) ||
+            (state?.type === "bus" && isCityAvailable) ||
+            (state?.type === "hotel" && isHotelCityAvailable)
+          ) && (
           <div className="bg-white shadow-2xl p-4 m-5 rounded-2xl basis-1/3 h-full">
             <h1 className="text-2xl font-bold">Journey Details</h1>
             <table className="w-full ">
               <tbody>
-                <tr>
+                <tr className={`${state?.type === "hotel" ? "hidden" : "visible"}`}>
                   <td className="text-gray-700">From</td>
-                  <td className="text-end font-semibold">Chennai</td>
+                  <td className="text-end font-semibold capitalize">{state?.departure}</td>
                 </tr>
                 <tr>
                   <td className="text-gray-700">To</td>
-                  <td className="text-end font-semibold">Bangalore</td>
+                  <td className="text-end font-semibold capitalize">{state?.arrival}</td>
                 </tr>
                 <tr>
                   <td className="text-gray-700">Data</td>
-                  <td className="text-end font-semibold">25/11/2025</td>
+                  <td className="text-end font-semibold">{state?.date}</td>
                 </tr>
                 <tr>
                   <td className="text-gray-700">Passengers</td>
-                  <td className="text-end font-semibold">1</td>
+                  <td className="text-end font-semibold">{state?.passengerTotal}</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          )}
         </div>
       </div>
 

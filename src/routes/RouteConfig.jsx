@@ -108,8 +108,8 @@ const RouteConfig = () => {
           <Route path={routePath.app.AvailableBooking} element={<AvailableBooking />} />
           <Route path={routePath.app.PassengerDetails} element={<PassengerDetails />} />
           <Route path={routePath.app.ConfirmBooking} element={<ConfirmBooking />} />
-          <Route path={routePath.app.PaymentSelectionBooking} element={<PaymentSelectionBooking />} />
-          <Route path={routePath.app.ViewTicket} element={<ViewTicket />} />
+          {/* <Route path={routePath.app.PaymentSelectionBooking} element={<PaymentSelectionBooking />} /> */}
+          {/* <Route path={routePath.app.ViewTicket} element={<ViewTicket />} /> */}
           
 
         </Route>

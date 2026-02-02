@@ -153,7 +153,7 @@ const LoginPage = () => {
               type="email"
               placeholder="Enter your email"
               {...register("email", { required: "email is required" })}
-            />
+            /> 
             {errors.email && (
               <p className="text-red-500">{errors.email.message}</p>
             )}

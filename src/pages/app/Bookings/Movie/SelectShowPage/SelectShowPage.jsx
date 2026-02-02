@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // import React, { useState } from "react";
 // import { TfiTicket } from "react-icons/tfi";
 // import { FaLessThan } from "react-icons/fa6";
@@ -136,6 +137,10 @@
 
 import React, { useState } from "react";
 import { TfiTicket } from "react-icons/tfi";
+=======
+import React, { useEffect, useState } from "react";
+// import { TfiTicket } from "react-icons/tfi";
+>>>>>>> 3054a4d20497efc07b448d0429c588a233d6fc40
 import { FaLessThan } from "react-icons/fa6";
 import { PiBuildingApartmentFill } from "react-icons/pi";
 import { PiGreaterThan } from "react-icons/pi";
@@ -145,6 +150,7 @@ import SelectedSeatsComp from "../SelectSeatPage";
 import FoodDrinksPage from "../MovieBookingPage/Food&DrinksPage";
 import MoviePaymentMethod from "../MovieBookingPage/MoviePaymentMethod";
 import { IoIosArrowBack } from "react-icons/io";
+<<<<<<< HEAD
  
 const SelectShowPage = () => {
  
@@ -155,39 +161,102 @@ const SelectShowPage = () => {
  
   //console.log(state.value.name);
  
+=======
+import BookingSummary from "@/components/SelectShowPage/BookingSummary";
+
+
+const SelectShowPage = () => {
+
+
+  const { state } = useLocation();
+  const [activeId, setactiveId] = useState(1);
+  const navigate = useNavigate()
+
+  // console.log(state.value);
+
+  const [booking, setBooking] = useState({
+    movie: state.value,
+    theater: "",
+    date: "",
+    time: "",
+    amount: 0,
+    selectedSeats: [],
+    totalSeatPrice: 0,
+    ConvinenceFees: 0,
+    food: [],
+  });
+
+>>>>>>> 3054a4d20497efc07b448d0429c588a233d6fc40
   const selectpageindex = [
     {
       id: 1,
       name: "Select Show",
+<<<<<<< HEAD
       comp : <SelectTheater  value={state.value}  />
+=======
+      comp: (
+        <SelectTheater
+          value={state}
+          booking={booking}
+          updateBooking={setBooking}
+          onContinue={() => setactiveId(2)}
+        />
+      ),
+>>>>>>> 3054a4d20497efc07b448d0429c588a233d6fc40
     },
     {
       id: 2,
       name: "Select Seats",
+<<<<<<< HEAD
       comp : <SelectedSeatsComp/>,
+=======
+      comp: (
+        <SelectedSeatsComp
+          booking={booking}
+          updateBooking={setBooking}
+          onBack={() => setactiveId(1)}
+          onContinue={() => setactiveId(3)}
+        />
+      ),
+>>>>>>> 3054a4d20497efc07b448d0429c588a233d6fc40
     },
     {
       id: 3,
       name: "Food & Drinks",
-      comp : <FoodDrinksPage/>,
+      comp: (
+        <FoodDrinksPage
+          booking={booking}
+          updateBooking={setBooking}
+          onBack={() => setactiveId(2)}
+          onContinue={() => setactiveId(4)}
+        />
+      ),
     },
     {
       id: 4,
       name: "Payment",
-      comp : <MoviePaymentMethod/>,
+      comp: (
+        <MoviePaymentMethod
+          booking={booking}
+          updateBooking={setBooking}
+          onBack={() => setactiveId(3)}
+        />
+      ),
     },
   ];
- 
- 
-  const HandleClick = ()=> {
-    if(button === "Select Show")
-      <SelectedSeatsComp />
-      // setbutton === "select"
- 
-  }
- 
+useEffect(() => {
+  localStorage.setItem("booking", JSON.stringify(booking));
+}, [booking]);
+
+console.log(localStorage.getItem("booking"));
+
+  const activestep = selectpageindex.find(item => item.id === activeId)
+
+
   return (
+    
     <div>
+      
       {/* Navbar */}
       <div className=" flex flex-row justify-between px-14 mt-5">
         <div className="flex flex-row gap-2 items-center justify-between mb-2" >
@@ -199,7 +268,7 @@ const SelectShowPage = () => {
             <div className=" display : inline-block px-2 font-semibold text-lg ">locate360</div></div>
         </div>
         <div className=" bg-orange-500 px-1 rounded-xl  text-white">
-          <TfiTicket className="display : inline-block " />
+          {/* <TfiTicket className="display : inline-block " /> */}
           <div className=" display: inline-block p-1 ">{state.value.name}</div>
         </div>
       </div>
@@ -235,49 +304,48 @@ const SelectShowPage = () => {
           {selectpageindex.map((items) => (
             <div >
               <div className=" display : inline-block px-2  bg-gray-500 rounded-xl mr-2 text-white"> {items.id} </div>
-              <button onClick={() => setbutton(items.name)} className=" display : inline-block mr-3 cursor-pointer font:black hover:scale-105"> {items.name}</button>
+              <button onClick={() => setactiveId(items.id)} className=" display : inline-block mr-3 font:black hover:scale-105"> {items.name}</button>
               <PiGreaterThan className=" display : inline-block text-gray-500 " />
             </div>
           ))}
  
         </div>
- 
+
         < div >
- 
-        {
-        
-        selectpageindex.map((item) => (
-        button === item.name &&
-         <div> <div className=" ml-12 mr-12 mt-5">
-            {item.comp}
-          </div>
-       {item.id <= 3 &&
-        <div onClick={ ()=>  setbutton(selectpageindex[(item.id)].name)} className="flex justify-center mb-5  font-medium cursor-pointer lg:w-[70%] md:w-[65%] mx-auto gap-3 bg-gray-800 hover:bg-black rounded-xl text-white text-sm p-2 "
-                >
-          <div  > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div> </div> 
-        }
- 
-             {item.id >= 2 &&
-           <button
- 
-           onClick={()=> setbutton(selectpageindex[(item.id-2)].name)}    
-                className="flex justify-center hover:bg-gray-100 cursor-pointer w-full gap-3  rounded-xl text-sm p-2 my-4 font-medium"
-              >
-                <div className="flex justify-center mb-5  font-medium cursor-pointer lg:w-[70%] md:w-[65%] mx-auto gap-3 text-black hover:bg-gray-800 border-1 rounded-xl hover:text-white text-sm p-2">
-                  <p>Back</p>
-                <IoIosArrowBack className="text-xl" />
+
+          {
+
+            activestep && (
+
+              <div>
+                 <div className=" ml-12 mr-12 mt-4">
+                {activestep.comp}
+              </div>
+
+
+                <div>
+                  <BookingSummary booking={booking} step={activeId} />
                 </div>
-              </button> }
-          </div>
-          ))} 
- 
+
+                {activeId <= 3 &&
+                  <div onClick={() => setactiveId(activeId + 1)} className="flex flex-row justify-center bg-green-500 rounded-xl  text-white py-2 m-4 shadow-xl p-8  ml-15 mr-15 ">
+                    <div  > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div> 
+                    </div>}
+
+
+                {activeId >= 2 &&
+                 <div onClick={() => setactiveId(activeId - 1)} className="flex flex-row justify-center  rounded-xl py-2 m-4 border border-gray-400 p-8  ml-15 mr-15 ">
+                    <div  > <IoIosArrowBack className=" display : inline-block mr-1 " />Back </div> 
+                    </div>}
+              </div>
+            )}
+
+        </div>
+
+
+
       </div>
- 
- 
- 
-      </div>
- 
-      
+
     </div >
   )
 }

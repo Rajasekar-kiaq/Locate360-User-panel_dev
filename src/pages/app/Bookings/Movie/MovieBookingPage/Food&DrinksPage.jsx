@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { IoIosArrowForward } from "react-icons/io";
@@ -8,53 +8,91 @@ import { CiLocationOn } from "react-icons/ci";
 import { SlCalender } from "react-icons/sl";
 import { LuClock4 } from "react-icons/lu";
 import { LuPopcorn } from "react-icons/lu";
-import FoodBeverages from "@/components/MovieBookingPage/FoodBeverages";
 import { LuCoffee } from "react-icons/lu";
 import { FaRegStar } from "react-icons/fa6"; 
 
 const FoodDrinksPage = () => {
+
   const navigate = useNavigate();
 
-  const [data, setData] = useState([
-    { id: 1, name: "Popcorn(Large)", icon: LuPopcorn, price: "$25", items: 0 },
-    { id: 2, name: "Popcorn(Medium)", icon: LuPopcorn, price: "$15", items: 0 },
-    { id: 3, name: "Coke(Large)", icon: LuCoffee, price: "$12", items: 0 },
-    { id: 4, name: "Nachos", icon: LuPopcorn, price: "$18", items: 0 },
+  const menuItems = [
+    { id: 1, name: "Popcorn(Large)", icon: LuPopcorn, price: 25, items: 0 },
+    { id: 2, name: "Popcorn(Medium)", icon: LuPopcorn, price: 15, items: 0 },
+    { id: 3, name: "Coke(Large)", icon: LuCoffee, price: 25, items: 0 },
+    { id: 4, name: "Nachos", icon: LuPopcorn, price: 18, items: 0 },
     {
       id: 5,
       name: "Combo(Popcorn + Coke)",
       icon: LuPopcorn,
-      price: "$32",
+      price: 32,
       items: 0,
     },
-  ]);
+  ]
 
-  const [book, setBook] = useState([
-    {
-      id: 1,
-      count: 1,
-      name: "Select Show",
-      icon: IoIosArrowForward,
-    },
-    {
-      id: 2,
-      count: 2,
-      name: "Select Seats",
-      icon: IoIosArrowForward,
-    },
-    {
-      id: 3,
-      count: 3,
-      name: "Food & Drinks",
-      icon: IoIosArrowForward,
-    },
-    {
-      id: 4,
-      count: 4,
-      name: "Payments",
-      icon: IoIosArrowForward,
-    },
-  ]);
+
+  const [add, setAdd] = useState({})
+
+  const [menu, setMenu] = useState([])
+
+  const addFood = () => {
+    return Object.values(add).map((item) => (
+                          console.log(item.name),
+                          console.log(item.price * item.qty)
+                      
+                //       <div
+                //       key={item.id}
+                //       className="flex justify-between">
+                //   <h2 className="font-semibold text-sm">{item.name} ({item.qty})</h2>
+                //   <h2 className="font-semibold text-sm">$ {item.price * item.qty}</h2>
+                // </div>
+                    ))
+  }
+
+  const [total, setTotal] = useState(0)
+
+  const calculateTotal = () => {
+    return Object.values(add).reduce(
+                (sum, item) => sum + item.price * item.qty, 0
+              )
+  }
+
+  useEffect(() => {
+    const menuItems = addFood()
+    setMenu(menuItems)
+    const newTotal = calculateTotal()
+    setTotal(newTotal)
+    console.log(menuItems)
+  }, [add])
+ 
+  const addItem = (item) => {
+    setAdd((prev) => ({
+      ...prev,
+      [item.id]: {...item, qty:1},
+      
+    }))
+  }
+
+  const increaseQty = (id) => {
+    setAdd((prev) => ({
+      ...prev,
+      [id]: {...prev[id], qty:prev[id].qty + 1}
+    }))
+  }
+
+  const decreaseQty = (id) => {
+    setAdd((prev) => {
+      if(prev[id].qty === 1){
+        const updated = {...prev}
+        delete updated[id]
+        return updated
+      }
+      return{
+        ...prev,
+        [id]:{...prev[id], qty:prev[id].qty -1}
+      }
+    })
+  }
+
 
   return (
     <>
@@ -69,15 +107,52 @@ const FoodDrinksPage = () => {
             </h2>
           </div>
           <div>
-            {data.map((item) => (
-              <FoodBeverages
-                key={item.id}
-                name={item.name}
-                price={item.price}
-                items={item.items}
-                icon={item.icon}
-              />
+            <div className="flex flex-col justify-center items-center md:mx-4 mx-2">
+            {menuItems.map((item) => (
+              <div
+              key={item.id}
+              className="border border-gray-300 rounded-xl mx-auto mb-4 w-full rounded-xl flex justify-between">
+            <div className="flex justify-start">
+              <div className="mx-2 my-4 h-10 rounded-xl bg-orange-200">
+                <item.icon className="h-5 w-6 mx-2 my-2 text-orange-600" />
+              </div>
+              <div className="md:px-2 py-2">
+                <h2 className="font-bold text-xs md:text-sm">{item.name}</h2>
+                <h2 className="font-bold text-xs md:text-sm">{item.price}</h2>
+                <h2 className="font-bold text-xs md:text-sm">{item.items}</h2>
+              </div>
+            </div>
+            <div className="my-auto mx-2">
+              {!add[item.id] ? (
+                <button
+                  onClick={() => addItem(item)}
+                  className="font-medium cursor-pointer bg-gray-800 hover:bg-black rounded-2xl text-white text-xs md:text-sm px-2 md:px-4 py-1"
+                >
+                  Add
+                </button>
+              ) : (
+                <div className="flex justify-between my-auto mx-2 h-6 bg-gray-200 rounded-lg">
+                  <button
+                    onClick={() => decreaseQty(item.id)}
+                    className="text-sm font-medium md:px-4 px-2"
+                  >
+                    -
+                  </button>
+                  <span className="md:text-sm text-xs font-medium my-auto">
+                    {add[item.id].qty}
+                  </span>
+                  <button
+                    onClick={() => increaseQty(item.id)}
+                    className="text-sm font-medium md:px-4 px-2"
+                  >
+                    +
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
             ))}
+            </div>
           </div>
           <div className="md:mx-4 mx-2 ">
             <button
@@ -139,22 +214,17 @@ const FoodDrinksPage = () => {
 
             <div className="felx flex-col ml-4">
               <h2 className="font-semibold text-lg">Food & Beverages</h2>
-              <div className="my-2 mr-4">
-                <div className="flex justify-between">
-                  <h2 className="font-semibold text-sm">Popcorn (Large) x</h2>
-                  <h2 className="font-semibold text-sm">$25</h2>
-                </div>
-                <div className="flex justify-between">
-                  <h2 className="font-semibold text-sm">Popcorn (Medium) x</h2>
-                  <h2 className="font-semibold text-sm">$15</h2>
-                </div>
-                <div className="flex justify-between">
-                  <h2 className="font-semibold text-sm">Coke (Large) x</h2>
-                  <h2 className="font-semibold text-sm">$12</h2>
-                </div>
+              {Object.keys(add).length === 0 ? (
+                  <p>No food items added</p>
+              ) : (
+                   <div className="my-2 mr-4">
+                    {menu}
+                 <h2 className="font-semibold text-sm">Food Total:</h2>
+              <h2 className="font-semibold text-sm">$ {total.toFixed(2)}</h2>
               </div>
-              <h2 className="font-semibold text-sm">Food Total:</h2>
-              <h2 className="font-semibold text-sm">$520</h2>
+              )}
+             
+             
             </div>
 
             <hr className="text-gray-400 mx-4 my-4" />

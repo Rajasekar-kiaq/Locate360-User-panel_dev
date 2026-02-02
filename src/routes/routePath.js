@@ -7,6 +7,7 @@ export const routePath = {
         loginpage: base + "loginpage", 
         verifyotp: base + "verifyotp",
         passwordupdate: base + "passwordupdate",
+        myaccount:base+"myaccount"
         
     },
     app: {

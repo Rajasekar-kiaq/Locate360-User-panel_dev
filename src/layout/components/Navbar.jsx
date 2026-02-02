@@ -1,5 +1,6 @@
 
-import React, { useState } from 'react'
+import { userDetailsApi } from '@/pages/auth/Login/RegisterApi';
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 const Navbar = () => {
@@ -16,7 +17,7 @@ const Navbar = () => {
     },
     {
       name: "My Account",
-      navi: "/comingsoon",
+      navi: "/myaccount",
       active: "inactive"
     },
     {
@@ -24,12 +25,33 @@ const Navbar = () => {
       navi: "/comingsoon",
       active: "inactive"
     },
-    {
-      name: "Sign In",
-      navi: "/loginpage",
-      active: "inactive"
-    },
+    // {
+    //   name: "Sign In",
+    //   navi: "/loginpage",
+    //   active: "inactive"
+    // },
   ]
+    const [user, setUser] = useState({
+      name: "",
+      email: "",
+      localId: ""
+    })
+    useEffect(() => {
+      userDetailsApi()
+        .then((response) => {
+          const userData = response?.data?.users?.[0]
+          if(!userData)return
+           setUser({
+          name: userData.displayName||"",
+          email: userData.email||"",
+          localId: userData.localId ||""
+        })
+          console.log("Userdata:", userData)
+        }).catch((err)=>{
+          console.error("User details error:",err?.response?.data?.error.message || err.message)
+        })
+       
+    }, [])
 
   const HandleClick = (item) =>{
 
@@ -64,8 +86,22 @@ const Navbar = () => {
               ))
               }
             </ul>
+             
+            <ul className="hidden md:flex gap-10 text-gray-800 font-medium">
+              {user?.name.length>0?     <div className='flex justify-center'>
+        <div onClick={()=>navigate('/myaccount')} className='h-15 w-15 cursor-pointer rounded-full bg-gray-500 flex items-center justify-center text-3xl text-white font-bold'>
+            {user?.name?.charAt(0).toUpperCase()}
+        </div>
+    </div>:<li onClick={()=>navigate('/loginpage')}  className= {`
+                   hover:bg-gray-800 hover:text-white hover:rounded-md p-3
+                  cursor-pointer transition`}>Sign In</li>
+              }
+                
+           
+            </ul>
+          
           </div>
-
+            
         </div>
       </nav>
     </>

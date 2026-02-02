@@ -32,7 +32,7 @@ const ConfirmBooking = () => {
               <p className="text-right font-semibold">{state?.bookingId}</p>
 
               <p className="text-gray-500">Passenger</p>
-              <p className="text-right font-semibold">{state?.passenger}</p>
+              <p className="text-right font-semibold capitalize">{state?.passenger}</p>
 
               <p className="text-gray-500">Travel</p>
               <p className="text-right font-semibold">{state?.flightName || state?.hotelName || state?.busName}</p>

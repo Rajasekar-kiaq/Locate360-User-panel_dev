@@ -123,7 +123,7 @@ const BookingPage = () => {
               <div className="lg:flex justify-between md:grid-cols-2 gap-5">
                 <div className="w-full">
                   <label>* Leaving From - Type Departure City</label>
-                  <input className="w-full bg-white h-10 rounded px-2 mt-2 text-black"
+                  <input className="w-full bg-white h-10 rounded px-2 mt-2 text-black capitalize"
                     value={departure} type="text" placeholder="Type Depature City"
                     {...register("departure", { required: "Enter departure city", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })}
                     onChange={e => setDeparture(e.target.value)}
@@ -133,7 +133,7 @@ const BookingPage = () => {
 
                 <div className="w-full">
                   <label>* Going To - Type Destination City</label>
-                  <input className="w-full bg-white h-10 rounded px-2 mt-2 text-black"
+                  <input className="w-full bg-white h-10 rounded px-2 mt-2 text-black capitalize"
                     value={arrival} type="text" placeholder="Type Destination City"
                     {...register("arrival", { required: "Enter arrival city", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })}
                     onChange={e => setArrival(e.target.value)}
@@ -175,7 +175,7 @@ const BookingPage = () => {
             <form className="bg-blue-950 p-6 rounded-xl text-white grid gap-4" onSubmit={handleSubmit(handleHotelSearch)}>
               <div>
                 <label>Destination</label>
-                <input className="bg-white w-full h-10 rounded px-2 text-black" value={arrival}
+                <input className="bg-white w-full h-10 rounded px-2 text-black capitalize" value={arrival}
                   {...register("arrival", { required: "Enter destination", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })} onChange={e => setArrival(e.target.value)} />
                 {errors.arrival && <p className="text-red-400 text-sm">{errors.arrival.message}</p>}
               </div>
@@ -207,14 +207,14 @@ const BookingPage = () => {
               <div className="lg:flex justify-between gap-5 mt-5">
                 <div className="grid w-full">
                   <label>from</label>
-                  <input placeholder="Type From City" className="bg-white h-10 rounded px-2 text-black" value={departure} type="text"
+                  <input placeholder="Type From City" className="bg-white h-10 rounded px-2 text-black capitalize" value={departure} type="text"
                     {...register("departure", { required: "Enter from city", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })}
                     onChange={e => setDeparture(e.target.value)} />
                   {errors.departure && <p className="text-red-400 text-sm">{errors.departure.message}</p>}
                 </div>
                 <div className="grid w-full">
                   <label>to</label>
-                  <input placeholder="Type To City" className="bg-white h-10 rounded px-2 text-black"
+                  <input placeholder="Type To City" className="bg-white h-10 rounded px-2 text-black capitalize"
                     value={arrival} type="text"
                      {...register("arrival", { required: "Enter to city", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })}
                     onChange={e => setArrival(e.target.value)} />

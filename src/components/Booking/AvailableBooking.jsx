@@ -111,11 +111,11 @@ const AvailableBooking = () => {
                         <td className="text-end">{item.arrivalTime}</td>
                       </tr>
                       <tr className="text-sm">
-                        <td className="text-gray-700 text-start">
+                        <td className="text-gray-700 text-start capitalize">
                           {item.departureCity}
                         </td>
                         <td className="text-gray-700 text-center">Non-Stop</td>
-                        <td className="text-gray-700 text-end">
+                        <td className="text-gray-700 text-end capitalize">
                           {item.arrivalCity}
                         </td>
                       </tr>
@@ -149,7 +149,7 @@ const AvailableBooking = () => {
                           <i class="ri-hotel-line"></i>
                         </div>
                         <div className="">
-                          <h1 className="text-sm">{item.destination}</h1>
+                          <h1 className="text-sm capitalize">{item.destination}</h1>
                           <h1 className="font-bold text-lg">{item.hotelName}</h1>
                           <span className="text-yellow-300 flex gap-2">
                             <i class="ri-star-fill"></i>
@@ -225,9 +225,9 @@ const AvailableBooking = () => {
                         <td className="text-end">{item.busarrivalTime}</td>
                       </tr>
                       <tr className="text-sm">
-                        <td className="text-gray-700 text-start">{item.departure}</td>
+                        <td className="text-gray-700 text-start capitalize">{item.departure}</td>
                         <td className="text-gray-700 text-center">{item.busstops}</td>
-                        <td className="text-gray-700 text-end">{item.arrival}</td>
+                        <td className="text-gray-700 text-end capitalize">{item.arrival}</td>
                       </tr>
                     </tbody>
                   </table>

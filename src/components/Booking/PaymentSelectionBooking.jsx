@@ -61,7 +61,7 @@ const PaymentSelectionBooking = () => {
     <>
       <div className="bg-blue-50 min-h-screen flex items-center justify-center">
         {/* main div */}
-        <div className="w-full max-w-lg shadow-2xl my-5">
+        <div className="w-full max-w-lg my-5">
           <div className="my-4">
             <p className="font-semibold">
               <button onClick={()=>navigate(-1)} className="border-none py-1 px-2 cursor-pointer hover:underline">
@@ -70,7 +70,7 @@ const PaymentSelectionBooking = () => {
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-3">
+          <div className="bg-white rounded-2xl p-3 shadow-2xl">
             <div className="text-center my-2">
               <h1 className="text-3xl font-bold">Complete Your Payment</h1>
               <p className="text-gray-500 text-sm">
@@ -90,8 +90,12 @@ const PaymentSelectionBooking = () => {
                       <td className="text-right font-semibold">&#8377; {price}</td>
                     </tr>
                     <tr>
+                      <td className="text-gray-600 text-sm">From:</td>
+                      <td className="text-right font-semibold capitalize">{state.departure}</td>
+                    </tr>
+                    <tr>
                       <td className="text-gray-600 text-sm">Arrival:</td>
-                      <td className="text-right font-semibold">{state.arrival}</td>
+                      <td className="text-right font-semibold capitalize">{state.arrival}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -152,10 +156,12 @@ const PaymentSelectionBooking = () => {
                     <p>UPI Payment</p>
                   </div>
                   <div className="flex gap-2 text-sm">
-                    <button className="bg-gray-200 rounded-md py-1 px-3 cursor-pointer hover:bg-gray-300" onClick={() =>{setSelectedPayment("gpay"); setPaymentError("")}}>
+                    <button onClick={() =>{setSelectedPayment("gpay"); setPaymentError("")}}
+                      className={`rounded-md py-1 px-3 cursor-pointer ${selectedPayment === "gpay" ? "bg-black text-white" : "bg-gray-200 hover:bg-gray-300"}`}>
                       GPay
                     </button>
-                    <button className="bg-gray-200 rounded-md py-1 px-3 cursor-pointer hover:bg-gray-300"onClick={() => {setSelectedPayment("phonepe"); setPaymentError("");}}>
+                    <button button onClick={() =>{setSelectedPayment("phonepe"); setPaymentError("")}}
+                      className={`rounded-md py-1 px-3 cursor-pointer ${selectedPayment === "phonepe" ? "bg-black text-white" : "bg-gray-200 hover:bg-gray-300"}`}>
                       PhonrPe
                     </button>
                   </div>
@@ -169,16 +175,18 @@ const PaymentSelectionBooking = () => {
                     <p>Creadit/Debit Card</p>
                   </div>
                   <div className="flex gap-2 text-sm">
-                    <button className="bg-gray-200 rounded-md py-1 px-3 cursor-pointer hover:bg-gray-300"onClick={() => {setSelectedPayment("visa"); setPaymentError("");}}>
+                    <button button onClick={() =>{setSelectedPayment("visa"); setPaymentError("")}}
+                      className={`rounded-md py-1 px-3 cursor-pointer ${selectedPayment === "visa" ? "bg-black text-white" : "bg-gray-200 hover:bg-gray-300"}`}>
                       Visa
                     </button>
-                    <button className="bg-gray-200 rounded-md py-1 px-3 cursor-pointer hover:bg-gray-300"onClick={() => {setSelectedPayment("mastercard"); setPaymentError("");}}>
+                    <button button onClick={() =>{setSelectedPayment("mastercard"); setPaymentError("")}}
+                      className={`rounded-md py-1 px-3 cursor-pointer ${selectedPayment === "mastercard" ? "bg-black text-white" : "bg-gray-200 hover:bg-gray-300"}`}>
                       MasterCard
                     </button>
                   </div>
                 </div>
 
-                <div className="border border-gray-400 hover:bg-gray-200 rounded-md flex justify-between p-2 my-2 cursor-pointer">
+                <div className={`border border-gray-400 rounded-md flex justify-between p-2 my-2 cursor-pointer ${selectedPayment === "netbanking" ? "bg-gray-700 text-white" : "hover:bg-gray-200"}`}>
                   <div className="flex gap-2" onClick={() => {setSelectedPayment("netbanking"); setPaymentError("");}}>
                     <p className="text-xl">
                       <i class="ri-bank-card-line"></i>
@@ -188,18 +196,18 @@ const PaymentSelectionBooking = () => {
                 </div>
               </div>
                 {/* payment error message */}
-                {paymentError && (<p className="text-red-500 text-sm mt-2 text-center font-semibold">{paymentError}</p>)}
+                {paymentError && (<p className="text-red-500 text-sm mt-2 text-center font-semibold underline">{paymentError}</p>)}
             </div>
 
             <div className="px-2 pb-5">
               <p className="text-sm text-center my-4">
-                I agree to the{" "}
+                Thank you {" "}
                 <a href="" className="text-purple-800 font-semibold">
-                  Subscription
+                  For Your Booking Ticket
                 </a>{" "}
-                and{" "}
+                On My Website {" "}
                 <a href="" className="text-purple-800 font-semibold">
-                  Auto-renewal Policy
+                  Have a Nice Day
                 </a>
               </p>
 

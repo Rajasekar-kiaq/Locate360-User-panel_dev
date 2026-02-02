@@ -57,7 +57,8 @@ const ViewTicket = () => {
 
         <div className="border p-4 mt-5">
           <p className="text-sm text-gray-600 flex gap-2 items-center">
-            <RiFlightTakeoffFill className="border rounded-2xl"/>Departure {ticket.departure} . {ticket?.flightName || ticket?.hotelName || ticket?.busName} . {ticket.date} . Check in Closes 07.40 hrs</p>
+            <RiFlightTakeoffFill className="border rounded-2xl capitalize"/>Departure {ticket.departure} . {ticket?.flightName || ticket?.hotelName || ticket?.busName} . {ticket.bookingId} . {ticket.bookingDate} Check in Closes 07.40 hrs</p>
+            <p className="text-sm text-gray-600 flex gap-2 items-center font-semibold mt-2">Adult - {ticket.adult} . Child - {ticket.child} . Infant - {ticket.infant}</p>
             <table className="w-full my-2">
                 <tbody className="">
                   <tr className="text-md font-semibold">
@@ -67,9 +68,9 @@ const ViewTicket = () => {
                   </tr>
 
                   <tr className="font-bold">
-                    <td className="text-start text-2xl">{ticket.departure}</td>
+                    <td className="text-start text-2xl capitalize">{ticket.departure}</td>
                     <td className="text-center">2h 12min</td>
-                    <td className="text-end text-2xl">{ticket.arrival}</td>
+                    <td className="text-end text-2xl capitalize">{ticket.arrival}</td>
                   </tr>
                   <tr className="font-semibold">
                     <td className="text-start">{ticket.date}</td>
@@ -85,7 +86,7 @@ const ViewTicket = () => {
         <div className="w-full mt-5">
           <p className="font-bold text-xl">Passenger Details</p>
           <div className="border mt-2 p-3">
-            <p className="font-semibold text-lg">Mr {ticket.passenger}</p>
+            <p className="font-semibold text-lg capitalize">Mr {ticket.passenger}</p>
             <div className="gap-5 mt-2">
               <table className="w-[70%]">
                 <tbody>
@@ -96,7 +97,7 @@ const ViewTicket = () => {
                   </tr>
                 
                   <tr>
-                    <td className="text-start">{ticket.departure} to {ticket.arrival}</td>
+                    <td className="text-start capitalize">{ticket.departure} to {ticket.arrival}</td>
                     <td className="text-center">10C </td>
                     <td className="text-end">{ticket?.flightName || ticket?.hotelName || ticket?.busName}</td>
                   </tr>
@@ -109,7 +110,7 @@ const ViewTicket = () => {
 
         <p className="text-xs cursor-pointer text-gray-500 mt-10">Terms and Condition Apply</p>
 
-        <button onClick={handleHome} className="bg-black text-white rounded-md py-2 px-5 hover:bg-gray-600 shadow-2xl my-3">Close</button>
+        <button onClick={handleHome} className="bg-black text-white rounded-md py-2 px-5 hover:bg-gray-600 shadow-2xl my-3 cursor-pointer">Close</button>
       </div>
     )}
       

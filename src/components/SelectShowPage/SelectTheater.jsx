@@ -2,10 +2,6 @@ import react, { useEffect, useState } from "react";
 import Data from "./TheaterData";
 import Time from "./Time";
 import { IoLocationOutline } from "react-icons/io5";
-import { HiOutlineTicket } from "react-icons/hi";
-import { FaRegStar } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
-import { PiGreaterThan } from "react-icons/pi";
 import { MdOutlineDateRange } from "react-icons/md";
 
 const SelectTheater = ({ updateBooking }) => {
@@ -43,33 +39,21 @@ const SelectTheater = ({ updateBooking }) => {
     }));
   }, [theater, date, time, amount]);
 
-            <div>
-                 
-                 <div className=" text-center ml-15 mr-15 "> 
-                   <div className='border-gray-100 border rounded-xl px-4'>
-                           <p className='font-bold text-xl text-start px-2 py-4 '> <MdOutlineDateRange  className=' display : inline-block '/>Select Date</p>
-                       <div className='flex flex-col lg:flex-row  '>
-                           {  timeseting.map((items) => (
-                           <button key = {items.day}  onClick = { ()=> setdate(items.day) }
-                               className='m-3 text-md font-bold px-10 py-1 border cursor-pointer hover:bg-black hover:text-white border-gray-300 rounded-xl  lg:w-44 text-md'>
-                               <p>{items.day}</p>
-                               <p> {items.month}</p>
-                               <p> {items.date} </p>
-                           </button>)) }
-                       </div>
-                       </div>
+  const [data] = useState(Data);
+  return (
 
     <div>
 
-      <div className=" text-center ml-10 mr-10 ">
+      <div className=" text-center ml-6 mr-6 ">
         <div className='border-gray-100 border rounded-xl px-4'>
           <p className='font-bold text-xl text-start px-2 py-4 '> <MdOutlineDateRange className=' display : inline-block ' /><span className="pt-1 ml-2">Select Date</span></p>
-          <div className='grid grid-cols-7 gap-2 pb-4 '>
+          <div className='flex justify-center'>
             {timeseting.map((items, index) => (
               <button
                 key={index}
                 onClick={() => setdate(items.fullDate)}
-                className='m-3 font-bold px-10 py-1 border hover:bg-black hover:text-white border-gray-300 rounded-xl lg:w-44'>
+               className={`m-3 md:p-3 lg:p-8  font-bold border hover:bg-gray-200 border-gray-300 rounded-xl
+                 ${date === items.fullDate?"bg-green-500 text-white":'bg-white'}`}>
                 <p>{items.day}</p>
                 <p>{items.month}</p>
                 <p>{items.date}</p>
@@ -81,7 +65,7 @@ const SelectTheater = ({ updateBooking }) => {
       </div>
 
 
-      <div className=" flex flex-col gap-2 m-3 shadow-md rounded-xl p-6  ml-10 mr-10">
+      <div className=" flex flex-col gap-2 m-3 shadow-md rounded-xl p-6  ml-6 mr-6">
         <p className=" text-gray-800 font-bold text-xl mb-2 "> <IoLocationOutline className=" display : inline-block" />  Select Theater</p>
         {data.map((items) => (
           <>
@@ -93,7 +77,13 @@ const SelectTheater = ({ updateBooking }) => {
                 theater === `${items.name}` && <Time settime={settime} />
               }
             </div>
-          )
+          </>
+
+        ))}
+      </div>
+    </div>
+
+  )
 
 }
 

@@ -45,7 +45,7 @@ const MoviePaymentMethod = ({booking,updateBooking}) => {
   return (
     <>
       <div className="flex justify-center items-center">
-        <div className="w-full md:mx-18 mx-2">
+        <div className="w-full">
           <div className=" mx-auto rounded-xl">
             <div className="flex justify-start gap-1 mx-5 my-4">
               <MdOutlinePayment className="my-auto h-5 w-5" />
@@ -58,7 +58,7 @@ const MoviePaymentMethod = ({booking,updateBooking}) => {
                 icon={<HiOutlineDeviceMobile />}
                 label="UPI"
                 detail="Pay using any UPI app"
-                value="upi"
+                value="Upi"
                 selected={payment}
                 onSelect={setPayment}
                 bgText="bg-purple-200 text-purple-800"
@@ -67,7 +67,7 @@ const MoviePaymentMethod = ({booking,updateBooking}) => {
                 icon={<LuCreditCard />}
                 label="Credit / Debit Card"
                 detail=" Visa, Mastercard, Amex"
-                value="credit"
+                value="Credit"
                 selected={payment}
                 onSelect={setPayment}
                 bgText="bg-blue-200 text-blue-800"
@@ -76,7 +76,7 @@ const MoviePaymentMethod = ({booking,updateBooking}) => {
                 icon={<AiTwotoneBank />}
                 label="Net Banking"
                 detail=" All major banks supported"
-                value="net banking"
+                value="Net Banking"
                 selected={payment}
                 onSelect={setPayment}
                 bgText="bg-green-200 text-green-800"
@@ -85,7 +85,7 @@ const MoviePaymentMethod = ({booking,updateBooking}) => {
                 icon={<LuWallet />}
                 label="Wallet"
                 detail="Paytm, Phonepe, Google Pay"
-                value="wallet"
+                value="Wallet"
                 selected={payment}
                 onSelect={setPayment}
                 bgText="bg-orange-200 text-orange-800"
@@ -93,10 +93,10 @@ const MoviePaymentMethod = ({booking,updateBooking}) => {
             </div>
           </div>
 
-          <div className="">
+          <div className="mx-5">
               <button
                 onClick={handlePayment}
-                className="flex justify-center  mt-5 font-medium cursor-pointer xl:w-[86%] lg:w-[94%] md:w-[98%] mx-auto gap-3 bg-gray-800 hover:bg-black rounded-xl text-white text-sm p-2 "
+                className="flex justify-center  mt-5 font-medium cursor-pointer w-full gap-3 bg-green-500 hover:bg-green-600 rounded-xl text-white text-sm p-3 "
               >
                 <FaCheck className="my-auto" />
                 <div>Continue Booking</div>

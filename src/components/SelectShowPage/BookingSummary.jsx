@@ -8,13 +8,13 @@ import { FaRegStar } from "react-icons/fa6";
 import ScrollTop from '@/components/scrolltop/ScrollTop.jsx';
 
 const BookingSummary = ({ booking, step }) => {
-    console.log(step);
+    console.log(booking.total);
 
 
     return (
         <div>
             {/* <ScrollTop /> */}
-            {(step <= 2 && step >= 1) && (
+            {/* {(step <= 3 && step >= 1) && ( */}
                 <div className="flex justify-center items-center mt-4 px-3">
                     <div className="w-full md:mx-18 mx-2 mb-8 rounded-xl shadow-xl bg-white">
                         <div className="flex justify-start">
@@ -66,6 +66,34 @@ const BookingSummary = ({ booking, step }) => {
                                 <h2 className="font-semibold text-sm">{booking.totalSeatPrice}</h2>
                             </div>  </div>)}
 
+                            {step >= 3 && (<div> <hr className="text-gray-400 mx-4 my-4" />
+
+                            <div className="felx flex-col ml-4">
+              <h2 className="font-semibold text-lg">Food & Beverages</h2>
+              {/* {Object.keys(add).length === 0 ? (
+                  <p>No food items added</p>
+              ) : (
+                   <div className="my-2 mr-4">
+                    {Object.values(add).map((item) => (
+                      <div
+                      key={item.id}
+                      className="flex justify-between">
+                  <h2 className="font-semibold text-sm">{item.name} ({item.qty})</h2>
+                  <h2 className="font-semibold text-sm">$ {item.price * item.qty}</h2>
+                </div>
+                    ))}
+                 <h2 className="font-semibold text-sm">Food Total:</h2>
+              <h2 className="font-semibold text-sm">$ {total.toFixed(2)}</h2>
+              </div>
+              )} */}
+
+              <h2 className="font-semibold text-sm">Food Total: $ {booking.total}</h2>
+              {/* <h2 className="font-semibold text-sm"></h2> */}
+             
+             
+            </div>
+                             </div>)}
+
                         <hr className="text-gray-400 mx-4 my-4" />
                         <div className="flex flex-col ml-4 mr-4">
                             <div className="flex justify-between">
@@ -80,7 +108,7 @@ const BookingSummary = ({ booking, step }) => {
                         </div>
                     </div>
                 </div>
-            )}
+            {/* )} */}
 
         </div>
     )

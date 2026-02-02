@@ -62,8 +62,8 @@ const LoginPage = () => {
           message:"INVALID EMAIL"
         })
       } else{
-        toast.success("Login Successfully")
-        navigate("/dashboard")
+        toast.error("Login failed")
+        //navigate("/dashboard")
       }
       
       //console.log(err?.response?.data?.err?.message)

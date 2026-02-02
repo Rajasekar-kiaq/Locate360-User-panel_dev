@@ -61,7 +61,7 @@ const LoginPage = () => {
         console.log(response)
         console.log(response.data)
           toast.success("Register Successful")
-        setLogin('login')
+        setLogin('/login')
         // storedData(response.data.idToken)
         localStorage.setItem("idToken",response.data.idToken)
         // console.log(response.data)
@@ -174,7 +174,6 @@ const LoginPage = () => {
                       </p>))
                     }  
                   </div>
-
                            {
                             otp &&( 
                                     <div>

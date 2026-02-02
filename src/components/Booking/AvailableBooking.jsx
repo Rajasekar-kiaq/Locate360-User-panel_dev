@@ -256,7 +256,7 @@ const AvailableBooking = () => {
             <h1 className="text-2xl font-bold">Journey Details</h1>
             <table className="w-full ">
               <tbody>
-                <tr>
+                <tr className={`${state?.type === "hotel" ? "hidden" : "visible"}`}>
                   <td className="text-gray-700">From</td>
                   <td className="text-end font-semibold capitalize">{state?.departure}</td>
                 </tr>

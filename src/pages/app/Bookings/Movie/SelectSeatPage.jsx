@@ -225,7 +225,6 @@ const SelectedSeatsComp = ({ updateBooking }) => {
             ))}
           </div>
         </div>
-
       </div>
     </>
   );

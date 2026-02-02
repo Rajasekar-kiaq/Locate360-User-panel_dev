@@ -83,7 +83,7 @@ const MoviePaymentMethod = () => {
             </div>
           </div>
 
-          <div className="-mb-4 rounded-xl  bg-white">
+          <div className="rounded-xl  bg-white">
             <div className="flex justify-start">
               <LuTicket className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
               <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
@@ -174,7 +174,7 @@ const MoviePaymentMethod = () => {
                 <div>Continue Booking</div>
               </button>
             </div>
-          </div>
+          </div> 
         </div>
       </div>
     </>

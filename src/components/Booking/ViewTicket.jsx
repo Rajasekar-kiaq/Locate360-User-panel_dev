@@ -17,12 +17,12 @@ const ViewTicket = () => {
   }, [navigate]);
 
   const handleHome =()=>{
-  navigate("/dashboard");
+  navigate("/billtravelbooking/bookingpage");
   }
   return (
     <>
     {ticket && (
-      <div className="bg-white min-h-screen mx-10">
+      <div id="ticket" className="bg-white min-h-screen mx-10">
         
           <div className="gap-20 flex items-center">
             <h1 className="text-5xl font-semibold text-indigo-800 flex gap-3">

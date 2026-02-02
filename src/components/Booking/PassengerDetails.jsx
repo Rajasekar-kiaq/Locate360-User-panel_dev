@@ -24,6 +24,8 @@ const PassengerDetails = () => {
     });
   };
 
+  const [phone , setPhone] = useState("+91")
+
   return (
     <>
       <div className="m-10 ">
@@ -78,8 +80,16 @@ const PassengerDetails = () => {
             </div>
             <div className="grid my-2">
               <span className="font-semibold">Phone</span>
-              <input type="text" maxLength={"10"} {...register("number", {required: "Phone number must be 10 char", pattern: {value: /^(?:\+91|91|0|)?\d{10}$/,
-                    message: "invalid phone number",},})} className="border p-1.5 rounded-md border-gray-300 outline-0"/>
+              <input type="tel" value={phone} maxLength={"13"} {...register("number", {required: "Phone number must be required", pattern: {value: /^\+[1-9]\d{1,14}$/,
+                    message: "invalid phone number",},})} 
+                    onChange={(e)=>{
+                      let value=e.target.value;
+                      if(!value.startsWith("+")){
+                        value= "+" + value.replace(/\D/g, "")
+                      }
+                      setPhone(value)
+                    }}
+                    className="border p-1.5 rounded-md border-gray-300 outline-0"/>
               {errors.number && (<p className="text-red-500">{errors.number.message}</p>)}
             </div>
 

@@ -89,6 +89,10 @@ const FoodDrinksPage = () => {
     },
   ]);
 
+  const [foodtotal,setfoodtotal] = useState(0);
+
+  console.log(foodtotal)
+
   return (
     <>
    
@@ -222,9 +226,12 @@ const FoodDrinksPage = () => {
                 </div>
                     ))}
                  <h2 className="font-semibold text-sm">Food Total:</h2>
-              <h2 className="font-semibold text-sm">$ {Object.values(add).reduce(
+              <h2 className="font-semibold text-sm"> {
+              setfoodtotal(Object.values(add).reduce(
                 (sum, item) => sum + item.price * item.qty, 0
-              )}</h2>
+              ) ) 
+              
+              }</h2>
               </div>
               )}
              

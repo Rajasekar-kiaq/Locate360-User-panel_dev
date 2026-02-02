@@ -11,6 +11,7 @@ import MoviePaymentMethod from "../MovieBookingPage/MoviePaymentMethod";
 import { IoIosArrowBack } from "react-icons/io";
 import BookingSummary from "@/components/SelectShowPage/BookingSummary";
 
+
 const SelectShowPage = () => {
 
 
@@ -81,17 +82,17 @@ const SelectShowPage = () => {
       ),
     },
   ];
-useEffect(() => {
-  localStorage.setItem("booking", JSON.stringify(booking));
-}, [booking]);
+  useEffect(() => {
+    localStorage.setItem("booking", JSON.stringify(booking));
+  }, [booking]);
 
-console.log(localStorage.getItem("booking"));
+  console.log(localStorage.getItem("booking"));
 
   const activestep = selectpageindex.find(item => item.id === activeId)
 
-
   return (
     <div>
+    
       {/* Navbar */}
       <div className=" flex flex-row justify-between px-14 mt-5">
         <div className="flex flex-row gap-2 items-center justify-between mb-2" >
@@ -153,9 +154,9 @@ console.log(localStorage.getItem("booking"));
             activestep && (
 
               <div>
-                 <div className=" ml-12 mr-12 mt-4">
-                {activestep.comp}
-              </div>
+                <div className=" ml-12 mr-12 mt-4">
+                  {activestep.comp}
+                </div>
 
 
                 <div>
@@ -164,20 +165,18 @@ console.log(localStorage.getItem("booking"));
 
                 {activeId <= 3 &&
                   <div onClick={() => setactiveId(activeId + 1)} className="flex flex-row justify-center bg-green-500 rounded-xl  text-white py-2 m-4 shadow-xl p-8  ml-15 mr-15 ">
-                    <div  > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div> 
-                    </div>}
+                    <div  > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div>
+                  </div>}
 
 
                 {activeId >= 2 &&
-                 <div onClick={() => setactiveId(activeId - 1)} className="flex flex-row justify-center  rounded-xl py-2 m-4 border border-gray-400 p-8  ml-15 mr-15 ">
-                    <div  > <IoIosArrowBack className=" display : inline-block mr-1 " />Back </div> 
-                    </div>}
+                  <div onClick={() => setactiveId(activeId - 1)} className="flex flex-row justify-center  rounded-xl py-2 m-4 border border-gray-400 p-8  ml-15 mr-15 ">
+                    <div  > <IoIosArrowBack className=" display : inline-block mr-1 " />Back </div>
+                  </div>}
               </div>
             )}
 
         </div>
-
-
 
       </div>
 

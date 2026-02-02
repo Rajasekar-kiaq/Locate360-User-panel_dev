@@ -12,7 +12,7 @@ const DDCardPage = ({items}) =>{
     return(
         <div>
 
-            <div onClick={()=>HandleCard(items.id)} className="w-full border-1 cursor-pointer border-orange-300 rounded-xl min-h-90 hover:scale-101 transition transform duration-300 ease-in-out">
+            <div onClick={()=>HandleCard(items.id)} className="w-full border-1 cursor-pointer border-gray-300 rounded-xl min-h-90 hover:scale-101 transition transform duration-300 ease-in-out">
             
                         <div className="w-full h-40 bg-cover bg-center flex flex-col rounded-t-xl justify-center px-6 text-white"
                                         style={{ backgroundImage: `url(${items.img})` }}>

@@ -36,7 +36,7 @@ const PassengerDetails = () => {
               <input
                 type="text"
                 placeholder=""
-                {...register("name", { required: "Name must required" })}
+                {...register("name", { required: "Name must required", pattern:{value:/^[A-Za-z\s]+$/,message:"only Alphabets allowed"}})}
                 className="border p-1.5 rounded-md border-gray-300 outline-0"
               />
               {errors.name && (
@@ -48,29 +48,32 @@ const PassengerDetails = () => {
                 <span className="font-semibold">Age</span>
                 <input
                   type="text"
-                  maxLength={2}
+                  maxLength={"2"}
                   required
                   className="border p-1.5 rounded-md border-gray-300 outline-0"
+           {...register("age", { required: "Age must required",message:"only Numbers allowed"})}
                 />
+                 {errors.age && (<p className="text-red-500">{errors.age.message}</p>)}
               </div>
               <div className="grid w-full">
                 <span className="font-semibold">Gender</span>
                 <div className="border p-1.5 rounded-md border-gray-300 justify-between">
                   <form action="" method="post" className="">
-                    <form className="">
                       <label>
-                        <input type="radio" name="gender" value="male" /> Male
+                        <input type="radio" name="gender" value="male" {...register("gender", { required: "gender must required"})} /> Male
                       </label>
                       <label className="mx-5">
-                        <input type="radio" name="gender" value="female" />{" "}
+                        <input type="radio" name="gender" value="female"  {...register("gender", { required: "gender must required"})} />{" "}
                         Female
                       </label>
                       <label>
-                        <input type="radio" name="gender" value="trans" /> Trans
+                        <input type="radio" name="gender" value="trans" {...register("gender", { required: "gender must required"})}  /> Trans
                       </label>
-                    </form>
                   </form>
                 </div>
+                {errors.gender && (
+                <p className="text-red-500">{errors.gender.message}</p>
+              )}
               </div>
             </div>
             <div className="grid">
@@ -94,15 +97,16 @@ const PassengerDetails = () => {
             <div className="grid my-2">
               <span className="font-semibold">Phone</span>
               <input
-                type="number"
+                type="text"
+                maxLength={"10"}
                 {...register("number", {
                   required: "Phone number must be 10 char",
                   pattern: {
-                    value: /^[0-9]/,
+                    value: /^(?:\+91|91|0|)?\d{10}$/,
                     message: "invalid phone number",
                   },
                 })}
-                maxLength={10}
+                
                 className="border p-1.5 rounded-md border-gray-300 outline-0"
               />
               {errors.number && (

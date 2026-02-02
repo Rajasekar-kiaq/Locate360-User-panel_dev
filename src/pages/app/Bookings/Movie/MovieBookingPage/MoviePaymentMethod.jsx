@@ -35,7 +35,7 @@ const MoviePaymentMethod = () => {
   return (
     <>
       <div className="flex justify-center items-center">
-        <div className="w-full max-w-6xl mx-2">
+        <div className="w-full md:mx-18 mx-2">
           <div className=" mx-auto my-6 rounded-xl shadow-xl">
             <div className="flex justify-start gap-1 mx-5 my-4">
               <MdOutlinePayment className="my-auto h-5 w-5" />
@@ -83,7 +83,7 @@ const MoviePaymentMethod = () => {
             </div>
           </div>
 
-          {/* <div className="mx-1 mb-8 rounded-xl shadow-xl bg-white">
+          <div className="mb-8 rounded-xl shadow-xl bg-white">
             <div className="flex justify-start">
               <LuTicket className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
               <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
@@ -173,15 +173,8 @@ const MoviePaymentMethod = () => {
                 <FaCheck className="my-auto" />
                 <div>Continue Booking</div>
               </button>
-              <button
-                onClick={() => }
-                className="flex justify-center hover:bg-gray-100 cursor-pointer w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-medium"
-              >
-                <div>Back</div>
-                <IoIosArrowBack className="my-auto" />
-              </button>
             </div>
-          </div> */}
+          </div> 
         </div>
       </div>
     </>

@@ -11,27 +11,23 @@ const Navbar = () => {
     {
       name: "Home",
       navi: "/",
-      active: "active",
-      id:1,
+      active: "active"
 
     },
     {
       name: "My Account",
-      navi: "/",
-      active: "inactive",
-      id:2,
+      navi: "/comingsoon",
+      active: "inactive"
     },
     {
       name: "For Business",
-      navi: "/",
-      active: "inactive",
-      id:3,
+      navi: "/comingsoon",
+      active: "inactive"
     },
     {
       name: "Sign In",
       navi: "/loginpage",
-      active: "inactive",
-      id:4,
+      active: "inactive"
     },
   ]
 
@@ -62,14 +58,14 @@ const Navbar = () => {
           <div className="flex items-center gap-10">
             <ul className="hidden md:flex gap-10 text-gray-800 font-medium">
               {data.map((item) => (
-                <li key={item.id} onClick={() => HandleClick(item)} className= {`
+                <li onClick={() => HandleClick(item)} className= {`
                   ${ active == item.name ? "bg-gray-900 p-3 rounded-md text-white" : "hover:bg-gray-800 hover:text-white hover:rounded-md p-3"}
                   cursor-pointer transition`}>{item.name}</li>
               ))
               }
             </ul>
           </div>
- 
+
         </div>
       </nav>
     </>

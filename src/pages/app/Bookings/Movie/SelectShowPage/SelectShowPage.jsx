@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { TfiTicket } from "react-icons/tfi";
+import React, { useEffect, useState } from "react";
+// import { TfiTicket } from "react-icons/tfi";
 import { FaLessThan } from "react-icons/fa6";
 import { PiBuildingApartmentFill } from "react-icons/pi";
 import { PiGreaterThan } from "react-icons/pi";
@@ -9,7 +9,7 @@ import SelectedSeatsComp from "../SelectSeatPage";
 import FoodDrinksPage from "../MovieBookingPage/Food&DrinksPage";
 import MoviePaymentMethod from "../MovieBookingPage/MoviePaymentMethod";
 import { IoIosArrowBack } from "react-icons/io";
-import BookingSummary from "@/components/SelectShowPage/BookingSummary1";
+import BookingSummary from "@/components/SelectShowPage/BookingSummary";
 
 const SelectShowPage = () => {
 
@@ -18,7 +18,7 @@ const SelectShowPage = () => {
   const [activeId, setactiveId] = useState(1);
   const navigate = useNavigate()
 
-  console.log(state.value.name);
+  // console.log(state.value);
 
   const [booking, setBooking] = useState({
     movie: state.value,
@@ -26,7 +26,9 @@ const SelectShowPage = () => {
     date: "",
     time: "",
     amount: 0,
-    seats: [],
+    selectedSeats: [],
+    totalSeatPrice: 0,
+    ConvinenceFees: 0,
     food: [],
   });
 
@@ -36,7 +38,7 @@ const SelectShowPage = () => {
       name: "Select Show",
       comp: (
         <SelectTheater
-          value={state.value}
+          value={state}
           booking={booking}
           updateBooking={setBooking}
           onContinue={() => setactiveId(2)}
@@ -79,8 +81,11 @@ const SelectShowPage = () => {
       ),
     },
   ];
+useEffect(() => {
+  localStorage.setItem("booking", JSON.stringify(booking));
+}, [booking]);
 
-
+console.log(localStorage.getItem("booking"));
 
   const activestep = selectpageindex.find(item => item.id === activeId)
 
@@ -95,10 +100,10 @@ const SelectShowPage = () => {
           </div>
           <div>
             <PiBuildingApartmentFill className="display : inline-block w-8 h-8 bg-gray-600 shadow p-2 text-white rounded-lg" />
-            <div className=" display : inline-block px-2 font-semibold text-lg ">locate360</div></div>
+            <div className=" display : inline-block px-2 py-1 font-bold text-lg  ">locate360</div></div>
         </div>
         <div className=" bg-orange-500 px-1 rounded-xl  text-white">
-          <TfiTicket className="display : inline-block " />
+          {/* <TfiTicket className="display : inline-block " /> */}
           <div className=" display: inline-block p-1 ">{state.value.name}</div>
         </div>
       </div>
@@ -134,14 +139,12 @@ const SelectShowPage = () => {
           {selectpageindex.map((items) => (
             <div >
               <div className=" display : inline-block px-2  bg-gray-500 rounded-xl mr-2 text-white"> {items.id} </div>
-              <button onClick={() => setbutton(items.name)} className=" display : inline-block mr-3 font:black hover:scale-105"> {items.name}</button>
+              <button onClick={() => setactiveId(items.id)} className=" display : inline-block mr-3 font:black hover:scale-105"> {items.name}</button>
               <PiGreaterThan className=" display : inline-block text-gray-500 " />
             </div>
           ))}
 
         </div>
-
-
 
         < div >
 
@@ -149,29 +152,26 @@ const SelectShowPage = () => {
 
             activestep && (
 
-              <div> <div className=" ml-12 mr-12 mt-5">
+              <div>
+                 <div className=" ml-12 mr-12 mt-4">
                 {activestep.comp}
               </div>
 
-                
-                  <div className="w-1/3">
-                    <BookingSummary booking={booking} step ={activeId} />
-                  </div>
-                
+
+                <div>
+                  <BookingSummary booking={booking} step={activeId} />
+                </div>
+
                 {activeId <= 3 &&
-                  <div onClick={() => setactiveId(activeId + 1)} className="flex flex-row justify-center bg-blue-900  text-white py-2 m-4 shadow-xl p-8  ml-15 mr-15 ">
-                    <div  > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div> </div>}
+                  <div onClick={() => setactiveId(activeId + 1)} className="flex flex-row justify-center bg-green-500 rounded-xl  text-white py-2 m-4 shadow-xl p-8  ml-15 mr-15 ">
+                    <div  > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div> 
+                    </div>}
 
 
                 {activeId >= 2 &&
-                  <button
-
-                    onClick={() => setactiveId(activeId - 1)}
-                    className="flex justify-center hover:bg-gray-100 cursor-pointer w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-medium"
-                  >
-                    <div>Back</div>
-                    <IoIosArrowBack className="my-auto" />
-                  </button>}
+                 <div onClick={() => setactiveId(activeId - 1)} className="flex flex-row justify-center  rounded-xl py-2 m-4 border border-gray-400 p-8  ml-15 mr-15 ">
+                    <div  > <IoIosArrowBack className=" display : inline-block mr-1 " />Back </div> 
+                    </div>}
               </div>
             )}
 
@@ -180,7 +180,6 @@ const SelectShowPage = () => {
 
 
       </div>
-
 
     </div >
   )

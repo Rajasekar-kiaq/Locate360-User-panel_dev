@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Img1 from "@/assets/LoginImage/LoginImage.jpg";
@@ -38,50 +39,50 @@ const LoginPage = () => {
     const IndiaCode = PhoneNumberValue.startsWith("+91") || PhoneNumberValue.startsWith("91");
     const phone=PhoneNumberValue.startsWith("0")
   const onSubmit = (datas) => {
-    console.log("clicked")
     const emailOTP = Math.floor(100000 + Math.random() * 900000);
     const mobileOTP = Math.floor(100000 + Math.random() * 900000);
   console.log(emailOTP)
+
     localStorage.setItem("email", datas.email);
     localStorage.setItem("mobile", datas.mobile);
     localStorage.setItem("emailOTP", emailOTP);
     localStorage.setItem("mobileOTP", mobileOTP);
-
+    toast.success("OTP Successfully Generated")
     setVerification(!verification)
    setValue("emailOTP",emailOTP)
    setValue("mobileOTP",mobileOTP)
-    // alert(`Email OTP: ${emailOTP}\nMobile OTP: ${mobileOTP}`);
-
+    // setTimeout(()=>{
+    //    navigate("/verifyotp");
+    // },800)
   };
-  
-
-  const Submit = (data) => {
+    const Submit = (data) => {
    console.log("submitted")
-
+ 
     if (String(data.emailOTP )!== String(savedEmailOTP)) {
       console.log(data.emailOTP)
       return;
     }
-
+ 
     if (String(data.mobileOTP )!== String(savedMobileOTP)) {
       console.log(data.mobileOTP)
       alert("Invalid Mobile OTP");
       return;
     }
-
+ 
     const fakeJWT = btoa(
       JSON.stringify({
         email: localStorage.getItem("email"),
         mobile: localStorage.getItem("mobile"),
       })
     );
-
+ 
     localStorage.setItem("token", fakeJWT);
-
-    alert("Login Successful");
-
+ 
+    toast.success("Login Successful");
+ 
+setTimeout(()=>{
     navigate("/dashboard");
-
+},800)
       
     };
   
@@ -116,34 +117,37 @@ console.log(values)
         pauseOnHover
         className="mt-4"/>
       <div className="flex h-130 p-5 relative sm:w-[80%] mx-auto md:w-[80%] lg:w-4xl xl:w-5xl  justify-between  sm:mb-10 mt-15 max-sm:m-5  px-2 rounded-3xl bg-gray-200 shadow-xl ">
-        <div className={` flex-2 py-2 ${login==='login'?"block":"hidden"} relative px-10`}>
-         <form onSubmit={handleSubmit(onSubmit)} className={`${verification ? "block":"hidden"}  `} >
+        <div className={` basis-[50%] py-3   ${login==='login'?"block":"hidden"} relative sm:px-2 md:px-5 lg:px-15`}>
+         <form onSubmit={handleSubmit(onSubmit)} className={`${verification ? "block":"hidden"} space-y-4 `} >
           <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-400 border-gray-400   absolute top-2 left-8 text-center ">
             Locate360
           </p>
-          <p className="text-3xl font-bold text-black/70 text-center mb-3 mt-15">
-           User Log In
+          <p className="text-4xl font-bold text-black/70 text-center mb-3 mt-15">
+           User <span className="text-gray-500">LogIn</span>
           </p>
-          <div className=" px-5 md:px-2 ">
+          <div className=" px-5 md:px-2 relative ">
             <label className="block my-2 text-gray-700 font-semibold" htmlFor="">
-              Email
+              Email Id:
             </label>
+            <span className="absolute text-xl  top-10.5   left-6 text-gray-700  "><HiOutlineMail /></span>
+                
             <input
-              className=" w-full p-2 px-5  bg-gray-50  rounded-4xl outline-0"
+              className=" w-full p-2 pl-10 px-5  bg-gray-50  rounded-4xl outline-0"
               type="email"
               placeholder="Enter your email"
               {...register("email", { required: "email is required" })}
-            />
+            /> 
             {errors.email && (
               <p className="text-red-500">{errors.email.message}</p>
             )}
           </div>
-          <div className="px-5 md:px-2 ">
+          <div className="px-5 md:px-2 relative ">
             <label className="block my-2 text-gray-700 font-semibold" htmlFor="">
-              Phone number
+              Phone number:
             </label>
+            <span className=" absolute top-11   left-6 text-gray-700 "><FaPhone /></span>
             <input
-              className=" w-full py-2 px-5 bg-gray-50 rounded-4xl outline-0"
+              className=" w-full pl-10 py-2 px-5 bg-gray-50 rounded-4xl outline-0"
               type="text"
               placeholder="Enter your phone number"
               {...register("mobile", {
@@ -210,16 +214,7 @@ console.log(values)
           
 
         </form>
-          <div className="flex items-center  px-5 max-md:px-2  gap-2 mt-4">
-            <button className="bg-white/90 rounded-2xl cursor-pointer py-2.5 w-full justify-center flex items-center gap-2">
-              <span><FaApple /></span>
-              <span>Apple</span>
-            </button>
-             <button className="bg-white/90 cursor-pointer rounded-2xl py-2.5 w-full justify-center flex items-center gap-2">
-              <span><FcGoogle /></span>
-              <span>Google</span>
-            </button>
-          </div>
+          
          <div className=" mt-5   text-gray-500  gap-13  ">
           <div className="flex  mt-4 sm:flex-row gap-1 sm:gap-2  text-base items-center justify-center">
 
@@ -240,11 +235,11 @@ console.log(values)
           </div>
         </div>
         {/* Register */}
-          <div className={`flex-2 p-4 sm:p-2 max-[680px]-p-6 relative md:p-1 lg:p-8 ${login==='register'?"visible":"hidden"}   flex items-center justify-center    `}>
+          <div className={`basis-[50%] p-4 sm:p-2 max-[680px]-p-6 relative md:p-1 lg:p-8 ${login==='register'?"visible":"hidden"}   flex items-center justify-center    `}>
              <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-400 border-gray-400   absolute top-2 left-8 text-center ">
             Locate360
           </p>
-              <div className="w-full mx-auto sm:p-4 md:p-6  lg:p-8 rounded-2xl  ">
+              <div className="w-full mx-auto sm:p-4 md:p-4  lg:p-8 rounded-2xl  ">
                 <h2 className="text-xl font-serif font-bold text-center text-gray-950 mb-6 sm:text-2xl md:text-3xl lg:text-4xl">
                   Create <span className="text-gray-500">Account</span> 
                 </h2>
@@ -322,7 +317,7 @@ console.log(values)
                     <button
                       type="button"
                       onClick={() => setLogin('login')}
-                      className="cursor-pointer  text-gray-500 rounded-lg   "
+                      className="cursor-pointer  text-white rounded-lg   "
                     >
                        <span className="border-b-2 border-white/80">Login</span>
                     </button>
@@ -341,7 +336,7 @@ console.log(values)
 
            <div className="ab absolute top-0 right-2 bg-gray-200  rounded-2xl ">
             <div>
-              <p className="m-4 bg-white/80 p-3  rounded-full" ><RxCross2/></p>
+              <p className="m-4 bg-white/80 p-3 cursor-pointer rounded-full"  onClick={()=>navigate("/dashboard")}><RxCross2/></p>
             </div>
             </div>
 

@@ -156,6 +156,7 @@ console.log(localStorage.getItem("booking"));
                 {activestep.comp}
               </div>
 
+
                 <div>
                   <BookingSummary booking={booking} step={activeId} />
                 </div>

@@ -12,7 +12,7 @@ const BookingSummary = ({ booking, step }) => {
 
     return (
         <div>
-            <div className="mx-1 mb-8 mt-4 ml-25 w-full px-4  rounded-xl shadow-xl bg-white">
+            <div className="mx-1 mb-8 mt-4 ml-21 pr-41 mt-4 w-full px-5 rounded-xl bg-white">
                 <div className="flex justify-start">
                     <LuTicket className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
                     <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
@@ -27,7 +27,7 @@ const BookingSummary = ({ booking, step }) => {
 
                         <div>
 
-                            <div>    <div> <img src={booking.movie?.image} alt="" className='rounded-2xl ml-4 w-32 h-36' /></div>
+                            <div className="flex flex-row gap-5 ">    <div> <img src={booking.movie?.image} alt="" className='rounded-2xl ml-4 w-32 h-36' /></div>
                                 <div className="flex flex-col mb-10 ">
                                     <h2 className="font-bold text-lg"> {booking.movie?.name}</h2>
                                     <h3 className="font-medium text-sm text-gray-600">
@@ -42,16 +42,16 @@ const BookingSummary = ({ booking, step }) => {
 
                             <hr className="text-gray-400 mx-4 my-4" />
                             <div className="felx flex-col">
-                                <div className="flex justify-start gap-2">
+                                <div className="flex justify-start gap-2 mt-1">
                                     <CiLocationOn className="ml-4 my-auto" />
                                     <h2 className="font-semibold text-sm">{booking.theater}</h2>
 
                                 </div>
-                                <div className="flex justify-start gap-2">
+                                <div className="flex justify-start gap-2 mt-1">
                                     <SlCalender className="ml-4 my-auto text-sm" />
                                     <h2 className="font-semibold text-sm">{booking.date}</h2>
                                 </div>
-                                <div className="flex justify-start gap-2">
+                                <div className="flex justify-start gap-2 mt-1">
                                     <LuClock4 className="ml-4 my-auto text-sm" />
                                     <h2 className="font-semibold text-sm">{booking.time}</h2>
                                 </div>
@@ -80,18 +80,19 @@ const BookingSummary = ({ booking, step }) => {
                                 </div>
                             </div>
 
-                            <hr className="text-gray-400 mx-4 my-4" />
+                            
                         </div>
                     )}
                 </div>
+                <hr className="text-gray-400 mx-4 my-4" />
                 <div className=" flex flex-row justify-between px-4">
                     <div> Convinience Fee</div>
                     <div>{booking.ConvinenceFees}</div>
                 </div>
                 <hr className="text-gray-400 mx-4 my-4" />
 
-                <div className=" flex flex-row justify-between font-bold text-xl m-4 shadow-xl p-8  ml-15 mr-15" >
-                    <div>Total Ammount</div>
+                <div className=" flex flex-row justify-between font-bold text-xl m-4 " >
+                    <div>Total Amount</div>
                     <div>{booking.totalSeatPrice}</div>
                 </div>
 

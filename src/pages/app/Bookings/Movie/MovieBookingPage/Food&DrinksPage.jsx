@@ -32,6 +32,21 @@ const FoodDrinksPage = () => {
 
   const [add, setAdd] = useState({})
 
+  const [menu, setMenu] = useState([])
+
+  const addFood = () => {
+    return Object.values(add).map((item) => (
+                          console.log(item.name),
+                          console.log(item.price * item.qty)
+                      
+                //       <div
+                //       key={item.id}
+                //       className="flex justify-between">
+                //   <h2 className="font-semibold text-sm">{item.name} ({item.qty})</h2>
+                //   <h2 className="font-semibold text-sm">$ {item.price * item.qty}</h2>
+                // </div>
+                    ))
+  }
 
   const [total, setTotal] = useState(0)
 
@@ -42,9 +57,11 @@ const FoodDrinksPage = () => {
   }
 
   useEffect(() => {
+    const menuItems = addFood()
+    setMenu(menuItems)
     const newTotal = calculateTotal()
     setTotal(newTotal)
-    console.log(newTotal)
+    console.log(menuItems)
   }, [add])
  
   const addItem = (item) => {
@@ -201,14 +218,7 @@ const FoodDrinksPage = () => {
                   <p>No food items added</p>
               ) : (
                    <div className="my-2 mr-4">
-                    {Object.values(add).map((item) => (
-                      <div
-                      key={item.id}
-                      className="flex justify-between">
-                  <h2 className="font-semibold text-sm">{item.name} ({item.qty})</h2>
-                  <h2 className="font-semibold text-sm">$ {item.price * item.qty}</h2>
-                </div>
-                    ))}
+                    {menu}
                  <h2 className="font-semibold text-sm">Food Total:</h2>
               <h2 className="font-semibold text-sm">$ {total.toFixed(2)}</h2>
               </div>

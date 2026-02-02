@@ -1,8 +1,9 @@
+import React from 'react'
+
 export const storedData = (data)=>{
-    // const token =data.idToken
-    localStorage.setItem("idToken",data.idToken)}
+    localStorage.setItem("idToken",data.idToken)
+         console.log(data.idToken)       }
 
-
-    export const getUserData =()=>{
+export const getUserData =()=>{
        return localStorage.getItem("idToken")
     }

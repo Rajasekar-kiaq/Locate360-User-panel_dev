@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Img1 from "@/assets/LoginImage/LoginImage.jpg";
+import Img1 from "@/assets/LoginImage/loginpage.jpg";
 import { useForm } from "react-hook-form";
 import { FaRegUser } from "react-icons/fa6";
 import { RxCross2 } from "react-icons/rx";
@@ -8,15 +8,15 @@ import { RxCross2 } from "react-icons/rx";
 import { HiOutlineMail } from "react-icons/hi";
 import { LoginApi, RegisterApi } from "./RegisterApi";
 import { TbLockPassword } from "react-icons/tb";
-import { isAuthenticated } from "./Authentication";
-
+import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 const LoginPage = () => {
   const navigate = useNavigate();
     const[otp,setOtp]=useState(false)
       const [login,setLogin]=useState('login')
     const [loading,setLoading]=useState(false)
+    const[showPassword,setShowPassword]=useState(false)
    const { register,
-    handleSubmit,setError,
+    handleSubmit,
     formState: { errors },}=useForm()
 
   const {
@@ -30,9 +30,31 @@ const LoginPage = () => {
       password: "", 
      
   }});
-
   
-  const onSubmit = (values) => { 
+//   const onSubmit = (values) => { 
+//     setLoading(true)
+//     LoginApi(values).then((response)=>{
+//       localStorage.setItem("idToken",response.data.idToken)
+//       toast.success("User Login Successfully")
+//       console.log(response)
+//     }).catch((err) => {
+//   console.error(
+//     "Auth error:",
+//     err?.response?.data?.error?.message || err.message
+//   );
+//   toast.error(
+//     err?.response?.data?.error?.message || "Something went wrong"
+//   );
+// }).finally(()=>{
+//       setLoading(false)
+//     })
+//     setTimeout(()=>{
+//         // navigate("/dashboard")
+            
+//     },2000)
+
+//   };
+const onSubmit = (values) => { 
     setLoading(true)
     LoginApi(values).then((response)=>{
       const token = response?.data?.idToken
@@ -52,13 +74,12 @@ const LoginPage = () => {
 
       if(msg === "INVALID PASSWORD"){
         setError("password",{
-          type:"manual",
-          message:"INVALID CREDENTIALS",
-          
+          type:"password",
+          message:"INVALID CREDENTIALS"
         })
       } else if(msg==="EMAIL NOT FOUND"){
         setError("email",{
-          type:"manual",
+          type:"email",
           message:"INVALID EMAIL"
         })
       } else{
@@ -72,11 +93,6 @@ const LoginPage = () => {
     
 
   };
-
-  if(isAuthenticated()){
-   // navigate("/dashboard")
-  }
-
     const [inputs,setInputs]=useState({
       email:"",name:"",password:""
     })
@@ -91,7 +107,7 @@ const LoginPage = () => {
     setLoading(true)
     const RegOtp = Math.floor(100000 + Math.random() * 900000)
     console.log(RegOtp)
-     toast.success("Register otp send Successful");
+     toast.success("otp send Successful");
     setTimeout(()=>{
       
       setOtp(RegOtp)
@@ -105,8 +121,7 @@ const LoginPage = () => {
     },10000)
     return
     }
-
-    console.log("second clicked")
+    // console.log("second clicked")
       setLoading(true)
       RegisterApi(values).then((response)=>{
         console.log(response)
@@ -115,9 +130,15 @@ const LoginPage = () => {
         // storedData(response.data.idToken)
         localStorage.setItem("idToken",response.data.idToken)
         // console.log(response.data)
-      }).catch((err)=>{
-        //console.log(err?.response?.data?.err?.message)
-      }).finally(()=>{
+      }).catch((err) => {
+  console.error(
+    "Auth error:",
+    err?.response?.data?.error?.message || err.message
+  );
+  toast.error(
+    err?.response?.data?.error?.message || "Something went wrong"
+  );
+}).finally(()=>{
         setLoading(false)
       })
    
@@ -163,9 +184,12 @@ const LoginPage = () => {
               Password:
             </label>
             <span className=" absolute top-11   left-6 text-gray-700 "><TbLockPassword  className="text-xl"/></span>
+          
             <input
+           type={showPassword ? "text":"password"}
+           
               className=" w-full pl-10 py-2 px-5 bg-gray-50 rounded-4xl outline-0"
-              type="password"
+            
               placeholder="Enter your password"
               {...register("password", {
                 required: "password is required",
@@ -175,6 +199,7 @@ const LoginPage = () => {
                 },
               })}
             />
+            <span className="ab absolute top-11 right-6" onClick={()=>setShowPassword(!showPassword)}>{showPassword ? <FaRegEyeSlash/>:<FaRegEye/>}</span>
             {errors.password && (
               <p className="text-red-500">{errors.password.message}</p>
             )}
@@ -273,10 +298,17 @@ const LoginPage = () => {
                     </label>
                     <span className=" absolute top-9  left-4 text-gray-700 "><TbLockPassword className="text-xl" /></span>
                     <input
+<<<<<<< HEAD
                       type="password"
                       name="password"
                       onChange={handleInput}
                        {...registerReg("password",{required:"Enter the password",pattern:{
+=======
+                      type={showPassword ? "text":"password"}
+                      name="password"
+                      onChange={handleInput}
+                       {...registerReg("password",{required:"enter the password",pattern:{
+>>>>>>> 95f79eb9e1bed7111bac942042ed6f85557b3747
                             value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%?&#])[A-Za-z\d@$!%?&#]{8}$/,
                             message:"enter the valid password "
                         }})}
@@ -286,6 +318,8 @@ const LoginPage = () => {
                             : "border-slate-900/10 focus:ring-amber-900"} `}
                       placeholder="Enter the Password"
                     />
+                     <span className="ab absolute top-9 right-6" onClick={()=>setShowPassword(!showPassword)}>{showPassword ? <FaRegEyeSlash/>:<FaRegEye/>}</span>
+   
                     { 
                     (regerrors.password && (
                       <p className="text-red-500 text-xs mt-1">

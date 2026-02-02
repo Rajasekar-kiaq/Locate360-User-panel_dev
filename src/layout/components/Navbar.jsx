@@ -17,7 +17,11 @@ const Navbar = () => {
     },
     {
       name: "My Account",
+<<<<<<< HEAD
       navi: "/account",
+=======
+      navi: "/myaccount",
+>>>>>>> 95f79eb9e1bed7111bac942042ed6f85557b3747
       active: "inactive"
     },
     {

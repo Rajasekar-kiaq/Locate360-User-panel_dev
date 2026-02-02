@@ -35,7 +35,7 @@ const RestaurantsServiceCategory = lazy(() => import('@/pages/app/Service Manage
 const SeeAvailability = lazy(() => import('@/components/RestarentServiceCategory/SeeAvailability'));
 const PasswordSetting = lazy(() => import('@/pages/auth/Profile/PasswordSettings/PasswordSetting'));
 const SavedBusiness = lazy(() => import('@/pages/app/Service Management/SavedBusiness/SavedBusiness'));
-const SignupPage = lazy(() => import('@/pages/auth/SignupPage'));
+const SignupPage = lazy(() => import('@/pages/auth/Login/SignupPage.jsx'));
 const Restuarant = lazy(() => import('../pages/app/Service Management/Restuarant Category/RestuarantOverView'));
 const MyEnquiries = lazy(() => import('../components/RestaurantCategory/MyEnquiries'));
 const RestaurantDetailingView = lazy(() => import('../pages/app/Service Management/Restuarant Category/RestaurantDetailingView'));
@@ -53,9 +53,7 @@ const MoveListsComp = lazy(() => import("@/pages/app/Bookings/Movie/MovieListPag
 const AllServicesCategoryComp = lazy(() => import("@/pages/app/Service Management/All-Services-Category/AllServicesCategoryPage.jsx"));
 const Profile = lazy(() => import("@/pages/app/Profile/ProfilePage.jsx"));
 import ScrollTop from '@/components/scrolltop/ScrollTop.jsx';
-import PaymentSelectionBooking from '@/components/Booking/PaymentSelectionBooking.jsx';
-import ViewTicket from '@/components/Booking/ViewTicket.jsx';
-import { Account  } from '@/pages/auth/Login/Account.jsx';
+import { Account } from '@/pages/auth/Login/Account.jsx';
 
 const RouteConfig = () => {
   return (
@@ -120,7 +118,7 @@ const RouteConfig = () => {
           <Route path={routePath.auth.passwordupdate} element={<PasswordSetting />} />
           <Route path={routePath.auth.loginpage} element={<LoginPage />} />
           <Route path={routePath.app.herosection} element={<HeroSection />} />
-          <Route path={routePath.auth.account} element={<Account/>}/>
+          <Route path={routePath.auth.account} element={<Account/>} />
 
         </Route>
         <Route path="*" element={<Navigate to="/comingsoon" />} />

@@ -37,11 +37,10 @@ export const Account = () => {
       })
      
   }, [])
-
  const handleLogOut=()=>{
     localStorage.removeItem("idToken")
     toast.done("Logout Successfully")
-     navigate('/loginpage')
+     navigate('/dashboard')
   }
   return (
 <div className='min-h-screen bg-gray-100 flex items-center justify-center p-4'>
@@ -57,20 +56,7 @@ export const Account = () => {
         <p className='text-gray-500'>{user.email}</p>
     </div>
     <div className='border-t my-5'></div>
-    <div className='space-y-3 px-5 text-sm'>
-        <div className='flex items-center gap-5 justify-start'>
-            <span className='text-gray-500'>FireBase ID :</span>
-           {
-            user.localId ? <span className='text-gray-800'>{user.localId}</span>: <span className='text-gray-800'>Null</span>
-           }
-           
-        </div>
-        <div className='flex items-center gap-5 justify-start'>
-            <span className='text-gray-500'>Account Status:</span>
-            {user.name.length > 0 ? 
-            <span className='text-gray-800 '>Active</span> :<span className='text-gray-800 '>InActive</span>}
-        </div>
-    </div>
+   
     <div className='mt-6 flex gap-3'>
         <button onClick={handleLogOut} className='w-full cursor-pointer bg-red-500 text-white py-2 rounded-xl hover:bg:red-600 transition'>Logout</button>
     </div>
@@ -81,3 +67,4 @@ export const Account = () => {
 </div>
   )
 }
+

@@ -31,6 +31,8 @@ const AvailableBooking = () => {
     (state?.departure && city.includes(state.departure.toLowerCase())) &&
     (state?.arrival && city.includes(state.arrival.toLowerCase())) 
 
+  const isHotelCityAvailable = (state?.arrival && city.includes(state.arrival.toLowerCase()))
+
   //   bus
   const busDetails = [
     {
@@ -71,6 +73,8 @@ const AvailableBooking = () => {
                 <i class="ri-arrow-left-line"></i> Back to Booking Page
               </button>
             </p>
+          <p className={`ml-8 font-bold text-xl p-2 -mb-4 ${state.type==="flight"? "visible":"hidden"}`}> {flightDetails.length} Flights Available</p>
+          <p className={`ml-8 font-bold text-xl p-2 -mb-4 ${state.type==="bus"? "visible":"hidden"}`}> {busDetails.length} Bus Available</p>
         <div className="flex lg:gap-5 px-5">
           <div className="basis-2/3">
             {/* flight */}
@@ -81,7 +85,6 @@ const AvailableBooking = () => {
               ) : (
               flightDetails.map((item) => (
                 <>
-                <p className={`ml-8 font-bold text-xl p-2 -mb-4 ${state.type==="flight"? "visible":"hidden"}`}> {flightDetails.length} Flights Available</p>
                 <div className="bg-white rounded-md m-5 p-4">
                   <div className="flex gap-2 items-center">
                     <div className="bg-blue-100 rounded-lg p-2">
@@ -132,7 +135,7 @@ const AvailableBooking = () => {
 
             {/* hotel */}
 
-            {state?.type === "hotel" && (!isCityAvailable ? (
+            {state?.type === "hotel" && (!isHotelCityAvailable ? (
                 <div>
                   <p className="text-2xl font-bold"> 0 Hotels Available in this destination </p>
                 </div>
@@ -196,7 +199,6 @@ const AvailableBooking = () => {
               ) : (
               busDetails.map((item) => (
                 <>
-                <p className={`ml-8 font-bold text-xl p-2 -mb-4 ${state.type==="bus"? "visible":"hidden"}`}> {busDetails.length} Bus Available</p>
                 <div className="bg-white rounded-md m-5 p-4">
                   <div className="flex gap-2 items-center">
                     <div className="bg-blue-100 rounded-lg p-2">

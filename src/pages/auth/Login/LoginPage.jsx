@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Img1 from "@/assets/LoginImage/LoginImage.jpg";
+import Img1 from "@/assets/LoginImage/loginpage.jpg";
 import { useForm } from "react-hook-form";
 import { FaRegUser } from "react-icons/fa6";
 import { RxCross2 } from "react-icons/rx";
@@ -8,11 +8,13 @@ import { RxCross2 } from "react-icons/rx";
 import { HiOutlineMail } from "react-icons/hi";
 import { LoginApi, RegisterApi } from "./RegisterApi";
 import { TbLockPassword } from "react-icons/tb";
+import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 const LoginPage = () => {
   const navigate = useNavigate();
     const[otp,setOtp]=useState(false)
       const [login,setLogin]=useState('login')
     const [loading,setLoading]=useState(false)
+    const[showPassword,setShowPassword]=useState(false)
    const { register,
     handleSubmit,
     formState: { errors },}=useForm()
@@ -182,9 +184,12 @@ const onSubmit = (values) => {
               Password:
             </label>
             <span className=" absolute top-11   left-6 text-gray-700 "><TbLockPassword  className="text-xl"/></span>
+          
             <input
+           type={showPassword ? "text":"password"}
+           
               className=" w-full pl-10 py-2 px-5 bg-gray-50 rounded-4xl outline-0"
-              type="text"
+            
               placeholder="Enter your password"
               {...register("password", {
                 required: "password is required",
@@ -194,6 +199,7 @@ const onSubmit = (values) => {
                 },
               })}
             />
+            <span className="ab absolute top-11 right-6" onClick={()=>setShowPassword(!showPassword)}>{showPassword ? <FaRegEyeSlash/>:<FaRegEye/>}</span>
             {errors.password && (
               <p className="text-red-500">{errors.password.message}</p>
             )}
@@ -288,11 +294,11 @@ const onSubmit = (values) => {
                  
                   <div className="relative">
                     <label className="block text-sm font-medium text-gray-700 mb-1" name="password">
-                      PassWord:
+                      Password:
                     </label>
                     <span className=" absolute top-9  left-4 text-gray-700 "><TbLockPassword className="text-xl" /></span>
                     <input
-                      type="text"
+                      type={showPassword ? "text":"password"}
                       name="password"
                       onChange={handleInput}
                        {...registerReg("password",{required:"enter the password",pattern:{
@@ -305,6 +311,8 @@ const onSubmit = (values) => {
                             : "border-slate-900/10 focus:ring-amber-900"} `}
                       placeholder="Enter the Password"
                     />
+                     <span className="ab absolute top-9 right-6" onClick={()=>setShowPassword(!showPassword)}>{showPassword ? <FaRegEyeSlash/>:<FaRegEye/>}</span>
+   
                     { 
                     (regerrors.password && (
                       <p className="text-red-500 text-xs mt-1">

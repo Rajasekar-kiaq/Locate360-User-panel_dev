@@ -22,9 +22,16 @@ const Dashboard = () => {
       <Card />
       <Curated />
       <DealsDiscountPage/>
-      <div className='flex flex-row justify-between px-4'>
+      <div className=''>
+
+      <div className='  px-4   '>
+        
       <RestaurantBuisnessCard   view = {"grid"}/>
+
+    
       </div>
+      </div>
+
       <MoveListsComp/>
       <div className='px-8'>
       <FromOurBlog/> </div>

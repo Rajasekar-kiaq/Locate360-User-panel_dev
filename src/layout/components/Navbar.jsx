@@ -2,7 +2,7 @@
 import { userDetailsApi } from '@/pages/auth/Login/RegisterApi';
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-
+import img from "@/assets/SignUp/signuplogo.png"
 const Navbar = () => {
   const navigate = useNavigate();
 
@@ -69,7 +69,7 @@ const Navbar = () => {
           {/* Logo Section */}
           <div className="flex items-center gap-2">
             <img
-              src="/Images/icon.png"
+              src={img}
               alt="logo"
               className="w-9 h-9 p-1 rounded-full bg-gray-200"
             />

@@ -88,7 +88,7 @@ const PaymentSuccess = () => {
                     Payment Method
                   </h3>
                   <h3 className="font-semibold text-xs md:text-sm ">
-                    {payment}
+                    {payment} 
                   </h3>
                 </div>
                 <div className="flex justify-between">

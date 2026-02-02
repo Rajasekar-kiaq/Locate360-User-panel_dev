@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { MdOutlinePayment } from "react-icons/md";
 import { LuTicket } from "react-icons/lu";
 import { CiLocationOn } from "react-icons/ci";
@@ -15,7 +15,7 @@ import { FaRegStar } from "react-icons/fa6";
 import { LuWallet } from "react-icons/lu";
 import MoviePaymentComp from "@/components/MovieBookingPage/MoviePaymentComp";
 
-const MoviePaymentMethod = () => {
+const MoviePaymentMethod = ({booking,updateBooking}) => {
   const navigate = useNavigate();
 
   const [payment, setPayment] = useState("");
@@ -26,11 +26,21 @@ const MoviePaymentMethod = () => {
     navigate("/paymentsuccess", {
       state: {
         transactionId,
-        payment,
+        payment : booking.payment,
         date: new Date().toLocaleString(),
+        amount : booking.totalSeatPrice + booking.total,
       },
     });
   };
+
+
+   useEffect(() => {
+      updateBooking(prev => ({
+        ...prev,
+        payment,
+      }));
+
+    }, [payment]);
 
   return (
     <>

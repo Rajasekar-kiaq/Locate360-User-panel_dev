@@ -37,10 +37,11 @@ export const Account = () => {
       })
      
   }, [])
+
  const handleLogOut=()=>{
     localStorage.removeItem("idToken")
     toast.done("Logout Successfully")
-    // navigate('/')
+     navigate('/loginpage')
   }
   return (
 <div className='min-h-screen bg-gray-100 flex items-center justify-center p-4'>

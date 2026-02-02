@@ -2,14 +2,18 @@ import React from "react";
 import { BsDownload } from "react-icons/bs";
 import { FaCheck } from "react-icons/fa6";
 import { IoMdShare } from "react-icons/io";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const ConfirmBooking = () => {
   const { state } = useLocation();
+  const navigate =useNavigate();
 
+  const handleDone = () => {
+    navigate("/ViewTicket");
+  };
   return (
     <>
-      <div className="min-h-screen bg-gray-100 p-6">
+      <div className="bg-gray-100 p-6">
         <div className="bg-white w-full shadow-lg p-5 rounded-2xl">
           <div className="flex flex-col items-center text-center">
             <p>
@@ -28,25 +32,25 @@ const ConfirmBooking = () => {
               <p className="text-right font-semibold">{state?.bookingId}</p>
 
               <p className="text-gray-500">Passenger</p>
-              <p className="text-right font-semibold">{state?.passenger}</p>
+              <p className="text-right font-semibold capitalize">{state?.passenger}</p>
 
               <p className="text-gray-500">Travel</p>
-              <p className="text-right font-semibold">{state?.flightName}</p>
+              <p className="text-right font-semibold">{state?.flightName || state?.hotelName || state?.busName}</p>
             </div>
           </div>
 
           <div className="flex gap-4">
-            <button className="flex-1 border border-gray-400 rounded-lg py-1 flex items-center justify-center gap-2 font-semibold cursor-pointer">
+            <button onClick={handleDone} className="flex-1 border border-gray-400 rounded-lg py-1 flex items-center justify-center gap-2 font-semibold cursor-pointer">
               <BsDownload className="w-5 h-5" />
               Download
             </button>
-            <button className="flex-1 border border-gray-400 rounded-lg py-1 flex items-center justify-center gap-2 font-semibold cursor-pointer">
+            <button onClick={handleDone} className="flex-1 border border-gray-400 rounded-lg py-1 flex items-center justify-center gap-2 font-semibold cursor-pointer">
               <IoMdShare className="w-5 h-5" />
               Share
             </button>
           </div>
 
-          <button className="w-full bg-black text-white rounded-lg my-4 p-1.5 font-semibold cursor-pointer">
+          <button onClick={handleDone} className="w-full bg-black text-white rounded-lg my-4 p-1.5 font-semibold cursor-pointer">
             Done
           </button>
         </div>

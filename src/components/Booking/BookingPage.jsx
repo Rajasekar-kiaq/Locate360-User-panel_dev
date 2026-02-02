@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import flightbg from "@assets/Booking/flight-bg.jpg";
 import hotelbg from "@assets/Booking/hotel-bg.jpg";
@@ -11,54 +11,67 @@ const BookingPage = () => {
   // flight state
   const [departure, setDeparture] = useState("");
   const [arrival, setArrival] = useState("");
-  const [flightDate, setFlightDate] = useState("");
+  const [date, setDate] = useState(""); //aslo work in hotel and bus
   const [adult, setAdult] = useState(1); // also hotel adult
   const [child, setChild] = useState(0); //also hotel children
   const [infant, setInfant] = useState(0);
-
   // hotel state
-  const [destination, setDestination] = useState("");
-  const [checkin, setCheckin] = useState("");
   const [checkout, setCheckout] = useState("");
   const [rooms, setRooms] = useState(1);
-  const [nights, setNights] = useState(1);
 
-  //bus state
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
-  const [busDate, setBusDate] = useState("");
-  const [passengers, setPassengers] = useState(1);
-
-  const [err, setErr] = useState({});
-  const handleFlightSearch = () => {
-    navigate("AvailableBooking", {
-      state: { type: "flight", departure, arrival }
-    });
+  const sumNights = (date, checkout) => {
+    if (!date || !checkout) return 0;
+    const [, inmm, indd] = date.split("-").map(Number);
+    const [, outmm, outdd] = checkout.split("-").map(Number);
+    const inTotal = inmm * 31 + indd;
+    const outTotal = outmm * 31 + outdd;
+    const diff = outTotal - inTotal;
+    return diff;
   };
 
+  const passengerTotal = Number(adult) + Number(child) + Number(infant);
+  const ticketShow =()=>{
+    navigate("/ViewTicket")
+  }
+
+  useEffect(()=>{
+    const totalNights = sumNights(date, checkout)
+    setNights(totalNights)
+  },[date, checkout]);
+
+  const [nights, setNights] = useState(0);
+
+  const [err, setErr] = useState({});
+
+  const handleFlightSearch = () => {
+    navigate("AvailableBooking", {
+      state: { type: "flight", departure, arrival , date, adult, child,infant,passengerTotal }
+    });
+  };
+  
   const handleHotelSearch = () => {
     navigate("AvailableBooking", {
-      state: { type: "hotel", destination, checkin, checkout, nights, rooms, adult, child }
+      state: { type: "hotel", arrival, date, checkout, nights, rooms, adult, child,passengerTotal }
     });
   };
 
   const handleBusSearch = () => {
     navigate("AvailableBooking", {
-      state: { type: "bus", from, to }
+      state: { type: "bus", departure, arrival, date,adult,passengerTotal }
     });
   };
 
   // counters and date
   const Counter = ({ label, value, setValue }) => (
-    <div className="">
-      <label>{label}</label>
-      <div className="flex justify-between bg-white text-black h-10 rounded px-3">
-        <button onClick={() => setValue(value - 1)}>-</button>
-        <p className="mt-2">{value}</p>
-        <button onClick={() => setValue(value + 1)}>+</button>
-      </div>
+  <div>
+    <label>{label}</label>
+    <div className="flex justify-between bg-white text-black h-10 rounded px-3">
+      <button onClick={() => value > 0 && setValue(value - 1)}> - </button>
+      <p className="mt-2">{value}</p>
+      <button onClick={() => value < 12 && setValue(value + 1)}> + </button>
     </div>
-  );
+  </div>
+);
   const DateBox = ({ label, value, setValue }) => (
     <div>
       <label>{label}</label>
@@ -71,8 +84,9 @@ const BookingPage = () => {
     <div className="bg-white min-h-screen">
 
       {/* button */}
-      <div className="mx-10 flex gap-5 mt-5">
-        {["flight", "hotel", "bus"].map(tab => (
+      <div className="mx-10 flex justify-between gap-5 mt-5">
+        <div>
+          {["flight", "hotel", "bus"].map(tab => (
           <button key={tab} onClick={() => {
             setActiveTab(tab);
             setErr({});
@@ -81,7 +95,15 @@ const BookingPage = () => {
             {tab}
           </button>
         ))}
+        </div>
+        
+        <div className="text-end">
+          <button className="bg-black py-1 px-3 text-white rounded-md font-semibold cursor-pointer hover:bg-gray-900" onClick={ticketShow}>
+             Show Ticket
+          </button>
       </div>
+      </div>
+      
 
       {/* FLIGHT UI */}
       {activeTab === "flight" && (
@@ -101,7 +123,7 @@ const BookingPage = () => {
               <div className="lg:flex justify-between md:grid-cols-2 gap-5">
                 <div className="w-full">
                   <label>* Leaving From - Type Departure City</label>
-                  <input className="w-full bg-white h-10 rounded px-2 mt-2 text-black"
+                  <input className="w-full bg-white h-10 rounded px-2 mt-2 text-black capitalize"
                     value={departure} type="text" placeholder="Type Depature City"
                     {...register("departure", { required: "Enter departure city", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })}
                     onChange={e => setDeparture(e.target.value)}
@@ -111,7 +133,7 @@ const BookingPage = () => {
 
                 <div className="w-full">
                   <label>* Going To - Type Destination City</label>
-                  <input className="w-full bg-white h-10 rounded px-2 mt-2 text-black"
+                  <input className="w-full bg-white h-10 rounded px-2 mt-2 text-black capitalize"
                     value={arrival} type="text" placeholder="Type Destination City"
                     {...register("arrival", { required: "Enter arrival city", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })}
                     onChange={e => setArrival(e.target.value)}
@@ -121,8 +143,8 @@ const BookingPage = () => {
               </div>
 
               <div className="lg:flex justify-between md:grid grid-cols-2 gap-5 mt-2">
-                <div className="w-full"> <DateBox label="*Departure Date" value={flightDate} setValue={setFlightDate} />
-                  {err.flightDate && <p className="text-red-400 text-sm">{err.flightDate}</p>}
+                <div className="w-full"> <DateBox label="*Departure Date" value={date} setValue={setDate} />
+                  {err.date && <p className="text-red-400 text-sm">{err.date}</p>}
                 </div>
                 <div className="w-full"> <Counter label="*Adult" value={adult} setValue={setAdult} /> </div>
                 <div className="w-full"> <Counter label="*Children" value={child} setValue={setChild} /> </div>
@@ -153,13 +175,13 @@ const BookingPage = () => {
             <form className="bg-blue-950 p-6 rounded-xl text-white grid gap-4" onSubmit={handleSubmit(handleHotelSearch)}>
               <div>
                 <label>Destination</label>
-                <input className="bg-white w-full h-10 rounded px-2 text-black" value={destination}
-                  {...register("destination", { required: "Enter destination", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })} onChange={e => setDestination(e.target.value)} />
-                {errors.destination && <p className="text-red-400 text-sm">{errors.destination.message}</p>}
+                <input className="bg-white w-full h-10 rounded px-2 text-black capitalize" value={arrival}
+                  {...register("arrival", { required: "Enter destination", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })} onChange={e => setArrival(e.target.value)} />
+                {errors.arrival && <p className="text-red-400 text-sm">{errors.arrival.message}</p>}
               </div>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div className="grid"> <DateBox label="Check-In" value={checkin} setValue={setCheckin} />
-                  {err.checkin && <p className="text-red-400 text-sm">{err.checkin}</p>} </div>
+                <div className="grid"> <DateBox label="Check-In" value={date} setValue={setDate} />
+                  {err.date && <p className="text-red-400 text-sm">{err.date}</p>} </div>
                 <div className="grid"> <DateBox label="Check-Out" value={checkout} setValue={setCheckout} />
                   {err.checkout && <p className="text-red-400 text-sm">{err.checkout}</p>} </div>
                 <Counter label="Nights" value={nights} setValue={setNights} />
@@ -185,23 +207,23 @@ const BookingPage = () => {
               <div className="lg:flex justify-between gap-5 mt-5">
                 <div className="grid w-full">
                   <label>from</label>
-                  <input placeholder="Type From City" className="bg-white h-10 rounded px-2 text-black" value={from} type="text"
-                    {...register("from", { required: "Enter from city", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })}
-                    onChange={e => setFrom(e.target.value)} />
-                  {errors.from && <p className="text-red-400 text-sm">{errors.from.message}</p>}
+                  <input placeholder="Type From City" className="bg-white h-10 rounded px-2 text-black capitalize" value={departure} type="text"
+                    {...register("departure", { required: "Enter from city", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })}
+                    onChange={e => setDeparture(e.target.value)} />
+                  {errors.departure && <p className="text-red-400 text-sm">{errors.departure.message}</p>}
                 </div>
                 <div className="grid w-full">
                   <label>to</label>
-                  <input placeholder="Type To City" className="bg-white h-10 rounded px-2 text-black"
-                    value={to} type="text"
-                     {...register("to", { required: "Enter to city", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })}
-                    onChange={e => setTo(e.target.value)} />
-                  {errors.to && <p className="text-red-400 text-sm">{errors.to.message}</p>}
+                  <input placeholder="Type To City" className="bg-white h-10 rounded px-2 text-black capitalize"
+                    value={arrival} type="text"
+                     {...register("arrival", { required: "Enter to city", pattern: { value: /^[A-Za-z\s]+$/, message: "only Alphabets allowed" } })}
+                    onChange={e => setArrival(e.target.value)} />
+                  {errors.arrival && <p className="text-red-400 text-sm">{errors.arrival.message}</p>}
                 </div>
               </div>
               <div className="flex gap-5">
-                <div className="w-full"><DateBox label="Travel Date" value={busDate} setValue={setBusDate} />{err.busDate && <p className="text-red-400">{err.busDate}</p>}</div>
-                <div className="w-full"><Counter label="Passengers" value={passengers} setValue={setPassengers} /></div>
+                <div className="w-full"><DateBox label="Travel Date" value={date} setValue={setDate} />{err.date && <p className="text-red-400">{err.date}</p>}</div>
+                <div className="w-full"><Counter label="Passengers" value={adult} setValue={setAdult} /></div>
               </div>
               <button type="submit" className="bg-blue-600 py-2 rounded cursor-pointer">
                 SEARCH

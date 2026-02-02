@@ -173,13 +173,6 @@ const MoviePaymentMethod = () => {
                 <FaCheck className="my-auto" />
                 <div>Continue Booking</div>
               </button>
-              <button
-                onClick={() => navigate("/fooddrinks")}
-                className="flex justify-center hover:bg-gray-100 cursor-pointer w-full gap-3 border border-gray-300 rounded-xl text-sm p-2 my-4 font-medium"
-              >
-                <div>Back</div>
-                <IoIosArrowBack className="my-auto" />
-              </button>
             </div>
           </div>
         </div>

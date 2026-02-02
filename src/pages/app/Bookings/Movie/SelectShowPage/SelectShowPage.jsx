@@ -11,6 +11,7 @@ import MoviePaymentMethod from "../MovieBookingPage/MoviePaymentMethod";
 import { IoIosArrowBack } from "react-icons/io";
 import BookingSummary from "@/components/SelectShowPage/BookingSummary";
 
+
 const SelectShowPage = () => {
 
 
@@ -91,7 +92,9 @@ console.log(localStorage.getItem("booking"));
 
 
   return (
+    
     <div>
+      
       {/* Navbar */}
       <div className=" flex flex-row justify-between px-14 mt-5">
         <div className="flex flex-row gap-2 items-center justify-between mb-2" >

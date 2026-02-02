@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { IoIosArrowForward } from "react-icons/io";
@@ -32,6 +32,21 @@ const FoodDrinksPage = () => {
 
   const [add, setAdd] = useState({})
 
+
+  const [total, setTotal] = useState(0)
+
+  const calculateTotal = () => {
+    return Object.values(add).reduce(
+                (sum, item) => sum + item.price * item.qty, 0
+              )
+  }
+
+  useEffect(() => {
+    const newTotal = calculateTotal()
+    setTotal(newTotal)
+    console.log(newTotal)
+  }, [add])
+ 
   const addItem = (item) => {
     setAdd((prev) => ({
       ...prev,
@@ -61,34 +76,6 @@ const FoodDrinksPage = () => {
     })
   }
 
-
-
-  const [book, setBook] = useState([
-    {
-      id: 1,
-      count: 1,
-      name: "Select Show",
-      icon: IoIosArrowForward,
-    },
-    {
-      id: 2,
-      count: 2,
-      name: "Select Seats",
-      icon: IoIosArrowForward,
-    },
-    {
-      id: 3,
-      count: 3,
-      name: "Food & Drinks",
-      icon: IoIosArrowForward,
-    },
-    {
-      id: 4,
-      count: 4,
-      name: "Payments",
-      icon: IoIosArrowForward,
-    },
-  ]);
 
   return (
     <>
@@ -223,9 +210,7 @@ const FoodDrinksPage = () => {
                 </div>
                     ))}
                  <h2 className="font-semibold text-sm">Food Total:</h2>
-              <h2 className="font-semibold text-sm">$ {Object.values(add).reduce(
-                (sum, item) => sum + item.price * item.qty, 0
-              )}</h2>
+              <h2 className="font-semibold text-sm">$ {total.toFixed(2)}</h2>
               </div>
               )}
              

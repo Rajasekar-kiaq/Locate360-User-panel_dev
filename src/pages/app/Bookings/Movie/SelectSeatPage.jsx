@@ -117,7 +117,7 @@ const SelectedSeatsComp = ({ updateBooking }) => {
 
   return (
     <>
-      <div className="mt-5 px-18">
+      <div className="mt-5 px-8">
         {/* <div className=""> 
           <MovieDetails value={DetailsMovie} />
         </div>

@@ -69,7 +69,7 @@ const SelectTheater = ({ updateBooking }) => {
         {data.map((items) => (
           <>
             <div key={items.id} onClick={() => HandleTheater(items.name, items.prices)}
-              className="mt-4 border-2 rounded-md border-gray-200 p-3 hover:bg-gray-200 text-left ">
+              className={`mt-4 border-2 rounded-md border-gray-200 p-3  text-left ${theater===items.name?"bg-green-500 text-white":""}`}>
               <p className=" font-bold text-xl"> {items.name} </p>
               <p> <IoLocationOutline className=" display : inline-block font-semibold " /> {items.address} </p>
               {

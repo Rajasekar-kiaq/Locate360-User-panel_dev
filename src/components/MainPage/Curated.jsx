@@ -66,7 +66,7 @@ const Curated = () =>{
                     { 
                         data.map((items)=>(
                     <div
-                            className="bg-cover h-50 w-full rounded-xl px-3 mt-6 relative transition-all duration-300 cursor-pointer filter grayscale hover:grayscale-0"
+                            className="bg-cover h-50 w-full rounded-xl cursor-pointer px-3 mt-6 relative transition-all text-black duration-300 filter grayscale hover:grayscale-0 "
                             style={{ backgroundImage: `url(${items.img})` }}
                             
                           >

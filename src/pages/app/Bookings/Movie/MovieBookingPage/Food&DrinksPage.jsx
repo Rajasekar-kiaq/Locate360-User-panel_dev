@@ -102,8 +102,8 @@ const FoodDrinksPage = ({updateBooking}) => {
     <>
    
 
-      <div className="w-full bg-gray-50 py-6">
-        <div className="bg-white rounded-xl shadow-xl mx-2 md:mx-18">
+      <div className="w-full py-6">
+        <div className="bg-white rounded-xl shadow-md mx-2 md:mx-6">
           <div className="flex justify-start">
             <LuPopcorn className="h-5 w-6 ml-4 mt-4 md:mt-5 " />
             <h2 className="font-bold text-sm md:text-lg px-2 py-4 md:py-4 ">
@@ -115,7 +115,7 @@ const FoodDrinksPage = ({updateBooking}) => {
             {menuItems.map((item) => (
               <div
               key={item.id}
-              className="border border-gray-300 rounded-xl mx-auto mb-4 w-full rounded-xl flex justify-between">
+              className="border border-gray-300  mx-auto mb-4 w-full rounded-xl flex justify-between">
             <div className="flex justify-start">
               <div className="mx-2 my-4 h-10 rounded-xl bg-orange-200">
                 <item.icon className="h-5 w-6 mx-2 my-2 text-orange-600" />

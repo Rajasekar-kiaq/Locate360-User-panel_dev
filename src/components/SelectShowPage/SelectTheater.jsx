@@ -44,17 +44,17 @@ const SelectTheater = ({ updateBooking }) => {
 
     <div>
 
-      <div className=" text-center ml-10 mr-10 ">
+      <div className=" text-center ml-6 mr-6 ">
         <div className='border-gray-100 border rounded-xl px-4'>
           <p className='font-bold text-xl text-start px-2 py-4 '> <MdOutlineDateRange className=' display : inline-block ' /><span className="pt-1 ml-2">Select Date</span></p>
-          <div className='flex items-center justify-between gap-2 pb-4 '>
+          <div className='flex justify-center'>
             {timeseting.map((items, index) => (
               <button
                 key={index}
                 onClick={() => setdate(items.fullDate)}
-                className={`m-3 md:p-3 lg:p-8  font-bold border hover:bg-gray-200 border-gray-300 rounded-xl
-                 ${date === items.date ? "bg-green-500" : 'bg-white'}`}>               
-                  <p>{items.day}</p>
+               className={`m-3 md:p-3 lg:p-8  font-bold border hover:bg-gray-200 border-gray-300 rounded-xl
+                 ${date === items.fullDate?"bg-green-500 text-white":'bg-white'}`}>
+                <p>{items.day}</p>
                 <p>{items.month}</p>
                 <p>{items.date}</p>
               </button>
@@ -65,7 +65,7 @@ const SelectTheater = ({ updateBooking }) => {
       </div>
 
 
-      <div className=" flex flex-col gap-2 m-3 shadow-md rounded-xl p-6  ml-10 mr-10">
+      <div className=" flex flex-col gap-2 m-3 shadow-md rounded-xl p-6  ml-6 mr-6">
         <p className=" text-gray-800 font-bold text-xl mb-2 "> <IoLocationOutline className=" display : inline-block" />  Select Theater</p>
         {data.map((items) => (
           <>

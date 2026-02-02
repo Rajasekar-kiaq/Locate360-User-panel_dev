@@ -55,7 +55,7 @@ const OverviewProfile=()=>{
       </div>
 
 
-        <div className="pl-4 ">
+        <div className="pl-4 pb-8 ">
 
         <div className="px-4 p-3  mt-10 w-full rounded-2xl shadow-md bg-white pb-4 ">
             <div className="flex gap-3 mt-4">

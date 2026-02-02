@@ -6,23 +6,56 @@ import { GiMedalSkull } from "react-icons/gi";
 import {  FaRegEdit } from "react-icons/fa";
 import { GoVerified } from "react-icons/go";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import EditprofilePage from "@/pages/app/Profile/EditprofilePage";
 
 
 const HeaderDetails=()=>{
-      const navigate = useNavigate();
-
-  const [Name, setName] = useState("John Doe");
-  const [Email, setEmail] = useState("johndoe@gmail.com");
+  const navigate = useNavigate();
+  
+  // const [Name, setName] = useState("John Doe");
+  // const [Email, setEmail] = useState("johndoe@gmail.com");
   const [isGoldmember, setGoldmember] = useState(true);
   const [isVerified, setVerified] = useState(true);
+  
+  // const [isEditing, setisEditing] =  useState(false)
+  
+  const [user, setuser] = useState({
+    name:"",
+    email:""
+})
 
-  const initials = Name.split(" ")
+  useEffect(()=>{
+    const saved = localStorage.getItem("Profile")
+    console.log("header loaded",saved)
+    if (saved){
+      const parsed =(JSON.parse(saved))
+      if (parsed.name && parsed.email){
+        setuser(parsed)
+        return
+      }
+    } 
+      const defaultuser={
+        name:"John Doe",
+        email:"johndoe@email.com"
+      }
+
+      localStorage.setItem("Profile",JSON.stringify(defaultuser))
+      setuser(defaultuser)
+    }
+  ,[])
+
+
+
+
+
+  const initials = user.name?.split(" ")
     .map((word) => word[0])
     .join("")
     .toUpperCase();
     return(
         <>
+  
         <div className="p-2 mt-5 flex gap-3">
         <div className="rounded-full w-10 h-10  bg-linear-to-r from-gray-900 to-gray-800 flex justify-center ">
           <LuBuilding2 className="mt-2 w-5 h-5 text-white" />
@@ -56,11 +89,11 @@ const HeaderDetails=()=>{
 
           <div className="flex flex-col relative">
             <h1 className="text-3xl font-semibold">
-              Welcome back, {Name.toUpperCase()}
+              Welcome back, {user.name?.toUpperCase()}
             </h1>
 
             <div className="text-sm text-gray-200  absolute mt-20 lg:mt-11">
-              {Email}
+              {user.email}
             </div>
 
             {isGoldmember && (
@@ -95,18 +128,26 @@ const HeaderDetails=()=>{
             </div>
           )}
 
-          <div className="flex items-center gap-4">
+          {/* {!isEditing && ( */}
+
+            <div className="flex items-center gap-4">
             <button
               className="flex items-center absolute right-10 rounded-full border border-black
-     bg-gray-100 p-3 text-black gap-2 m-2 cursor:pointer"
-              onClick={() => navigate("/EditProfilePage")}
-            >
+              bg-gray-100 p-3 text-black gap-2 m-2 cursor:pointer"
+              onClick={()=>navigate('/editprofile')}
+              >
               <span>
                 <FaRegEdit />
               </span>
               <span className="font-medium"> Edit Profile</span>
             </button>
           </div>
+           {/* <EditprofilePage name={Name} email={Email} setname={setName} setemail={setEmail} /> */}
+           {/* )} */}
+{/* 
+            {isEditing &&(
+
+            )} */}
         </div>
       </div>
         </>

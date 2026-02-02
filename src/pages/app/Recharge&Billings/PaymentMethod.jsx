@@ -41,7 +41,7 @@ const PaymentMethod = () => {
               icon={<HiOutlineDeviceMobile />}
               label="UPI"
               detail="Pay using any UPI app"
-              value="upi"
+              value="UPI"
               selected={payment}
               onSelect={setPayment}
               bgText="bg-purple-200 text-purple-800"
@@ -50,7 +50,7 @@ const PaymentMethod = () => {
               icon={<LuCreditCard />}
               label="Credit / Debit Card"
               detail=" Visa, Mastercard, Amex"
-              value="credit"
+              value="Credit"
               selected={payment}
               onSelect={setPayment}
               bgText="bg-blue-200 text-blue-800"
@@ -59,7 +59,7 @@ const PaymentMethod = () => {
               icon={<AiTwotoneBank />}
               label="Net Banking"
               detail=" All major banks supported"
-              value="net banking"
+              value="Net Banking"
               selected={payment}
               onSelect={setPayment}
               bgText="bg-green-200 text-green-800"
@@ -68,7 +68,7 @@ const PaymentMethod = () => {
               icon={<LuWallet />}
               label="Wallet"
               detail="Paytm, Phonepe, Google Pay"
-              value="wallet"
+              value="Wallet"
               selected={payment}
               onSelect={setPayment}
               bgText="bg-orange-200 text-orange-800"

@@ -10,7 +10,7 @@ import { BsFire } from "react-icons/bs";
 import { AiOutlineInsurance } from "react-icons/ai";
 import { FaMobileAlt } from "react-icons/fa";
 import { useState } from "react";
- import { ToastContainer, toast } from 'react-toastify';
+import { ToastContainer, toast } from "react-toastify";
 
 const BillsRecharge = () => {
   const navigate = useNavigate();
@@ -272,23 +272,20 @@ const BillsRecharge = () => {
         item.Customerid === customerData &&
         item.Provider.toLowerCase().includes(providerData),
     );
-    if(!billDetail){
-      toast.error('Bill not found')
-    }
-    else{
+    if (!billDetail) {
+      toast.error("Bill not found");
+    } else {
       setSelectBill(billDetail);
-    setBill(true);
-    navigate(`/billtravelbooking/${id}`)
+      setBill(true);
+      navigate(`/billtravelbooking/${id}`);
     }
-    reset()
+    reset();
   };
 
   return (
     <>
-     
-     <ToastContainer />
+      <ToastContainer />
       {!bill && (
-        
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex justify-center items-center">
             <div className="w-full md:max-w-2xl lg:max-w-4xl xl:max-w-6xl mx-auto my-8 rounded-xl shadow-xl bg-white ">
@@ -329,7 +326,6 @@ const BillsRecharge = () => {
               </div>
               <div className="mx-6">
                 <button
-
                   type="submit"
                   className="my-4 bg-gray-800 hover:bg-black rounded-xl w-full flex justify-center gap-3 p-2 cursor-pointer"
                 >
@@ -404,7 +400,7 @@ const BillsRecharge = () => {
                   navigate("/paymentmethod", {
                     state: {
                       amount: selectBill.amtpay,
-                      type: id,
+                      type: filterBill.title,
                       Provider: selectBill.Provider,
                       accnumber: selectBill.accnumber,
                       logo1: billData.logo1,

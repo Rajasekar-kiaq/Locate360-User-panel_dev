@@ -53,7 +53,10 @@ const MoveListsComp = lazy(() => import("@/pages/app/Bookings/Movie/MovieListPag
 const AllServicesCategoryComp = lazy(() => import("@/pages/app/Service Management/All-Services-Category/AllServicesCategoryPage.jsx"));
 const Profile = lazy(() => import("@/pages/app/Profile/ProfilePage.jsx"));
 import ScrollTop from '@/components/scrolltop/ScrollTop.jsx';
-import { Account } from '@/pages/auth/Login/Account.jsx';
+import PaymentSelectionBooking from '@/components/Booking/PaymentSelectionBooking.jsx';
+import ViewTicket from '@/components/Booking/ViewTicket.jsx';
+
+
 const RouteConfig = () => {
   return (
 
@@ -107,6 +110,9 @@ const RouteConfig = () => {
           <Route path={routePath.app.AvailableBooking} element={<AvailableBooking />} />
           <Route path={routePath.app.PassengerDetails} element={<PassengerDetails />} />
           <Route path={routePath.app.ConfirmBooking} element={<ConfirmBooking />} />
+          <Route path={routePath.app.PaymentSelectionBooking} element={<PaymentSelectionBooking />} />
+          <Route path={routePath.app.ViewTicket} element={<ViewTicket />} />
+          
 
         </Route>
         <Route path={routePath.auth.authlayout} element={<AuthLayout />}>

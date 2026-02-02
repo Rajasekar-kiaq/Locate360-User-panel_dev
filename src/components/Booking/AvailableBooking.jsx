@@ -1,9 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const AvailableBooking = () => {
   const { state } = useLocation();
   const navigate = useNavigate();
+
+  const city = ["chennai",  "coimbatore",  "madurai",  "trichy",  "salem",  "erode",  "tirunelveli",  "thoothukudi",  "vellore",  "thanjavur",
+                  "karur",  "dindigul",  "nagapattinam",  "cuddalore",  "kanyakumari","bangalore",  "hyderabad",  "kochi",  "thiruvananthapuram",
+                  "trivandrum",  "mumbai",  "pune",  "delhi",  "kolkata",  "chandigarh",  "ahmedabad",  "jaipur",  "indore",  "bhopal"];
 
   const flightDetails = [
     {
@@ -15,54 +19,72 @@ const AvailableBooking = () => {
       duration: "2h:20m",arrivalTime: "11:45 AM",arrivalCity: state?.arrival,price: "5200",
     },
   ];
-
-  //   hotel
-  const city = ["chennai", "mumbai", "madurai", "delhi", "kerala"];
+  
   const hotelDetails = [
     {
-      destination: state?.destination, hotelName: "Tahje",rating: "4.5",checkin: state?.checkin,
+      destination: state?.arrival, hotelName: "Tahje",rating: "4.5",checkin: state?.date,
       checkout: state?.checkout, nights: state?.nights,rooms: state?.rooms,adult: state?.adult, child: state?.child,
       price: "3500",
     },
   ];
   const isCityAvailable =
-    state?.destination && city.includes(state.destination.toLowerCase());
+    (state?.departure && city.includes(state.departure.toLowerCase())) &&
+    (state?.arrival && city.includes(state.arrival.toLowerCase())) 
+
+  const isHotelCityAvailable = (state?.arrival && city.includes(state.arrival.toLowerCase()))
 
   //   bus
   const busDetails = [
     {
-      busName: "BRL Travels", busrating: "4.2",busdepartureTime: "08:00 PM",busdepartureCity: state?.from,
-      busduration: "12h", busarrivalTime: "08:00 AM",busarrivalCity: state?.to, busstops: "2 Stops",
-      busprice: "1200",
+      busName: "BRL Travels", busrating: "4.2",busdepartureTime: "08:00 PM",departure: state?.departure,
+      busduration: "12h", busarrivalTime: "08:00 AM",arrival: state?.arrival, busstops: "2 Stops",
+      price: "1200",
     },
     {
-      busName: "Volvo AC Sleeper",busrating: "4.6",busdepartureTime: "10:00 PM", busdepartureCity: state?.from,
-      busduration: "12h", busarrivalTime: "10:00 AM",busarrivalCity: state?.to,busstops: "1 stop",
-      busprice: "1500",
+      busName: "Volvo AC Sleeper",busrating: "4.6",busdepartureTime: "10:00 PM", departure: state?.departure,
+      busduration: "12h", busarrivalTime: "10:00 AM",arrival: state?.arrival,busstops: "1 stop",
+      price: "1500",
     },
   ];
 
-  const handleSearch = (flightName) => {
+  const handleFlightSearch = (flightName,price) => {
     navigate("PassengerDetails", {
-      state: {
-        flightName,
-      },
+       state: { type: "flight",flightName, price,
+        departure:state?.departure, arrival:state?.arrival , date:state?.date, adult:state?.adult, child:state?.child, infant:state?.infant,passengerTotal:state?.passengerTotal }
+    });
+  };
+
+  const handleHotelSearch = (hotelName,price) => {
+    navigate("PassengerDetails", {
+      state: { type: "hotel",hotelName,price, arrival:state?.arrival, date:state?.date, checkout:state?.checkout, nights:state?.nights, rooms:state?.rooms, adult:state?.adult, child:state?.child,passengerTotal:state?.passengerTotal}
+    });
+  };
+
+  const handleBusSearch = (busName, price) => {
+    navigate("PassengerDetails", {
+      state: { type: "bus",busName,price, departure:state?.departure, arrival:state?.arrival, date:state?.date, adult:state?.adult,passengerTotal:state?.passengerTotal }
     });
   };
   return (
     <>
-
       <div className="bg-gray-200 min-h-screen pb-2 ">
+          <p className="font-semibold pt-5 ml-8">
+              <button onClick={()=>navigate(-1)} className="border-none py-1 px-2 cursor-pointer hover:underline">
+                <i class="ri-arrow-left-line"></i> Back to Booking Page
+              </button>
+            </p>
           <p className={`ml-8 font-bold text-xl p-2 -mb-4 ${state.type==="flight"? "visible":"hidden"}`}> {flightDetails.length} Flights Available</p>
           <p className={`ml-8 font-bold text-xl p-2 -mb-4 ${state.type==="bus"? "visible":"hidden"}`}> {busDetails.length} Bus Available</p>
-
         <div className="flex lg:gap-5 px-5">
-          
-            
-          
           <div className="basis-2/3">
             {/* flight */}
-            {state?.type === "flight" && flightDetails.map((item) => (
+            {state?.type === "flight" && (!isCityAvailable ? (
+                <div>
+                  <p className="text-2xl font-bold"> 0 Flight Available in this destination </p>
+                </div>
+              ) : (
+              flightDetails.map((item) => (
+                <>
                 <div className="bg-white rounded-md m-5 p-4">
                   <div className="flex gap-2 items-center">
                     <div className="bg-blue-100 rounded-lg p-2">
@@ -89,11 +111,11 @@ const AvailableBooking = () => {
                         <td className="text-end">{item.arrivalTime}</td>
                       </tr>
                       <tr className="text-sm">
-                        <td className="text-gray-700 text-start">
+                        <td className="text-gray-700 text-start capitalize">
                           {item.departureCity}
                         </td>
                         <td className="text-gray-700 text-center">Non-Stop</td>
-                        <td className="text-gray-700 text-end">
+                        <td className="text-gray-700 text-end capitalize">
                           {item.arrivalCity}
                         </td>
                       </tr>
@@ -102,16 +124,18 @@ const AvailableBooking = () => {
                   <hr className="text-gray-200" />
                   <div className="flex justify-between my-4">
                     <div> <p className="text-sm">Price per Person</p> <p className="font-bold text-2xl">&#8377; {item.price}</p> </div>
-                    <button className="bg-black p-2 text-white rounded-lg cursor-pointer" onClick={() => handleSearch(item.flightName)}>
+                    <button className="bg-black p-2 text-white rounded-lg cursor-pointer" onClick={() => handleFlightSearch(item.flightName, item.price)}>
                       Book Now <i class="ri-arrow-right-line"></i>
                     </button>
                   </div>
                 </div>
-              ))}
+                </>
+              ))
+            ))}
 
             {/* hotel */}
 
-            {state?.type === "hotel" && (!isCityAvailable ? (
+            {state?.type === "hotel" && (!isHotelCityAvailable ? (
                 <div>
                   <p className="text-2xl font-bold"> 0 Hotels Available in this destination </p>
                 </div>
@@ -125,7 +149,7 @@ const AvailableBooking = () => {
                           <i class="ri-hotel-line"></i>
                         </div>
                         <div className="">
-                          <h1 className="text-sm">{item.destination}</h1>
+                          <h1 className="text-sm capitalize">{item.destination}</h1>
                           <h1 className="font-bold text-lg">{item.hotelName}</h1>
                           <span className="text-yellow-300 flex gap-2">
                             <i class="ri-star-fill"></i>
@@ -157,7 +181,7 @@ const AvailableBooking = () => {
                       <div className="flex justify-between my-4">
                         <div><p className="text-sm">Price per Room</p> <p className="font-bold text-2xl">&#8377; {item.price}</p>
                         </div>
-                        <button className="bg-black p-2 text-white rounded-lg"onClick={() => handleSearch(item.hotelName)}>
+                        <button className="bg-black p-2 text-white rounded-lg cursor-pointer"onClick={() => handleHotelSearch(item.hotelName, item.price)}>
                           Book Now <i class="ri-arrow-right-line"></i>
                         </button>
                       </div>
@@ -168,7 +192,13 @@ const AvailableBooking = () => {
 
             {/* bus */}
 
-            {state?.type === "bus" && busDetails.map((item) => (
+              {state?.type === "bus" && (!isCityAvailable ? (
+                <div>
+                  <p className="text-2xl font-bold"> 0 Bus Available in this destination </p>
+                </div>
+              ) : (
+              busDetails.map((item) => (
+                <>
                 <div className="bg-white rounded-md m-5 p-4">
                   <div className="flex gap-2 items-center">
                     <div className="bg-blue-100 rounded-lg p-2">
@@ -195,23 +225,25 @@ const AvailableBooking = () => {
                         <td className="text-end">{item.busarrivalTime}</td>
                       </tr>
                       <tr className="text-sm">
-                        <td className="text-gray-700 text-start">{item.busdepartureCity}</td>
+                        <td className="text-gray-700 text-start capitalize">{item.departure}</td>
                         <td className="text-gray-700 text-center">{item.busstops}</td>
-                        <td className="text-gray-700 text-end">{item.busarrivalCity}</td>
+                        <td className="text-gray-700 text-end capitalize">{item.arrival}</td>
                       </tr>
                     </tbody>
                   </table>
                   <hr className="text-gray-200" />
                   <div className="flex justify-between my-4">
                     <div><p className="text-sm">Price per Person</p>
-                         <p className="font-bold text-2xl">&#8377; {item.busprice}</p>
+                         <p className="font-bold text-2xl">&#8377; {item.price}</p>
                     </div>
-                    <button className="bg-black p-2 text-white rounded-lg" onClick={() => handleSearch(item.busName)}>
+                    <button className="bg-black p-2 text-white rounded-lg cursor-pointer" onClick={() => handleBusSearch(item.busName , item.price)}>
                       Book Now <i class="ri-arrow-right-line"></i>
                     </button>
                   </div>
                 </div>
-              ))}
+                </>
+              ))
+            ))}
           </div>
 
           {/* right jurney box */}

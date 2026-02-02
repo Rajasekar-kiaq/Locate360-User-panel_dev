@@ -14,20 +14,10 @@ const SelectTheater = ({ updateBooking }) => {
   const [amount, setamount] = useState();
   const [date, setdate] = useState();
 
-    const HandleTheater = (theatername,prices) =>{
-         settheater(theatername);
-         setamount(prices);
-    }
-  
-     useEffect(() => {
-  updateBooking(prev => ({
-    ...prev,
-    theater,
-    date,
-    time,
-    amount
-  }));
-}, [theater, date, time, amount]);
+  const HandleTheater = (theatername, prices) => {
+    settheater(theatername);
+    setamount(prices);
+  }
 
   const today = new Date();
 

@@ -9,11 +9,10 @@ import { useNavigate } from "react-router-dom";
 import MovieDetails from "@/components/SelectSeatPage/moviedetails";
 import TheaterDetailsComp from "@/components/SelectSeatPage/theaterdetails";
 import { TiTick } from "react-icons/ti";
-import BookingSummary from "@/components/SelectShowPage/BookingSummary1";
-import BookingSummary2 from "@/components/SelectShowPage/BookingSummary2";
-import { Update } from "vite";
+import React from "react";
+import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
 
-const SelectedSeatsComp = ({updateBooking}) => {
+const SelectedSeatsComp = ({ updateBooking }) => {
   const navigate = useNavigate();
   const [DetailsMovie, setDetailsMovie] = useState({
     Moviename: "The Quantum Paradox",
@@ -103,7 +102,8 @@ const SelectedSeatsComp = ({updateBooking}) => {
 
   ]
 
-  useEffect(()=>{
+
+  useEffect(() => {
     updateBooking(prev => ({
       ...prev,
       selectedSeats,
@@ -225,7 +225,6 @@ const SelectedSeatsComp = ({updateBooking}) => {
             ))}
           </div>
         </div>
-        
       </div>
     </>
   );

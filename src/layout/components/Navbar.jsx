@@ -12,20 +12,23 @@ const Navbar = () => {
     {
       name: "Home",
       navi: "/",
-      active: "active",
-      id:1,
+      active: "active"
 
     },
     {
       name: "My Account",
-      navi: "/account",
+      navi: "/comingsoon",
       active: "inactive"
     },
     {
       name: "For Business",
-      navi: "/",
-      active: "inactive",
-      id:3,
+      navi: "/comingsoon",
+      active: "inactive"
+    },
+    {
+      name: "Sign In",
+      navi: "/loginpage",
+      active: "inactive"
     },
     // {
     //   name: "Sign In",
@@ -81,15 +84,6 @@ const Navbar = () => {
           {/* Navigation Links + Button */}
           <div className="flex items-center gap-10">
             <ul className="hidden md:flex gap-10 text-gray-800 font-medium">
-              {data.map((item) => (
-                <li key={item.id} onClick={() => HandleClick(item)} className= {`
-                  ${ active == item.name ? "bg-gray-900 p-3 rounded-md text-white" : "hover:bg-gray-800 hover:text-white hover:rounded-md p-3"}
-                  cursor-pointer transition`}>{item.name}</li>
-              ))
-              }
-            </ul>
-             
-            <ul className="hidden md:flex gap-10 text-gray-800 font-medium">
               {user?.name.length>0?     <div className='flex justify-center'>
         <div onClick={()=>navigate('/account')} className='h-15 w-15 cursor-pointer rounded-full bg-gray-500 flex items-center justify-center text-3xl text-white font-bold'>
             {user?.name?.charAt(0).toUpperCase()}
@@ -103,7 +97,6 @@ const Navbar = () => {
             </ul>
           
           </div>
-            
         </div>
       </nav>
     </>

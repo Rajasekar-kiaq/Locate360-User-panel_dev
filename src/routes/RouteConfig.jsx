@@ -51,10 +51,9 @@ const SavedProfile = lazy(() => import("@/pages/app/Profile/Savedpage.jsx"));
 const SettingsReview = lazy(() => import("@/pages/app/Profile/SettingsPage.jsx"));
 const MoveListsComp = lazy(() => import("@/pages/app/Bookings/Movie/MovieListPage.jsx"));
 const AllServicesCategoryComp = lazy(() => import("@/pages/app/Service Management/All-Services-Category/AllServicesCategoryPage.jsx"));
-
 const Profile = lazy(() => import("@/pages/app/Profile/ProfilePage.jsx"));
 import ScrollTop from '@/components/scrolltop/ScrollTop.jsx';
-
+import { Account } from '@/pages/auth/Login/Account.jsx';
 const RouteConfig = () => {
   return (
 
@@ -115,7 +114,7 @@ const RouteConfig = () => {
           <Route path={routePath.auth.passwordupdate} element={<PasswordSetting />} />
           <Route path={routePath.auth.loginpage} element={<LoginPage />} />
           <Route path={routePath.app.herosection} element={<HeroSection />} />
-
+          <Route path={routePath.auth.account} element={<Account/>}/>
 
         </Route>
         <Route path="*" element={<Navigate to="/comingsoon" />} />

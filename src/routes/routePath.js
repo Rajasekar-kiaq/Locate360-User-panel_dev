@@ -1,3 +1,4 @@
+
 const base = "/"
 
 export const routePath = {
@@ -7,7 +8,7 @@ export const routePath = {
         loginpage: base + "loginpage", 
         verifyotp: base + "verifyotp",
         passwordupdate: base + "passwordupdate",
-        
+        account:base+"account"
     },
     app: {
         applayout: base,
@@ -80,7 +81,7 @@ export const routePath = {
         paymentmethod: base + "paymentmethod",
         paymentsuccess: base + "paymentsuccess",
         comingsoon:base + "comingsoon",
-
+        
     },
     
         

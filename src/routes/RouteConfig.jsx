@@ -55,7 +55,7 @@ const Profile = lazy(() => import("@/pages/app/Profile/ProfilePage.jsx"));
 import ScrollTop from '@/components/scrolltop/ScrollTop.jsx';
 import PaymentSelectionBooking from '@/components/Booking/PaymentSelectionBooking.jsx';
 import ViewTicket from '@/components/Booking/ViewTicket.jsx';
-
+import { Account  } from '@/pages/auth/Login/Account.jsx';
 
 const RouteConfig = () => {
   return (

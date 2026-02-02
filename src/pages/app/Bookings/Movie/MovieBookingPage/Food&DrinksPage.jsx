@@ -33,10 +33,7 @@ const FoodDrinksPage = ({updateBooking}) => {
   const [add, setAdd] = useState({})
 
   const [menu, setMenu] = useState([])
-<<<<<<< HEAD
-=======
  
->>>>>>> f9c934c5e39dfce24d25aacae9713dc6cc73176a
 
   const addFood = () => {
     return Object.values(add).map((item) => (
@@ -60,15 +57,6 @@ const FoodDrinksPage = ({updateBooking}) => {
               )
   }
 
-<<<<<<< HEAD
-  useEffect(() => {
-    const menuItems = addFood()
-    setMenu(menuItems)
-    const newTotal = calculateTotal()
-    setTotal(newTotal)
-    console.log(menuItems)
-  }, [add])
-=======
  useEffect(() => {
     const newTotal = calculateTotal()
     setTotal(newTotal)
@@ -79,7 +67,6 @@ const FoodDrinksPage = ({updateBooking}) => {
     }));
   }, [add, total])
 
->>>>>>> f9c934c5e39dfce24d25aacae9713dc6cc73176a
  
   const addItem = (item) => {
     setAdd((prev) => ({

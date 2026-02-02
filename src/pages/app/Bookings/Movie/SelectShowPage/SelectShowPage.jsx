@@ -167,7 +167,7 @@ const SelectShowPage = () => {
                   <BookingSummary booking={booking} step={activeId} />
                 </div>
 
-                {activeId <= 2 &&
+                {activeId <= 3 &&
                   <div onClick={() => setactiveId(activeId + 1)} className="flex flex-row justify-center bg-green-500 rounded-xl  text-white py-2 m-4 shadow-xl p-8  ml-15 mr-15 ">
                     <div  > Continue <PiGreaterThan className=" display : inline-block text-white ml-2 " /> </div>
                   </div>}

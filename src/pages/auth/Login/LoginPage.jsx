@@ -165,7 +165,7 @@ const LoginPage = () => {
             <span className=" absolute top-11   left-6 text-gray-700 "><TbLockPassword  className="text-xl"/></span>
             <input
               className=" w-full pl-10 py-2 px-5 bg-gray-50 rounded-4xl outline-0"
-              type="text"
+              type="password"
               placeholder="Enter your password"
               {...register("password", {
                 required: "password is required",
@@ -269,14 +269,14 @@ const LoginPage = () => {
                  
                   <div className="relative">
                     <label className="block text-sm font-medium text-gray-700 mb-1" name="password">
-                      PassWord:
+                      Password:
                     </label>
                     <span className=" absolute top-9  left-4 text-gray-700 "><TbLockPassword className="text-xl" /></span>
                     <input
-                      type="text"
+                      type="password"
                       name="password"
                       onChange={handleInput}
-                       {...registerReg("password",{required:"enter the password",pattern:{
+                       {...registerReg("password",{required:"Enter the password",pattern:{
                             value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%?&#])[A-Za-z\d@$!%?&#]{8}$/,
                             message:"enter the valid password "
                         }})}
@@ -284,7 +284,7 @@ const LoginPage = () => {
                       className={`w-full rounded-3xl bg-gray-50 border px-10 py-2 focus:outline-none focus:ring-2 
                         ${regerrors.password ? "border-red-700 focus:ring-red-700/70"
                             : "border-slate-900/10 focus:ring-amber-900"} `}
-                      placeholder="Enter the  Phone Number"
+                      placeholder="Enter the Password"
                     />
                     { 
                     (regerrors.password && (

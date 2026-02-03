@@ -193,8 +193,8 @@ const RestaurantDetailingView = () => {
 
       <div>
 
-        <div className='flex items-center justify-between p-2 lg:w-[95%] md:w-[95%] mx-auto bg-white m-2 md:ml-2  lg:ml-6 xl:ml-8 '>
-          <div className='ml-5'>
+        <div className='flex items-center justify-end p-2 lg:w-[95%] md:w-[95%] mx-auto bg-white m-2 md:ml-20  lg:ml-20 xl:ml-20 '>
+          {/* <div className='ml-5'>
             <div className='flex gap-3 items-center font-bold cursor-pointer'
              onClick={() => navigate("/allservices/restaurentservicecategory/")}>
               <span
@@ -203,7 +203,7 @@ const RestaurantDetailingView = () => {
               <span className='w-10 h-10 text-2xl flex items-center justify-center bg-gray-300 border border-gray-500 text-gray-500 rounded-full'><CiFileOn /></span>
               <p className='lg:text-2xl md:text-sm'>Locate360</p>
             </div>
-          </div>
+          </div> */}
           <div className='mr-15 flex gap-3 items-center bg-white text-2xl ' 
           >
             <button className={`flex items-center gap-1 shadow-lg cursor-pointer  rounded-2xl p-2  md:w-[60%] md:text-sm lg:w-[95%] lg:text-xl

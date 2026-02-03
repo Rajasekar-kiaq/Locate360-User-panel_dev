@@ -29,8 +29,9 @@ const USER_URL=`/accounts:lookup?key=${API_KEY}`
     return axios.post(LOGIN_URL,
  data
     )
- 
     }
+
+    
      export const userDetailsApi=()=>{
         const idToken = localStorage.getItem("idToken")
         //const data={idToken:userData.idToken}

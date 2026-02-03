@@ -6,6 +6,8 @@
     NODE_VERSION = "20"
     NPM_FLAGS = "--no-audit --no-fund"
 
+    ROLLUP_DISABLE_NATIVE = "1"
+
 
 [[redirects]]
   from = "/*"

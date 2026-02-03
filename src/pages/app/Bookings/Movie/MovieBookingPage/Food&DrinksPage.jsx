@@ -32,7 +32,7 @@ const FoodDrinksPage = () => {
 
   const [add, setAdd] = useState({})
 
-  const [menu, setMenu] = useState([])
+  const [menu, setMenu] = useState(menuItems)
 
   const addFood = () => {
     return Object.values(add).map((item) => (

@@ -1,13 +1,11 @@
 [build]
-  command = "CI= npm run build"
+  command = "CI=true npm run build"
   publish = "dist"
 
-  [build.environment]
-    NODE_VERSION = "20"
-    NPM_FLAGS = "--no-audit --no-fund"
-
-    ROLLUP_DISABLE_NATIVE = "1"
-
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--no-audit --no-fund"
+  ROLLUP_DISABLE_NATIVE = "1"
 
 [[redirects]]
   from = "/*"

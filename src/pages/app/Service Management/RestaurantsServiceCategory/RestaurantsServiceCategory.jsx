@@ -29,7 +29,7 @@ const RestaurantsServiceCategory=()=> {
     const[filterVisible,setFilterVisible]=useState(false)
 
   return (
-    <div className='max-w-full'>
+    <div className='max-w-full mb-5'>
       <div className=' lg:w-[95%] md:w-[95%] md:mx-auto sm:w-[95%] sm:mx-auto max-[639px]:w-[95%]  max-[639px]:mx-auto lg:mx-auto'>
         <SearchBar input={input} search={search} setSearch={setSearch} setInput={setInput} location={location} setLocation={setLocation}/>
       </div>
@@ -43,7 +43,7 @@ const RestaurantsServiceCategory=()=> {
                <span>Filter</span>
               <span><FaFilter /></span>
             </button>
-            <div className={`basis-[30%] max-sm:${filterVisible? "visible":"hidden"}`}>
+            <div className={`basis-[20%] max-sm:${filterVisible? "visible":"hidden"}`}>
                <Filters 
                clicked={clicked}
                setClicked={setClicked}
@@ -54,7 +54,7 @@ const RestaurantsServiceCategory=()=> {
 
                />
             </div>
-            <div className='basis-[70%] relative'>
+            <div className='basis-[80%] relative'>
                 <div className='flex gap-5 justify-end'>
                     <div className='bg-white px-3 py-0.5 w-50  flex items-center justify-between gap-5 shadow-md rounded-xl border border-gray-300' onClick={()=>setDropDown(!dropDown)}>
                         <span className='text-sm'><TbArrowsUpDown/></span>
@@ -72,11 +72,11 @@ const RestaurantsServiceCategory=()=> {
                        </div>
                         <span className='text-gray-300 pr-4'><FaAngleDown/></span>
                     </div>
-                    <div className=' bg-gray-200 w-20 h-10 px-1 py-3  rounded-lg gap-2 flex items-center  justify-end'>
-                    <button className={`${view==="grid"?" bg-white text-white":"bg-gray-200"} w-12 h-8  flex items-center justify-center  rounded-md`}
+                    <div className=' bg-gray-200 w-20 h-10 px-1 py-3   rounded-lg gap-2 flex items-center  justify-end'>
+                    <button className={`${view==="grid"?" bg-white text-white":"bg-gray-200"} cursor-pointer w-12 h-8  flex items-center justify-center  rounded-md`}
                     onClick={()=>setView("grid")}><MdGridOn /></button>
                     <button 
-                     className={`${view==="List"?"bg-white text-white":"bg-gray-200"} w-12 h-8 p-1  flex items-center justify-center  rounded-md`} onClick={()=>setView("List")}>   <GrMenu /></button>
+                     className={`${view==="List"?"bg-white text-white":"bg-gray-200"} cursor-pointer w-12 h-8 p-1  flex items-center justify-center  rounded-md`} onClick={()=>setView("List")}>   <GrMenu /></button>
                     </div>
                 </div>
                 <div className={`mb-4 flex ${clicked==="Restaurants" ? "visible":"hidden"} cursor-pointer text-xs items-center rounded-xl w-25 p-1 justify-around bg-gray-300 `}

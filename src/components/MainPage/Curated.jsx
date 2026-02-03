@@ -20,33 +20,33 @@ const Curated = () =>{
         },
         {
            img : cimage2,
-           name : "Top rated Restaurants",
-           details : "Best dinin Restaurants in your city",
-           places : "127 places"
+           name : "Luxury SPA & Saloons",
+           details : "Pamper yourself with premium services",
+           places : "89 places"
         },
         {
            img : cimage3,
-           name : "Top rated Restaurants",
-           details : "Best dinin Restaurants in your city",
-           places : "127 places"
+           name : "Weekend Gateways",
+           details : "Perfect hotel ",
+           places : "158 places"
         },
         {
            img : cimage4,
-           name : "Top rated Restaurants",
-           details : "Best dinin Restaurants in your city",
-           places : "127 places"
+           name : "Emergency Services",
+           details : "24/7 available services",
+           places : "171 places"
         },
         {
            img : cimage5,
-           name : "Top rated Restaurants",
-           details : "Best dinin Restaurants in your city",
-           places : "127 places"
+           name : "Home Improvements",
+           details : "Transform your Living Space",
+           places : "71 places"
         },
         {
            img : cimage6,
-           name : "Top rated Restaurants",
-           details : "Best dinin Restaurants in your city",
-           places : "127 places"
+           name : "Fitness Centers",
+           details : "Stav Fit and Health",
+           places : "27 places"
         },
 
     ];
@@ -54,19 +54,19 @@ const Curated = () =>{
     
 
         return(
-            <div className="px-3"> 
-                <div className="bg-orange-500 rounded-md text-white w-50"><BsStars className="display : inline-block"/> Featured Collections</div>
+            <div className="px-6"> 
+                <div className="bg-orange-500 rounded-md text-white display : inline-block p-1"><BsStars className="display : inline-block"/> Featured Collections</div>
                 <div className="flex flex-row justify-between"> 
                    <div> <p className="text-3xl mt-4 font-bold"> Curated Just for you </p>
                     <p className="text-gray-700"> Explore handpicked collections of top rated bussiness</p></div>
-                    <div className="border-1 border-gray-3x00 p-1 px-2 rounded-lg h-10 mr-4"> View All <FaArrowRight className="display : inline-block"/></div>
+                    <div className="border-1 border-gray-3x00 p-1 px-2 rounded-lg cursor-pointer hover:bg-gray-200 transition transform duration-300 font-medium h-10 mr-4"> View All <FaArrowRight className="display : inline-block"/></div>
                 </div>
 
-                <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-2 hover:shadow-lg">
-                    {
+                <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-2 ">
+                    { 
                         data.map((items)=>(
                     <div
-                            className="bg-cover h-50 w-104 rounded-xl cursor-pointer relative px-3 mt-6"
+                            className="bg-cover h-50 w-full rounded-xl cursor-pointer px-3 mt-6 relative transition-all text-black duration-300 filter grayscale hover:grayscale-0 "
                             style={{ backgroundImage: `url(${items.img})` }}
                             
                           >
@@ -74,10 +74,10 @@ const Curated = () =>{
                               <div>
                                 <p className="font-bold text-2xl"> {items.name}</p>
                                 <p> {items.details} </p>
-                                <p> {items.details} </p>
-                              </div>
+                                <p> {items.places} </p>
+                              </div> 
                             </div>
-                          </div>))}
+                          </div>))} 
                 </div>
 
             </div>

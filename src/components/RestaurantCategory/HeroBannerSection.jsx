@@ -81,14 +81,14 @@ const HeroBannerSection = ({ category, setCategory, selectedTitle }) => {
       >
         <img src={pizza} className="w-full h-90 object-cover" />
         <div className="">
-          <div className="flex gap-3 items-center absolute left-10 top-25 text-white ">
+          <div className="flex gap-3 items-center absolute lg:left-15 md:left-10 top-25 text-white ">
             <p className="bg-orange-600 p-2 rounded-2xl flex gap-2 items-center"
             ><CiStar /> verified</p>
             <p className="bg-blue-600 p-2 rounded-2xl flex gap-2 items-center"><MdOutlineVerified />featured</p>
             <p className="bg-green-600 p-2 rounded-2xl flex gap-2 items-center"> <MdOutlineVerified />open Now</p>
             <p className="bg-white text-black p-2 rounded-2xl flex gap-2 items-center">Restaurants</p>
           </div>
-          <h2 className="text-4xl font-bold absolute left-10 top-37 text-white  ">
+          <h2 className="text-4xl font-bold absolute lg:left-15 md:left-10 top-37 text-white  ">
             {selectedTitle.title}
           </h2>
 
@@ -96,10 +96,10 @@ const HeroBannerSection = ({ category, setCategory, selectedTitle }) => {
 
 
             <div onClick={() => setViewPhotos(!viewPhotos)}>
-              <button className="absolute right-8 top-5 text-black bg-white rounded-2xl p-1 pr-3 flex items-center gap-5">
-                <p className="text-2xl mb-4"><CiFileOn /></p>
+              <button className="absolute right-8 top-5 text-black bg-white rounded-2xl p-3 cursor-pointer pr-3 flex items-center  gap-2">
+                <p className="text-2xl "><CiFileOn /></p>
                 <p
-                >View Photos <span className="block -mb-3 "> ({viewPhoto.length}) </span></p>
+                >View Photos  ({viewPhoto.length}) </p>
               </button>
 
             </div>
@@ -107,7 +107,7 @@ const HeroBannerSection = ({ category, setCategory, selectedTitle }) => {
 
           </div>
 
-          <div className="absolute left-10 top-50 text-white flex items-center gap-15">
+          <div className="absolute lg:left-15 md:left-10 top-50 text-white flex items-center gap-15">
             <div className="flex  p-2 gap-1 rounded-2xl mb-5 bg-white/20 ">
               <span className="flex items-center">
                 ⭐⭐⭐⭐ <FaRegStar className="text-white" />
@@ -127,24 +127,24 @@ const HeroBannerSection = ({ category, setCategory, selectedTitle }) => {
             </div>
           </div>
 
-          <div className="absolute left-10 top-67 text-white flex items-center gap-8 ">
+          <div className="absolute lg:left-13 md:left-10 top-67 text-white flex items-center gap-5 ">
 
 
-            <div className=" flex items-center gap-5 mb-5 lg:w-full lg:text-xl md:text-sm"
+            <div className=" flex items-center gap-2 mb-5 lg:w-[90%] text-center  xl:w-full md:w-[98%]  lg:text-sm md:text-xs"
             >
               {categories.map((items) => {
                 return (
                   <ul key={items.id}>
 
                     <button
-                      className={`flex items-center gap-2 mb-5 ${category === items.title ? "bg-white text-black rounded p-1" :
+                      className={`flex items-center w-[%]   cursor-pointer gap-2 mb-5 ${category === items.title ? "bg-white text-black rounded p-1" :
                         "bg-white/10 rounded-2xl p-1  text-white "}`}
                       onClick={() => handleClick(items.title)}
                     >
 
                       <span className="text-2xl p-1">{items.icon}</span>
                       <p className=""
-                      >{items.title}  <span className=" ml-3 ">{items.number}</span></p>
+                      >{items.title} {items.number}</p>
                     </button>
 
                   </ul>

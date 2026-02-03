@@ -6,12 +6,12 @@ import { IoMdNotificationsOutline } from "react-icons/io";
 import { IoShieldOutline } from "react-icons/io5";
 import { MdOutlineContactSupport } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const SettingsProfile = () => {
   const navigate = useNavigate();
-  const [Name, setName] = useState("John Doe");
-  const [Email, setEmail] = useState("johndoe@gmail.com");
+  // const [Name, setName] = useState("John Doe");
+  // const [Email, setEmail] = useState("johndoe@gmail.com");
   const [Prime, setPrime] = useState(true);
 
     const settingsdetails1 =[
@@ -27,6 +27,31 @@ const SettingsProfile = () => {
       {id:3,name:"Delete Account",navi:"/deleteaccount", textcol:"text-red-500"},
 
     ]
+
+     const [user, setuser] = useState({
+        name:"",
+        email:""
+    })
+    
+      useEffect(()=>{
+        const saved = localStorage.getItem("Profile")
+        console.log("header loaded",saved)
+        if (saved){
+          const parsed =(JSON.parse(saved))
+          if (parsed.name && parsed.email){
+            setuser(parsed)
+            return
+          }
+        } 
+          const defaultuser={
+            name:"John Doe",
+            email:"johndoe@email.com"
+          }
+    
+          localStorage.setItem("Profile",JSON.stringify(defaultuser))
+          setuser(defaultuser)
+        }
+      ,[])
 
   return (
     <>
@@ -44,16 +69,16 @@ const SettingsProfile = () => {
           </div>
           <div className="px-6 mt-4 ">
             <div>Full Name</div>
-            <div className="text-gray-500">{Name}</div>
+            <div className="text-gray-500">{user.name}</div>
 
             <div className="mt-3">Email</div>
-            <div className="text-gray-500">{Email}</div>
+            <div className="text-gray-500">{user.email}</div>
 
             {Prime && <div className="mt-3">Prime</div>}
 
             <button
               className="mt-3 w-full cursor-pointer p-1 hover:shadow-2xl border border-gray-400 flex gap-2 rounded-2xl justify-center "
-              onClick={() => navigate("/EditProfilePage")}
+              onClick={() => navigate("/editprofile")}
             >
               <FaRegEdit className="mt-1" />
               <div>Edit Profile</div>
@@ -91,7 +116,7 @@ const SettingsProfile = () => {
         </div>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-8 mt-5 pl-4">
+      <div className="flex flex-col lg:flex-row gap-8 mt-5 pl-4 pb-8">
         <div className="p-3 w-full rounded-2xl shadow-md bg-white pb-4 ">
           <div className="flex gap-2 px-6 mt-2">
             <div>

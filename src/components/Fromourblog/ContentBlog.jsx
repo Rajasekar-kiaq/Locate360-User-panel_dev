@@ -58,15 +58,15 @@ const ContentBlog = () => {
         </div>
 
         <hr className="mt-5" />
-        <button className="border border-gray-300 p-2 rounded-xl mx-2 mt-2">
+        <button className="border border-gray-300 p-2 cursor-pointer rounded-xl mx-2 mt-2">
           <CiHeart className="display : inline-block mx-1" />
           Like
         </button>
-        <button className="border border-gray-300 p-2 rounded-xl mx-2 mt-2">
+        <button className="border border-gray-300 p-2 cursor-pointer rounded-xl mx-2 mt-2">
           <FaRegCommentAlt className="display : inline-block mx-1" />
           comments
         </button>
-        <button className="border border-gray-300 p-2 rounded-xl mx-2 mt-2">
+        <button className="border border-gray-300 p-2 cursor-pointer rounded-xl mx-2 mt-2">
           <IoShareSocialOutline className="display : inline-block mx-1" />
           share
         </button>

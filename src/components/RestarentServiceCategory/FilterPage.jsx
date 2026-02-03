@@ -10,9 +10,10 @@ const FilterPage = ({ setClicked,clicked,setFilterRating,setFilterPrice,setFilte
 const [click,setClick]=useState("")
 const [clickPrice,setPriceClick]=useState("")
   const handleCancel = () => {
-    setClicked("");
+    setClick("");
     setFilterPrice("");
     setFilterRating("");
+    setPriceClick("")
   };
 
   const Ratings = ["4.5", "4", "3.5", "3"];
@@ -36,7 +37,7 @@ const [clickPrice,setPriceClick]=useState("")
 
         <button
           onClick={handleCancel}
-          className="rounded-lg border px-3 max-md:px-1 py-1 text-sm font-semibold hover:bg-gray-100"
+          className="rounded-lg border px-3 md:px-1 py-1 text-sm font-semibold cursor-pointer hover:bg-gray-100"
         >
           Clear All
         </button>
@@ -60,23 +61,23 @@ const [clickPrice,setPriceClick]=useState("")
                     }}
                 className="h-4 w-4 accent-blue-600"
               />
-              <span className="text-sm sm:text-base">{item.name}</span>
+              <span className="lg:text-sm md:text-xs sm:text-base">{item.name}</span>
             </div>
-            <span className="text-sm text-gray-500 max-md:ml-4">{item.result}</span>
+            <span className="text-sm text-gray-500 min-md:ml-6 max-md:ml-4">{item.result}</span>
           </label>
         ))}
       </div>
 
       <h2 className="mt-8 font-bold">Minimum Rating</h2>
 
-      <div className="mt-3 grid grid-cols-1 gap-3 max-md:grid-cols-2 max-sm:grid-cols-4">
+      <div className="mt-3 grid grid-cols-1 gap-3 max-md:grid-cols-2 max-sm:grid-cols-4 ">
         {Ratings.map((rating) => (
           <button
             key={rating}
             onClick={() =>{ setFilterRating(rating)
               setClick(rating)
             }}
-            className={`flex items-center justify-center gap-1 rounded-xl py-3 font-bold shadow  ${click===rating ? "bg-gray-300":"bg-gray-50"}
+            className={`flex items-center cursor-pointer justify-center gap-1 rounded-xl py-3 font-bold shadow  ${click===rating ? "bg-gray-300":"bg-gray-50"}
             `}>
             ⭐ {rating}+
           </button>
@@ -91,7 +92,7 @@ const [clickPrice,setPriceClick]=useState("")
             onClick={() => {setFilterPrice(price)
               setPriceClick(price)
             }}
-            className={`rounded-xl border py-2 font-bold  ${clickPrice===price?"bg-gray-300":"bg-gray-50"}
+            className={`rounded-xl border cursor-pointer py-2 font-bold  ${clickPrice===price?"bg-gray-300":"bg-gray-50"}
             `}>
             {price}
           </button>

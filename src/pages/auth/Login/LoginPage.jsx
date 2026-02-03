@@ -10,6 +10,9 @@ import { LoginApi, RegisterApi } from "./RegisterApi";
 import { TbLockPassword } from "react-icons/tb";
 import { isAuthenticated } from "./Authentication";
 
+// login pagrs
+
+
 const LoginPage = () => {
   const navigate = useNavigate();
     const[otp,setOtp]=useState(false)

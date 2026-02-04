@@ -1,8 +1,8 @@
 
-import { userDetailsApi } from '@/pages/auth/Login/RegisterApi';
+import { userDetailsApi } from '@/pages/auth/login/RegisterApi';
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import img from "@/assets/SignUp/signuplogo.png"
+import img from "@/assets/signup/signup_logo.png"
 const Navbar = () => {
   const navigate = useNavigate();
 

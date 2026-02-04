@@ -32,12 +32,8 @@ const FoodDrinksPage = ({updateBooking}) => {
 
   const [add, setAdd] = useState({})
 
-<<<<<<< HEAD
-  const [menu, setMenu] = useState(menuItems)
-=======
   const [menu, setMenu] = useState([])
  
->>>>>>> 706bd9abf7227b4925cd1cad17ad75dc030e4340
 
   const addFood = () => {
     return Object.values(add).map((item) => (

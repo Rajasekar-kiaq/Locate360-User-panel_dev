@@ -71,7 +71,7 @@ const PaymentSuccess = () => {
                     {transactionId}
                   </h3>
                 </div>
-                {type !== "undefined" && (
+                {type !== undefined && (
                   <div className="flex justify-between">
                     <h3 className="font-medium text-xs md:text-sm text-gray-700">
                       Service

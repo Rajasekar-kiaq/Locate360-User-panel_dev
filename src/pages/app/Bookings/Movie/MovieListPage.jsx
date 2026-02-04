@@ -3,7 +3,7 @@ import { IoIosArrowRoundForward } from "react-icons/io";
 import { FaRegStar } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { movielistdata } from "@/components/MovieListPage/MovieListData";
+import { movielistdata } from "@/components/movie_list_page/MovieListData";
 
 const MoveListsComp = () => {
   const [data] = useState(movielistdata);

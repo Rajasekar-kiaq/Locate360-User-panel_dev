@@ -4,7 +4,7 @@ import { IoSettingsOutline } from "react-icons/io5";
 import { MdOutlineCalendarToday } from "react-icons/md";
 import { MdOutlineLoyalty } from "react-icons/md";
 import { FaHeart, FaRegEdit } from "react-icons/fa";
-import HeaderDetails from "@/components/Profile/headerdetails";
+import HeaderDetails from "@/components/profile/HeaderDetails";
 import { useState } from "react";
 import OverviewProfile from "./OverviewPage";
 import BookingProfile from "./BookingsPage";

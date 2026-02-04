@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Img1 from "@/assets/LoginImage/LoginImage.jpg";
+import Img1 from "@/assets/login_image/login_image.jpg";
 import { useForm } from "react-hook-form";
 import { FaRegUser } from "react-icons/fa6";
 import { RxCross2 } from "react-icons/rx";

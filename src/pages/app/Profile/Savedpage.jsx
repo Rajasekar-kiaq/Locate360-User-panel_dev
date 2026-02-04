@@ -1,7 +1,7 @@
 import { FiFilter } from "react-icons/fi";
 import Imgh from "@/assets/Images/hotel_interior.jpg";
 import { useState } from "react";
-import SavedPageCard from "@/components/SavedPage/Savedplaces";
+import SavedPageCard from "@/components/saved_place/Savedplaces";
 
 
 const SavedProfile = () => {

@@ -1,6 +1,6 @@
 import { BsStars } from "react-icons/bs";
 import { LuZap } from "react-icons/lu";
-import Img from "@/assets/Images/img2.jpg"
+import Img from "@/assets/images/image2.jpg"
 import { IoLocationOutline } from "react-icons/io5";
 import { MdOutlineTravelExplore } from "react-icons/md";
 import { useNavigate } from "react-router-dom";

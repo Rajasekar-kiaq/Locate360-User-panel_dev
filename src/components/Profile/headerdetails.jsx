@@ -7,7 +7,7 @@ import {  FaRegEdit } from "react-icons/fa";
 import { GoVerified } from "react-icons/go";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import EditprofilePage from "@/pages/app/Profile/EditprofilePage";
+import EditprofilePage from "@/pages/app/profile/EditProfilePage";
 
 
 const HeaderDetails=()=>{

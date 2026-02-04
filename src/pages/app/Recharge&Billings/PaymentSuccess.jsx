@@ -28,6 +28,8 @@ const PaymentSuccess = () => {
   const Icon = icons[billType];
 
   const { transactionId, type, amount, payment, date } = state;
+  console.log(type);
+
   return (
     <>
       <div className="flex justify-center items-center mx-2">
@@ -69,12 +71,17 @@ const PaymentSuccess = () => {
                     {transactionId}
                   </h3>
                 </div>
-                <div className="flex justify-between">
-                  <h3 className="font-medium text-xs md:text-sm text-gray-700">
-                    Service
-                  </h3>
-                  <h3 className="font-semibold text-xs md:text-sm ">{type}</h3>
-                </div>
+                {type !== "undefined" && (
+                  <div className="flex justify-between">
+                    <h3 className="font-medium text-xs md:text-sm text-gray-700">
+                      Service
+                    </h3>
+                    <h3 className="font-semibold text-xs md:text-sm ">
+                      {type}
+                    </h3>
+                  </div>
+                )}
+
                 <div className="flex justify-between">
                   <h3 className="font-medium text-xs md:text-sm text-gray-700">
                     Amount Paid

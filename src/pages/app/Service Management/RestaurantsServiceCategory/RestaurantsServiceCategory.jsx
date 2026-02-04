@@ -29,7 +29,7 @@ const RestaurantsServiceCategory=()=> {
     const[filterVisible,setFilterVisible]=useState(false)
 
   return (
-    <div className='max-w-full'>
+    <div className='max-w-full mb-5'>
       <div className=' lg:w-[95%] md:w-[95%] md:mx-auto sm:w-[95%] sm:mx-auto max-[639px]:w-[95%]  max-[639px]:mx-auto lg:mx-auto'>
         <SearchBar input={input} search={search} setSearch={setSearch} setInput={setInput} location={location} setLocation={setLocation}/>
       </div>

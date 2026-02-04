@@ -20,7 +20,7 @@ const ReviewsProfile = () => {
           Write Review
         </button>
       </div>
-      <div className="text-gray-500 pl-7">0 Reviews Written</div>
+      <div className="text-gray-500 pl-7 pb-8">0 Reviews Written</div>
     </>
   );
 };

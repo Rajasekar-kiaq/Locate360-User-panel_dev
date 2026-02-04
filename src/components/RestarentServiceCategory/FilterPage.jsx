@@ -10,9 +10,10 @@ const FilterPage = ({ setClicked,clicked,setFilterRating,setFilterPrice,setFilte
 const [click,setClick]=useState("")
 const [clickPrice,setPriceClick]=useState("")
   const handleCancel = () => {
-    setClicked("");
+    setClick("");
     setFilterPrice("");
     setFilterRating("");
+    setPriceClick("")
   };
 
   const Ratings = ["4.5", "4", "3.5", "3"];
@@ -36,7 +37,7 @@ const [clickPrice,setPriceClick]=useState("")
 
         <button
           onClick={handleCancel}
-          className="rounded-lg border px-3 md:px-1 py-1 text-sm font-semibold hover:bg-gray-100"
+          className="rounded-lg border px-3 md:px-1 py-1 text-sm font-semibold cursor-pointer hover:bg-gray-100"
         >
           Clear All
         </button>

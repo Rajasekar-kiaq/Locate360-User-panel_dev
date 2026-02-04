@@ -159,23 +159,51 @@ const RestaurantDetailingView = () => {
   const [selectedTitle, setSelectedTitle] = useState(data[0]);
 
   const similarCards = data.filter(items => items.title !== selectedTitle.title)
+  const[showTextArea,setShowTextArea]=useState(false)
+  const [enteredTextArea,setEnteredTextArea]=useState("")
+
+
+ const ReviewAndRatings =[{
+  title:"5",
+  star:"⭐⭐⭐⭐⭐"
+ },{
+  title:"4",
+  star:'⭐⭐⭐⭐',
+
+ },{
+  title:"3",
+  star:"⭐⭐⭐",
+ },{
+  title:"2",
+  star:"⭐⭐",
+ },{
+  title:1,
+  star:"⭐"
+ }]
+
+ const handleEnterSubmit=()=>{
+  console.log(enteredTextArea)
+
+  //setEnteredTextArea("")
+  setShowTextArea("")
+ }
 
   return (
     <div className=' rounded-2xl shadow-lg bg-gray-white pb-2  '>
 
       <div>
 
-        <div className='flex items-center justify-between p-2 lg:w-[95%] md:w-[95%] mx-auto bg-white m-2 md:ml-2  lg:ml-6 xl:ml-8 '>
-          <div className='ml-15'>
+        <div className='flex items-center justify-end p-2 lg:w-[95%] md:w-[95%] mx-auto bg-white m-2 md:ml-20  lg:ml-20 xl:ml-20 '>
+          {/* <div className='ml-5'>
             <div className='flex gap-3 items-center font-bold cursor-pointer'
              onClick={() => navigate("/allservices/restaurentservicecategory/")}>
               <span
                 className='text-2xl '><IoIosArrowBack /></span>
               <p className=''>Back to Results</p>
               <span className='w-10 h-10 text-2xl flex items-center justify-center bg-gray-300 border border-gray-500 text-gray-500 rounded-full'><CiFileOn /></span>
-              <p className='lg:text-2xl md:text-sm'>LocalFind</p>
+              <p className='lg:text-2xl md:text-sm'>Locate360</p>
             </div>
-          </div>
+          </div> */}
           <div className='mr-15 flex gap-3 items-center bg-white text-2xl ' 
           >
             <button className={`flex items-center gap-1 shadow-lg cursor-pointer  rounded-2xl p-2  md:w-[60%] md:text-sm lg:w-[95%] lg:text-xl
@@ -183,7 +211,7 @@ const RestaurantDetailingView = () => {
               onClick={handleSavedClick}
             >
               <span className='font-bold text-3xl  '><CiHeart /></span>
-              <p>{isSaved ? "saved" : "save to wishlist"}</p>
+              <p>{isSaved ? "Saved" : "Save to Wishlist"}</p>
             </button>
             <button className='flex gap-2 items-center cursor-pointer rounded-2xl shadow-2xl p-2 md:text-xl'>
               <span><CiShare2 /></span>
@@ -270,7 +298,7 @@ const RestaurantDetailingView = () => {
 
         <div className='mt-5 ml-5 flex items-center justify-between'>
           <p className='text-2xl font-bold'> ⭐ Customer Reviews</p>
-          <button className='font-bold border border-gray-200 rounded-2xl p-2'>Write a review</button>
+          <button className='font-bold border border-gray-200 rounded-2xl cursor-pointer p-2'onClick={()=>setShowTextArea(!showTextArea)}>Write a review</button>
         </div>
 
         <div className='mt-7 bg-blue-200 rounded-2xl w-[97%] mx-auto p-3 m-5 shadow-lg pb-3'>
@@ -320,10 +348,42 @@ const RestaurantDetailingView = () => {
             </div>
             <p className='text-gray-400'>2</p>
           </div>
-
         </div>
+{
+  showTextArea && (
+           
+        <div className='w-[90%] mx-auto bg-gray-100 mt-3'>
+            <input type="text-area" placeholder='Write a Review' onChange={(e)=>setEnteredTextArea(e.target.value)} className='w-full h-10 border px-5 border-gray-500'/>
+            <div className='mt-3 font-bold flex items-center'>
+              <p>Ratings:</p>{
+                ReviewAndRatings.map((items,index)=>{
+                  return(
+                  <div key={index}>
+             <p className='flex gap-5 px-10 '>
+               <button className='flex items-center cursor-pointer hover:bg-gray-400 p-1 rounded' >
+                <span className='text-2xl'>{items.title }</span>
+                 <span onChange={(e)=>setEnteredTextArea(e.target.value)}>{items.star}</span>
+                </button></p>
+                  </div>
+                )})
+                
+              }
+                
+      
+            </div>
+            <div className='flex justify-between mt-3 '>
+              <button type="submit"className='bg-red-500 text-white hover:bg-red-700 rounded p-1 cursor-pointer'
+              >Cancel</button>
+              <button type='submit' className='bg-blue-500 text-white hover:bg-blue-700 rounded p-1 cursor-pointer'onClick={handleEnterSubmit}>Submit</button>
+            </div>
+          </div>
 
-
+  )
+}
+ <div>
+                 <span>{enteredTextArea}</span>
+            </div>
+                    
         <div className='mt-7 bg-gray-white rounded-2xl w-[full] mx-auto p-3 m-5 shadow-lg pb-3'>
           {commentData.map((items, index) => {
             return (
@@ -412,7 +472,7 @@ const RestaurantDetailingView = () => {
                   return (
                     <div key={index}>
                       <div className='  '>
-                        <div className='lg:w-full  md:w-[98%] mx-auto  rounded-2xl  gap-5 m-4 mt-4 shadow-lg xl:h-[740px] lg:h-[780px] md:h-[760px]  overflow-hidden'>
+                        <div className='lg:w-full  md:w-[98%] mx-auto  rounded-2xl  gap-5 m-4 mt-4 shadow-lg xl:h-[740px] lg:h-[750px] md:h-[760px]  overflow-hidden'>
                           <div className=' rounded-xl bg-white   mt-2  '>
 
                             <div className="" >

@@ -130,14 +130,14 @@ const HeroBannerSection = ({ category, setCategory, selectedTitle }) => {
           <div className="absolute lg:left-13 md:left-10 top-67 text-white flex items-center gap-5 ">
 
 
-            <div className=" flex items-center gap-3 mb-5 lg:w-[90%]  xl:w-full md:w-[98%]  lg:text-sm md:text-xs"
+            <div className=" flex items-center gap-2 mb-5 lg:w-[90%] text-center  xl:w-full md:w-[98%]  lg:text-sm md:text-xs"
             >
               {categories.map((items) => {
                 return (
                   <ul key={items.id}>
 
                     <button
-                      className={`flex items-center  cursor-pointer gap-2 mb-5 ${category === items.title ? "bg-white text-black rounded p-1" :
+                      className={`flex items-center w-[%]   cursor-pointer gap-2 mb-5 ${category === items.title ? "bg-white text-black rounded p-1" :
                         "bg-white/10 rounded-2xl p-1  text-white "}`}
                       onClick={() => handleClick(items.title)}
                     >

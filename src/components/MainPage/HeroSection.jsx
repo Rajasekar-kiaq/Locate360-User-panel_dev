@@ -29,7 +29,7 @@ const HeroSection = () => {
                 <div className=' absolute top-50 max-md:top-30  left-15 text-white/85  space-y-5'>
                     <h1 className='text-6xl max-[650px]:text-4xl  font-extrabold'>24/7 Home Services</h1>
                     <p className='text-2xl text-white/70'>Emergency Services Available round the clock</p>
-                    <p className='ml-10 text-xl py-3 flex items-center gap-4 '>Get Help Now <span><FaArrowRightLong /></span></p>
+                    <p className='ml-10 text-xl py-3 flex items-center gap-4 cursor-pointer'>Get Help Now <span><FaArrowRightLong /></span></p>
                 </div>
 
                 <div className='ab absolute bottom-10 left-1/2 flex items-center gap-3 -translate-x-1/2'>

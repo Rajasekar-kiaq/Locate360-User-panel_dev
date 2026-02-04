@@ -35,7 +35,7 @@ const RestaurantsServiceCategory = lazy(() => import('@/pages/app/Service Manage
 const SeeAvailability = lazy(() => import('@/components/RestarentServiceCategory/SeeAvailability'));
 const PasswordSetting = lazy(() => import('@/pages/auth/Profile/PasswordSettings/PasswordSetting'));
 const SavedBusiness = lazy(() => import('@/pages/app/Service Management/SavedBusiness/SavedBusiness'));
-const SignupPage = lazy(() => import('@/pages/auth/SignupPage'));
+const SignupPage = lazy(() => import('@/pages/auth/Login/SignupPage.jsx'));
 const Restuarant = lazy(() => import('../pages/app/Service Management/Restuarant Category/RestuarantOverView'));
 const MyEnquiries = lazy(() => import('../components/RestaurantCategory/MyEnquiries'));
 const RestaurantDetailingView = lazy(() => import('../pages/app/Service Management/Restuarant Category/RestaurantDetailingView'));
@@ -51,9 +51,9 @@ const SavedProfile = lazy(() => import("@/pages/app/Profile/Savedpage.jsx"));
 const SettingsReview = lazy(() => import("@/pages/app/Profile/SettingsPage.jsx"));
 const MoveListsComp = lazy(() => import("@/pages/app/Bookings/Movie/MovieListPage.jsx"));
 const AllServicesCategoryComp = lazy(() => import("@/pages/app/Service Management/All-Services-Category/AllServicesCategoryPage.jsx"));
-
 const Profile = lazy(() => import("@/pages/app/Profile/ProfilePage.jsx"));
 import ScrollTop from '@/components/scrolltop/ScrollTop.jsx';
+import { Account } from '@/pages/auth/Login/Account.jsx';
 
 const RouteConfig = () => {
   return (
@@ -108,6 +108,9 @@ const RouteConfig = () => {
           <Route path={routePath.app.AvailableBooking} element={<AvailableBooking />} />
           <Route path={routePath.app.PassengerDetails} element={<PassengerDetails />} />
           <Route path={routePath.app.ConfirmBooking} element={<ConfirmBooking />} />
+          {/* <Route path={routePath.app.PaymentSelectionBooking} element={<PaymentSelectionBooking />} /> */}
+          {/* <Route path={routePath.app.ViewTicket} element={<ViewTicket />} /> */}
+          
 
         </Route>
         <Route path={routePath.auth.authlayout} element={<AuthLayout />}>
@@ -115,7 +118,7 @@ const RouteConfig = () => {
           <Route path={routePath.auth.passwordupdate} element={<PasswordSetting />} />
           <Route path={routePath.auth.loginpage} element={<LoginPage />} />
           <Route path={routePath.app.herosection} element={<HeroSection />} />
-
+          <Route path={routePath.auth.account} element={<Account/>} />
 
         </Route>
         <Route path="*" element={<Navigate to="/comingsoon" />} />

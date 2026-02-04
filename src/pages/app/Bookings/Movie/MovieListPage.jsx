@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { movielistdata } from "@/components/MovieListPage/MovieListData";
 
-
 const MoveListsComp = () => {
   const [data] = useState(movielistdata);
   const navigate = useNavigate();

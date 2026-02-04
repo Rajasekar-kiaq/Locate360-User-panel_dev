@@ -3,6 +3,7 @@ import { RiVerifiedBadgeFill } from "react-icons/ri";
 import { FaRegStar } from "react-icons/fa";
 import { FaRegClock } from "react-icons/fa6";
 import { FaBoltLightning } from "react-icons/fa6";
+import KQ_Card from "@/common/kq_components/kq_card/KQ_Card";
 
 const Card = () => {
 
@@ -33,14 +34,12 @@ const Card = () => {
         <div>
             <div className="grid grid-cols-4 grid-cols-1 px-6 bg-gray-50 py-6 gap-6" >
                 {data.map((items) => (
-                    <div className="flex flex-col text-center md:px-0 lg:px-5 xl:px-13 py-10 border-1 border-gray-100 rounded-lg bg-white hover:shadow-lg">
-                        <div>
-                          {items.icon} 
-                            
-                        </div>
-                        <div className="font-bold text-lg lg:text-xl pt-3"> {items.name}</div>
-                        <div className="text-gray-500 text-xs lg:text-sm px-3">{items.details}</div>
-                    </div>
+                    <KQ_Card
+                    varient="Card"
+                    icon={items.icon}
+                    title={items.name}
+                    description={items.details}
+                    />
                 ))}
             </div>
 

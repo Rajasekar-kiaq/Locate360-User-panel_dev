@@ -1,5 +1,6 @@
-import { IoLocationOutline } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
+import KQ_Button from "@/common/kq_components/kq_button/KQ_Button";
+
 const PopularCities = () => {
     const itemdetails = [
         { id: 1, name: "New York", navi: "/newyork" },
@@ -27,10 +28,13 @@ const PopularCities = () => {
 
                 <div className="grid grid-cols-6 gap-3 mt-10 justify-center items-center ">
                     {itemdetails.map((items) => (
-                        <div key={items.id} className="p-3 md:p-4 font-medium cursor-pointer hover:shadow-lg rounded-2xl border border-gray-200 flex flex-col justify-center items-center">
-                            <IoLocationOutline />
-                            <div>{items.name}</div>
-                        </div>
+                    
+                        <KQ_Button
+                        key={items.id}
+                        type="next"
+                        varient="PopularCities"
+                        name={items.name}
+                        />
                     ))}
                 </div>
             </div>

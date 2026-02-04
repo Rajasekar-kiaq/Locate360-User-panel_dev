@@ -14,7 +14,6 @@ const ConfirmBooking = lazy(() => import('@/components/booking/ConfirmBooking.js
 const PassengerDetails = lazy(() => import("@/components/booking/PassengerDetails.jsx"));
 const Error = lazy(() => import('@/pages/app/error/Error.jsx'));
 const SelectShowPage = lazy(() => import('@/pages/app/bookings/movie/select_show_page/SelectShowPage.jsx'));
-const SearchPage = lazy(() => import('@/pages/app/service_management/search_page/SearchPage.jsx'));
 const DealsDiscountPage2 = lazy(() => import('@/pages/app/deals_discounts/Deals&Discountpage2.jsx'));
 const DealsDiscountPage = lazy(() => import('@/pages/app/deals_discounts/Deals&Discountpage.jsx'));
 const FoodDrinksPage = lazy(() => import('@/pages/app/bookings/movie/movie_booking_page/Food&DrinksPage.jsx'));
@@ -65,7 +64,6 @@ const RouteConfig = () => {
           <Route index element={<Navigate to="/dashboard" />} />
           <Route path={routePath.app.dashboard} element={<Dashboard />} />
           <Route path={routePath.app.selectshowpage} element={<SelectShowPage />} />
-          <Route path={routePath.app.searchpage} element={<SearchPage />} />
           <Route path={routePath.app.dealsdiscountpage2} element={<DealsDiscountPage2 />} />
           <Route path={routePath.app.dealsdiscountpage1} element={<DealsDiscountPage />} />
           <Route path={routePath.app.fooddrinks} element={<FoodDrinksPage />} />

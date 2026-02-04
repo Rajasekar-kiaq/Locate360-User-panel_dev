@@ -13,44 +13,44 @@ const AvailableBooking = lazy(() => import('@/components/booking/AvailableBookin
 const ConfirmBooking = lazy(() => import('@/components/booking/ConfirmBooking.jsx'));
 const PassengerDetails = lazy(() => import("@/components/booking/PassengerDetails.jsx"));
 const Error = lazy(() => import('@/pages/app/error/Error.jsx'));
-const SelectShowPage = lazy(() => import('@/pages/app/Bookings/Movie/select_show_page/SelectShowPage.jsx'));
-const SearchPage = lazy(() => import('@/pages/app/Service Management/search_page/SearchPage.jsx'));
+const SelectShowPage = lazy(() => import('@/pages/app/bookings/movie/select_show_page/SelectShowPage.jsx'));
+const SearchPage = lazy(() => import('@/pages/app/service_management/search_page/SearchPage.jsx'));
 const DealsDiscountPage2 = lazy(() => import('@/pages/app/deals_discounts/Deals&Discountpage2.jsx'));
 const DealsDiscountPage = lazy(() => import('@/pages/app/deals_discounts/Deals&Discountpage.jsx'));
-const FoodDrinksPage = lazy(() => import('@/pages/app/Bookings/Movie/movie_booking_page/Food&DrinksPage.jsx'));
-const MoviePaymentMethod = lazy(() => import("@/pages/app/Bookings/Movie/movie_booking_page/MoviePaymentMethod.jsx"))
+const FoodDrinksPage = lazy(() => import('@/pages/app/bookings/movie/movie_booking_page/Food&DrinksPage.jsx'));
+const MoviePaymentMethod = lazy(() => import("@/pages/app/bookings/movie/movie_booking_page/MoviePaymentMethod.jsx"))
 const BillsRecharge = lazy(() => import("@/pages/app/recharge_billings/BillsRecharge.jsx"))
 const PaymentMethod = lazy(() => import('@/pages/app/recharge_billings/PaymentMethod.jsx'))
 const PaymentSuccess = lazy(() => import('@/pages/app/recharge_billings/PaymentSuccess.jsx'))
 const FromOurBlog = lazy(() => import("@/pages/app/blog/FromOurBlog.jsx"));
-const PlacesOverviewPage = lazy(() => import("@/pages/app/Explore Places/places_overview_page/PlacesOverviewPage.jsx"));
+const PlacesOverviewPage = lazy(() => import("@/pages/app/explore_places/places_overview_page/PlacesOverviewPage.jsx"));
 const LoginPage = lazy(() => import("@/pages/auth/login/LoginPage.jsx"));
 const FromOurBlogDetails = lazy(() => import('@/pages/app/blog/FromOurBlogDetails.jsx'));
-const FlightTicketBookingCard = lazy(() => import('@/pages/app/Bookings/flight_tickets_booking/FlightTicketBookingCard.jsx'));
+const FlightTicketBookingCard = lazy(() => import('@/pages/app/bookings/flight_tickets_booking/FlightTicketBookingCard.jsx'));
 const AppLayout = lazy(() => import('../layout/AppLayout'));
 const AuthLayout = lazy(() => import('../layout/AuthLayout'));
 const Dashboard = lazy(() => import('../pages/app/dashboard/Dashboard.jsx'));
 const Call = lazy(() => import('@/components/restaurant_service_category/Call.jsx'));
-const RestaurantsServiceCategory = lazy(() => import('@/pages/app/Service Management/restaurants_service_category/RestaurantsServiceCategory.jsx'));
+const RestaurantsServiceCategory = lazy(() => import('@/pages/app/service_management/restaurants_service_category/RestaurantsServiceCategory.jsx'));
 const SeeAvailability = lazy(() => import('@/components/restaurant_service_category/SeeAvailability.jsx'));
-const PasswordSetting = lazy(() => import('@/pages/auth/Profile/password_settings/PasswordSetting.jsx'));
-const SavedBusiness = lazy(() => import('@/pages/app/Service Management/saved_business/SavedBusiness.jsx'));
+const PasswordSetting = lazy(() => import('@/pages/auth/profile/password_settings/PasswordSetting.jsx'));
+const SavedBusiness = lazy(() => import('@/pages/app/service_management/saved_business/SavedBusiness.jsx'));
 const SignupPage = lazy(() => import('@/pages/auth/login/SignupPage.jsx'));
-const Restuarant = lazy(() => import('../pages/app/Service Management/restuarant_category/RestuarantOverView.jsx'));
+const Restuarant = lazy(() => import('../pages/app/service_management/restuarant_category/RestuarantOverView.jsx'));
 const MyEnquiries = lazy(() => import('../components/restaurant_category/MyEnquiries.jsx'));
-const RestaurantDetailingView = lazy(() => import('../pages/app/Service Management/restuarant_category/RestaurantDetailingView.jsx'));
+const RestaurantDetailingView = lazy(() => import('../pages/app/service_management/restuarant_category/RestaurantDetailingView.jsx'));
 const Overview = lazy(() => import("../components/restaurant_category/OverView.jsx"));
-const RestaurantDetailingPage = lazy(() => import("@/pages/app/Service Management/restaurant/RestaurantDetailingPage.jsx"));
+const RestaurantDetailingPage = lazy(() => import("@/pages/app/service_management/restaurant/RestaurantDetailingPage.jsx"));
 const ElectricityCard = lazy(() => import("@/components/electricity_billing/ElectricityCard.jsx"));
 const ElectricityBillDetails = lazy(() => import("@/components/electricity_billing/ElectricityBillDetails.jsx"));
-const Flight = lazy(() => import("@/pages/app/Bookings/flight_tickets_booking/Mydeen-FlightTicketBookingCard.jsx"));
-const ServiceCategories = lazy(() => import("@/pages/app/Service Management/service_categories/ServiceCategories.jsx"));
-const SelectedSeatsComp = lazy(() => import("@/pages/app/Bookings/Movie/SelectSeatPage.jsx"));
+const Flight = lazy(() => import("@/pages/app/bookings/flight_tickets_booking/Mydeen-FlightTicketBookingCard.jsx"));
+const ServiceCategories = lazy(() => import("@/pages/app/service_management/service_categories/ServiceCategories.jsx"));
+const SelectedSeatsComp = lazy(() => import("@/pages/app/bookings/movie/SelectSeatPage.jsx"));
 const ReviewsProfile = lazy(() => import("@/pages/app/profile/ReviewsPage.jsx"));
 const SavedProfile = lazy(() => import("@/pages/app/profile/Savedpage.jsx"));
 const SettingsReview = lazy(() => import("@/pages/app/profile/SettingsPage.jsx"));
-const MoveListsComp = lazy(() => import("@/pages/app/Bookings/Movie/MovieListPage.jsx"));
-const AllServicesCategoryComp = lazy(() => import("@/pages/app/Service Management/all_services_category/AllServicesCategoryPage.jsx"));
+const MoveListsComp = lazy(() => import("@/pages/app/bookings/movie/MovieListPage.jsx"));
+const AllServicesCategoryComp = lazy(() => import("@/pages/app/service_management/all_services_category/AllServicesCategoryPage.jsx"));
 const Profile = lazy(() => import("@/pages/app/profile/ProfilePage.jsx"));
 import ScrollTop from '@/components/scroll_top/ScrollTop.jsx';
 import { Account } from '@/pages/auth/login/Account.jsx';

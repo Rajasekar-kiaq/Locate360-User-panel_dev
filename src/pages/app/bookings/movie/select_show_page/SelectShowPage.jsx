@@ -26,6 +26,7 @@ const SelectShowPage = () => {
     amount: 0,
     selectedSeats: [],
     total: 0,
+    totalPrice : 0,
     totalSeatPrice: 0,
     ConvinenceFees: 0,
     add: {},

@@ -33,7 +33,6 @@ const SeeAvailability = lazy(() => import('@/components/restaurant_service_categ
 const PasswordSetting = lazy(() => import('@/pages/auth/profile/password_settings/PasswordSetting.jsx'));
 const SavedBusiness = lazy(() => import('@/pages/app/service_management/saved_business/SavedBusiness.jsx'));
 const SignupPage = lazy(() => import('@/pages/auth/login/SignupPage.jsx'));
-const Restuarant = lazy(() => import('../pages/app/service_management/restuarant_category/RestuarantOverView.jsx'));
 const MyEnquiries = lazy(() => import('../components/restaurant_category/MyEnquiries.jsx'));
 const RestaurantDetailingView = lazy(() => import('../pages/app/service_management/restuarant_category/RestaurantDetailingView.jsx'));
 const Overview = lazy(() => import("../components/restaurant_category/OverView.jsx"));
@@ -109,4 +108,3 @@ const RouteConfig = () => {
 }
 
 export default RouteConfig;
-

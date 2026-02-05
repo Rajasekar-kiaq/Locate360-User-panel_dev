@@ -28,7 +28,7 @@ const MoviePaymentMethod = ({booking,updateBooking}) => {
         transactionId,
         payment : booking.payment,
         date: new Date().toLocaleString(),
-        amount : booking.totalSeatPrice + booking.total
+        amount : booking.totalPrice + booking.total
       },
     });
   };

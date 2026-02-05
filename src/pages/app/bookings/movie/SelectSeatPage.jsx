@@ -78,6 +78,8 @@ const SelectedSeatsComp = ({ updateBooking }) => {
     0,
   );
 
+  const totalPrice  = totalSeatPrice+ConvinenceFees
+
   const stepperdetails = [
     { id: 1, name: "Select Show", no: 1, navi: "/Selectshow" },
     {
@@ -107,11 +109,12 @@ const SelectedSeatsComp = ({ updateBooking }) => {
     updateBooking(prev => ({
       ...prev,
       selectedSeats,
+      totalPrice,
       totalSeatPrice,
       ConvinenceFees,
 
     }));
-    console.log(selectedSeats);
+    // console.log(totalPrice);
 
   }, [selectedSeats]);
 

@@ -355,8 +355,7 @@ const LoginPage = () => {
                     >
                        <span className="border-b-2 border-white/80">Login</span>
                     </button>
-   
-        
+  
                   </div>
                   
                 </form>

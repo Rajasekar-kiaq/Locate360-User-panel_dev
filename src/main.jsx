@@ -3,12 +3,10 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
-import { RestaurantContextProvider } from './pages/app/service_management/restuarant_category/RestaurantContext'
-
 
 
 createRoot(document.getElementById("root")).render(
-  <RestaurantContextProvider>
+ 
   <StrictMode>
      <BrowserRouter>
      
@@ -16,5 +14,5 @@ createRoot(document.getElementById("root")).render(
     
      </BrowserRouter>
   </StrictMode>
-   </RestaurantContextProvider>
+ 
 )

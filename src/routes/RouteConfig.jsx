@@ -34,7 +34,6 @@ const SeeAvailability = lazy(() => import('@/components/restaurant_service_categ
 const PasswordSetting = lazy(() => import('@/pages/auth/profile/password_settings/PasswordSetting.jsx'));
 const SavedBusiness = lazy(() => import('@/pages/app/service_management/saved_business/SavedBusiness.jsx'));
 const SignupPage = lazy(() => import('@/pages/auth/login/SignupPage.jsx'));
-const Restuarant = lazy(() => import('../pages/app/service_management/restuarant_category/RestuarantOverView.jsx'));
 const MyEnquiries = lazy(() => import('../components/restaurant_category/MyEnquiries.jsx'));
 const RestaurantDetailingView = lazy(() => import('../pages/app/service_management/restuarant_category/RestaurantDetailingView.jsx'));
 const Overview = lazy(() => import("../components/restaurant_category/OverView.jsx"));
@@ -48,10 +47,12 @@ const ReviewsProfile = lazy(() => import("@/pages/app/profile/ReviewsPage.jsx"))
 const SavedProfile = lazy(() => import("@/pages/app/profile/Savedpage.jsx"));
 const SettingsReview = lazy(() => import("@/pages/app/profile/SettingsPage.jsx"));
 const MoveListsComp = lazy(() => import("@/pages/app/bookings/movie/MovieListPage.jsx"));
-// const AllServicesCategoryComp = lazy(() => import("@/pages/app/service_management/all_services_category/AllServicesCategoryPage.jsx"));
+const AllServicesCategoryComp = lazy(() => import("@/pages/app/service_management/all_services_category/AllServicesCategoryPage.jsx"));
 const Profile = lazy(() => import("@/pages/app/profile/ProfilePage.jsx"));
 import ScrollTop from '@/components/scroll_top/ScrollTop.jsx';
 import { Account } from '@/pages/auth/login/Account.jsx';
+const PaymentSelectionBooking = lazy(() => import('@/components/booking/PaymentSelectionBooking.jsx'));
+const ViewTicket = lazy(() => import('@/components/booking/ViewTicket.jsx'));
 
 const RouteConfig = () => {
   return (
@@ -75,11 +76,9 @@ const RouteConfig = () => {
           <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />
           <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard />} />
           <Route path={routePath.app.error} element={<Error />} />
-          <Route path={routePath.app.restaurant} element={<Restuarant />} />
           <Route path={routePath.app.SeeAvailability} element={<SeeAvailability />} />
           <Route path={routePath.app.call} element={<Call />} />
           <Route path={routePath.app.myEnquiries} element={<MyEnquiries />} />
-          <Route path={routePath.app.restaurantDetailingView} element={<RestaurantDetailingView />} />
           <Route path={routePath.app.overView} element={<Overview />} />
           <Route path={routePath.app.dashboard} element={<Dashboard />} />
           <Route path={routePath.app.restaurentservicecategory} element={<RestaurantsServiceCategory />} />
@@ -95,7 +94,7 @@ const RouteConfig = () => {
           <Route path={routePath.app.selectedseats} element={<SelectedSeatsComp />} />
           <Route path={routePath.app.profile} element={<Profile />} />
           <Route path={routePath.app.movieslists} element={<MoveListsComp />} />
-          {/* <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />} /> */}
+          <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />} />
           <Route path={routePath.app.billdetailstravelbooking} element={<BillTravel />} />
 
           <Route path={routePath.app.movie} element={<SelectShowPage />} />
@@ -105,8 +104,8 @@ const RouteConfig = () => {
           <Route path={routePath.app.AvailableBooking} element={<AvailableBooking />} />
           <Route path={routePath.app.PassengerDetails} element={<PassengerDetails />} />
           <Route path={routePath.app.ConfirmBooking} element={<ConfirmBooking />} />
-          {/* <Route path={routePath.app.PaymentSelectionBooking} element={<PaymentSelectionBooking />} /> */}
-          {/* <Route path={routePath.app.ViewTicket} element={<ViewTicket />} /> */}
+          <Route path={routePath.app.PaymentSelectionBooking} element={<PaymentSelectionBooking />} />
+          <Route path={routePath.app.ViewTicket} element={<ViewTicket />} />
           
 
         </Route>

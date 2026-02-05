@@ -79,13 +79,11 @@ const RouteConfig = () => {
           <Route path={`${routePath.app.restaurentservicecategory}/call/:id`} element={<Call />} />
           <Route path={routePath.app.grandpalace} element={<RestaurantDetailingView />} />
           <Route path={routePath.app.savedbusiness} element={<SavedBusiness />} />
-          <Route path={routePath.app.Restaurantdetailingview} element={<RestaurantDetailingView />} />
           <Route path={routePath.app.ElectricityCard} element={<ElectricityCard />} />
           <Route path={routePath.app.ElectricityBillDetails} element={<ElectricityBillDetails />} />
           <Route path={routePath.app.flightBookingCard} element={<Flight />} />
           <Route path={routePath.app.serviceCategories} element={<ServiceCategories />} />
-          <Route path={routePath.app.selectedseats} element={<SelectedSeatsComp />} />
-          
+          <Route path={routePath.app.selectedseats} element={<SelectedSeatsComp />} />    
           <Route path={routePath.app.movieslists} element={<MoveListsComp />} />
           <Route path={routePath.app.billdetailstravelbooking} element={<BillTravel />} />
           <Route path={routePath.app.movie} element={<SelectShowPage />} />
@@ -95,7 +93,6 @@ const RouteConfig = () => {
           <Route path={routePath.app.AvailableBooking} element={<AvailableBooking />} />
           <Route path={routePath.app.PassengerDetails} element={<PassengerDetails />} />
           <Route path={routePath.app.ConfirmBooking} element={<ConfirmBooking />} />  
-
         </Route>
         <Route path={routePath.auth.authlayout} element={<AuthLayout />}>
           <Route path={routePath.auth.register} element={<SignupPage />} />

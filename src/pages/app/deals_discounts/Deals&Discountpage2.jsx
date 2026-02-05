@@ -4,11 +4,10 @@ import { PiBuildingApartmentFill } from "react-icons/pi";
 import { CiGrid41 } from "react-icons/ci";
 import { TfiMenuAlt } from "react-icons/tfi";
 import { FaTag } from "react-icons/fa6";
-import DDCards from "../../../components/deals_discount/DDCards";
+import DDCards from "@/components/deals_discount/DDCards";
 import { useNavigate } from "react-router-dom";
-import DDCardsList from "../../../components/deals_discount/DDCardsList";
-import DDCardPage from "../../../components/deals_discount/DDCardPage";
-import data from "../../../components/deals_discount/Data.js";
+import DDCardsList from "@/components/deals_discount/DDCardsList";
+import data from "@/components/deals_discount/Data.js";
 
 const DealsDiscountPage2 = () =>{
     const navigate = useNavigate();

@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react'
 import { FaRegUser } from "react-icons/fa";
 import { LuPhone } from "react-icons/lu";

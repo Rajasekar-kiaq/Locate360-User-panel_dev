@@ -1,12 +1,12 @@
 import React from "react";
 import { BsStars } from "react-icons/bs";
 import { FaArrowRight } from "react-icons/fa6";
-import cimage1 from "@/assets/Curated/cimage1.jpg";
-import cimage2 from "@/assets/Curated/cimage2.jpg";
-import cimage3 from "@/assets/Curated/cimage3.jpg";
-import cimage4 from "@/assets/Curated/cimage4.jpg";
-import cimage5 from "@/assets/Curated/cimage5.jpg";
-import cimage6 from "@/assets/Curated/cimage6.jpg";
+import cimage1 from "@/assets/curated/cimage1.jpg";
+import cimage2 from "@/assets/curated/cimage2.jpg";
+import cimage3 from "@/assets/curated/cimage3.jpg";
+import cimage4 from "@/assets/curated/cimage4.jpg";
+import cimage5 from "@/assets/curated/cimage5.jpg";
+import cimage6 from "@/assets/curated/cimage6.jpg";
 
 
 const Curated = () =>{

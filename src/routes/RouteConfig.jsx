@@ -49,7 +49,7 @@ const ReviewsProfile = lazy(() => import("@/pages/app/profile/ReviewsPage.jsx"))
 const SavedProfile = lazy(() => import("@/pages/app/profile/Savedpage.jsx"));
 const SettingsReview = lazy(() => import("@/pages/app/profile/SettingsPage.jsx"));
 const MoveListsComp = lazy(() => import("@/pages/app/bookings/movie/MovieListPage.jsx"));
-const AllServicesCategoryComp = lazy(() => import("@/pages/app/service_management/all_services_category/AllServicesCategoryPage.jsx"));
+// const AllServicesCategoryComp = lazy(() => import("@/pages/app/service_management/all_services_category/AllServicesCategoryPage.jsx"));
 const Profile = lazy(() => import("@/pages/app/profile/ProfilePage.jsx"));
 import ScrollTop from '@/components/scroll_top/ScrollTop.jsx';
 import { Account } from '@/pages/auth/login/Account.jsx';
@@ -96,7 +96,7 @@ const RouteConfig = () => {
           <Route path={routePath.app.selectedseats} element={<SelectedSeatsComp />} />
           <Route path={routePath.app.profile} element={<Profile />} />
           <Route path={routePath.app.movieslists} element={<MoveListsComp />} />
-          <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />} />
+          {/* <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />} /> */}
           <Route path={routePath.app.billdetailstravelbooking} element={<BillTravel />} />
 
           <Route path={routePath.app.movie} element={<SelectShowPage />} />

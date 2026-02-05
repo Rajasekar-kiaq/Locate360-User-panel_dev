@@ -1,3 +1,4 @@
+
 const base = "/"
 
 export const routePath = {
@@ -7,8 +8,7 @@ export const routePath = {
         loginpage: base + "loginpage", 
         verifyotp: base + "verifyotp",
         passwordupdate: base + "passwordupdate",
-        myaccount:base+"myaccount"
-        
+        account:base+"account"
     },
     app: {
         applayout: base,
@@ -26,7 +26,7 @@ export const routePath = {
         placesoverview: base + "placesoverview",
         flightbooking: base + "flightbooking",
         savedbusiness: base + "savedbusiness",
-        restaurentservicecategory: base + "allservices" + base + "restaurentservicecategory",
+        restaurentservicecategory: base + "allservices" + base + "restaurentservicecategory" ,
         savedBusiness: base + "savedbusiness",
         restaurant: base + "restaurant",
         restaurantDetailingView: base + "restaurantDetailing",
@@ -34,7 +34,7 @@ export const routePath = {
         call: base + "call",
         SeeAvailability: base + "seeAvailability",
         overView: base + "Overview",
-        Restaurantdetailingview: base + "allservices" + base + "restaurentservicecategory" + base + ":id",
+        Restaurantdetailingview: base + "allservices" + base + "restaurentservicecategory" +  base + ":id" ,
         ElectricityCard: base + "ElectricityCard",
         ElectricityBillDetails: base + "ElectricityCard/ElectricityBillDetails",
         FlightTicketInfo: base + "FlightTicketInfo",
@@ -77,11 +77,14 @@ export const routePath = {
         BookingPage : "billtravelbooking" + base + "bookingPage",
         AvailableBooking : base + "billtravelbooking/BookingPage/AvailableBooking",
         PassengerDetails : base + "billtravelbooking/BookingPage/AvailableBooking/PassengerDetails",
-        ConfirmBooking : base + "billtravelbooking/BookingPage/AvailableBooking/PassengerDetails/ConfirmBooking",
+        PaymentSelectionBooking : base + "billtravelbooking/BookingPage/AvailableBooking/PassengerDetails/PaymentSelectionBooking",
+        ConfirmBooking : base + "billtravelbooking/BookingPage/AvailableBooking/PassengerDetails/PaymentSelectionBooking/ConfirmBooking",
+        ViewTicket :base + "billtravelbooking/BookingPage/AvailableBooking/PassengerDetails/PaymentSelectionBooking/ConfirmBooking/ViewTicket",
+        ViewTicket :base + "ViewTicket",
         paymentmethod: base + "paymentmethod",
         paymentsuccess: base + "paymentsuccess",
         comingsoon:base + "comingsoon",
-
+        
     },
     
         

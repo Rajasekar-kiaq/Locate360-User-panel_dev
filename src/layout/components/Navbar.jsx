@@ -1,8 +1,8 @@
 
-import { userDetailsApi } from '@/pages/auth/Login/RegisterApi';
+import { userDetailsApi } from '@/pages/auth/login/RegisterApi';
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-
+import img from "@/assets/signup/signup_logo.png"
 const Navbar = () => {
   const navigate = useNavigate();
 
@@ -17,7 +17,7 @@ const Navbar = () => {
     },
     {
       name: "My Account",
-      navi: "/myaccount",
+      navi: "/account",
       active: "inactive"
     },
     {
@@ -69,7 +69,7 @@ const Navbar = () => {
           {/* Logo Section */}
           <div className="flex items-center gap-2">
             <img
-              src="/Images/icon.png"
+              src={img}
               alt="logo"
               className="w-9 h-9 p-1 rounded-full bg-gray-200"
             />
@@ -89,7 +89,7 @@ const Navbar = () => {
              
             <ul className="hidden md:flex gap-10 text-gray-800 font-medium">
               {user?.name.length>0?     <div className='flex justify-center'>
-        <div onClick={()=>navigate('/myaccount')} className='h-15 w-15 cursor-pointer rounded-full bg-gray-500 flex items-center justify-center text-3xl text-white font-bold'>
+        <div onClick={()=>navigate('/account')} className='h-15 w-15 cursor-pointer rounded-full bg-gray-500 flex items-center justify-center text-3xl text-white font-bold'>
             {user?.name?.charAt(0).toUpperCase()}
         </div>
     </div>:<li onClick={()=>navigate('/loginpage')}  className= {`

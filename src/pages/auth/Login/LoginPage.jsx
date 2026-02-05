@@ -16,7 +16,7 @@ const LoginPage = () => {
     const [loading,setLoading]=useState(false)
     const[showPassword,setShowPassword]=useState(false)
    const { register,
-    handleSubmit,
+    handleSubmit,setError,
     formState: { errors },}=useForm()
 
   const {
@@ -30,30 +30,6 @@ const LoginPage = () => {
       password: "", 
      
   }});
-  
-//   const onSubmit = (values) => { 
-//     setLoading(true)
-//     LoginApi(values).then((response)=>{
-//       localStorage.setItem("idToken",response.data.idToken)
-//       toast.success("User Login Successfully")
-//       console.log(response)
-//     }).catch((err) => {
-//   console.error(
-//     "Auth error:",
-//     err?.response?.data?.error?.message || err.message
-//   );
-//   toast.error(
-//     err?.response?.data?.error?.message || "Something went wrong"
-//   );
-// }).finally(()=>{
-//       setLoading(false)
-//     })
-//     setTimeout(()=>{
-//         // navigate("/dashboard")
-            
-//     },2000)
-
-//   };
 const onSubmit = (values) => { 
     setLoading(true)
     LoginApi(values).then((response)=>{

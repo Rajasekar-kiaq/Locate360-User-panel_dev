@@ -11,7 +11,7 @@ const USER_URL=`/accounts:lookup?key=${API_KEY}`
        displayName:values.name,
         email:values.emailId,
         password:values.password,
-    returnSecuretoken:true
+        returnSecuretoken:true
        }
     return axios.post(REGISTER_URL,
  data
@@ -22,7 +22,7 @@ const USER_URL=`/accounts:lookup?key=${API_KEY}`
    
        let data = {
         displayName:values.name,
-        email:values.emailId,
+        email:values.email,
         password:values.password,
         returnSecuretoken:true
        }

@@ -107,11 +107,12 @@ const SelectedSeatsComp = ({ updateBooking }) => {
     updateBooking(prev => ({
       ...prev,
       selectedSeats,
+      totalPrice,
       totalSeatPrice,
       ConvinenceFees,
       totalPrice,
     }));
-    console.log(selectedSeats);
+    // console.log(totalPrice);
 
   }, [selectedSeats]);
 

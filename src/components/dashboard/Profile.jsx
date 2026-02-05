@@ -1,5 +1,5 @@
 import React from 'react'
-import Imgh from '@assets/Images/img1.jpg'
+import Imgh from '@assets/images/image1.jpg'
 
 const Navprofile = () => {
     const user={

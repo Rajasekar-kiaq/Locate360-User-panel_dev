@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
 import { LuPhone } from 'react-icons/lu'
-import pizza from "@/assets/RestaurantOverviewPage/AllBuisnessCard/pizza.jpeg"
+import pizza from "@/assets/restaurant_overview_page/all_buisness_card/pizza1.jpeg"
 import { TfiMedallAlt } from "react-icons/tfi";
 import { MdOutlineVerified } from "react-icons/md";
 import { CiLocationOn, CiSearch, CiStar } from "react-icons/ci";
@@ -15,7 +15,7 @@ import { GrLocation } from "react-icons/gr";
 import { FaUserGroup } from "react-icons/fa6";
 import { RxCross2 } from "react-icons/rx";
 import { useNavigate, } from "react-router-dom";
-import { RestaurantContext } from "@/pages/app/Service Management/restuarant_category/RestaurantContext";
+import { RestaurantContext } from "@/pages/app/service_management/restuarant_category/RestaurantContext";
 
 
 const AllBuisnessCard = ({ icon,   grid }) => {

@@ -1,5 +1,5 @@
 import React from "react";
-import Img from "@/assets/MovieBookingImages/MovieImage.jpeg";
+import Img from "@/assets/movie_booking_images/movie_image.jpeg";
 import { TbMovie } from "react-icons/tb";
 
 const MovieBooking = () => {

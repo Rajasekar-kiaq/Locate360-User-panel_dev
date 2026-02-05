@@ -12,7 +12,6 @@ const BookingPage = lazy(() => import('@/components/booking/BookingPage.jsx'));
 const AvailableBooking = lazy(() => import('@/components/booking/AvailableBooking.jsx'));
 const ConfirmBooking = lazy(() => import('@/components/booking/ConfirmBooking.jsx'));
 const PassengerDetails = lazy(() => import("@/components/booking/PassengerDetails.jsx"));
-const Error = lazy(() => import('@/pages/app/error/Error.jsx'));
 const SelectShowPage = lazy(() => import('@/pages/app/bookings/movie/select_show_page/SelectShowPage.jsx'));
 const DealsDiscountPage2 = lazy(() => import('@/pages/app/deals_discounts/Deals&Discountpage2.jsx'));
 const DealsDiscountPage = lazy(() => import('@/pages/app/deals_discounts/Deals&Discountpage.jsx'));

@@ -33,7 +33,6 @@ const SeeAvailability = lazy(() => import('@/components/restaurant_service_categ
 const PasswordSetting = lazy(() => import('@/pages/auth/profile/password_settings/PasswordSetting.jsx'));
 const SavedBusiness = lazy(() => import('@/pages/app/service_management/saved_business/SavedBusiness.jsx'));
 const SignupPage = lazy(() => import('@/pages/auth/login/SignupPage.jsx'));
-const Restuarant = lazy(() => import('../pages/app/service_management/restuarant_category/RestuarantOverView.jsx'));
 const MyEnquiries = lazy(() => import('../components/restaurant_category/MyEnquiries.jsx'));
 const RestaurantDetailingView = lazy(() => import('../pages/app/service_management/restuarant_category/RestaurantDetailingView.jsx'));
 const Overview = lazy(() => import("../components/restaurant_category/OverView.jsx"));
@@ -67,7 +66,6 @@ const RouteConfig = () => {
           <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
           <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />
           <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard />} />
-          <Route path={routePath.app.restaurant} element={<Restuarant />} />
           <Route path={routePath.app.SeeAvailability} element={<SeeAvailability />} />
           <Route path={routePath.app.call} element={<Call />} />
           <Route path={routePath.app.myEnquiries} element={<MyEnquiries />} />

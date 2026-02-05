@@ -1,5 +1,5 @@
 import React from "react";
-import  pizza  from "@/assets/RestaurantOverviewPage/HeroBanner/pizza.jpg"
+import  pizza  from "@/assets/restaurant_overview_page/hero_banner/pizza.jpg"
 import { PiBuildingOffice } from "react-icons/pi";
 import { FaGreaterThan } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";

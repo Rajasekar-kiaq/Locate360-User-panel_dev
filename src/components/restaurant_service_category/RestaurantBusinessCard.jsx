@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react'
 import { LuPhone } from 'react-icons/lu'
 import pizza from '@/assets/restaurants_service_category/pizza2.jpeg'

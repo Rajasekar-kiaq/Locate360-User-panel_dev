@@ -12,9 +12,7 @@ const BookingPage = lazy(() => import('@/components/booking/BookingPage.jsx'));
 const AvailableBooking = lazy(() => import('@/components/booking/AvailableBooking.jsx'));
 const ConfirmBooking = lazy(() => import('@/components/booking/ConfirmBooking.jsx'));
 const PassengerDetails = lazy(() => import("@/components/booking/PassengerDetails.jsx"));
-const Error = lazy(() => import('@/pages/app/error/Error.jsx'));
 const SelectShowPage = lazy(() => import('@/pages/app/bookings/movie/select_show_page/SelectShowPage.jsx'));
-const SearchPage = lazy(() => import('@/pages/app/service_management/search_page/SearchPage.jsx'));
 const DealsDiscountPage2 = lazy(() => import('@/pages/app/deals_discounts/Deals&Discountpage2.jsx'));
 const DealsDiscountPage = lazy(() => import('@/pages/app/deals_discounts/Deals&Discountpage.jsx'));
 const FoodDrinksPage = lazy(() => import('@/pages/app/bookings/movie/movie_booking_page/Food&DrinksPage.jsx'));
@@ -50,7 +48,7 @@ const ReviewsProfile = lazy(() => import("@/pages/app/profile/ReviewsPage.jsx"))
 const SavedProfile = lazy(() => import("@/pages/app/profile/Savedpage.jsx"));
 const SettingsReview = lazy(() => import("@/pages/app/profile/SettingsPage.jsx"));
 const MoveListsComp = lazy(() => import("@/pages/app/bookings/movie/MovieListPage.jsx"));
-const AllServicesCategoryComp = lazy(() => import("@/pages/app/service_management/all_services_category/AllServicesCategoryPage.jsx"));
+// const AllServicesCategoryComp = lazy(() => import("@/pages/app/service_management/all_services_category/AllServicesCategoryPage.jsx"));
 const Profile = lazy(() => import("@/pages/app/profile/ProfilePage.jsx"));
 import ScrollTop from '@/components/scroll_top/ScrollTop.jsx';
 import { Account } from '@/pages/auth/login/Account.jsx';
@@ -65,7 +63,6 @@ const RouteConfig = () => {
           <Route index element={<Navigate to="/dashboard" />} />
           <Route path={routePath.app.dashboard} element={<Dashboard />} />
           <Route path={routePath.app.selectshowpage} element={<SelectShowPage />} />
-          <Route path={routePath.app.searchpage} element={<SearchPage />} />
           <Route path={routePath.app.dealsdiscountpage2} element={<DealsDiscountPage2 />} />
           <Route path={routePath.app.dealsdiscountpage1} element={<DealsDiscountPage />} />
           <Route path={routePath.app.fooddrinks} element={<FoodDrinksPage />} />
@@ -98,7 +95,7 @@ const RouteConfig = () => {
           <Route path={routePath.app.selectedseats} element={<SelectedSeatsComp />} />
           <Route path={routePath.app.profile} element={<Profile />} />
           <Route path={routePath.app.movieslists} element={<MoveListsComp />} />
-          <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />} />
+          {/* <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />} /> */}
           <Route path={routePath.app.billdetailstravelbooking} element={<BillTravel />} />
 
           <Route path={routePath.app.movie} element={<SelectShowPage />} />

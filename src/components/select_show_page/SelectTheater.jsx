@@ -52,7 +52,7 @@ const SelectTheater = ({ updateBooking }) => {
               <button
                 key={index}
                 onClick={() => setdate(items.fullDate)}
-               className={`m-3 md:p-3 lg:p-8  font-bold border hover:bg-gray-200 border-gray-300 rounded-xl
+               className={`m-3 md:p-3 lg:p-8 cursor-pointer font-bold border hover:bg-gray-200 border-gray-300 rounded-xl
                  ${date === items.fullDate?"bg-green-500 text-white":'bg-white'}`}>
                 <p>{items.day}</p>
                 <p>{items.month}</p>
@@ -70,7 +70,7 @@ const SelectTheater = ({ updateBooking }) => {
         {data.map((items) => (
           <>
             <div key={items.id} onClick={() => HandleTheater(items.name, items.prices)}
-              className={`mt-4 border-2 rounded-md border-gray-200 p-3  text-left ${theater === items.name ? "bg-green-500 text-white" : ""}`}>
+              className={`mt-4 border-2 rounded-md border-gray-200 p-3 cursor-pointer text-left ${theater === items.name ? "bg-green-500 text-white" : ""}`}>
               <p className=" font-bold text-xl"> {items.name} </p>
               <p> <IoLocationOutline className=" display : inline-block font-semibold " /> {items.address} </p>
               {

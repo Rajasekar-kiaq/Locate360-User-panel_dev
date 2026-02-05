@@ -42,8 +42,11 @@ const Flight = lazy(() => import("@/pages/app/bookings/flight_tickets_booking/My
 const ServiceCategories = lazy(() => import("@/pages/app/service_management/service_categories/ServiceCategories.jsx"));
 const SelectedSeatsComp = lazy(() => import("@/pages/app/bookings/movie/SelectSeatPage.jsx"));
 const MoveListsComp = lazy(() => import("@/pages/app/bookings/movie/MovieListPage.jsx"));
+const AllServicesCategoryComp = lazy(() => import("@/pages/app/service_management/all_services_category/AllServicesCategoryPage.jsx"));
 import ScrollTop from '@/components/scroll_top/ScrollTop.jsx';
 import { Account } from '@/pages/auth/login/Account.jsx';
+const PaymentSelectionBooking = lazy(() => import('@/components/booking/PaymentSelectionBooking.jsx'));
+const ViewTicket = lazy(() => import('@/components/booking/ViewTicket.jsx'));
 
 const RouteConfig = () => {
   return (
@@ -69,7 +72,6 @@ const RouteConfig = () => {
           <Route path={routePath.app.SeeAvailability} element={<SeeAvailability />} />
           <Route path={routePath.app.call} element={<Call />} />
           <Route path={routePath.app.myEnquiries} element={<MyEnquiries />} />
-          <Route path={routePath.app.restaurantDetailingView} element={<RestaurantDetailingView />} />
           <Route path={routePath.app.overView} element={<Overview />} />
           <Route path={routePath.app.dashboard} element={<Dashboard />} />
           <Route path={routePath.app.restaurentservicecategory} element={<RestaurantsServiceCategory />} />
@@ -77,20 +79,27 @@ const RouteConfig = () => {
           <Route path={`${routePath.app.restaurentservicecategory}/call/:id`} element={<Call />} />
           <Route path={routePath.app.grandpalace} element={<RestaurantDetailingView />} />
           <Route path={routePath.app.savedbusiness} element={<SavedBusiness />} />
+          <Route path={routePath.app.Restaurantdetailingview} element={<RestaurantDetailingView />} />
           <Route path={routePath.app.ElectricityCard} element={<ElectricityCard />} />
           <Route path={routePath.app.ElectricityBillDetails} element={<ElectricityBillDetails />} />
           <Route path={routePath.app.flightBookingCard} element={<Flight />} />
           <Route path={routePath.app.serviceCategories} element={<ServiceCategories />} />
-          <Route path={routePath.app.selectedseats} element={<SelectedSeatsComp />} />    
+          <Route path={routePath.app.selectedseats} element={<SelectedSeatsComp />} />
           <Route path={routePath.app.movieslists} element={<MoveListsComp />} />
+          <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />} />
           <Route path={routePath.app.billdetailstravelbooking} element={<BillTravel />} />
+
           <Route path={routePath.app.movie} element={<SelectShowPage />} />
           <Route path={routePath.app.enquirey} element={<Enquirey3 />} />
           <Route path={routePath.app.comingsoon} element={<ComingSoon />} />
           <Route path={routePath.app.BookingPage} element={<BookingPage />} />
           <Route path={routePath.app.AvailableBooking} element={<AvailableBooking />} />
           <Route path={routePath.app.PassengerDetails} element={<PassengerDetails />} />
-          <Route path={routePath.app.ConfirmBooking} element={<ConfirmBooking />} />  
+          <Route path={routePath.app.ConfirmBooking} element={<ConfirmBooking />} />
+          <Route path={routePath.app.PaymentSelectionBooking} element={<PaymentSelectionBooking />} />
+          <Route path={routePath.app.ViewTicket} element={<ViewTicket />} />
+          
+
         </Route>
         <Route path={routePath.auth.authlayout} element={<AuthLayout />}>
           <Route path={routePath.auth.register} element={<SignupPage />} />
@@ -107,4 +116,3 @@ const RouteConfig = () => {
 }
 
 export default RouteConfig;
-

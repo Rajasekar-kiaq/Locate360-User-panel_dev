@@ -66,7 +66,7 @@ const RouteConfig = () => {
           <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
           <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />
           <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard />} />
-          <Route path={routePath.app.restaurant} element={<Restuarant />} />
+          {/* <Route path={routePath.app.restaurant} element={<Restuarant />} /> */}
           <Route path={routePath.app.SeeAvailability} element={<SeeAvailability />} />
           <Route path={routePath.app.call} element={<Call />} />
           <Route path={routePath.app.myEnquiries} element={<MyEnquiries />} />

@@ -131,7 +131,7 @@ const BookingSummary = ({ booking, step }) => {
             <div className="flex justify-between mx-4 mb-6">
               <h3 className="text-lg font-semibold">Total Amount</h3>
               <h3 className="text-lg font-semibold">
-                {booking.totalSeatPrice + booking.total}
+                {booking.totalPrice + booking.total}
               </h3>
             </div>
           </div>

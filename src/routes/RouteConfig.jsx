@@ -3,7 +3,6 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import { routePath } from "./routePath.js"
 import { lazy, Suspense } from 'react';
 import { RiLoader5Line } from "react-icons/ri";
-
 const BillTravel = lazy(() => import('@/pages/app/bill_details_travel_booking/BillTravel.jsx'));
 const Enquirey3 = lazy(() => import('@/components/restaurant_category/Enquirey.jsx'));
 const ComingSoon = lazy(() => import('@/components/comingSoon/ComingSoon'));
@@ -37,18 +36,13 @@ const SignupPage = lazy(() => import('@/pages/auth/login/SignupPage.jsx'));
 const MyEnquiries = lazy(() => import('../components/restaurant_category/MyEnquiries.jsx'));
 const RestaurantDetailingView = lazy(() => import('../pages/app/service_management/restuarant_category/RestaurantDetailingView.jsx'));
 const Overview = lazy(() => import("../components/restaurant_category/OverView.jsx"));
-const RestaurantDetailingPage = lazy(() => import("@/pages/app/service_management/restaurant/RestaurantDetailingPage.jsx"));
 const ElectricityCard = lazy(() => import("@/components/electricity_billing/ElectricityCard.jsx"));
 const ElectricityBillDetails = lazy(() => import("@/components/electricity_billing/ElectricityBillDetails.jsx"));
 const Flight = lazy(() => import("@/pages/app/bookings/flight_tickets_booking/Mydeen-FlightTicketBookingCard.jsx"));
 const ServiceCategories = lazy(() => import("@/pages/app/service_management/service_categories/ServiceCategories.jsx"));
 const SelectedSeatsComp = lazy(() => import("@/pages/app/bookings/movie/SelectSeatPage.jsx"));
-const ReviewsProfile = lazy(() => import("@/pages/app/profile/ReviewsPage.jsx"));
-const SavedProfile = lazy(() => import("@/pages/app/profile/Savedpage.jsx"));
-const SettingsReview = lazy(() => import("@/pages/app/profile/SettingsPage.jsx"));
 const MoveListsComp = lazy(() => import("@/pages/app/bookings/movie/MovieListPage.jsx"));
 const AllServicesCategoryComp = lazy(() => import("@/pages/app/service_management/all_services_category/AllServicesCategoryPage.jsx"));
-const Profile = lazy(() => import("@/pages/app/profile/ProfilePage.jsx"));
 import ScrollTop from '@/components/scroll_top/ScrollTop.jsx';
 import { Account } from '@/pages/auth/login/Account.jsx';
 const PaymentSelectionBooking = lazy(() => import('@/components/booking/PaymentSelectionBooking.jsx'));
@@ -75,7 +69,6 @@ const RouteConfig = () => {
           <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
           <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />
           <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard />} />
-          <Route path={routePath.app.error} element={<Error />} />
           <Route path={routePath.app.SeeAvailability} element={<SeeAvailability />} />
           <Route path={routePath.app.call} element={<Call />} />
           <Route path={routePath.app.myEnquiries} element={<MyEnquiries />} />
@@ -92,7 +85,6 @@ const RouteConfig = () => {
           <Route path={routePath.app.flightBookingCard} element={<Flight />} />
           <Route path={routePath.app.serviceCategories} element={<ServiceCategories />} />
           <Route path={routePath.app.selectedseats} element={<SelectedSeatsComp />} />
-          <Route path={routePath.app.profile} element={<Profile />} />
           <Route path={routePath.app.movieslists} element={<MoveListsComp />} />
           <Route path={routePath.app.allservices} element={<AllServicesCategoryComp />} />
           <Route path={routePath.app.billdetailstravelbooking} element={<BillTravel />} />

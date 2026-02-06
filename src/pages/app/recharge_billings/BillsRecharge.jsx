@@ -40,7 +40,7 @@ const BillsRecharge = () => {
           label: "Mobile Number",
           name: "Mobilenumber",
           type: "number",
-          placeholder: "1234567",
+          placeholder: "1234567890",
           validation: { required: "This field is required" },
         },
         {
@@ -68,7 +68,7 @@ const BillsRecharge = () => {
           label: "Consumer Number",
           name: "Consumernumber",
           type: "number",
-          placeholder: "1234567",
+          placeholder: "1234567890",
           validation: { required: "This field is required" },
         },
         {
@@ -96,7 +96,7 @@ const BillsRecharge = () => {
           label: "Customer Id / RMN",
           name: "Customerid",
           type: "number",
-          placeholder: "1234567",
+          placeholder: "1234567890",
           validation: { required: "This field is required" },
         },
         {
@@ -124,7 +124,7 @@ const BillsRecharge = () => {
           label: "Consumer Number/ID",
           name: "Consumernumber",
           type: "number",
-          placeholder: "1234567",
+          placeholder: "1234567890",
           validation: { required: "This field is required" },
         },
         {
@@ -152,7 +152,7 @@ const BillsRecharge = () => {
           label: "Consumer Number",
           name: "Consumernumber",
           type: "number",
-          placeholder: "1234567",
+          placeholder: "1234567890",
           validation: { required: "This field is required" },
         },
         {
@@ -180,7 +180,7 @@ const BillsRecharge = () => {
           label: "Policy Number",
           name: "Policynumber",
           type: "number",
-          placeholder: "1234567",
+          placeholder: "1234567890",
           validation: { required: "This field is required" },
         },
         {
@@ -200,57 +200,64 @@ const BillsRecharge = () => {
   const billInfo = [
     {
       type: "mobile",
-      Customerid: "798745782",
+      Customerid: "1234567890",
       Provider: "Jio",
       accnumber: "21123456",
       name: "Jhon Doe",
       period: "Nov 2025",
-      amtpay: "$91",
+      amtpay: 249,
+      convenience: 9,
+      
     },
     {
       type: "electricity",
-      Customerid: "9978876657",
+      Customerid: "1234567890",
       Provider: "TNEB",
       accnumber: "2109898856",
       name: "Michael Jhonson",
       period: "Apr 2025",
-      amtpay: "$91",
+      amtpay: 300,
+      convenience: 9,
     },
     {
       type: "dth",
-      Customerid: "768978998",
+      Customerid: "1234567890",
       Provider: "",
       accnumber: "21123456",
       name: "Jhon Doe",
       period: "Nov 2025",
-      amtpay: "$91",
+      amtpay: 356,
+      convenience: 9,
     },
     {
       type: "gas",
-      Customerid: "708433232",
+      Customerid: "1234567890",
       Provider: "IGL",
       accnumber: "838999098",
       name: "Priya sharma",
       period: "Jan 2025",
-      amtpay: "$84",
+      amtpay: 899,
+      convenience: 9,
     },
     {
       type: "water",
-      Customerid: "123445832",
+      Customerid: "1234567890",
       Provider: "Delhi Jal Board",
       accnumber: "290433456",
       name: "Maria Brown",
       period: "Oct 2025",
-      amtpay: "$86",
+      amtpay: 156,
+      convenience: 9,
     },
     {
       type: "insurance",
-      Customerid: "823792839",
+      Customerid: "1234567890",
       Provider: "LIC",
       accnumber: "990934596",
       name: "Robert Williams",
       period: "Feb 2025",
-      amtpay: "$98",
+      amtpay: 105,
+      convenience: 9,
     },
   ];
 
@@ -389,7 +396,7 @@ const BillsRecharge = () => {
                     Amount Payable
                   </h3>
                   <h3 className="font-semibold text-sm md:text-lg">
-                    {selectBill.amtpay}
+                    ₹{selectBill.amtpay} 
                   </h3>
                 </div>
               </div>
@@ -400,6 +407,7 @@ const BillsRecharge = () => {
                   navigate("/paymentmethod", {
                     state: {
                       amount: selectBill.amtpay,
+                      convenience: selectBill.convenience,
                       type: filterBill.title,
                       Provider: selectBill.Provider,
                       accnumber: selectBill.accnumber,

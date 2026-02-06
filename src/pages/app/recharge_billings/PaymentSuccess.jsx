@@ -27,7 +27,7 @@ const PaymentSuccess = () => {
   const billType = state?.type?.toLowerCase();
   const Icon = icons[billType];
 
-  const { transactionId, type, amount, payment, date } = state;
+  const { transactionId, type, amount, payment, date, convenience } = state;
   console.log(type);
 
   return (
@@ -87,7 +87,7 @@ const PaymentSuccess = () => {
                     Amount Paid
                   </h3>
                   <h3 className="font-semibold text-xs md:text-sm ">
-                    {amount}
+                    ₹{amount + convenience}
                   </h3>
                 </div>
                 <div className="flex justify-between">

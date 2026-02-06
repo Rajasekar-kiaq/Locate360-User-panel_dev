@@ -2,18 +2,19 @@ import React from "react";
 import { CiHeart } from "react-icons/ci";
 import { FaRegCommentAlt } from "react-icons/fa";
 import { IoShareSocialOutline } from "react-icons/io5";
+import KQ_Button from "@/common/kq_components/KQ_Button";
 
 const ContentBlog = () => {
   return (
-    <div>
-      <div className=" my-5 p-5 shadow">
-        <p>
+    <>
+    <div className="px-6 max-w-7xl mx-auto my-6">
+        <p className="font-normal text-gray-500 text-md ">
           Discover the coziest dining spots perfect for the winter season with
           our curated list of top-rated restaurants.
         </p>
-        <div className="mt-5">
+        <div className="my-5">
           <p className="text-3xl font-bold">Introduction</p>
-          <p>
+          <p className="font-medium text-lg text-gray-800 pt-1">
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptate
             eius, vel rerum tempora dolores aspernatur. Dolore ratione
             voluptatum esse molestiae officiis animi ad? Praesentium fugit quis
@@ -23,55 +24,69 @@ const ContentBlog = () => {
           </p>
         </div>
 
-        <div>
+ <div className="my-5">
           <p className="text-3xl font-bold">Key Points</p>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque,
-            quod!
+          <p className="font-medium text-lg text-gray-800 pt-1">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptate
+            eius, vel rerum tempora dolores aspernatur. Dolore ratione
+            voluptatum esse molestiae officiis animi ad? Praesentium fugit quis
+            rem cupiditate, sit amet accusamus facere aliquam quia repellat
+            quaerat corporis at optio, doloremque fugiat minus et incidunt.
+            Facilis sint dolore necessitatibus quidem sapiente?
           </p>
-          <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>
-          <p>Lorem ipsum dolor sit amet.</p>
-          <p>Lorem ipsum dolor sit.</p>
         </div>
-        <div>
+
+ <div className="my-5">
           <p className="text-3xl font-bold">Deep Dive</p>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Rerum
-            minima commodi quas nihil excepturi, sed totam expedita in, earum
-            voluptas atque! Commodi enim veritatis est sapiente dolorem. Et, a
-            quos.
-          </p>
-          <p>
-            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quos,
-            reprehenderit?
+          <p className="font-medium text-lg text-gray-800 pt-1">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptate
+            eius, vel rerum tempora dolores aspernatur. Dolore ratione
+            voluptatum esse molestiae officiis animi ad? Praesentium fugit quis
+            rem cupiditate, sit amet accusamus facere aliquam quia repellat
+            quaerat corporis at optio, doloremque fugiat minus et incidunt.
+            Facilis sint dolore necessitatibus quidem sapiente?
           </p>
         </div>
-
-        <div>
+         <div className="my-5">
           <p className="text-3xl font-bold">Conclusion</p>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit.
-            Necessitatibus molestias vero alias ea. Iure exercitationem
-            voluptatum ullam distinctio unde. Id doloremque neque laboriosam
-            consectetur deleniti, dolorem adipisci repudiandae asperiores.
+          <p className="font-medium text-lg text-gray-800 pt-1">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptate
+            eius, vel rerum tempora dolores aspernatur. Dolore ratione
+            voluptatum esse molestiae officiis animi ad? Praesentium fugit quis
+            rem cupiditate, sit amet accusamus facere aliquam quia repellat
+            quaerat corporis at optio, doloremque fugiat minus et incidunt.
+            Facilis sint dolore necessitatibus quidem sapiente?
           </p>
         </div>
 
-        <hr className="mt-5" />
-        <button className="border border-gray-300 p-2 cursor-pointer rounded-xl mx-2 mt-2">
-          <CiHeart className="display : inline-block mx-1" />
-          Like
-        </button>
-        <button className="border border-gray-300 p-2 cursor-pointer rounded-xl mx-2 mt-2">
-          <FaRegCommentAlt className="display : inline-block mx-1" />
-          comments
-        </button>
-        <button className="border border-gray-300 p-2 cursor-pointer rounded-xl mx-2 mt-2">
-          <IoShareSocialOutline className="display : inline-block mx-1" />
-          share
-        </button>
+        <hr className="my-4 text-gray-400" />
+
+        <div className="flex justify-start gap-2">
+       <KQ_Button 
+          type="next"
+          text="Like"
+          className="border border-gray-300 font-medium flex justify-center gap-1 p-2 cursor-pointer rounded-xl mx-2 mt-2 hover:bg-gray-400 transition transform"
+          Icon={CiHeart}
+          />
+
+             <KQ_Button 
+          type="next"
+          text="Comments"
+          className="border border-gray-300 font-medium flex justify-center gap-1 p-2 cursor-pointer rounded-xl mx-2 mt-2 hover:bg-gray-400 transition transform "
+          Icon={FaRegCommentAlt}
+          />
+
+             <KQ_Button 
+          type="next"
+          text="Share"
+          className="border border-gray-300 font-medium flex justify-center gap-1 p-2 cursor-pointer rounded-xl mx-2 mt-2 hover:bg-gray-400 transition transform"
+          Icon={IoShareSocialOutline}
+          />
+        </div>
+         
+
       </div>
-    </div>
+    </>
   );
 };
 

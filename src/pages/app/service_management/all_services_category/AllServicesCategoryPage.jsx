@@ -30,6 +30,7 @@ import { MdOutlineFitnessCenter } from "react-icons/md";
 import { FaArrowRight } from "react-icons/fa6";
 import AllCategoryComp from "@/components/all_service_category_page/AllCategories";
 import { useNavigate } from "react-router-dom";
+import KQ_Button from "@/common/kq_components/KQ_Button";
 
 
 const AllServicesCategoryComp=()=>{
@@ -282,9 +283,16 @@ const [Search, setSearch] = useState("")
 
         <div className="w-full h-auto" style={{backgroundImage:`url(${imgbg})`}}>
             <div className="flex flex-col items-center gap-4 pt-20">
-                <button className="mt-6 rounded-lg border border-white  p-1.5  w-fit flex gap-2 cursor-pointer" onClick={exploreall} >
+                {/* <button className="mt-6 rounded-lg border border-white  p-1.5  w-fit flex gap-2 cursor-pointer" onClick={exploreall} >
                     <FaArrowTrendUp className="text-white text-xs mt-1"/><div className="text-xs text-white" >Explore All Categories</div>
-                </button>
+                </button> */}
+                <KQ_Button 
+                type="next"
+                onClick={exploreall}
+                Icon={FaArrowTrendUp}
+                text="Explore All Categories"
+                className="mt-6 rounded-lg border border-white  p-1.5  w-fit flex gap-2 cursor-pointer"
+                />
                 <div className="text-7xl text-white font-bold text-center">Browse All Service Categories</div>
                 <div className="text-white text-center">Find the perfect service provider from the progresive list of categories</div>
                 <form action="">

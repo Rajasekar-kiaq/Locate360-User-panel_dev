@@ -1,4 +1,3 @@
-import { IoLocationOutline } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 import Img1 from '@assets/cities/new-york.jpg'
 import Img2 from '@assets/cities/losangels.jpg'

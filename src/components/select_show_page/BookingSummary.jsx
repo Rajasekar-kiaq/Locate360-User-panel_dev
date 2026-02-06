@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { LuTicket } from "react-icons/lu";
 import { CiLocationOn } from "react-icons/ci";
 import { SlCalender } from "react-icons/sl";
@@ -8,12 +8,13 @@ import { FaRegStar } from "react-icons/fa6";
 import ScrollTop from "@/components/scroll_top/ScrollTop.jsx";
 
 const BookingSummary = ({ booking, step }) => {
-  // console.log(booking.add);
-  // console.log(booking.date);
+
+  // const saveditem = (JSON.parse(localStorage.getItem("booking")));
+  // console.log(saveditem);
 
   return (
     <div>
-      {/* <ScrollTop /> */}
+
       {step <= 3 && step >= 1 && (
         <div className="flex justify-center items-center mt-4 ">
           <div className="w-full md:mx-18 mx-2 mb-8 rounded-xl shadow-xl bg-white">

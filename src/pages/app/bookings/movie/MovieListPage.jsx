@@ -5,6 +5,7 @@ import { useState } from "react";
 import KQ_Button from "@/common/kq_components/KQ_Button";
 import KQ_Card from "@/common/kq_components/KQ_Card";
 import { movielistdata } from "@/components/movie_list_page/MovieListData";
+import { FaRegStar } from "react-icons/fa";
 
 const MoveListsComp = () => {
   const [data] = useState(movielistdata);

@@ -13,6 +13,7 @@ import Card from '@/components/main_page/Card'
 import Icons from '@/components/dashboard/Icons'
 
 const Dashboard = () => {
+  
   return (
     <div className='flex flex-col gap-8' >
 
@@ -24,7 +25,10 @@ const Dashboard = () => {
       <DealsDiscountPage/>
       <div className=''>
       <div className='  px-4   '>
-      <RestaurantBuisnessCard   view = {"grid"}/>
+      {}  
+      <RestaurantBuisnessCard   view = {"grid"} clicked={"Restaurants"}/>
+
+    
       </div>
       </div>
       <MoveListsComp/>

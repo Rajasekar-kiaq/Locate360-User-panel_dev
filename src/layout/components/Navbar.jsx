@@ -82,7 +82,7 @@ const Navbar = () => {
               {data.map((item) => (
                 <li onClick={() => HandleClick(item)} className= {`
                   ${ active == item.name ? "bg-gray-900 p-3 rounded-md text-white" : "hover:bg-gray-800 hover:text-white hover:rounded-md p-3"}
-                  cursor-pointer transition`}>{item.name}</li>
+                hover:transition-all hover:scale-105  cursor-pointer transition`}>{item.name}</li>
               ))
               }
             </ul>

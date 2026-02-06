@@ -1,3 +1,4 @@
+import { routePath } from "@/routes/routePath";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -54,7 +55,7 @@ const FlightBookingCard = () => {
       return;
     }
 
-    navigate("/dashboard", {
+    navigate(`${routePath.app.dashboard}`, {
       state: {
         tripType,
         passengers,

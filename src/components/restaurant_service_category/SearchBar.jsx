@@ -14,19 +14,10 @@ const SearchBar=({input,setInput,location,setLocation,setSearch})=> {
 };
   return (
     <>
-    <div className=' bg-black/40 '>
+    <div className=' bg-black/40 rounded-lg '>
 
     
     <div className=' w-[95%] mx-auto flex items-center shadow-t-xl rounded-lg max-sm:block max-sm:  '>
-
-             <div className="flex  flex-1items-center  gap-2 max-sm:pt-5 ">
-              <img
-                src={`${Pizza}`}
-                alt="logo"
-                className="w-9 h-9 p-1 rounded-full bg-gray-200"
-              />
-              <h1 className="font-semibold text-xl text-white">Locate360</h1>
-            </div>
             <div className='flex-3'>
              <div className='w-full mx-auto    p-5'>
               <div className='w-[95%] mx-auto flex items-center gap-2 '>

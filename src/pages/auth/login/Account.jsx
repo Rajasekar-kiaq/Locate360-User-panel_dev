@@ -3,6 +3,7 @@ import { userDetailsApi } from './RegisterApi'
 import { useNavigate } from 'react-router-dom'
 import { IoMdArrowRoundBack } from 'react-icons/io'
 import { toast } from 'react-toastify'
+import { routePath } from '@/routes/routePath'
  
 export const Account = () => {
   const [user, setUser] = useState({
@@ -40,12 +41,12 @@ export const Account = () => {
  const handleLogOut=()=>{
     localStorage.removeItem("idToken")
     toast.done("Logout Successfully")
-     navigate('/dashboard')
+     navigate(`${routePath.app.dashboard}`)
   }
   return (
 <div className='min-h-screen bg-gray-100 flex items-center justify-center p-4'>
   <div className='bg-white shadow-xl w-full rounded-2xl max-w-md p-6'>
-    <p className='cursor-pointer flex items-center gap-1.5 text-lg text-gray-500' onClick={()=>navigate("/dashboard")}><IoMdArrowRoundBack />back</p>
+    <p className='cursor-pointer flex items-center gap-1.5 text-lg text-gray-500' onClick={()=>navigate(`${routePath.app.dashboard}`)}><IoMdArrowRoundBack />back</p>
     <div className='flex justify-center'>
         <div className='h-20 w-20 rounded-full bg-yellow-600 flex items-center justify-center text-3xl text-white font-bold'>
             {user.name.charAt(0).toUpperCase()}

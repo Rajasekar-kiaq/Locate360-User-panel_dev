@@ -1,6 +1,6 @@
 import React from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
-import { routePath } from "./routePath.js"
+import { base, routePath } from "./routePath.js"
 import { lazy, Suspense } from 'react';
 import { RiLoader5Line } from "react-icons/ri";
 const BillTravel = lazy(() => import('@/pages/app/bill_details_travel_booking/BillTravel.jsx'));
@@ -26,7 +26,7 @@ const FromOurBlogDetails = lazy(() => import('@/pages/app/blog/FromOurBlogDetail
 const FlightTicketBookingCard = lazy(() => import('@/pages/app/bookings/flight_tickets_booking/FlightTicketBookingCard.jsx'));
 const AppLayout = lazy(() => import('../layout/AppLayout'));
 const AuthLayout = lazy(() => import('../layout/AuthLayout'));
-const Dashboard = lazy(() => import('../pages/app/dashboard/Dashboard.jsx'));
+const Dashboard = lazy(() => import('@/pages/app/dashboard/Dashboard.jsx'));
 const Call = lazy(() => import('@/components/restaurant_service_category/Call.jsx'));
 const RestaurantsServiceCategory = lazy(() => import('@/pages/app/service_management/restaurants_service_category/RestaurantsServiceCategory.jsx'));
 const SeeAvailability = lazy(() => import('@/components/restaurant_service_category/SeeAvailability.jsx'));
@@ -55,8 +55,8 @@ const RouteConfig = () => {
       <ScrollTop/>
       <Routes>
         <Route path={routePath.app.applayout} element={<AppLayout />}>
-          <Route index element={<Navigate to="/dashboard" />} />
-          <Route path={routePath.app.dashboard} element={<Dashboard />} />
+          <Route index element={<Navigate to={routePath.app.dashboard}/>} />
+          <Route path ={routePath.app.dashboard} element ={<Dashboard />} />
           <Route path={routePath.app.selectshowpage} element={<SelectShowPage />} />
           <Route path={routePath.app.dealsdiscountpage2} element={<DealsDiscountPage2 />} />
           <Route path={routePath.app.dealsdiscountpage1} element={<DealsDiscountPage />} />
@@ -68,12 +68,11 @@ const RouteConfig = () => {
           <Route path={routePath.app.fromourblog} element={<FromOurBlog />} />
           <Route path={routePath.app.blog} element={<FromOurBlogDetails />} />
           <Route path={routePath.app.placesoverview} element={<PlacesOverviewPage />} />
-          <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard />} />
+          {/* <Route path={routePath.app.flightbooking} element={<FlightTicketBookingCard />} /> */}
           <Route path={routePath.app.SeeAvailability} element={<SeeAvailability />} />
           <Route path={routePath.app.call} element={<Call />} />
           <Route path={routePath.app.myEnquiries} element={<MyEnquiries />} />
           <Route path={routePath.app.overView} element={<Overview />} />
-          <Route path={routePath.app.dashboard} element={<Dashboard />} />
           <Route path={routePath.app.restaurentservicecategory} element={<RestaurantsServiceCategory />} />
           <Route path={`${routePath.app.restaurentservicecategory}/availability`} element={<SeeAvailability />} />
           <Route path={`${routePath.app.restaurentservicecategory}/call/:id`} element={<Call />} />

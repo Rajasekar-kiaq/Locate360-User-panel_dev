@@ -14,6 +14,7 @@ import { AiTwotoneBank } from "react-icons/ai";
 import { FaRegStar } from "react-icons/fa6";
 import { LuWallet } from "react-icons/lu";
 import MoviePaymentComp from "@/components/movie_booking_page/MoviePaymentComp";
+import { toast, ToastContainer } from "react-toastify";
 
 const MoviePaymentMethod = ({booking,updateBooking}) => {
   const navigate = useNavigate();
@@ -21,6 +22,12 @@ const MoviePaymentMethod = ({booking,updateBooking}) => {
   const [payment, setPayment] = useState("");
 
   const handlePayment = () => {
+
+    if(!booking.payment) {
+      toast.error("Select payment method");
+    }
+
+    else {
     const transactionId = "TXN" + Date.now();
 
     navigate("/paymentsuccess", {
@@ -30,13 +37,13 @@ const MoviePaymentMethod = ({booking,updateBooking}) => {
         date: new Date().toLocaleString(),
         amount : booking.totalPrice + booking.total
       },
-    });
+    });  }
   };
 
 
    useEffect(() => {
       updateBooking(prev => ({
-        ...prev,
+        ...prev,   
         payment,
       }));
 
@@ -45,6 +52,14 @@ const MoviePaymentMethod = ({booking,updateBooking}) => {
   return (
     <>
       <div className="flex justify-center items-center">
+         <ToastContainer 
+                        ariaLabel="Custom notification"
+                        position="top-right"
+                        autoClose={2000}
+                        newestOnTop
+                        // closeOnClick={false}
+                        pauseOnHover
+                        className="mt-4"/>
         <div className="w-full">
           <div className=" mx-auto rounded-xl">
             <div className="flex justify-start gap-1 mx-5 my-4">

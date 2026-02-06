@@ -24,7 +24,6 @@ const Dashboard = () => {
       <Curated />
       <DealsDiscountPage/>
       <div className=''>
-
       <div className='  px-4   '>
       {}  
       <RestaurantBuisnessCard   view = {"grid"} clicked={"Restaurants"}/>
@@ -32,7 +31,6 @@ const Dashboard = () => {
     
       </div>
       </div>
-
       <MoveListsComp/>
       <div className='px-8'>
       <FromOurBlog/> </div>

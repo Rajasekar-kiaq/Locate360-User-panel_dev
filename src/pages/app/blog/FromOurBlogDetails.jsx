@@ -9,6 +9,7 @@ import { CiBookmarkPlus } from "react-icons/ci";
 import { useNavigate } from "react-router-dom";
 import HeroBlog from "@/components/from_our_blog/HeroBlog";
 import ContentBlog from "@/components/from_our_blog/ContentBlog";
+import { routePath } from "@/routes/routePath";
 
 const FromOurBlogDetails = () => {
   const categories = [
@@ -50,7 +51,7 @@ const FromOurBlogDetails = () => {
   return (
     <div>
       <div className="flex justify-between p-3 ">
-        <div onClick={() => navigate("/dashboard")} className="flex items-center ">
+        <div onClick={() => navigate(`${routePath.app.dashboard}`)} className="flex items-center ">
           <button
             className="cursor-pointer bg-white rounded-3xl w-10 h-10"
             

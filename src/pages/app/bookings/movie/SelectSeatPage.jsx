@@ -1,34 +1,26 @@
-import { FaRegStar } from "react-icons/fa";
-import { PiGreaterThan } from "react-icons/pi";
-import { HiOutlineTicket } from "react-icons/hi";
-import { PiLessThan } from "react-icons/pi";
-import { LuBuilding2 } from "react-icons/lu";
 import { useEffect, useState } from "react";
 import { RiSofaLine } from "react-icons/ri";
 import { useNavigate } from "react-router-dom";
-import MovieDetails from "@/components/select_seat_page/MovieDetails";
-import TheaterDetailsComp from "@/components/select_seat_page/TheaterDetails";
 import { TiTick } from "react-icons/ti";
 import React from "react";
-import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
 
-const SelectedSeatsComp = ({ updateBooking }) => {
-  const navigate = useNavigate();
-  const [DetailsMovie, setDetailsMovie] = useState({
-    Moviename: "The Quantum Paradox",
-    Duration: "2h 30m",
-    Certificate: "UA",
-    Movieyear: 2025,
-    Genre: "Sci-Fi, Thriller",
-  });
+const SelectedSeatsComp = ({ updateBooking, booking }) => {
+  // const navigate = useNavigate();
+  // const [DetailsMovie, setDetailsMovie] = useState({
+  //   Moviename: "The Quantum Paradox",
+  //   Duration: "2h 30m",
+  //   Certificate: "UA",
+  //   Movieyear: 2025,
+  //   Genre: "Sci-Fi, Thriller",
+  // });
 
-  const [DetailsTheater, setDetailsTheater] = useState({
-    moviename: "The Quantum Paradox",
-    Genre: "Sci-Fi, Thriller",
-    Theatername: "PVR Cinemas Downtown",
-    Date: "Tomorrow Nov 20",
-    Timing: "10:00 AM",
-  });
+  // const [DetailsTheater, setDetailsTheater] = useState({
+  //   moviename: "The Quantum Paradox",
+  //   Genre: "Sci-Fi, Thriller",
+  //   Theatername: "PVR Cinemas Downtown",
+  //   Date: "Tomorrow Nov 20",
+  //   Timing: "10:00 AM",
+  // });
   const rows = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
   const seatsPerRow = 15;
 
@@ -77,7 +69,7 @@ const SelectedSeatsComp = ({ updateBooking }) => {
     (sum1, seat) => sum1 + ConvPricemap[seat[0]],
     0,
   );
- const totalPrice = totalSeatPrice + ConvinenceFees ;
+  const totalPrice = totalSeatPrice + ConvinenceFees;
   const stepperdetails = [
     { id: 1, name: "Select Show", no: 1, navi: "/Selectshow" },
     {
@@ -99,10 +91,8 @@ const SelectedSeatsComp = ({ updateBooking }) => {
     { id: 1, bgcolor: "bg-gray-200", name: "Available" },
     { id: 2, bgcolor: "bg-green-500", name: "Selected" },
     { id: 3, bgcolor: "bg-gray-700", name: "Booked" },
-
   ]
-
-
+  
   useEffect(() => {
     updateBooking(prev => ({
       ...prev,
@@ -110,16 +100,15 @@ const SelectedSeatsComp = ({ updateBooking }) => {
       totalPrice,
       totalSeatPrice,
       ConvinenceFees,
-      totalPrice,
     }));
-    // console.log(totalPrice);
 
   }, [selectedSeats]);
 
+
+  
   return (
     <>
       <div className="mt-5 px-4">
-      
 
         <div className=" px-8 mt-10 w-full rounded-2xl shadow-lg">
           <div className="flex justify-between text-lg py-4 gap-4">

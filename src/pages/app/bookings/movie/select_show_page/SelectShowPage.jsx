@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-// import { TfiTicket } from "react-icons/tfi";
+import { ToastContainer, toast } from 'react-toastify';
 import { FaLessThan } from "react-icons/fa6";
 import { PiBuildingApartmentFill } from "react-icons/pi";
 import { PiGreaterThan } from "react-icons/pi";
@@ -10,6 +10,7 @@ import FoodDrinksPage from "../movie_booking_page/Food&DrinksPage";
 import MoviePaymentMethod from "../movie_booking_page/MoviePaymentMethod";
 import { IoIosArrowBack } from "react-icons/io";
 import BookingSummary from "@/components/select_show_page/BookingSummary";
+import {routePath} from "@/routes/routePath";
 
 const SelectShowPage = () => {
   const { state } = useLocation();
@@ -30,7 +31,9 @@ const SelectShowPage = () => {
     totalSeatPrice: 0,
     ConvinenceFees: 0,
     add: {},
+    payment : "",
   });
+
 
   const selectpageindex = [
     {
@@ -44,7 +47,10 @@ const SelectShowPage = () => {
           onContinue={() => setactiveId(2)}
         />
       ),
+      validate : Boolean(booking.time && booking.date && booking.theater),
+      error :"Select Theater, Date , & Time",
     },
+
     {
       id: 2,
       name: "Select Seats",
@@ -56,6 +62,8 @@ const SelectShowPage = () => {
           onContinue={() => setactiveId(3)}
         />
       ),
+      validate : Boolean(booking.selectedSeats && booking.totalPrice > 0),
+      error :"Select atleast one Seat",
     },
     {
       id: 3,
@@ -68,7 +76,10 @@ const SelectShowPage = () => {
           onContinue={() => setactiveId(4)}
         />
       ),
+      validate : Object.keys(booking.add).length > 0 ,
+      error :"Select Food & Drinks or Click a skip & continue",
     },
+
     {
       id: 4,
       name: "Payment",
@@ -79,41 +90,53 @@ const SelectShowPage = () => {
           onBack={() => setactiveId(3)}
         />
       ),
+      validate: Boolean(booking.payment),
+      error :"Select payment method",
     },
   ];
+
+
   useEffect(() => {
     localStorage.setItem("booking", JSON.stringify(booking));
   }, [booking]);
 
-  // console.log(localStorage.getItem("booking"));
-  // console.log(activeId);
 
   const activestep = selectpageindex.find((item) => item.id === activeId);
+
+  const HandleClick = () => {
+     
+    if(activestep.validate == true) {
+     setactiveId(activeId + 1); }
+     
+     else {
+      toast.error(activestep.error);
+     }
+  }
 
   return (
     <div>
       {/* Navbar */}
       <div className=" flex flex-row justify-between px-14 mt-5">
         <div className="flex flex-row gap-2 items-center justify-between mb-2">
-          <div className=" cursor-pointer rounded-lg p-1 text-lg hover : underline-offset-0 ">
+          <div className=" cursor-pointer rounded-lg p-1 text-lg hover:scale-105">
             {" "}
-            <FaLessThan className=" display : inline-block" />
+            <FaLessThan className=" display : inline-block mb-1" />
             <div
-              onClick={() => navigate("/")}
+              onClick={() => navigate(`${routePath.app.dashboard}`)}
               className=" px-2 display : inline-block "
             >
               {" "}
               Back{" "}
             </div>
           </div>
-          <div>
+          {/* <div>
             <PiBuildingApartmentFill className="display : inline-block w-8 h-8 bg-gray-600 shadow p-2 text-white rounded-lg" />
             <div className=" display : inline-block px-2 py-1 font-bold text-lg  ">
               locate360
             </div>
-          </div>
+          </div> */}
         </div>
-        <div className=" bg-orange-500 px-1 rounded-xl  text-white">
+        <div className=" bg-orange-500 px-1 rounded-xl py-2 text-md text-white">
           {/* <TfiTicket className="display : inline-block " /> */}
           <div className=" display: inline-block p-1 ">{state.value.name}</div>
         </div>
@@ -154,6 +177,15 @@ const SelectShowPage = () => {
           </div>
         </div>
 
+        <ToastContainer 
+                ariaLabel="Custom notification"
+                position="top-right"
+                autoClose={2000}
+                newestOnTop
+                // closeOnClick={false}
+                pauseOnHover
+                className="mt-4"/>
+
         <div className=" flex flex-row justify-center gap-12 mt-6 mb-4">
           {selectpageindex.map((items) => (
             <div>
@@ -184,13 +216,11 @@ const SelectShowPage = () => {
 
               {activeId <= 3 && (
                 <div
-                  onClick={() => setactiveId(activeId + 1)}
-                  className="flex flex-row justify-center bg-green-500 rounded-xl  text-white py-2 m-4 shadow-xl p-8  ml-18 mr-18 cursor-pointer "
-                >
+                  onClick={() => HandleClick ()}
+                  className="flex flex-row justify-center bg-green-500 rounded-xl  text-white py-2 m-4 shadow-xl p-8  ml-18 mr-18 cursor-pointer ">
                   <div>
-                    {" "}
-                    Continue{" "}
-                    <PiGreaterThan className=" display : inline-block text-white ml-2 " />{" "}
+                    Continue
+                    <PiGreaterThan className=" display : inline-block text-white ml-2 " />
                   </div>
                 </div>
               )}
@@ -198,24 +228,20 @@ const SelectShowPage = () => {
               {activeId >= 2 && (
                 <div
                   onClick={() => setactiveId(activeId - 1)}
-                  className="flex flex-row justify-center  rounded-xl py-2 m-4 border border-gray-400 p-8  ml-18 mr-18 cursor-pointer"
-                >
-                  <div>
-                    {" "}
+                  className="flex flex-row justify-center  rounded-xl py-2 m-4 border border-gray-400 p-8  ml-18 mr-18 cursor-pointer">
+                  <div>                 
                     <IoIosArrowBack className=" display : inline-block mr-1 " />
-                    Back{" "}
+                    Back
                   </div>
                 </div>
               )}
 
               {activeId == 3 && (
                 <div
-                  onClick={() => setactiveId(activeId - 1)}
-                  className="flex flex-row justify-center  rounded-xl py-2 m-4 border border-gray-400 cursor-pointer p-8  ml-18 mr-18 "
-                >
+                  onClick={() => setactiveId(4)}
+                  className="flex flex-row justify-center  rounded-xl py-2 m-4 border border-gray-400 cursor-pointer p-8  ml-18 mr-18 ">
                   <div>
-                    {" "}
-                    Skip & Continue{" "}
+                    Skip & Continue
                     <PiGreaterThan className=" display : inline-block mr-1 " />
                   </div>
                 </div>

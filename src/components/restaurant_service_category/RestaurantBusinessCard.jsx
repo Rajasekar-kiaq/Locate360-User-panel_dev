@@ -42,6 +42,7 @@ const { params } = useParams();
    icon:<FaArrowTrendUp/>,
    price:"$$$",
    Oprice:"$",
+   category : "Restaurant"
 
 },
 {  
@@ -62,6 +63,7 @@ const { params } = useParams();
    icon:<AiOutlineThunderbolt/>,
    price:"$$$$",
   Oprice:"$$",
+  category : "Hotel",
 
 },
 {  
@@ -81,6 +83,7 @@ const { params } = useParams();
    icon:<FaUserGroup/>,
    price:"$",
     Oprice:"$$$$",
+    category : "HomeServices",
 
 },
 {  

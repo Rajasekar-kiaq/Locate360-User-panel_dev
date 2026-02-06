@@ -6,6 +6,7 @@ import { RxCross2 } from "react-icons/rx";
 import { FaCheck } from "react-icons/fa6";
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
+import { routePath } from '@/routes/routePath';
 
 
 
@@ -44,7 +45,7 @@ const  PasswordSetting=()=> {
     <div className=' border-gray-100 bg-gray-100' >
       
         <div className='bg-white shadow-lg py-3 px-20 max-sm:px-3'>
-            <button className='flex items-center gap-1 cursor-pointer' onClick={()=>Navigate("/dashboard")}>
+            <button className='flex items-center gap-1 cursor-pointer' onClick={()=>Navigate(`${routePath.app.dashboard}`)}>
                 <span><IoIosArrowBack /></span>
                 <span>Back to Dashboard</span>
             </button>

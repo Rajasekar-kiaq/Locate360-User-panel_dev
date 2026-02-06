@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate , useLocation} from "react-router-dom";
 import flightbg from "@assets/booking/flight_bg.jpg";
 import hotelbg from "@assets/booking/hotel_bg.jpg";
 import busbg from "@assets/booking/bus_bg.jpg";
 import { useForm } from "react-hook-form";
 const BookingPage = () => {
   const navigate = useNavigate();
+  const location=useLocation()
   const [activeTab, setActiveTab] = useState("flight");
 
   // flight state
@@ -35,9 +36,12 @@ const BookingPage = () => {
   }
 
   useEffect(()=>{
+    if (location.state?.type) {
+      setActiveTab(location.state.type)
+    }
     const totalNights = sumNights(date, checkout)
     setNights(totalNights)
-  },[date, checkout]);
+  },[date, checkout, location.state]);
 
   const [nights, setNights] = useState(0);
 

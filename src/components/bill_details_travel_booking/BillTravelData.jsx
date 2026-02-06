@@ -61,7 +61,7 @@ export const outdata = [
     details: "Instant ticket booking for your Best Travel Experience ",
     data: [
       {
-        name: " Flight ",
+        name: "Flight",
         type:"flight",
         billdetails: "Powered by EaseMyTrip.com",
         logo: MdOutlineFlight,

@@ -1,0 +1,191 @@
+import React, { useEffect, useState } from 'react'
+import pizza from '@/assets/restaurants_service_category/pizza2.jpeg'
+import { FaArrowTrendUp } from "react-icons/fa6";
+import { FaRegHeart} from "react-icons/fa";
+import { AiOutlineThunderbolt } from "react-icons/ai";
+import { FaUserGroup } from "react-icons/fa6";
+import { useNavigate, useParams } from 'react-router-dom';
+import { routePath } from '@/routes/routePath';
+import KQ_Card from '@/common/kq_components/KQ_Card';
+
+
+const RestaurantBuisnessCard=({search,filterRating,filterPrice,view})=> {
+ 
+const { params } = useParams(); 
+  const navigate=useNavigate()
+    const datas=[{
+      id:1,
+    title:"The Grand",
+   location:"123 Main Street,Downtown",
+   image:pizza,
+   featured:true,
+   rating:4.5,
+   percentage:"28%",
+   views:"234",
+   content:"Popular choice",
+   desc:"Fine dining experience with authentic indian cuisine and modern ambiance",
+   km:"1.2km",
+   discount:true,
+   textcolor:"text-green-500",
+   icon:<FaArrowTrendUp/>,
+   price:"$$$",
+   Oprice:"$",
+
+},
+{  
+  id:2,
+    title:"Pizza Paradise",
+   location:"45 College Street,University Dist",
+   featured:true,
+   image:pizza,
+   rating:"4.7",
+   percentage:"20%",
+   views:"567",
+   content:"Quick response time",
+   desc:"Authentic wood-fired pizzas and italian delicacies.",
+   km:"2.3 km",
+   discount:true,
+   textcolor:"text-orange-500",
+   icon:<AiOutlineThunderbolt/>,
+   price:"$$$$",
+  Oprice:"$$",
+
+},
+{  
+  id:3,
+    title:"Sushi Master",
+   location:"789 Harbor View,Waterfro",
+   featured:false,
+   image:pizza,
+   rating:4,
+   views:"423",
+   content:"21 people viewed this today",
+   desc:"Premium Japanese sushi and sashimi by expert chefs",
+   km:"3.5 km",
+   discount:false,
+   textcolor:"text-blue-500",
+   icon:<FaUserGroup/>,
+   price:"$",
+    Oprice:"$$$$",
+
+},
+{  
+    id:4,
+    title:"Cafe Mocha",
+   location:"22 Park Lane, Arts Distr",
+   featured:false,
+   image:pizza,
+   rating:4.6,
+   views:"861",
+   content:"Popular choice",
+   desc:"Cozy coffee shop with artisan brews and fresh pastries",
+   km:"2.3 km",
+   discount:false,
+   textcolor:"text-green-500",
+   icon:<FaArrowTrendUp/>,
+   price:"$$",
+   Oprice:"$",
+
+},]
+const filteredData = datas.filter(item => {
+  if (search?.input) {
+    const value = search.input.toLowerCase();
+
+    const AllDetails =
+      item.title.toLowerCase().includes(value) ||
+      item.location.toLowerCase().includes(value) ||
+      item.desc.toLowerCase().includes(value) ||
+      item.content.toLowerCase().includes(value) ||
+      item.price.toLowerCase().includes(value);
+
+    if (!AllDetails) return false;
+  }
+  if (search?.locations) {
+    const locationValue = search.locations.toLowerCase();
+    if (!item.location.toLowerCase().includes(locationValue)) {
+      return false;
+    }
+  }
+  if (filterRating) {
+  const ratingValue = Number(filterRating);
+
+  if (Number(item.rating) < ratingValue) {
+    return false;
+  }
+}
+if(filterPrice){
+  const priceValue=filterPrice
+   if ((item.price.length) < priceValue.length) {
+    return false;
+  }
+  console.log(filterPrice.length)
+}
+
+  return true;
+});
+  
+const callClick = () => {
+  navigate(`${routePath.app.restaurentservicecategory}/call/:id`)
+}
+
+const availabilityClick = () => {
+  navigate(`${routePath.app.restaurentservicecategory}/availability `)
+}
+
+  return (
+
+    
+       <div className={`grid ${view==="grid"?" min-[1100px]:grid-cols-3 w-full  max-[1100px]:grid-cols-2 mx-auto max-sm:grid-cols-1 max-sm:w-[95%] max-sm:mx-auto ":"lg:grid-cols-1 w-full md:m-4 sm:m-4 "} gap-5`}>
+    
+      { 
+      filteredData.length > 0 ?(
+        filteredData.map((items,index)=>{
+        return(
+          <div key={index} className=''>
+          <KQ_Card
+          varient='RestaurantBusinessCard'
+          image={items.image}
+          onClick={()=>navigate(`${routePath.app.restaurentservicecategory}/${items.id}`)}
+          featured={items.featured}
+          discount={items.discount}
+          percentage={items.percentage}
+          title={items.title}
+          rating={items.rating}
+          views={items.views}
+          txtcolor={items.textcolor}
+          icon={items.icon}
+          content={items.content}
+          description={items.description}
+          location={items.location}
+          km={items.km}
+          price={items.price}
+          Oprice={items.Oprice}
+          callClick={callClick}
+          availabilityClick={availabilityClick}
+
+          
+          />
+          </div>
+          
+        )
+      })):( 
+        <div className='ml-90 w-full mt-50'>
+        <div className='flex flex-col items-center justify-center'>
+                  <span className='text-4xl flex   justify-center mb-3 '><FaRegHeart /></span>
+                  <p className='text-xl text-center'>No Restaurent found</p>
+                  <p className='text-sm text-center'>Try adjusting your filters or search</p>
+              </div>
+        </div>)
+      
+      } 
+
+     
+       
+      </div>
+      
+  
+   
+  )
+}
+
+export default RestaurantBuisnessCard

@@ -54,12 +54,12 @@ const KQ_Button = ({
     <>
       <button type={type} className={className} onClick={onClick}>
         {renderVarient()}
-        {text}
         {Icon && (
           <div className="my-auto">
             <Icon />
           </div>
         )}
+        {text}
       </button>
     </>
   );

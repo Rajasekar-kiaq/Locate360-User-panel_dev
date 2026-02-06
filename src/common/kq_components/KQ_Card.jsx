@@ -14,7 +14,7 @@ import { FaStar } from "react-icons/fa";
 import KQ_Button from "./KQ_Button";
 
 
-const KQ_Card = ({ title, description, varient = "", icon, offer, date, onClick, image, bgcolor, bg1, txtcolor, text, star,
+const KQ_Card = ({ title, description, varient = "", icon, offer, date, onClick, className, image, bgcolor, bg1, txtcolor, text, star,
 author, views, featured, discount, percentage, rating, content, location, km, price, Oprice, availabilityClick, callClick,
 }) => {
   
@@ -331,7 +331,9 @@ author, views, featured, discount, percentage, rating, content, location, km, pr
     }
   };
 
-  return <>{renderVarient()}</>;
+  return <>
+  <div className={className}>{renderVarient()}</div>
+ </>;
 };
 
 export default KQ_Card;

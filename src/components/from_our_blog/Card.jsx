@@ -5,8 +5,18 @@ const Card = ({ cardData }) => {
   const navigate = useNavigate();
 
   const handleClick = () => {
-    if (cardData.id === 1) {
-      navigate(`/blog/${cardData.id}`);
+    if (cardData.id === cardData.id) {
+      navigate(`/blog/${cardData.id}`, {
+          state: {
+                      id: cardData.id,
+                      image: cardData.image,
+                      title: cardData.title,
+                      description: cardData.description,
+                      author: cardData.author,
+                      date: cardData.date,
+                      views: cardData.views,
+                    },
+      });
     }
   };
 
@@ -20,6 +30,7 @@ const Card = ({ cardData }) => {
       author={cardData.author}
       date={cardData.date}
       views={cardData.views}
+      className='transition transfrom hover:scale-105'
       />
 
   );

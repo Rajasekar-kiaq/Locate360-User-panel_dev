@@ -1,4 +1,6 @@
 import Img1 from "@/assets/from_our_blog/restaurant.jpeg";
+import Img2 from "@/assets/from_our_blog/home_renovation.jpg"
+import Img3 from "@/assets/from_our_blog/spa.jpg"
 import { IoBookOutline } from "react-icons/io5";
 import { FaArrowRight } from "react-icons/fa";
 import KQ_Button from "@/common/kq_components/KQ_Button";
@@ -18,10 +20,10 @@ const FromOurBlog = () => {
       author: "Sarah Johnson",
       date: "Dec 15, 2024",
       views: 1234,
-    },
+    }, 
     {
       id: 2,
-      image: Img1,
+      image: Img2,
       title: "Complete Guide to Home Renovation in 2024",
       description:
         "Everything you need to know about planning and executing your dream home renovation project.",
@@ -31,7 +33,7 @@ const FromOurBlog = () => {
     },
     {
       id: 3,
-      image: Img1,
+      image: Img3,
       title: "Best Spa Treatments for Stress Relief",
       description:
         "Unwind and rejuvenate with these top spa treatments recommended by wellness experts and many more.",

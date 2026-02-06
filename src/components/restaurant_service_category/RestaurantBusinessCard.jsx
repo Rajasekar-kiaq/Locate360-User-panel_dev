@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import pizza from '@/assets/restaurants_service_category/pizza2.jpeg'
+import hotels from '@/assets/restaurants_service_category/hotels.jpg'
+import home from '@/assets/restaurants_service_category/homeservices.jpg'
+import auto from '@/assets/restaurants_service_category/autoservices.jpg'
+import spa from '@/assets/restaurants_service_category/beauty&apa.jpg'
+import constractors from '@/assets/restaurants_service_category/Contractors.jpg'
 import { FaArrowTrendUp } from "react-icons/fa6";
 import { FaRegHeart} from "react-icons/fa";
 import { AiOutlineThunderbolt } from "react-icons/ai";

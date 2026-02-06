@@ -11,7 +11,7 @@ import Img9 from '@assets/cities/dallas.jpg'
 import Img10 from '@assets/cities/sanjose.jpg'
 import Img11 from '@assets/cities/austin.jpg'
 import Img12 from '@assets/cities/jacksonvillie.jpg'
-
+import { IoLocationOutline } from "react-icons/io5";
 
 const PopularCities = () => {
     const itemdetails = [

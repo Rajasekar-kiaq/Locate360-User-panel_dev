@@ -560,16 +560,15 @@ const RestaurantDetailingView = () => {
                               <div className="flex mb-4 gap-x-1 w-full ">
 
                                 <div className="flex items-center justify-center gap-x-1 flex-1 bg-white text-sm 
-                           font-semibold px-3 lg:py-2 md:py-1 border-2 border-gray-200 rounded-xl cursor-pointer"
-                                  onClick={() => navigate("/call")}>
+                           font-semibold px-3 lg:py-2 md:py-1 border-2 border-gray-200 rounded-xl cursor-pointer  hover:scale-105 hover:transition-all">
                                   <LuPhone
                                   />
                                   <button
                                   >Call</button>
                                 </div>
 
-                                <div className=" flex-1 flex items-center justify-center text-white bg-orange-500  px-2 lg:w-50 md:w-20  lg:text-sm md:text-xs lg:py-2 md:py-1 border-2 border-gray-200 rounded-xl"
-                                  onClick={() => navigate("/seeAvailability")}
+                                <div className=" flex-1 flex items-center justify-center text-white bg-orange-500 hover:scale-105 hover:transition-all px-2 lg:w-50 md:w-20  lg:text-sm md:text-xs lg:py-2 md:py-1 border-2 border-gray-200 rounded-xl"
+                                
                                 >
                                   <button className='cursor-pointer'>See Availability</button>
 

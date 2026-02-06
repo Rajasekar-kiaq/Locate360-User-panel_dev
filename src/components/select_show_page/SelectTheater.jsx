@@ -4,7 +4,7 @@ import Time from "./Time";
 import { IoLocationOutline } from "react-icons/io5";
 import { MdOutlineDateRange } from "react-icons/md";
 
-const SelectTheater = ({ updateBooking }) => {
+const SelectTheater = ({ updateBooking , booking }) => {
   const [theater, settheater] = useState();
   const [time, settime] = useState();
   const [amount, setamount] = useState();
@@ -28,7 +28,7 @@ const SelectTheater = ({ updateBooking }) => {
       fullDate: d.toDateString()
     };
   });
-
+  
   useEffect(() => {
     updateBooking(prev => ({
       ...prev,

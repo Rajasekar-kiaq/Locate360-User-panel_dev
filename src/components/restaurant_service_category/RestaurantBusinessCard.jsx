@@ -9,17 +9,18 @@ import { routePath } from '@/routes/routePath';
 import KQ_Card from '@/common/kq_components/KQ_Card';
 
 
-const RestaurantBuisnessCard=({search,filterRating,filterPrice,view})=> {
+const RestaurantBuisnessCard=({search,filterRating,filterPrice,view,clicked})=> {
  
 const { params } = useParams(); 
   const navigate=useNavigate()
     const datas=[{
       id:1,
+      value:'Restaurants',
     title:"The Grand",
    location:"123 Main Street,Downtown",
    image:pizza,
    featured:true,
-   rating:4.5,
+   rating:4.7,
    percentage:"28%",
    views:"234",
    content:"Popular choice",
@@ -30,14 +31,95 @@ const { params } = useParams();
    icon:<FaArrowTrendUp/>,
    price:"$$$",
    Oprice:"$",
+   category : "Restaurant"
 
 },
 {  
   id:2,
+   value:'Restaurants',
     title:"Pizza Paradise",
    location:"45 College Street,University Dist",
    featured:true,
    image:pizza,
+   rating:"4.3",
+   percentage:"20%",
+   views:"567",
+   content:"Quick response time",
+   desc:"Authentic wood-fired pizzas and italian delicacies.",
+   km:"2.3 km",
+   discount:true,
+   textcolor:"text-orange-500",
+   icon:<AiOutlineThunderbolt/>,
+   price:"$$$$",
+  Oprice:"$$",
+  category : "Hotel",
+
+},
+{  
+  id:3,
+   value:'Restaurants',
+    title:"Sushi Master",
+   location:"789 Harbor View,Waterfro",
+   featured:false,
+   image:pizza,
+   rating:4.3,
+   views:"423",
+   content:"21 people viewed this today",
+   desc:"Premium Japanese sushi and sashimi by expert chefs",
+   km:"3.5 km",
+   discount:false,
+   textcolor:"text-blue-500",
+   icon:<FaUserGroup/>,
+   price:"$",
+    Oprice:"$$$$",
+    category : "HomeServices",
+
+},
+{  
+    id:4,
+     value:'Hotels',
+    title:"Royal Crown ",
+   location:"22 Park Lane, Arts Distr",
+   featured:false,
+   image:hotels,
+   rating:4.6,
+   views:"751",
+   content:"Popular choice",
+   desc:"Royal Crown with artisan brews and fresh pastries",
+   km:"4.3 km",
+   discount:false,
+   textcolor:"text-green-500",
+   icon:<FaArrowTrendUp/>,
+   price:"$$",
+   Oprice:"$",
+
+},{
+     id:5,
+      value:'Home Services',
+    title:"Home Care Services",
+   location:"123 Main Street,Downtown",
+   image:home,
+   featured:true,
+   rating:4,
+   percentage:"28%",
+   views:"563",
+   content:"Popular choice",
+   desc:"Fine dining experience with authentic indian cuisine and modern ambiance",
+   km:"0.4km",
+   discount:true,
+   textcolor:"text-green-500",
+   icon:<FaArrowTrendUp/>,
+   price:"$$$",
+   Oprice:"$",
+
+},
+{  
+  id:6,
+   value:'Contractors',
+    title:"Elite Contractors",
+   location:"45 College Street,University Dist",
+   featured:true,
+   image:constractors,
    rating:"4.7",
    percentage:"20%",
    views:"567",
@@ -52,42 +134,67 @@ const { params } = useParams();
 
 },
 {  
-  id:3,
-    title:"Sushi Master",
-   location:"789 Harbor View,Waterfro",
-   featured:false,
-   image:pizza,
-   rating:4,
-   views:"423",
-   content:"21 people viewed this today",
-   desc:"Premium Japanese sushi and sashimi by expert chefs",
-   km:"3.5 km",
-   discount:false,
-   textcolor:"text-blue-500",
-   icon:<FaUserGroup/>,
-   price:"$",
-    Oprice:"$$$$",
-
-},
-{  
-    id:4,
-    title:"Cafe Mocha",
-   location:"22 Park Lane, Arts Distr",
-   featured:false,
-   image:pizza,
-   rating:4.6,
-   views:"861",
-   content:"Popular choice",
-   desc:"Cozy coffee shop with artisan brews and fresh pastries",
+  id:7,
+   value:"Auto Services",
+    title:"Quick Fix Auto",
+   location:"45 College Street,University Dist",
+   featured:true,
+   image:auto,
+   rating:"4.7",
+   percentage:"20%",
+   views:"567",
+   content:"Quick response time",
+   desc:"Authentic wood-fired pizzas and italian delicacies.",
    km:"2.3 km",
-   discount:false,
+   discount:true,
+   textcolor:"text-orange-500",
+   icon:<AiOutlineThunderbolt/>,
+   price:"$$$$",
+  Oprice:"$$",
+
+},{  
+  id:8,
+   value:"Beauty & Spa",
+    title:"Style & Shine",
+   location:"45 College Street,University Dist",
+   featured:true,
+   image:spa,
+   rating:"4.7",
+   percentage:"20%",
+   views:"567",
+   content:"Quick response time",
+   desc:"Authentic wood-fired pizzas and italian delicacies.",
+   km:"2.3 km",
+   discount:true,
+   textcolor:"text-orange-500",
+   icon:<AiOutlineThunderbolt/>,
+   price:"$$$$",
+  Oprice:"$$",
+
+},{
+      id:9,
+      value:'Restaurants',
+    title:"The Grand",
+   location:"123 Main Street,Downtown",
+   image:pizza,
+   featured:true,
+   rating:4.4,
+   percentage:"28%",
+   views:"234",
+   content:"Popular choice",
+   desc:"Fine dining experience with authentic indian cuisine and modern ambiance",
+   km:"1.2km",
+   discount:true,
    textcolor:"text-green-500",
    icon:<FaArrowTrendUp/>,
-   price:"$$",
+   price:"$$$",
    Oprice:"$",
 
 },]
 const filteredData = datas.filter(item => {
+  if(clicked && item.value !== clicked){
+    return false
+  }
   if (search?.input) {
     const value = search.input.toLowerCase();
 
@@ -107,9 +214,9 @@ const filteredData = datas.filter(item => {
     }
   }
   if (filterRating) {
-  const ratingValue = Number(filterRating);
+  // const ratingValue = Number(filterRating);
 
-  if (Number(item.rating) < ratingValue) {
+  if (Number(item.rating) < Number(filterRating)) {
     return false;
   }
 }
@@ -120,8 +227,7 @@ if(filterPrice){
   }
   console.log(filterPrice.length)
 }
-
-  return true;
+ return true;
 });
   
 const callClick = () => {
@@ -169,11 +275,11 @@ const availabilityClick = () => {
           
         )
       })):( 
-        <div className='ml-90 w-full mt-50'>
+        <div className='ml-80 w-full mt-50'>
         <div className='flex flex-col items-center justify-center'>
-                  <span className='text-4xl flex   justify-center mb-3 '><FaRegHeart /></span>
-                  <p className='text-xl text-center'>No Restaurent found</p>
-                  <p className='text-sm text-center'>Try adjusting your filters or search</p>
+                  <span className='text-6xl flex   justify-center mb-3 '><FaRegHeart /></span>
+                  <p className='text-2xl text-center'>No data found</p>
+                  <p className='text-base p-2 text-center'>Try adjusting your filters or search</p>
               </div>
         </div>)
       

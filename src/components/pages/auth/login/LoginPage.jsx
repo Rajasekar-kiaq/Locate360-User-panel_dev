@@ -9,6 +9,7 @@ import { HiOutlineMail } from "react-icons/hi";
 import { LoginApi, RegisterApi } from "./RegisterApi";
 import { TbLockPassword } from "react-icons/tb";
 import { isAuthenticated } from "./Authentication";
+import { routePath } from "@/routes/routePath";
 
 // login pagrs
 
@@ -47,7 +48,7 @@ const LoginPage = () => {
       toast.success("User Login Successfully")
       console.log(response)
       setTimeout(()=>{
-        navigate("/dashboard")
+        navigate(`${routePath.app.dashboard}`)
             
     },2000)
     }).catch((err)=>{
@@ -373,7 +374,7 @@ const LoginPage = () => {
 
            <div className="ab absolute top-0 right-2 bg-gray-200  rounded-2xl ">
             <div>
-              <p className="m-4 bg-white/80 p-3 cursor-pointer rounded-full"  onClick={()=>navigate("/dashboard")}><RxCross2/></p>
+              <p className="m-4 bg-white/80 p-3 cursor-pointer rounded-full"  onClick={()=>navigate(`${routePath.app.dashboard}`)}><RxCross2/></p>
             </div>
             </div>
     <div className={`${loading?"flex":"hidden"} fixed inset-0 z-50 flex items-center justify-center bg-white/10 backdrop-blur-xs`}>

@@ -4,6 +4,8 @@ import { CiMobile3 } from "react-icons/ci";
 import KQ_Button from "@/common/kq_components/KQ_Button";
 
 const Download =()=>{
+     
+
     return(
         <>
         <div className="w-full p-4 bg-linear-to-b from-gray-700 to-gray-400">
@@ -15,7 +17,7 @@ const Download =()=>{
                 className="p-2 cursor-pointer rounded border text-white border-gray-400 bg-slate-600 flex gap-2"
                 />
                 <div className="font-bold text-2xl text-white">Take Locate360 Everywhere</div>
-                <div className="text-sm text-gray-300">Download our mobile app for instant access to local businesses on the go</div>
+                <div className="text-sm text-gray-200">Download our mobile app for instant access to local businesses on the go</div>
 
                 <div className="flex gap-4">
 

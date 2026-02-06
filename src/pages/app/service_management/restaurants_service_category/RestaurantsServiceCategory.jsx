@@ -8,11 +8,6 @@ import { FaAngleDown } from "react-icons/fa";
 import { TbArrowsUpDown } from "react-icons/tb";
 import RestaurantBuisnessCard from '@/components/restaurant_service_category/RestaurantBusinessCard'
 import { useState } from 'react';
-import Hotels from '@/components/restaurant_service_category/Hotels';
-import HomeServices from '@/components/restaurant_service_category/HomeServices';
-import Contractors from '@/components/restaurant_service_category/Contractors';
-import AutoServices from '@/components/restaurant_service_category/AutoServices';
-import BeautySpa from '@/components/restaurant_service_category/BeautySpa';
 import { MdGridOn } from 'react-icons/md';
 import { FaFilter } from "react-icons/fa";
 
@@ -27,6 +22,7 @@ const RestaurantsServiceCategory=()=> {
     const [dropDown,setDropDown]=useState(false)
     const [dropDownSearch,setDropDownSearch]=useState("Category")
     const[filterVisible,setFilterVisible]=useState(false)
+    const Dropdown=["Restaurants","Hotels","Home Services","Contractors","Auto Services","Beauty & Spa"]
 
   return (
     <div className='max-w-full mb-5'>
@@ -56,19 +52,23 @@ const RestaurantsServiceCategory=()=> {
             </div>
             <div className='basis-[80%] relative'>
                 <div className='flex gap-5 justify-end'>
-                    <div className='bg-white px-3 py-0.5 w-50  flex items-center justify-between gap-5 shadow-md rounded-xl border border-gray-300' onClick={()=>setDropDown(!dropDown)}>
+                    <div className='bg-white px-2 py-0.5 w-60  flex items-center justify-between gap-5 shadow-md rounded-xl border border-gray-300' onClick={()=>setDropDown(!dropDown)}>
                         <span className='text-sm'><TbArrowsUpDown/></span>
                        <div className='relative inline-block'>
-                         <button className=' py-1  rounded'>{dropDownSearch}</button>
-                        <ul className={`${dropDown?"visible":"hidden"} absolute  w-40 bg-white border rounded shadow-lg `}>
-                          <li onClick={()=>{setDropDownSearch("Restaurent") 
-                            setClicked("Restraurants")} } className="px-4 py-1 hover:bg-gray-100 cursor-pointer">Restaurent</li>
-                          <li onClick={()=>{setDropDownSearch("MostRelevent")
+                         <button className=' py-1   rounded'>{dropDownSearch}</button>
+                        <ul className={`${dropDown?"visible":"hidden"} absolute  w-40  bg-white border rounded shadow-lg `}>
+                          {Dropdown.map((items,index)=>{
+                            return(
+                                             <li key={index} onClick={()=>{setDropDownSearch(items) 
+                            setClicked(items)} } className="px-4 py-1  hover:bg-gray-100 text-black cursor-pointer">{items}</li>
+                         ) })}
+         
+                          {/* <li  onClick={()=>{setDropDownSearch("MostRelevent")
                             }
-                          } className="px-4 py-1 hover:bg-gray-100 cursor-pointer">Most Relevent</li>
-                          <li onClick={()=>{setDropDownSearch("Hotels") 
+                          } className="px-4 py-1 hover:bg-gray-100 fixed cursor-pointer">Most Relevent</li> */}
+                          {/* <li onClick={()=>{setDropDownSearch("Hotels") 
                             setClicked("Hotels")}} className="px-4 py-1 hover:bg-gray-100 cursor-pointer">Hotels</li>
-                        </ul>
+                        */}</ul> 
                        </div>
                         <span className='text-gray-300 pr-4'><FaAngleDown/></span>
                     </div>
@@ -79,17 +79,18 @@ const RestaurantsServiceCategory=()=> {
                      className={`${view==="List"?"bg-white text-white":"bg-gray-200"} cursor-pointer w-12 h-8 p-1  flex items-center justify-center  rounded-md`} onClick={()=>setView("List")}>   <GrMenu /></button>
                     </div>
                 </div>
-                <div className={`mb-4 flex ${clicked==="Restaurants" ? "visible":"hidden"} cursor-pointer text-xs items-center rounded-xl w-25 p-1 justify-around bg-gray-300 `}
+                <div className={`mb-4 flex ${clicked? "visible":"hidden"} cursor-pointer text-xs items-center rounded-xl w-25 p-1 justify-around bg-gray-300 `}
                 onClick={()=>{
                    setClicked(!clicked)
                  }
                 }>
-                    <span >Restaurents</span>
+                    <span >{clicked}</span>
                     <span className='hover:text-red-600 '><RxCross2/> </span>
                 </div>
-                <div className={`flex items-center ${clicked==="Restaurants" ? "visible":"hidden"} `} >
+                <div className={`flex items-center  `} >
                     
                  <RestaurantBuisnessCard 
+                 clicked={clicked}
                  search={search} 
                  filterRating={filterRating} 
                  input={input} location={location}
@@ -99,9 +100,9 @@ const RestaurantsServiceCategory=()=> {
                 </div>
              
 
-                 <div className={`${clicked==="Hotels" ? "visible":"hidden"}`} >
-                   <Hotels/>
-                 </div>
+                 {/* <div className={`${clicked==="Hotels" ? "visible":"hidden"}`} >
+                   {/* <Hotels/> */}
+                 {/* </div>
                  <div className={`${clicked==="Home Services" ? "visible":"hidden"}`} >
                    <HomeServices/>
                  </div>
@@ -113,7 +114,7 @@ const RestaurantsServiceCategory=()=> {
                  </div>
                   <div className={`${clicked==="Beauty & Spa" ? "visible":"hidden"}`} >
                    <BeautySpa/>
-                 </div>
+                 </div> */} 
             </div>
             
         </div>

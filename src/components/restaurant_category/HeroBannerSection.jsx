@@ -137,7 +137,7 @@ const HeroBannerSection = ({ category, setCategory, selectedTitle }) => {
                   <ul key={items.id}>
 
                     <button
-                      className={`flex items-center w-[%]   cursor-pointer gap-2 mb-5 ${category === items.title ? "bg-white text-black rounded p-1" :
+                      className={`flex items-center w-[%]  hover:scale-105 hover:transition-all cursor-pointer gap-2 mb-5 ${category === items.title ? "bg-white text-black rounded p-1" :
                         "bg-white/10 rounded-2xl p-1  text-white "}`}
                       onClick={() => handleClick(items.title)}
                     >

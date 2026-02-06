@@ -5,23 +5,37 @@ import { useNavigate } from "react-router-dom";
 const ViewTicket = () => {
   const navigate = useNavigate();
   const [ticket, setTicket] = useState(null);
+  const [trueTicket , setTrueTicket] =useState(false);
 
   useEffect(() => {
   const data = localStorage.getItem("viewTicket");
 
-  if (!data) {
-    alert("no ticket found")
+  if (data) {
+    setTicket(JSON.parse(data))
+    setTrueTicket(true)
   } else {
-    setTicket(JSON.parse(data));
+    setTrueTicket(false);
   }
   }, [navigate]);
 
   const handleHome =()=>{
-  navigate("/billtravelbooking/bookingpage");
+  navigate("/bookingpage");
   }
   return (
     <>
-    {ticket && (
+    {!trueTicket && (
+      <div className="items-center text-center justify-center my-10 bg-blue-100 p-25">
+        <h1 className="text-4xl font-bold my-5">Oops!!!! 😥 Sorry No Ticket Available</h1>
+        <p className="text-gray-600 font-semibold">Please First book Your ticket via Below Book Ticket Button</p>
+        <div className="flex justify-center gap-10 my-4">
+          <button className="bg-green-500 font-semibold text-white border border-green-800 p-2 rounded-md w-30 hover:bg-green-600 cursor-pointer shadow-xl"
+                  onClick={()=>navigate("/bookingpage")}>Book Ticket</button>
+          <button className="bg-green-500 font-semibold text-white border border-green-800 p-2 rounded-md w-30 hover:bg-green-600 cursor-pointer shadow-xl"
+                   onClick={()=>navigate("/bookingpage")}>Cancel</button>
+        </div>
+      </div>
+    )}
+    {trueTicket && ticket && (
       <div id="ticket" className="bg-white min-h-screen mx-10">
         
           <div className="gap-20 flex items-center">

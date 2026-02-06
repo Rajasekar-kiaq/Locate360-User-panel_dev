@@ -1,3 +1,4 @@
+import { routePath } from "@/routes/routePath";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -6,7 +7,7 @@ const ServiceCategories = () => {
   const navigate = useNavigate();
 
   const handleClick = (category) => {
-    navigate("/dashboard", {
+    navigate(`${routePath.app.dashboard}`, {
       state: { category },
     });
   };

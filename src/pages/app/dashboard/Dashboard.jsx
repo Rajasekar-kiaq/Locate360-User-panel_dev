@@ -23,15 +23,10 @@ const Dashboard = () => {
       <Curated />
       <DealsDiscountPage/>
       <div className=''>
-
       <div className='  px-4   '>
-        
       <RestaurantBuisnessCard   view = {"grid"}/>
-
-    
       </div>
       </div>
-
       <MoveListsComp/>
       <div className='px-8'>
       <FromOurBlog/> </div>

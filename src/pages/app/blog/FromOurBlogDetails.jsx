@@ -50,7 +50,7 @@ const FromOurBlogDetails = () => {
   return (
     <div>
       <div className="flex justify-between p-3 ">
-        <div onClick={() => navigate("/fromourblog")} className="flex items-center ">
+        <div onClick={() => navigate("/dashboard")} className="flex items-center ">
           <button
             className="cursor-pointer bg-white rounded-3xl w-10 h-10"
             

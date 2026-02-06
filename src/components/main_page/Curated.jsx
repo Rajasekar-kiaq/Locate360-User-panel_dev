@@ -59,7 +59,7 @@ const Curated = () =>{
                 <div className="flex flex-row justify-between"> 
                    <div> <p className="text-3xl mt-4 font-bold"> Curated Just for you </p>
                     <p className="text-gray-700"> Explore handpicked collections of top rated bussiness</p></div>
-                    <div className="border-1 border-gray-3x00 p-1 px-2 rounded-lg cursor-pointer hover:bg-gray-200 transition transform duration-300 font-medium h-10 mr-4"> View All <FaArrowRight className="display : inline-block"/></div>
+                    <div className="border border-gray-3x00 p-1 px-2 rounded-lg cursor-pointer hover:bg-gray-200 transition transform duration-300 font-medium h-10 mr-4"> <span className="pt-2">View All </span><FaArrowRight className="display : inline-block"/></div>
                 </div>
 
                 <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-2 ">

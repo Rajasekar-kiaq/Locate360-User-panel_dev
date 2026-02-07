@@ -21,7 +21,7 @@ const HeroSection=()=> {
           <div className="">
            <p className='flex   items-center gap-2 '>
                  <span className='text-lg'><PiBuildingOffice/></span>
-                 <span className='flex-1 flex flex-col '>4 businesses </span> 
+                 <span className='flex-1 flex flex-col '>4 businesses</span> 
                </p>  
             <span className='ml-7'>found</span>
           </div>

@@ -1,6 +1,7 @@
 import { MdInstallMobile } from "react-icons/md";
 import { AiOutlineApple } from "react-icons/ai";
 import { CiMobile3 } from "react-icons/ci";
+import KQ_Button from "@/common/kq_components/KQ_Button";
 
 const Download =()=>{
      
@@ -9,9 +10,12 @@ const Download =()=>{
         <>
         <div className="w-full p-4 bg-linear-to-b from-gray-700 to-gray-400">
             <div className="flex flex-col justify-center items-center gap-3 p-2">
-                <div className="p-2 cursor-pointer rounded w-fit border text-white border-gray-400 bg-slate-600  flex gap-2 animate-bounce" >
-                    <MdInstallMobile className="mt-1"/>Mobile App
-                </div>
+                <KQ_Button
+                type="next"
+                text='Mobile App'
+                Icon={MdInstallMobile}
+                className="p-2 cursor-pointer rounded border text-white border-gray-400 bg-slate-600 flex gap-2"
+                />
                 <div className="font-bold text-2xl text-white">Take Locate360 Everywhere</div>
                 <div className="text-sm text-gray-200">Download our mobile app for instant access to local businesses on the go</div>
 

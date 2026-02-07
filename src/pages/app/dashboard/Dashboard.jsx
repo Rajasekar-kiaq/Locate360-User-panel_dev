@@ -27,8 +27,6 @@ const Dashboard = () => {
       <div className='  px-4   '>
       {}  
       <RestaurantBuisnessCard   view = {"grid"} clicked={"Restaurants"}/>
-
-    
       </div>
       </div>
       <MoveListsComp/>

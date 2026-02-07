@@ -45,8 +45,8 @@ const MoveListsComp = lazy(() => import("@/pages/app/bookings/movie/MovieListPag
 const AllServicesCategoryComp = lazy(() => import("@/pages/app/service_management/all_services_category/AllServicesCategoryPage.jsx"));
 import ScrollTop from '@/components/scroll_top/ScrollTop.jsx';
 import { Account } from '@/pages/auth/login/Account.jsx';
-const PaymentSelectionBooking = lazy(() => import('@/components/booking/PaymentSelectionBooking.jsx'));
-const ViewTicket = lazy(() => import('@/components/booking/ViewTicket.jsx'));
+import PaymentSelectionBooking from '@/components/booking/PaymentSelectionBooking.jsx';
+import ViewTicket from '@/components/booking/ViewTicket.jsx';
 
 const RouteConfig = () => {
   return (
@@ -94,11 +94,9 @@ const RouteConfig = () => {
           <Route path={routePath.app.BookingPage} element={<BookingPage />} />
           <Route path={routePath.app.AvailableBooking} element={<AvailableBooking />} />
           <Route path={routePath.app.PassengerDetails} element={<PassengerDetails />} />
-          <Route path={routePath.app.ConfirmBooking} element={<ConfirmBooking />} />
           <Route path={routePath.app.PaymentSelectionBooking} element={<PaymentSelectionBooking />} />
+          <Route path={routePath.app.ConfirmBooking} element={<ConfirmBooking />} />
           <Route path={routePath.app.ViewTicket} element={<ViewTicket />} />
-          
-
         </Route>
         <Route path={routePath.auth.authlayout} element={<AuthLayout />}>
           <Route path={routePath.auth.register} element={<SignupPage />} />

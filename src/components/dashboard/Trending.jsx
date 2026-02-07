@@ -1,4 +1,5 @@
 import { FaArrowTrendUp } from "react-icons/fa6";
+import KQ_Button from "@/common/kq_components/KQ_Button";
 const TrendingNow = ()=>{
     const itemnames = [
         {id:1,name:"Pizza delivery", navi:"/pizza"},
@@ -22,12 +23,15 @@ const TrendingNow = ()=>{
 
         <div className="grid grid-cols-4 gap-2 px-3">
             {itemnames.map((items)=>(
-                
-                <div key={items.id} className={`rounded-3xl cursor-pointer font-medium shadow-md p-2 bg-stone-200 hover:shadow-2xl text-center ${items.wid}`}>🔥{items.name}</div>
+                    <KQ_Button
+                key={items.id}
+                type="next"
+                varient="TrendingNow"
+                name={items.name}
+                wid={items.wid}
+                />
             ))}
-            </div>
-        
-        
+            </div>    
         </div>
         </>
 

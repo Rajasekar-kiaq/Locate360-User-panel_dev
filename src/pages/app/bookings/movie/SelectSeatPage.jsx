@@ -5,28 +5,21 @@ import { TiTick } from "react-icons/ti";
 import React from "react";
 
 const SelectedSeatsComp = ({ updateBooking, booking }) => {
-  // const navigate = useNavigate();
-  // const [DetailsMovie, setDetailsMovie] = useState({
-  //   Moviename: "The Quantum Paradox",
-  //   Duration: "2h 30m",
-  //   Certificate: "UA",
-  //   Movieyear: 2025,
-  //   Genre: "Sci-Fi, Thriller",
-  // });
 
-  // const [DetailsTheater, setDetailsTheater] = useState({
-  //   moviename: "The Quantum Paradox",
-  //   Genre: "Sci-Fi, Thriller",
-  //   Theatername: "PVR Cinemas Downtown",
-  //   Date: "Tomorrow Nov 20",
-  //   Timing: "10:00 AM",
-  // });
   const rows = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
   const seatsPerRow = 15;
 
   const [selectedSeats, setSelectedSeats] = useState([]);
+  const bookedSeats =
+  booking.bookedSeats?.[booking.movie.id]
+    ?.[booking.theater]
+    ?.[booking.date]
+    ?.[booking.time] || [];
+
+
 
   const toggleSeat = (seatId) => {
+     if (bookedSeats.includes(seatId)) return;
     setSelectedSeats((prev) =>
       prev.includes(seatId)
         ? prev.filter((s) => s !== seatId)
@@ -150,17 +143,26 @@ const SelectedSeatsComp = ({ updateBooking, booking }) => {
                   <span className="w-6 mr-2  font-bold">{row}</span>
                   {Array.from({ length: seatsPerRow }, (_, i) => {
                     const seatId = `${row}${i + 1}`;
+
+                    const isBooked = bookedSeats.includes(seatId);
                     const isSelected = selectedSeats.includes(seatId);
+
                     return (
                       <div
-                        key={seatId}
-                        className={`w-8 h-6 m-1  flex items-center justify-center rounded cursor-pointer
-                    ${isSelected ? "bg-green-500 text-white" : "bg-gray-200 shadow-md hover:bg-yellow-200"}
-                    `}
-                        onClick={() => toggleSeat(seatId)}
-                      >
-                        {i + 1}
-                      </div>
+                  key={seatId}
+                  // 🔴 UPDATED: UI based on seat state
+                  className={`w-8 h-6 m-1 flex items-center justify-center rounded text-xs
+                    ${
+                      isBooked
+                        ? "bg-gray-700 text-white cursor-not-allowed"
+                        : isSelected
+                        ? "bg-green-500 text-white cursor-pointer"
+                        : "bg-gray-200 hover:bg-yellow-200 cursor-pointer"
+                    }`}
+                  onClick={() => toggleSeat(seatId)}
+                >
+                  {i + 1}
+                </div>
                     );
                   })}
                 </div>

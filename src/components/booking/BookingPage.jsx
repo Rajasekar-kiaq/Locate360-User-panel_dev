@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate , useLocation} from "react-router-dom";
-import flightbg from "@assets/booking/flight_bg.jpg";
-import hotelbg from "@assets/booking/hotel_bg.jpg";
-import busbg from "@assets/booking/bus_bg.jpg";
+import flightbg from "@/assets/booking/flight_bg.jpg";
+import hotelbg from "@/assets/booking/hotel_bg.jpg";
+import busbg from "@/assets/booking/bus_bg.jpg";
 import { useForm } from "react-hook-form";
 const BookingPage = () => {
   const navigate = useNavigate();

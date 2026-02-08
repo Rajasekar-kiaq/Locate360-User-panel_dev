@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 import HeroBlog from "@/components/from_our_blog/HeroBlog";
 import ContentBlog from "@/components/from_our_blog/ContentBlog";
 import KQ_Button from "@/common/kq_components/KQ_Button";
+import { routePath } from "@/routes/routePath";
 
 
 const FromOurBlogDetails = () => {
@@ -61,7 +62,7 @@ const FromOurBlogDetails = () => {
           type="back"
           className="flex cursor-pointer rounded-xl gap-1 py-1 px-2 my-auto font-medium border border-gray-400 hover:bg-gray-400 transition transform"
           Icon={PiLessThanBold}
-          onClick={() => navigate('/dashboard')}
+          onClick={() => navigate(`${routePath.app.dashboard}`)}
           text="Back"
           />
         <div className="flex gap-1">

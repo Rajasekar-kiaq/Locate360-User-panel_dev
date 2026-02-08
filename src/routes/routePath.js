@@ -13,7 +13,7 @@ export const routePath = {
     app: {
         applayout: base,
         home: base + "home",
-        dashboard: "" ,
+        dashboard: base ,
         selectshowpage: base + 'selectshowpage',
         searchpage: base + "searchpage",
         dealsdiscountpage1: base + "dealsdiscountpage1",
@@ -22,8 +22,6 @@ export const routePath = {
         moviepayment: base + "moviepayment",
         fromourblog: base + "fromourblog",
         blog: base + "blog/:id",
-        placesoverview: base + "placesoverview",
-        // flightbooking: base + "flightbooking",
         savedbusiness: base + "savedbusiness",
         restaurentservicecategory: base + "allservices" + base + "restaurentservicecategory" ,
         savedBusiness: base + "savedbusiness",

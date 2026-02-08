@@ -129,7 +129,7 @@ const LoginPage = () => {
   }
 
   return (
-    <div className="flex justify-center w-full relative   bg-gray-400 min-h-screen">
+    <div className="flex justify-center w-full relative bg-white min-h-screen">
          <ToastContainer 
         ariaLabel="Custom notification"
         position="top-right"
@@ -141,7 +141,7 @@ const LoginPage = () => {
       <div className="flex h-130 p-5 relative sm:w-[80%] mx-auto md:w-[80%] lg:w-4xl xl:w-5xl  justify-between  sm:mb-10 mt-15 max-sm:m-5  px-2 rounded-3xl bg-gray-200 shadow-xl ">
         <div className={` basis-[50%] py-3   ${login==='login'?"block":"hidden"} relative sm:px-2 md:px-5 lg:px-15`}>
          <form onSubmit={handleSubmit(onSubmit)} className={`space-y-4 `} >
-          <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-400 border-gray-400   absolute top-2 left-8 text-center ">
+          <p className="text-xl rounded-4xl border px-2 py-0.5 text-gray-700 border-gray-400   absolute top-2 left-8 text-center ">
             Locate360
           </p>
           <p className="text-4xl font-bold text-black/70 text-center mb-3 mt-15">
@@ -194,7 +194,7 @@ const LoginPage = () => {
          <div className=" mt-5   text-gray-500  gap-13  ">
           <div className="flex  mt-4 sm:flex-row gap-1 sm:gap-2  text-base items-center justify-center">
 
-              <p className="opacity-50"> have not Registered?</p>
+              <p className="opacity-500"> have not Registered?</p>
             <button
               type="button"
               onClick={() =>{
@@ -371,9 +371,12 @@ const LoginPage = () => {
           <img src={Img1} alt="" className="w-full h-full rounded-2xl  " />
         </div>
 
-           <div className="ab absolute top-0 right-2 bg-gray-200  rounded-2xl ">
+           <div className="ab absolute top-1 right-2  rounded-xxl ">
             <div>
+
               <p className="m-4 bg-white/80 p-3 cursor-pointer rounded-full"  onClick={()=>navigate(`${routePath.app.dashboard}`)}><RxCross2/></p>
+
+              
             </div>
             </div>
     <div className={`${loading?"flex":"hidden"} fixed inset-0 z-50 flex items-center justify-center bg-white/10 backdrop-blur-xs`}>

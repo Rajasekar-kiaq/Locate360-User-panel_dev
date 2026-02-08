@@ -150,7 +150,6 @@ const SelectedSeatsComp = ({ updateBooking, booking }) => {
                     return (
                       <div
                   key={seatId}
-                  // 🔴 UPDATED: UI based on seat state
                   className={`w-8 h-6 m-1 flex items-center justify-center rounded text-xs
                     ${
                       isBooked

@@ -55,7 +55,7 @@ const RouteConfig = () => {
       <ScrollTop/>
       <Routes>
         <Route path={routePath.app.applayout} element={<AppLayout />}>
-          <Route index element={<Navigate to={routePath.app.dashboard}/>} />
+          <Route index element= { <Dashboard/> } />
           <Route path ={routePath.app.dashboard} element ={<Dashboard />} />
           <Route path={routePath.app.selectshowpage} element={<SelectShowPage />} />
           <Route path={routePath.app.dealsdiscountpage2} element={<DealsDiscountPage2 />} />

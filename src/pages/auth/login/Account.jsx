@@ -3,8 +3,7 @@ import { userDetailsApi } from './RegisterApi'
 import { useNavigate } from 'react-router-dom'
 import { IoMdArrowRoundBack } from 'react-icons/io'
 import { toast } from 'react-toastify'
-import { routePath } from '@/routes/routePath'
- 
+import { routePath } from '@/routes/routePath' 
 export const Account = () => {
   const [user, setUser] = useState({
     name: "",
@@ -22,8 +21,7 @@ export const Account = () => {
       .then((response) => {
          setTimeout(()=>{
     setLoading(false)
- },500)
-        
+ },500)  
         const userData = response?.data?.users?.[0]
         if(!userData)return
         setUser({

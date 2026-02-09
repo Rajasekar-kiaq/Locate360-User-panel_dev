@@ -284,7 +284,7 @@ const BillsRecharge = () => {
     } else {
       setSelectBill(billDetail);
       setBill(true);
-      navigate(`/billtravelbooking/${id}`);
+      navigate(`/${id}`);
     }
     reset();
   };

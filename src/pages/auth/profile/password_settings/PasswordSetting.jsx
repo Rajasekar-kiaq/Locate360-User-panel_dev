@@ -7,6 +7,7 @@ import { FaCheck } from "react-icons/fa6";
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { routePath } from '@/routes/routePath';
+import KQ_Button from '@/common/kq_components/KQ_Button';
 
 
 
@@ -49,6 +50,7 @@ const  PasswordSetting=()=> {
                 <span><IoIosArrowBack /></span>
                 <span>Back to Dashboard</span>
             </button>
+            {/* <KQ_Button varient={Icons} icon={<IoIosArrowBack />} name={} /> */}
         </div>
        
         <form onSubmit={handleSubmit(Submit)}
@@ -137,6 +139,7 @@ const  PasswordSetting=()=> {
                     <span> <LuLock /></span>
                     <span>Change Password</span>
                 </button>
+                {/* <KQ_Button varient={"Icons"} icon={<LuLock />} name={"Change Password"} /> */}
 
                 <button onClick={()=>reset()}
                  className='flex-1 shadow-lg  p-1 text-sm rounded-xl cursor-pointer border bg-gray-300  border-gray-100'>Cancel</button>

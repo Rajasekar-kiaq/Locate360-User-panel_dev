@@ -266,7 +266,7 @@ const availabilityClick = () => {
           txtcolor={items.textcolor}
           icon={items.icon}
           content={items.content}
-          description={items.description}
+          description={items.desc}
           location={items.location}
           km={items.km}
           price={items.price}

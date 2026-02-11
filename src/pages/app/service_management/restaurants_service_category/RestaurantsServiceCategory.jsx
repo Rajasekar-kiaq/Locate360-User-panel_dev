@@ -14,14 +14,14 @@ import { FaFilter } from "react-icons/fa";
 const RestaurantsServiceCategory=()=> {
   const[clicked,setClicked]=useState("Restaurants")
     const [input,setInput]=useState("")
-    const[location,setLocation]=useState("")
+    const [location,setLocation]=useState("")
     const [search, setSearch] = useState({ input:'',locations:''});
     const [filterRating,setFilterRating]=useState()
     const [filterPrice,setFilterPrice]=useState()
     const [view,setView]=useState("grid")
     const [dropDown,setDropDown]=useState(false)
     const [dropDownSearch,setDropDownSearch]=useState("Category")
-    const[filterVisible,setFilterVisible]=useState(false)
+    const [filterVisible,setFilterVisible]=useState(false)
     const Dropdown=["Restaurants","Hotels","Home Services","Contractors","Auto Services","Beauty & Spa"]
 
   return (
@@ -63,12 +63,7 @@ const RestaurantsServiceCategory=()=> {
                             setClicked(items)} } className="px-4 py-1  hover:bg-gray-100 text-black cursor-pointer">{items}</li>
                          ) })}
          
-                          {/* <li  onClick={()=>{setDropDownSearch("MostRelevent")
-                            }
-                          } className="px-4 py-1 hover:bg-gray-100 fixed cursor-pointer">Most Relevent</li> */}
-                          {/* <li onClick={()=>{setDropDownSearch("Hotels") 
-                            setClicked("Hotels")}} className="px-4 py-1 hover:bg-gray-100 cursor-pointer">Hotels</li>
-                        */}</ul> 
+                        </ul> 
                        </div>
                         <span className='text-gray-300 pr-4'><FaAngleDown/></span>
                     </div>
@@ -98,23 +93,6 @@ const RestaurantsServiceCategory=()=> {
                  view={view}/>
                     
                 </div>
-             
-
-                 {/* <div className={`${clicked==="Hotels" ? "visible":"hidden"}`} >
-                   {/* <Hotels/> */}
-                 {/* </div>
-                 <div className={`${clicked==="Home Services" ? "visible":"hidden"}`} >
-                   <HomeServices/>
-                 </div>
-                  <div className={`${clicked==="Contractors" ? "visible":"hidden"}`} >
-                   <Contractors/>
-                 </div>
-                  <div className={`${clicked==="Auto Services" ? "visible":"hidden"}`} >
-                   <AutoServices/>
-                 </div>
-                  <div className={`${clicked==="Beauty & Spa" ? "visible":"hidden"}`} >
-                   <BeautySpa/>
-                 </div> */} 
             </div>
             
         </div>

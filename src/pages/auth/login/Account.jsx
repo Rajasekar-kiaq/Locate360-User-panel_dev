@@ -42,9 +42,11 @@ export const Account = () => {
      
   }, [])
  const handleLogOut=()=>{
-    localStorage.removeItem("idToken")
-    toast.done("Logout Successfully")
-     navigate(`${routePath.app.dashboard}`)
+    localStorage.clear()
+    toast.done("Logout Successfully")   
+    navigate(`${routePath.app.dashboard}`)
+    navigate(0)
+     
   }
   return (
     <>
@@ -69,11 +71,11 @@ export const Account = () => {
    
     <div className='mt-6 flex gap-3'>
     {localStorage.getItem("idToken") ?(
-      <button onClick={() => {
-        localStorage.removeItem("idToken");
-        navigate(`${routePath.app.dashboard}`);
+      <button onClick={handleLogOut
+        // localStorage.removeItem("idToken");
+        // navigate(`${routePath.app.dashboard}`);
 
-      }}
+      }
       className="w-full cursor-pointer bg-red-500 text-white py-2 rounded-xlhover:bg-red-600 transition">
        Logout
       </button>

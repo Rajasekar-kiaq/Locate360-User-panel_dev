@@ -36,6 +36,7 @@ const Navbar = () => {
       email: "",
       localId: ""
     })
+    const Token=localStorage.getItem("idToken")
     useEffect(() => {
       userDetailsApi()
         .then((response) => {
@@ -51,7 +52,9 @@ const Navbar = () => {
           console.error("User details error:",err?.response?.data?.error.message || err.message)
         })
        
-    }, [])
+    },[Token])
+
+console.log(Token)
 
   const HandleClick = (item) =>{
 

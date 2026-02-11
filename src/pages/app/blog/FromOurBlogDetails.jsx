@@ -9,9 +9,14 @@ import { CiBookmarkPlus } from "react-icons/ci";
 import { useNavigate } from "react-router-dom";
 import HeroBlog from "@/components/from_our_blog/HeroBlog";
 import ContentBlog from "@/components/from_our_blog/ContentBlog";
+import KQ_Button from "@/common/kq_components/KQ_Button";
 import { routePath } from "@/routes/routePath";
 
+
 const FromOurBlogDetails = () => {
+
+
+
   const categories = [
     "Travel",
     "Food",
@@ -21,6 +26,8 @@ const FromOurBlogDetails = () => {
     "Health",
   ];
 
+
+  
   const [activeCategory, setActiveCategory] = useState("");
   const navigate = useNavigate();
 
@@ -49,29 +56,33 @@ const FromOurBlogDetails = () => {
   ];
 
   return (
-    <div>
-      <div className="flex justify-between p-3 ">
-        <div onClick={() => navigate(`${routePath.app.dashboard}`)} className="flex items-center ">
-          <button
-            className="cursor-pointer bg-white rounded-3xl w-10 h-10"
-            
-          >
-            <PiLessThanBold className="ml-2.5 text-xl" />
-          </button>
-          <p className="m-1 cursor-pointer">Back</p>
-          <LuBuilding2 className="m-2 bg-black text-white w-6 h-6 rounded-md p-1 " />
-          <p className="m-1 text-xl font-semibold">Locate360</p>
-        </div>
+     <>
+      <div className="flex justify-between my-3 px-6 max-w-7xl mx-auto">
+          <KQ_Button 
+          type="back"
+          className="flex cursor-pointer rounded-xl gap-1 py-1 px-2 my-auto font-medium border border-gray-400 hover:bg-gray-400 transition transform"
+          Icon={PiLessThanBold}
+          onClick={() => navigate(`${routePath.app.dashboard}`)}
+          text="Back"
+          />
         <div className="flex gap-1">
-          <IoShareSocialOutline className="w-8 h-8 border border-gray-200 rounded-2xl p-1 m-2" />
-          <CiBookmarkPlus className="w-8 h-8 border border-gray-200 rounded-2xl p-1 m-2 md:mr-10" />
+          <KQ_Button 
+          type="next"
+          className="w-8 h-8 border border-gray-400 rounded-2xl px-2 m-2 cursor-pointer hover:bg-gray-400 transition transform"
+          Icon={IoShareSocialOutline}
+          />
+           <KQ_Button 
+          type="next"
+          className="w-8 h-8 border border-gray-400 rounded-2xl px-2 m-2 cursor-pointer hover:bg-gray-400 transition transform"
+          Icon={CiBookmarkPlus}
+          />
         </div>
       </div>
 
       <HeroBlog />
       <ContentBlog />
 
-      <div className="my-5 p-5 shadow">
+      <div className="px-6 max-w-7xl mx-auto">
         <p className="text-2xl font-bold">Comments </p>
 
         <input
@@ -104,9 +115,9 @@ const FromOurBlogDetails = () => {
         ))}
       </div>
 
-      <div className="my-5 p-5 shadow">
+      <div className="px-6 max-w-7xl mx-auto py-3">
         <div className="flex gap-3 my-2">
-          <p className="bg-gray-300 w-10 h-10 rounded-3xl pl-4 pt-1.5">S</p>
+          <p className="bg-gray-300 w-10 h-10 font-medium text-lg rounded-3xl pl-4 pt-1.5">S</p>
           <p className="text-xl font-semibold pt-1.5">Sarah Johnson</p>
         </div>
         <p className="text-sm my-2">
@@ -118,66 +129,67 @@ const FromOurBlogDetails = () => {
         </button>
       </div>
 
-      <div className="my-5 p-5 shadow">
+      <div className="px-6 max-w-7xl mx-auto">
         <p className="text-xl font-semibold my-2">Related Articles</p>
-        <div className="flex gap-3 my-2">
+        <div className="flex gap-3 mt-4">
           <div>
-            <img src={Img2} alt="" className="w-16 h-16 rounded-xl" />
+            <img src={Img2} alt="" className="w-20 h-16 rounded-xl" />
           </div>
           <div className="">
-            <p>
+            <p className="font-medium text-md text-gray-800">
               Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aperiam,
               unde?
             </p>
-            <p className="text-xs">8 min read</p>
+            <p className="text-xs font-normal text-gray-700">8 min read</p>
           </div>
         </div>
 
-        <div className="flex gap-3 my-2">
+        <div className="flex gap-3 my-4">
           <div>
-            <img src={Img2} alt="" className="w-16 h-16 rounded-xl" />
+            <img src={Img2} alt="" className="w-20 h-16 rounded-xl" />
           </div>
           <div className="">
-            <p>
+            <p className="font-medium text-md text-gray-800">
               Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aperiam,
               unde?
             </p>
-            <p className="text-xs">8 min read</p>
+            <p className="text-xs font-normal text-gray-700">8 min read</p>
           </div>
         </div>
 
-        <div className="flex gap-3 my-2">
+           <div className="flex gap-3 my-4">
           <div>
-            <img src={Img2} alt="" className="w-16 h-16 rounded-xl" />
+            <img src={Img2} alt="" className="w-20 h-16 rounded-xl" />
           </div>
           <div className="">
-            <p>
+            <p className="font-medium text-md text-gray-800">
               Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aperiam,
               unde?
             </p>
-            <p className="text-xs">8 min read</p>
+            <p className="text-xs font-normal text-gray-700">8 min read</p>
           </div>
         </div>
       </div>
 
-      <div className="my-5 p-5 ">
-        <p className="text-2xl font-bold my-2">Categories</p>
+      <div className="px-6 max-w-7xl mx-auto my-6 ">
+        <p className="text-2xl font-bold">Categories</p>
 
         {categories.map((category) => (
           <button
             key={category}
             onClick={() => setActiveCategory(category)}
-            className={`border border-gray-300 rounded-xl px-2 m-2 cursor-pointer ${
+            className={`border border-gray-400 rounded-xl font-medium px-2 cursor-pointer mx-1 my-3 ${
               activeCategory === category
-                ? "bg-green-200 border-green-600"
-                : "hover:bg-green-100"
+                ? "bg-gray-400 border-gray-600"
+                : "hover:bg-gray-100"
             }`}
           >
             {category}
           </button>
         ))}
       </div>
-    </div>
+  
+   </>
   );
 };
 

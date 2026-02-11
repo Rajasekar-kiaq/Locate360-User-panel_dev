@@ -20,34 +20,57 @@ const MoviePaymentMethod = ({booking,updateBooking}) => {
   const navigate = useNavigate();
 
   const [payment, setPayment] = useState("");
+  const amountToPay = booking.totalPrice + booking.total;
+  console.log(amountToPay)
 
-  const handlePayment = () => {
+const handlePayment = () => {
+  if (!payment) {
+    toast.error("Select payment method");
+    return;
+  }
 
-    if(!booking.payment) {
-      toast.error("Select payment method");
-    }
+updateBooking(prev => {
+  const movieId = prev.movie.id;
+  const theater = prev.theater;
+  const date = prev.date;
+  const time = prev.time;
 
-    else {
-    const transactionId = "TXN" + Date.now();
-
-    navigate("/paymentsuccess", {
-      state: {
-        transactionId,
-        payment : booking.payment,
-        date: new Date().toLocaleString(),
-        amount : booking.totalPrice + booking.total
+  const updatedBookedSeats = {
+    ...prev.bookedSeats,
+    [movieId]: {
+      ...prev.bookedSeats?.[movieId],
+      [theater]: {
+        ...prev.bookedSeats?.[movieId]?.[theater],
+        [date]: {
+          ...prev.bookedSeats?.[movieId]?.[theater]?.[date],
+          [time]: [
+            ...(prev.bookedSeats?.[movieId]?.[theater]?.[date]?.[time] || []),
+            ...prev.selectedSeats,
+          ],
+        },
       },
-    });  }
+    },
   };
 
+  localStorage.setItem("bookedSeats", JSON.stringify(updatedBookedSeats));
 
-   useEffect(() => {
-      updateBooking(prev => ({
-        ...prev,   
-        payment,
-      }));
+  return {
+    ...prev,
+    payment,
+    bookedSeats: updatedBookedSeats,
+    selectedSeats: [],
+  };
+});
 
-    }, [payment]);
+  navigate("/paymentsuccess", {
+    state: {
+      transactionId: "TXN" + Date.now(),
+      payment,
+      date: new Date().toLocaleString(),
+      amount: amountToPay ,
+    },
+  });
+};
 
   return (
     <>
@@ -124,3 +147,4 @@ const MoviePaymentMethod = ({booking,updateBooking}) => {
 };
 
 export default MoviePaymentMethod;
+

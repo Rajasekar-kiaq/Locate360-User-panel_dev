@@ -1,18 +1,17 @@
-import { IoLocationOutline } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
-import Img1 from '@assets/cities/new-york.jpg'
-import Img2 from '@assets/cities/losangels.jpg'
-import Img3 from '@assets/cities/chicago.jpg'
-import Img4 from '@assets/cities/houston.jpg'
-import Img5 from '@assets/cities/pheonix.jpg'
-import Img6 from '@assets/cities/philadelphia.jpg'
-import Img7 from '@assets/cities/britain.jpg'
-import Img8 from '@assets/cities/sandiego.jpg'
-import Img9 from '@assets/cities/dallas.jpg'
-import Img10 from '@assets/cities/sanjose.jpg'
-import Img11 from '@assets/cities/austin.jpg'
-import Img12 from '@assets/cities/jacksonvillie.jpg'
-
+import Img1 from '@/assets/cities/new-york.jpg'
+import Img2 from '@/assets/cities/losangels.jpg'
+import Img3 from '@/assets/cities/chicago.jpg'
+import Img4 from '@/assets/cities/houston.jpg'
+import Img5 from '@/assets/cities/pheonix.jpg'
+import Img6 from '@/assets/cities/philadelphia.jpg'
+import Img7 from '@/assets/cities/britain.jpg'
+import Img8 from '@/assets/cities/sandiego.jpg'
+import Img9 from '@/assets/cities/dallas.jpg'
+import Img10 from '@/assets/cities/sanjose.jpg'
+import Img11 from '@/assets/cities/austin.jpg'
+import Img12 from '@/assets/cities/jacksonvillie.jpg'
+import { IoLocationOutline } from "react-icons/io5";
 
 const PopularCities = () => {
     const itemdetails = [

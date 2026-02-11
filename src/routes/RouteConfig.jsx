@@ -45,17 +45,17 @@ const MoveListsComp = lazy(() => import("@/pages/app/bookings/movie/MovieListPag
 const AllServicesCategoryComp = lazy(() => import("@/pages/app/service_management/all_services_category/AllServicesCategoryPage.jsx"));
 import ScrollTop from '@/components/scroll_top/ScrollTop.jsx';
 import { Account } from '@/pages/auth/login/Account.jsx';
-const PaymentSelectionBooking = lazy(() => import('@/components/booking/PaymentSelectionBooking.jsx'));
-const ViewTicket = lazy(() => import('@/components/booking/ViewTicket.jsx'));
+import PaymentSelectionBooking from '@/components/booking/PaymentSelectionBooking.jsx';
+import ViewTicket from '@/components/booking/ViewTicket.jsx';
 
 const RouteConfig = () => {
   return (
 
-    <Suspense fallback={<div className=' min-h-screen flex justify-center items-center text-3xl gap-2'> <RiLoader5Line className="mt-1 animate-spin"/>  Loading....</div>}>
-      <ScrollTop/>
+    <Suspense fallback={<div className=' min-h-screen flex justify-center items-center text-3xl gap-2'> <RiLoader5Line className="mt-1 animate-spin" />  Loading....</div>}>
+      <ScrollTop />
       <Routes>
         <Route path={routePath.app.applayout} element={<AppLayout />}>
-          <Route index element={<Navigate to={routePath.app.dashboard}/>} />
+          <Route index element= { <Dashboard/> } />
           <Route path ={routePath.app.dashboard} element ={<Dashboard />} />
           <Route path={routePath.app.selectshowpage} element={<SelectShowPage />} />
           <Route path={routePath.app.dealsdiscountpage2} element={<DealsDiscountPage2 />} />
@@ -94,10 +94,11 @@ const RouteConfig = () => {
           <Route path={routePath.app.BookingPage} element={<BookingPage />} />
           <Route path={routePath.app.AvailableBooking} element={<AvailableBooking />} />
           <Route path={routePath.app.PassengerDetails} element={<PassengerDetails />} />
-          <Route path={routePath.app.ConfirmBooking} element={<ConfirmBooking />} />
           <Route path={routePath.app.PaymentSelectionBooking} element={<PaymentSelectionBooking />} />
+          <Route path={routePath.app.ConfirmBooking} element={<ConfirmBooking />} />
           <Route path={routePath.app.ViewTicket} element={<ViewTicket />} />
-          
+          <Route path={routePath.auth.account} element={<Account />} />
+
 
         </Route>
         <Route path={routePath.auth.authlayout} element={<AuthLayout />}>
@@ -105,7 +106,7 @@ const RouteConfig = () => {
           <Route path={routePath.auth.passwordupdate} element={<PasswordSetting />} />
           <Route path={routePath.auth.loginpage} element={<LoginPage />} />
           <Route path={routePath.app.herosection} element={<HeroSection />} />
-          <Route path={routePath.auth.account} element={<Account/>} />
+
 
         </Route>
         <Route path="*" element={<Navigate to="/comingsoon" />} />

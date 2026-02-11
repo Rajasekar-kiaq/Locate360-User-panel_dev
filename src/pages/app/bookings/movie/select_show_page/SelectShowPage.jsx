@@ -10,14 +10,21 @@ import FoodDrinksPage from "../movie_booking_page/Food&DrinksPage";
 import MoviePaymentMethod from "../movie_booking_page/MoviePaymentMethod";
 import { IoIosArrowBack } from "react-icons/io";
 import BookingSummary from "@/components/select_show_page/BookingSummary";
-import {routePath} from "@/routes/routePath";
+import { routePath } from "@/routes/routePath";
 
 const SelectShowPage = () => {
   const { state } = useLocation();
   const [activeId, setactiveId] = useState(1);
   const navigate = useNavigate();
 
-  // console.log(state.value);
+  const getInitialBookedSeats = () => {
+    try {
+      return JSON.parse(localStorage.getItem("bookedSeats")) || {};
+    } catch {
+      return {};
+    }
+  };
+
 
   const [booking, setBooking] = useState({
     movie: state.value,
@@ -26,13 +33,16 @@ const SelectShowPage = () => {
     time: "",
     amount: 0,
     selectedSeats: [],
+    bookedSeats: getInitialBookedSeats(),
     total: 0,
-    totalPrice : 0,
+    totalPrice: 0,
     totalSeatPrice: 0,
     ConvinenceFees: 0,
     add: {},
-    payment : "",
+    payment: "",
   });
+
+  console.log(localStorage.getItem("bookedSeats"))
 
 
   const selectpageindex = [
@@ -47,8 +57,8 @@ const SelectShowPage = () => {
           onContinue={() => setactiveId(2)}
         />
       ),
-      validate : Boolean(booking.time && booking.date && booking.theater),
-      error :"Select Theater, Date , & Time",
+      validate: Boolean(booking.time && booking.date && booking.theater),
+      error: "Select Theater, Date , & Time",
     },
 
     {
@@ -62,8 +72,8 @@ const SelectShowPage = () => {
           onContinue={() => setactiveId(3)}
         />
       ),
-      validate : Boolean(booking.selectedSeats && booking.totalPrice > 0),
-      error :"Select atleast one Seat",
+      validate: booking.selectedSeats.length > 0,
+      error: "Select atleast one Seat",
     },
     {
       id: 3,
@@ -76,8 +86,8 @@ const SelectShowPage = () => {
           onContinue={() => setactiveId(4)}
         />
       ),
-      validate : Object.keys(booking.add).length > 0 ,
-      error :"Select Food & Drinks or Click a skip & continue",
+      validate: true,
+      error: "Select Food & Drinks or Click a skip & continue",
     },
 
     {
@@ -91,9 +101,16 @@ const SelectShowPage = () => {
         />
       ),
       validate: Boolean(booking.payment),
-      error :"Select payment method",
+      error: "Select payment method",
     },
   ];
+
+  useEffect(() => {
+    localStorage.setItem(
+      "bookedSeats",
+      JSON.stringify(booking.bookedSeats)
+    );
+  }, [booking.bookedSeats]);
 
 
   useEffect(() => {
@@ -104,13 +121,15 @@ const SelectShowPage = () => {
   const activestep = selectpageindex.find((item) => item.id === activeId);
 
   const HandleClick = () => {
-     
-    if(activestep.validate == true) {
-     setactiveId(activeId + 1); }
-     
-     else {
+
+    if (activestep.validate == true) {
+      setactiveId(activeId + 1);
+    }
+
+    else {
       toast.error(activestep.error);
-     }
+
+    }
   }
 
   return (
@@ -177,14 +196,14 @@ const SelectShowPage = () => {
           </div>
         </div>
 
-        <ToastContainer 
-                ariaLabel="Custom notification"
-                position="top-right"
-                autoClose={2000}
-                newestOnTop
-                // closeOnClick={false}
-                pauseOnHover
-                className="mt-4"/>
+        <ToastContainer
+          ariaLabel="Custom notification"
+          position="top-right"
+          autoClose={2000}
+          newestOnTop
+          // closeOnClick={false}
+          pauseOnHover
+          className="mt-4" />
 
         <div className=" flex flex-row justify-center gap-12 mt-6 mb-4">
           {selectpageindex.map((items) => (
@@ -216,7 +235,7 @@ const SelectShowPage = () => {
 
               {activeId <= 3 && (
                 <div
-                  onClick={() => HandleClick ()}
+                  onClick={() => HandleClick()}
                   className="flex flex-row justify-center bg-green-500 rounded-xl  text-white py-2 m-4 shadow-xl p-8  ml-18 mr-18 cursor-pointer ">
                   <div>
                     Continue
@@ -229,7 +248,7 @@ const SelectShowPage = () => {
                 <div
                   onClick={() => setactiveId(activeId - 1)}
                   className="flex flex-row justify-center  rounded-xl py-2 m-4 border border-gray-400 p-8  ml-18 mr-18 cursor-pointer">
-                  <div>                 
+                  <div>
                     <IoIosArrowBack className=" display : inline-block mr-1 " />
                     Back
                   </div>

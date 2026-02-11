@@ -14,7 +14,7 @@ const PaymentMethod = () => {
 
   const [payment, setPayment] = useState("");
 
-  const { amount, type, Provider, accnumber, id } = state;
+  const { amount, type, Provider, accnumber, id, convenience, } = state;
 
   const handlePayment = () => {
     const transactionId = "TXN" + Date.now();
@@ -24,6 +24,7 @@ const PaymentMethod = () => {
         transactionId,
         type: type,
         amount,
+        convenience,
         payment,
         date: new Date().toLocaleString(),
       },
@@ -81,7 +82,7 @@ const PaymentMethod = () => {
                     Amount
                   </h3>
                   <h3 className="text-sm text-gray-900 font-semibold pr-4">
-                    {amount}
+                    ₹{amount}
                   </h3>
                 </div>
                 <div className="flex justify-between">
@@ -89,14 +90,14 @@ const PaymentMethod = () => {
                     Convenience Fee
                   </h3>
                   <h3 className="text-sm text-gray-900 font-semibold pr-4 pt-2">
-                    $9
+                    ₹{convenience}
                   </h3>
                 </div>
               </div>
               <hr className="text-gray-400 mx-6" />
               <div className="flex justify-between my-4">
                 <h2 className="text-lg font-semibold pl-4">Total Amount</h2>
-                <h2 className="text-lg font-semibold pr-4">{amount}</h2>
+                <h2 className="text-lg font-semibold pr-4">₹{amount + convenience}</h2>
               </div>
             </div>
             <button

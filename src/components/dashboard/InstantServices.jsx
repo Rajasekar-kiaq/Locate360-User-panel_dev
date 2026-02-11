@@ -4,6 +4,7 @@ import Img from "@/assets/images/image2.jpg"
 import { IoLocationOutline } from "react-icons/io5";
 import { MdOutlineTravelExplore } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
+import KQ_Card from "@/common/kq_components/KQ_Card";
 
 
 
@@ -29,43 +30,19 @@ const InstantServices =()=>{
         {instantdetails.map((items)=>(
           
           <div key={items.id}>
-            <div className=" lg:w-80 cursor-pointer transition-transform duration-500 ease-out hover:scale-105 xl:w-full h-86 cursor-pointer rounded-2xl shadow-lg bg-white overflow-hidden hover:shadow-sm" onClick={()=>navigate(items.navi)}>
-            
-            <div className="relative h-46 w-full">
-        <img
-          src={items.img}
-          alt="Windmills"
-          className="h-full w-full  object-cover"
+          <KQ_Card
+          varient="InstantServices"
+          image={items.img}
+          bgcolor={items.bgcolor}
+          bg1={items.bg1}
+          onClick={() => navigate(items.navi)}
+          txtcolor={items.txtcolor}
+          title={items.name}
+          description={items.msg}
+          text={items.no}
+          icon={items.icon}
           />
 
-    
-        <div className={`absolute inset-0 bg-linear-to-t ${items.bgcolor} to-transparent`} />
-
-        <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
-          <div className="bg-white rounded-xl p-4 shadow-md">
-            {/* <LuZap className="text-orange-500" size={32} /> */}
-            {items.icon}
-          </div>
-        </div>
-      </div>
-
-
-      <div className="p-5">
-        <h2 className="text-xl font-bold text-gray-800">{items.name}</h2>
-
-        <p className="text-gray-600 mt-1 text-sm">
-            {items.msg}
-          {/* Pay mobile, electricity, DTH, water, gas bills & insurance instantly */}
-        </p>
-
-        
-      
-          <div className={`text-xs w-fit mt-4 font-medium ${items.bg1} ${items.txtcolor} px-3 py-1 rounded-full`}>
-            {items.no}
-          </div>
-     
-      </div>
-    </div>
       </div>
     ))}
       </div>

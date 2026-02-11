@@ -3,7 +3,12 @@ import { userDetailsApi } from './RegisterApi'
 import { useNavigate } from 'react-router-dom'
 import { IoMdArrowRoundBack } from 'react-icons/io'
 import { toast } from 'react-toastify'
-import { routePath } from '@/routes/routePath' 
+import { routePath } from '@/routes/routePath'
+import { IoPerson } from "react-icons/io5";
+
+
+
+ 
 export const Account = () => {
   const [user, setUser] = useState({
     name: "",
@@ -42,13 +47,19 @@ export const Account = () => {
      navigate(`${routePath.app.dashboard}`)
   }
   return (
+    <>
+    
 <div className='min-h-screen bg-gray-100 flex items-center justify-center p-4'>
   <div className='bg-white shadow-xl w-full rounded-2xl max-w-md p-6'>
     <p className='cursor-pointer flex items-center gap-1.5 text-lg text-gray-500' onClick={()=>navigate(`${routePath.app.dashboard}`)}><IoMdArrowRoundBack />back</p>
     <div className='flex justify-center'>
+       {localStorage.getItem("idToken") ?(
+          <div className='h-20 w-20 rounded-full bg-yellow-600 flex items-center justify-center text-3xl text-white font-bold'>
+           {user.name.charAt(0).toUpperCase()} 
+        </div> ) : (
         <div className='h-20 w-20 rounded-full bg-yellow-600 flex items-center justify-center text-3xl text-white font-bold'>
-            {user.name.charAt(0).toUpperCase()}
-        </div>
+           <IoPerson className='display : inline-block' />
+        </div>)}
     </div>
     <div className='text-center mt-4'>
         <h2 className='text-3xl font-bold text-gray-800'>{user.name.toUpperCase()}</h2>
@@ -57,13 +68,29 @@ export const Account = () => {
     <div className='border-t my-5'></div>
    
     <div className='mt-6 flex gap-3'>
-        <button onClick={handleLogOut} className='w-full cursor-pointer bg-red-500 text-white py-2 rounded-xl hover:bg:red-600 transition'>Logout</button>
+    {localStorage.getItem("idToken") ?(
+      <button onClick={() => {
+        localStorage.removeItem("idToken");
+        navigate(`${routePath.app.dashboard}`);
+
+      }}
+      className="w-full cursor-pointer bg-red-500 text-white py-2 rounded-xlhover:bg-red-600 transition">
+       Logout
+      </button>
+      ):(
+      <button 
+      onClick={() => navigate(`${routePath.auth.loginpage}`)}
+      className="w-full cursor-pointer bg-blue-500 text-white py-2 rounded-xl hover:bg-blue-600 transition">
+      Login
+      </button>
+    )}
     </div>
   </div>
    <div className={`${loading?"flex":"hidden"} fixed inset-0 z-50 flex items-center justify-center bg-white/10 backdrop-blur-xs`}>
       <div className="h-15 w-15 animate-spin rounded-full border-4 border-white/80 border-t-transparent"></div>
     </div>
 </div>
+</>
   )
 }
 

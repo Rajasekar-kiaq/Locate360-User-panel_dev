@@ -1,4 +1,4 @@
-const { createSlice } = require("@reduxjs/toolkit")
+import { createSlice }from "@reduxjs/toolkit"
 
 const initialState={
     data:{
@@ -17,12 +17,12 @@ const controllerSlice=createSlice({
            updatePageData: (state, action) => {
             state.data[action.payload.page] = action.payload.data;
         },
-           increment: (state) => {
-      state.value += 1
-    },
-           decrement: (state) => {
-      state.value -= 1
-    },
+    //        increment: (state) => {
+    //   state.value += 1
+    // },
+    //        decrement: (state) => {
+    //   state.value -= 1
+    // },
     }
 })
 

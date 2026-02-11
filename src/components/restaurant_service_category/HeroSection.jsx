@@ -1,8 +1,10 @@
 import Restaurant from "@/assets/restaurants_service_category/restaurant_hero.jpg";
 import { PiBuildingOffice } from "react-icons/pi";
 import { FaGreaterThan } from "react-icons/fa6";
-
+import { useNavigate } from "react-router-dom";
+import { routePath } from '@/routes/routePath';
 const HeroSection=()=> {
+  const navigate=useNavigate()
   return (
     <div className="w-full">
       <div
@@ -10,9 +12,9 @@ const HeroSection=()=> {
         style={{ backgroundImage: `url(${Restaurant})` }}
       >
         <div className="flex gap-3 items-center absolute top-10 left-10">
-          <p className="opacity-70">Home</p>
+          <p className="opacity-70 hover:opacity-100 cursor-pointer" onClick={()=>navigate(`${routePath.app.dashboard}`)}>Home</p>
           <FaGreaterThan className="opacity-70" />
-          <p className="font-semibold">Restaurants</p>
+          <p className="font-semibold cursor-pointer">Restaurants</p>
         </div>
         <h2 className="text-4xl font-bold absolute top-20 left-10">
           Restaurants

@@ -205,6 +205,7 @@ const filteredData = datas.filter(item => {
 
     const AllDetails =
       item.title.toLowerCase().includes(value) ||
+      item.value.toLowerCase().includes(value)||
       item.location.toLowerCase().includes(value) ||
       item.desc.toLowerCase().includes(value) ||
       item.content.toLowerCase().includes(value) ||
@@ -259,6 +260,7 @@ const availabilityClick = () => {
           onClick={()=>navigate(`${routePath.app.restaurentservicecategory}/${items.id}`)}
           featured={items.featured}
           discount={items.discount}
+          category={items.value}
           percentage={items.percentage}
           title={items.title}
           rating={items.rating}
@@ -280,7 +282,7 @@ const availabilityClick = () => {
           
         )
       })):( 
-        <div className='ml-80 w-full mt-50'>
+        <div className='ml-80 w-full mt-18'>
         <div className='flex flex-col items-center justify-center'>
                   <span className='text-6xl flex   justify-center mb-3 '><FaRegHeart /></span>
                   <p className='text-2xl text-center'>No data found</p>

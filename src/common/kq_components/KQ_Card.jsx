@@ -15,7 +15,7 @@ import KQ_Button from "./KQ_Button";
 
 
 const KQ_Card = ({ title, description, varient = "", icon, offer, date, onClick, className, image, bgcolor, bg1, txtcolor, text, star,
-author, views, featured, discount, percentage, rating, content, location, km, price, Oprice, availabilityClick, callClick,
+author, views, featured, discount, percentage, rating, content, location, km, price, Oprice, availabilityClick, callClick,category
 }) => {
   
   const renderVarient = () => {
@@ -181,7 +181,7 @@ author, views, featured, discount, percentage, rating, content, location, km, pr
               <div className="flex justify-between items-center mt-6 ">
                 <h2 className="font-bold text-xl">{title}</h2>
                 <p className="bg-gray-200  text-center px-2 py-0.5 rounded-2xl text-xs">
-                  Restaurants
+                  {category}
                 </p>
               </div>
               <div className="flex justify-between bg-gray-300/50 py-1 px-2 rounded-lg items-center">
